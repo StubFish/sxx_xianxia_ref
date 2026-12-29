@@ -1,0 +1,2546 @@
+leader_trait_sxx_cultivation_show_effect = {
+	if = {
+		limit = {
+			check_variable = { which = sxx_leader_state value <= 6 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_change_value } }
+		}
+		custom_tooltip = leader_trait_sxx_cultivation_show
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_leader_state value >= 7 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_change_value } }
+		}
+		custom_tooltip = leader_trait_sxx_cultivation_show_age
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_leader_state value <= 6 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_foundation_change_value } }
+		}
+		custom_tooltip = leader_trait_sxx_cultivation_show_f
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_leader_state value >= 7 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_foundation_change_value } }
+		}
+		custom_tooltip = leader_trait_sxx_cultivation_show_age_f
+	}
+	if = {
+		limit = {
+			owner = { is_country_type = sxx_memory_pool }
+		}
+		if = {
+			limit = { sxx_bd_leader = yes }
+			custom_tooltip = sxx_leader_prefer_show_bd
+		}
+		else = {
+			custom_tooltip = sxx_leader_prefer_show_sect
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { owner = { NOT = { is_country_type = sxx_memory_pool } } }
+			leader_event = { id = sxx_leaderselector.11 }
+		}
+	}
+}
+
+sxx_leader_random_get_initial_talent = {
+	set_variable = { which = sxx_leader_talent value = 0 }
+	while = {
+		count = 24
+		random_list = {
+			5 = { change_variable = { which = sxx_leader_talent value = 20 } }
+			10 = { change_variable = { which = sxx_leader_talent value = 10 } }
+			20 = { change_variable = { which = sxx_leader_talent value = 5 } }
+			25 = { change_variable = { which = sxx_leader_talent value = 2 } }
+			30 = { change_variable = { which = sxx_leader_talent value = 1 } }
+			25 = {}
+		}
+	}
+	change_variable = { which = sxx_leader_talent value = owner.modifier:sxx_leader_initial_talent }
+	change_variable = { which = sxx_leader_talent value = species.modifier:sxx_leader_initial_talent }
+	subtract_variable = { which = sxx_leader_talent value = owner_main_species.modifier:sxx_leader_initial_talent }
+}
+
+sxx_leader_random_get_initial_comprehension = {
+	set_variable = { which = sxx_leader_comprehension value = 0 }
+	while = {
+		count = 8
+		random_list = {
+			5 = { change_variable = { which = sxx_leader_comprehension value = 20 } }
+			10 = { change_variable = { which = sxx_leader_comprehension value = 10 } }
+			20 = { change_variable = { which = sxx_leader_comprehension value = 5 } }
+			25 = { change_variable = { which = sxx_leader_comprehension value = 2 } }
+			30 = { change_variable = { which = sxx_leader_comprehension value = 1 } }
+			25 = {}
+		}
+	}
+	change_variable = { which = sxx_leader_comprehension value = owner.modifier:sxx_leader_initial_comp }
+	change_variable = { which = sxx_leader_comprehension value = species.modifier:sxx_leader_initial_comp }
+	subtract_variable = { which = sxx_leader_comprehension value = owner_main_species.modifier:sxx_leader_initial_comp }
+}
+
+sxx_leader_random_get_initial_age = {
+	set_variable = { which = sxx_leader_age value = 0 }
+	if = {
+		limit = { check_variable = { which = sxx_leader_state value = 1 } }
+		while = {
+			count = 10
+			random_list = {
+				5 = { change_variable = { which = sxx_leader_age value = 5 } }
+				10 = { change_variable = { which = sxx_leader_age value = 4 } }
+				20 = { change_variable = { which = sxx_leader_age value = 3 } }
+				40 = { change_variable = { which = sxx_leader_age value = 2 } }
+				80 = { change_variable = { which = sxx_leader_age value = 1 } }
+				160 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 9 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 2 } }
+		while = {
+			count = 15
+			random_list = {
+				10 = { change_variable = { which = sxx_leader_age value = 5 } }
+				20 = { change_variable = { which = sxx_leader_age value = 4 } }
+				40 = { change_variable = { which = sxx_leader_age value = 3 } }
+				80 = { change_variable = { which = sxx_leader_age value = 2 } }
+				160 = { change_variable = { which = sxx_leader_age value = 1 } }
+				80 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 14 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 3 } }
+		while = {
+			count = 25
+			random_list = {
+				20 = { change_variable = { which = sxx_leader_age value = 5 } }
+				40 = { change_variable = { which = sxx_leader_age value = 4 } }
+				80 = { change_variable = { which = sxx_leader_age value = 3 } }
+				160 = { change_variable = { which = sxx_leader_age value = 2 } }
+				80 = { change_variable = { which = sxx_leader_age value = 1 } }
+				40 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 24 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 4 } }
+		while = {
+			count = 40
+			random_list = {
+				40 = { change_variable = { which = sxx_leader_age value = 5 } }
+				80 = { change_variable = { which = sxx_leader_age value = 4 } }
+				160 = { change_variable = { which = sxx_leader_age value = 3 } }
+				80 = { change_variable = { which = sxx_leader_age value = 2 } }
+				40 = { change_variable = { which = sxx_leader_age value = 1 } }
+				20 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 39 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 5 } }
+		while = {
+			count = 60
+			random_list = {
+				80 = { change_variable = { which = sxx_leader_age value = 5 } }
+				160 = { change_variable = { which = sxx_leader_age value = 4 } }
+				80 = { change_variable = { which = sxx_leader_age value = 3 } }
+				40 = { change_variable = { which = sxx_leader_age value = 2 } }
+				20 = { change_variable = { which = sxx_leader_age value = 1 } }
+				10 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 59 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 6 } }
+		while = {
+			count = 85
+			random_list = {
+				160 = { change_variable = { which = sxx_leader_age value = 5 } }
+				80 = { change_variable = { which = sxx_leader_age value = 4 } }
+				40 = { change_variable = { which = sxx_leader_age value = 3 } }
+				20 = { change_variable = { which = sxx_leader_age value = 2 } }
+				10 = { change_variable = { which = sxx_leader_age value = 1 } }
+				5 = { change_variable = { which = sxx_leader_age value = 0 } }
+			}
+		}
+		change_variable = { which = sxx_leader_age value = 84 }
+	}
+
+	if = {
+		limit = { species = { has_trait = trait_sxx_abg } }
+		subtract_variable = { which = sxx_leader_age value = 5 }
+	}
+}
+
+sxx_leader_set_law_prefer = {
+	while = {
+		count = 10
+		random_list = {
+			10 = {
+				change_variable = { which = sxx_leader_law1_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law2_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law3_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law4_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law5_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law6_prefer value = 1 }
+					}
+				}
+			}
+			10 = {
+				change_variable = { which = sxx_leader_law2_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law1_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law3_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law4_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law5_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law6_prefer value = 1 }
+					}
+				}
+			}
+			10 = {
+				change_variable = { which = sxx_leader_law3_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law1_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law2_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law4_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law5_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law6_prefer value = 1 }
+					}
+				}
+			}
+			10 = {
+				change_variable = { which = sxx_leader_law4_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law1_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law2_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law3_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law5_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law6_prefer value = 1 }
+					}
+				}
+			}
+			10 = {
+				change_variable = { which = sxx_leader_law5_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law1_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law2_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law3_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law4_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law6_prefer value = 1 }
+					}
+				}
+			}
+			10 = {
+				change_variable = { which = sxx_leader_law6_prefer value = 1 }
+				random_list = {
+					10 = {
+						subtract_variable = { which = sxx_leader_law1_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law2_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law3_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law4_prefer value = 1 }
+					}
+					10 = {
+						subtract_variable = { which = sxx_leader_law5_prefer value = 1 }
+					}
+				}
+			}
+		}
+	}
+}
+
+sxx_leader_set_initial_age_max = {
+	if = {
+		limit = { sxx_bd_leader = yes }
+		if = {
+			limit = { check_variable = { which = sxx_leader_state value = 1 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_bd_age_max_state1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 3 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_bd_age_max_state3 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 4 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_bd_age_max_state4 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 5 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_bd_age_max_state5 }
+		}
+	}
+	else = {
+		if = {
+			limit = { check_variable = { which = sxx_leader_state value = 1 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 2 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state2 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 3 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state3 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 4 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state4 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 5 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state5 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_leader_state value = 6 } }
+			set_variable = { which = sxx_leader_age_max value = @sxx_age_max_state6 }
+		}
+	}
+
+	if = {
+		limit = { check_variable = { which = sxx_leader_state value = 7 } }
+		set_variable = { which = sxx_leader_age_max value = 99999999 }
+	}
+
+	change_variable = { which = sxx_leader_age_max value = value:sxx_leader_age_max_change_value_normal|MULT|sxx_leader_age| }
+	#if = {
+	#	limit = { species = { has_trait = trait_sxx_abg } }
+	#	subtract_variable = { which = sxx_leader_age_max value = sxx_leader_age }
+	#}
+}
+
+sxx_leader_duoshe_effect = {
+	if = {
+		limit = {
+			NOR = {
+				is_variable_set = sxx_leader_state
+				has_leader_flag = sxx_leader_is_dead
+			}
+		}
+		set_leader_flag = leader_death_events_blocked
+		set_immortal = yes
+
+		sxx_species_remove_xiuxian_trait = yes
+		if = {
+			limit = { owner = { is_sxx_buddhism = yes } }
+			set_leader_flag = sxx_bd_leader
+			add_trait = { trait = leader_trait_sxx_bd_state1 }
+			modify_species = { species = this add_trait = trait_sxx_bd_state_1 }
+			if = {
+				limit = { has_base_skill >= 4 }
+				random_list = {
+					10 = { add_trait = { trait = leader_trait_sxx_kongwu_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_cibei_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_shanle_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_dayu_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_fennu_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_jielv_lv1 } }
+				}
+			}
+		}
+		else = {
+			add_trait = { trait = leader_trait_sxx_state1 }
+			modify_species = { species = this add_trait = trait_sxx_state_1 }
+			if = {
+				limit = { has_base_skill >= 4 }
+				random_list = {
+					10 = { add_trait = { trait = leader_trait_sxx_pills_produce_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_weapon_produce_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_array_master_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_lingmai_master_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_swordsman_lv1 } }
+					10 = { add_trait = { trait = leader_trait_sxx_bodyman_lv1 } }
+				}
+			}
+		}
+		if = {
+			limit = { owner = { sxx_has_origin_yuhua = yes } }
+			add_trait = { trait = leader_trait_sxx_linggen show_message = no }
+		}
+		if = {
+			limit = { owner = { has_valid_civic = civic_sxx_fuqiyangxing } }
+			add_trait = { trait = leader_trait_sxx_fuqi show_message = no }
+		}
+		set_variable = { which = sxx_leader_state value = 1 }
+		set_variable = { which = sxx_leader_foundation value = from.sxx_leader_foundation }
+		subtract_variable = { which = sxx_leader_foundation value = 2500 }
+		if = {
+			limit = {
+				check_variable = { which = sxx_leader_foundation value < 0 }
+			}
+			set_variable = { which = sxx_leader_foundation value = 0 }
+		}
+		set_variable = { which = sxx_leader_talent value = from.sxx_leader_talent }
+		set_variable = { which = sxx_leader_comprehension value = from.sxx_leader_comprehension }
+		sxx_leader_change_value = { COMP = -2 }
+		set_variable = { which = sxx_leader_age value = from.sxx_leader_age }
+		set_variable = { which = sxx_leader_age_max value = from.sxx_leader_age_max }
+		set_variable = { which = sxx_leader_xp value = from.sxx_leader_xp }
+		set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+		set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+		sxx_new_leader_get_practice_effect = yes
+	}
+	else = {
+		if = {
+			limit = {
+				has_trait = leader_trait_sxx_ghost
+			}
+			remove_trait = leader_trait_sxx_ghost
+			add_trait = { trait = leader_trait_sxx_ghost_duoshe }
+		}
+		subtract_variable = { which = sxx_leader_foundation value = 2500 }
+		if = {
+			limit = {
+				check_variable = { which = sxx_leader_foundation value < 0 }
+			}
+			set_variable = { which = sxx_leader_foundation value = 0 }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sxx_leader_talent value < from.sxx_leader_talent }
+			}
+			set_variable = { which = sxx_leader_talent value = from.sxx_leader_talent }
+		}
+		if = {
+			limit = {
+				check_variable = { which = sxx_leader_comprehension value < from.sxx_leader_comprehension }
+			}
+			set_variable = { which = sxx_leader_comprehension value = from.sxx_leader_comprehension }
+			sxx_leader_change_value = { COMP = -2 }
+		}
+	}
+	owner = {
+		change_variable = { which = sxx_cultivation_data_1_1 value = 1 }
+		country_event = { id = sxx_cultivation.1001 }
+	}
+	from = { kill_leader = { show_notification = no } }
+}
+
+sxx_leader_weapon_upgrade = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+	}
+}
+sxx_leader_weapon2_upgrade = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+	}
+}
+
+sxx_leader_weapon_upgrade_wanhunfan = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost sxx_xuesha = @sxx_leader_weapon_level_1_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost sxx_xuesha = @sxx_leader_weapon_level_1_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost sxx_xuesha = @sxx_leader_weapon_level_2_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost sxx_xuesha = @sxx_leader_weapon_level_2_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost sxx_xuesha = @sxx_leader_weapon_level_2_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost sxx_xuesha = @sxx_leader_weapon_level_3_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost sxx_xuesha = @sxx_leader_weapon_level_3_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost sxx_xuesha = @sxx_leader_weapon_level_3_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost sxx_xuesha = @sxx_leader_weapon_level_4_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost sxx_xuesha = @sxx_leader_weapon_level_4_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost sxx_xuesha = @sxx_leader_weapon_level_4_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost sxx_xuesha = @sxx_leader_weapon_level_5_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost sxx_xuesha = @sxx_leader_weapon_level_5_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost sxx_xuesha = @sxx_leader_weapon_level_5_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost sxx_xuesha = @sxx_leader_weapon_level_6_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost sxx_xuesha = @sxx_leader_weapon_level_6_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost sxx_xuesha = @sxx_leader_weapon_level_6_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost sxx_xuesha = @sxx_leader_weapon_level_7_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost sxx_xuesha = @sxx_leader_weapon_level_7_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost sxx_xuesha = @sxx_leader_weapon_level_7_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost sxx_xuesha = @sxx_leader_weapon_level_8_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost sxx_xuesha = @sxx_leader_weapon_level_8_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost sxx_xuesha = @sxx_leader_weapon_level_8_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost sxx_xuesha = @sxx_leader_weapon_level_9_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost sxx_xuesha = @sxx_leader_weapon_level_9_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost sxx_xuesha = @sxx_leader_weapon_level_9_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost sxx_xuesha = @sxx_leader_weapon_level_10_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost sxx_xuesha = @sxx_leader_weapon_level_10_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost sxx_xuesha = @sxx_leader_weapon_level_10_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+	}
+}
+sxx_leader_weapon2_upgrade_wanhunfan = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost sxx_xuesha = @sxx_leader_weapon_level_1_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost sxx_xuesha = @sxx_leader_weapon_level_1_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost sxx_xuesha = @sxx_leader_weapon_level_2_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost sxx_xuesha = @sxx_leader_weapon_level_2_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost sxx_xuesha = @sxx_leader_weapon_level_2_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost sxx_xuesha = @sxx_leader_weapon_level_3_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost sxx_xuesha = @sxx_leader_weapon_level_3_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost sxx_xuesha = @sxx_leader_weapon_level_3_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost sxx_xuesha = @sxx_leader_weapon_level_4_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost sxx_xuesha = @sxx_leader_weapon_level_4_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost sxx_xuesha = @sxx_leader_weapon_level_4_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost sxx_xuesha = @sxx_leader_weapon_level_5_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost sxx_xuesha = @sxx_leader_weapon_level_5_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost sxx_xuesha = @sxx_leader_weapon_level_5_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost sxx_xuesha = @sxx_leader_weapon_level_6_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost sxx_xuesha = @sxx_leader_weapon_level_6_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost sxx_xuesha = @sxx_leader_weapon_level_6_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost sxx_xuesha = @sxx_leader_weapon_level_7_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost sxx_xuesha = @sxx_leader_weapon_level_7_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost sxx_xuesha = @sxx_leader_weapon_level_7_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost sxx_xuesha = @sxx_leader_weapon_level_8_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost sxx_xuesha = @sxx_leader_weapon_level_8_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost sxx_xuesha = @sxx_leader_weapon_level_8_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost sxx_xuesha = @sxx_leader_weapon_level_9_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost sxx_xuesha = @sxx_leader_weapon_level_9_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost sxx_xuesha = @sxx_leader_weapon_level_9_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost sxx_xuesha = @sxx_leader_weapon_level_10_1_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost sxx_xuesha = @sxx_leader_weapon_level_10_2_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost sxx_xuesha = @sxx_leader_weapon_level_10_3_cost mult = -1 } }
+		hidden_effect = { set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+	}
+}
+
+sxx_leader_weapon_change_cost_effect = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all mult = -0.3 } }
+	}
+}
+sxx_leader_weapon2_change_cost_effect = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all mult = -0.3 } }
+	}
+}
+
+sxx_leader_weapon_change_cost_effect_moqi = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_3_cost_all mult = -0.3 } }
+	}
+}
+sxx_leader_weapon2_change_cost_effect_moqi = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_1_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_2_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_3_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_4_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_5_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_6_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_7_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_8_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_9_3_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_1_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_2_cost_all mult = -0.3 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all sxx_xuesha = @sxx_leader_weapon_level_10_3_cost_all mult = -0.3 } }
+	}
+}
+
+sxx_leader_weapon_back_effect = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 } sxx_leader_has_weapon_trait = yes }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all mult = 0.6 } }
+	}
+	#sxx_leader_remove_weapon = yes # 封装嵌套溢出
+	remove_trait = leader_trait_sxx_weapon_wanhunfan
+	remove_trait = leader_trait_sxx_weapon_shihunjian
+	remove_trait = leader_trait_sxx_weapon_jian
+	remove_trait = leader_trait_sxx_weapon_zhu
+	remove_trait = leader_trait_sxx_weapon_zhong
+	remove_trait = leader_trait_sxx_weapon_jing
+	remove_trait = leader_trait_sxx_weapon_deng
+	remove_trait = leader_trait_sxx_weapon_xia
+	remove_trait = leader_trait_sxx_weapon_shan
+	remove_trait = leader_trait_sxx_weapon_chui
+	remove_trait = leader_trait_sxx_weapon_jia
+	remove_trait = leader_trait_sxx_weapon_pao
+	clear_variable = sxx_leader_weapon_level
+}
+sxx_leader_weapon2_back_effect = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 } sxx_leader_has_weapon2_trait = yes }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_2_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_3_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_4_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_5_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_6_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_7_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_8_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_9_3_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_1_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_2_cost_all mult = 0.6 } }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_10_3_cost_all mult = 0.6 } }
+	}
+	#sxx_leader_remove_weapon = yes # 封装嵌套溢出
+	remove_trait = leader_trait_sxx_weapon2_wanhunfan
+	remove_trait = leader_trait_sxx_weapon2_shihunjian
+	remove_trait = leader_trait_sxx_weapon2_jian
+	remove_trait = leader_trait_sxx_weapon2_zhu
+	remove_trait = leader_trait_sxx_weapon2_zhong
+	remove_trait = leader_trait_sxx_weapon2_jing
+	remove_trait = leader_trait_sxx_weapon2_deng
+	remove_trait = leader_trait_sxx_weapon2_xia
+	remove_trait = leader_trait_sxx_weapon2_shan
+	remove_trait = leader_trait_sxx_weapon2_chui
+	remove_trait = leader_trait_sxx_weapon2_jia
+	remove_trait = leader_trait_sxx_weapon2_pao
+	clear_variable = sxx_leader_weapon2_level
+}
+
+sxx_leader_remove_weapon = {
+	remove_trait = leader_trait_sxx_weapon_wanhunfan
+	remove_trait = leader_trait_sxx_weapon_shihunjian
+	remove_trait = leader_trait_sxx_weapon_jian
+	remove_trait = leader_trait_sxx_weapon_zhu
+	remove_trait = leader_trait_sxx_weapon_zhong
+	remove_trait = leader_trait_sxx_weapon_jing
+	remove_trait = leader_trait_sxx_weapon_deng
+	remove_trait = leader_trait_sxx_weapon_xia
+	remove_trait = leader_trait_sxx_weapon_shan
+	remove_trait = leader_trait_sxx_weapon_chui
+	remove_trait = leader_trait_sxx_weapon_jia
+	remove_trait = leader_trait_sxx_weapon_pao
+	#clear_variable = sxx_leader_weapon_level
+}
+sxx_leader_remove_weapon2 = {
+	remove_trait = leader_trait_sxx_weapon2_wanhunfan
+	remove_trait = leader_trait_sxx_weapon2_shihunjian
+	remove_trait = leader_trait_sxx_weapon2_jian
+	remove_trait = leader_trait_sxx_weapon2_zhu
+	remove_trait = leader_trait_sxx_weapon2_zhong
+	remove_trait = leader_trait_sxx_weapon2_jing
+	remove_trait = leader_trait_sxx_weapon2_deng
+	remove_trait = leader_trait_sxx_weapon2_xia
+	remove_trait = leader_trait_sxx_weapon2_shan
+	remove_trait = leader_trait_sxx_weapon2_chui
+	remove_trait = leader_trait_sxx_weapon2_jia
+	remove_trait = leader_trait_sxx_weapon2_pao
+	#clear_variable = sxx_leader_weapon_level
+}
+
+sxx_new_leader_get_practice_effect = {
+	if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 1 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice1
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 2 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice2
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 3 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice3
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 4 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice4
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 5 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice5
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 6 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice6
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 7 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice7
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 8 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice8
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 9 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice9
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 21 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice21
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 22 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice22
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 23 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice23
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 24 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice24
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 25 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice25
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 26 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice26
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 27 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice27
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 28 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice28
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 29 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice29
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 51 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice51
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 52 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice52
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 53 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice53
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 54 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice54
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 55 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice55
+			show_message = no
+		}
+	}
+	else_if = {
+		limit = { owner = { check_variable = { which = sxx_main_select value = 56 } } }
+		add_trait = {
+			trait = leader_trait_sxx_practice56
+			show_message = no
+		}
+	}
+}
+
+sxx_pool_leader_recruit_effect = {
+	add_skill_without_trait_selection = owner.modifier:leader_initial_skill #modifier:leader_initial_skill 读不到
+	switch = {
+		trigger = leader_class
+		official = { add_skill_without_trait_selection = owner.modifier:official_initial_skill }
+		scientist = { add_skill_without_trait_selection = owner.modifier:scientist_initial_skill }
+		commander = { add_skill_without_trait_selection = owner.modifier:commander_initial_skill }
+	}
+	if = {
+		limit = { owner = { sxx_has_origin_yuhua = yes } }
+		add_trait = { trait = leader_trait_sxx_linggen show_message = no }
+	}
+	if = {
+		limit = { owner = { has_valid_civic = civic_sxx_fuqiyangxing } }
+		add_trait = { trait = leader_trait_sxx_fuqi show_message = no }
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = {
+					has_valid_civic = civic_sxx_cibei
+					has_modifier = country_sxx_cibei
+				}
+				has_edict = sxx_cibei_shengxian
+				NOT = { has_country_flag = sxx_cibei_shengxian_end }
+				any_owned_leader = {
+					sxx_leader_is_liangli = { LAW = cibei }
+					check_variable = { which = sxx_leader_cibei_law_state value >= 1 }
+				}
+			}
+		}
+		random_owned_leader = {
+			limit = {
+				sxx_leader_is_liangli = { LAW = cibei }
+				check_variable = { which = sxx_leader_cibei_law_state value >= 1 }
+			}
+			if = {
+				limit = { check_variable = { which = sxx_leader_talent value >= sxx_leader_cibei_law_state } }
+				subtract_variable = { which = sxx_leader_talent value = sxx_leader_cibei_law_state }
+				change_variable = { which = sxx_cibei_value value = sxx_leader_cibei_law_state }
+				prev = {
+					change_variable = { which = sxx_leader_talent value = prev.sxx_leader_cibei_law_state }
+					change_variable = { which = sxx_leader_talent value = prev.sxx_leader_cibei_law_state }
+				}
+			}
+		}
+		owner = {
+			set_timed_country_flag = { flag = sxx_cibei_shengxian_end days = 1800 }
+		}
+	}
+	sxx_new_leader_get_practice_effect = yes
+}
+
+# ship域
+create_sxx_leader_ship_hundun_water = {
+	fleet = {
+		create_ship = {
+			name = NAME_SXX_Cultivator_ship_10_water
+			design = NAME_SXX_Cultivator_10
+			effect = {
+				if = {
+					limit = { owner = { is_sxx_buddhism = yes } }
+					set_name = NAME_SXX_Cultivator_ship_bd_10_water
+				}
+				save_event_target_as = sxx_target_ship
+				add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+			}
+		}
+		event_target:sxx_target_ship = {
+			set_ship_flag = sxx_ship_avoid_space_damage
+			set_variable = { which = sxx_ship_state value = 10 }
+			#set_variable = { which = var_sxx_leader_xp_proportion_value value = from.value:sxx_leader_xp_proportion_value }
+			add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+			add_modifier = { modifier = sxx_cultivator_ship_modifier_10_ex mult = prevprev.var_sxx_leader_xp_proportion_value }
+
+			repair_percentage = 1
+			repair_armor_percentage = 1
+			repair_shield_percentage = 1
+
+			ship_event = { id = sxx_law.30 days = 10 }
+		}
+	}
+}
+
+# leader域
+create_sxx_leader_ship = {
+	create_fleet = {
+		name = NAME_SXX_Cultivator_Fleet_LEADER_$STATE$
+		settings = {
+			can_upgrade = no
+			#uses_naval_capacity = no
+			spawn_debris = no
+			can_change_composition = no
+			can_change_leader = no
+		}
+		effect = {
+			set_owner = prev.owner
+			if = {
+				limit = { owner = { is_sxx_buddhism = yes } }
+				set_name = NAME_SXX_Cultivator_Fleet_LEADER_bd_$STATE$
+			}
+			create_ship = {
+				name = NAME_SXX_Cultivator_ship_$STATE$
+				design = NAME_SXX_Cultivator_$STATE$
+				effect = {
+					if = {
+						limit = { owner = { is_sxx_buddhism = yes } }
+						set_name = NAME_SXX_Cultivator_ship_bd_$STATE$
+					}
+					save_event_target_as = sxx_target_ship
+					add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+				}
+			}
+
+			event_target:sxx_target_ship = { # 不能用last_created_ship；写在effect里prevprev会找不到域
+				set_variable = { which = sxx_ship_state value = $STATE$ }
+				set_variable = { which = var_sxx_leader_xp_proportion_value value = prevprev.value:sxx_leader_xp_proportion_value }
+				set_ship_flag = sxx_leader_ship
+				set_ship_flag = sxx_ship_of_leader@prevprev
+				add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$ }
+				add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = prevprev.value:sxx_leader_xp_proportion_value }
+				add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_leader_attack_value }
+				add_modifier = { modifier = sxx_leader_ship_modifier_fire_rate mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_fire_rate_mult| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_shield_regen mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_regen_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_armor_regen mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_regen_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_hull_regen mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_regen_add| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+				add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+				add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+
+				prevprev = {
+					if = {
+						limit = { is_variable_set = sxx_leader_pills_law_state }
+						prev = { set_variable = { which = sxx_ship_pills_law_state value = prev.sxx_leader_pills_law_state } }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_pills }
+							prev = { set_ship_flag = sxx_ship_main_law_1_pills }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_pills }
+							prev = { set_ship_flag = sxx_ship_main_law_2_pills }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_pills }
+							prev = { set_ship_flag = sxx_ship_main_law_3_pills }
+						}
+					}
+					if = {
+						limit = { is_variable_set = sxx_leader_weapon_law_state }
+						prev = { set_variable = { which = sxx_ship_weapon_law_state value = prev.sxx_leader_weapon_law_state } }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_weapon }
+							prev = { set_ship_flag = sxx_ship_main_law_1_weapon }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_weapon }
+							prev = { set_ship_flag = sxx_ship_main_law_2_weapon }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_weapon }
+							prev = { set_ship_flag = sxx_ship_main_law_3_weapon }
+						}
+					}
+					if = {
+						limit = { is_variable_set = sxx_leader_array_law_state }
+						prev = { set_variable = { which = sxx_ship_array_law_state value = prev.sxx_leader_array_law_state } }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_array }
+							prev = { set_ship_flag = sxx_ship_main_law_1_array }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_array }
+							prev = { set_ship_flag = sxx_ship_main_law_2_array }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_array }
+							prev = { set_ship_flag = sxx_ship_main_law_3_array }
+						}
+					}
+					if = {
+						limit = { is_variable_set = sxx_leader_lingmai_law_state }
+						prev = { set_variable = { which = sxx_ship_lingmai_law_state value = prev.sxx_leader_lingmai_law_state } }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_lingmai }
+							prev = { set_ship_flag = sxx_ship_main_law_1_lingmai }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_lingmai }
+							prev = { set_ship_flag = sxx_ship_main_law_2_lingmai }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_lingmai }
+							prev = { set_ship_flag = sxx_ship_main_law_3_lingmai }
+						}
+					}
+					if = {
+						limit = { is_variable_set = sxx_leader_sword_law_state }
+						prev = { set_variable = { which = sxx_ship_sword_law_state value = prev.sxx_leader_sword_law_state } }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_sword }
+							prev = { set_ship_flag = sxx_ship_main_law_1_sword }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_sword }
+							prev = { set_ship_flag = sxx_ship_main_law_2_sword }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_sword }
+							prev = { set_ship_flag = sxx_ship_main_law_3_sword }
+						}
+					}
+					if = {
+						limit = {
+							is_variable_set = sxx_leader_body_law_state
+						}
+						prev = {
+							set_variable = { which = sxx_ship_body_law_state value = prev.sxx_leader_body_law_state }
+							set_ship_design = { design = NAME_SXX_Cultivator_2_$STATE$ }
+							add_modifier = { modifier = sxx_ship_bodyman_modifier }
+						}
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_1_body }
+							prev = { set_ship_flag = sxx_ship_main_law_1_body }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_2_body }
+							prev = { set_ship_flag = sxx_ship_main_law_2_body }
+						}
+						else_if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_body }
+							prev = { set_ship_flag = sxx_ship_main_law_3_body }
+						}
+					}
+					if = {
+						limit = { is_variable_set = sxx_leader_fennu_law_state }
+						prev = { set_ship_design = { design = NAME_SXX_Cultivator_2_$STATE$ } }
+					}
+					if = {
+						limit = { has_leader_flag = sxx_time_lord }
+						prev = { set_ship_flag = sxx_time_lord_ship }
+						if = {
+							limit = { has_leader_flag = sxx_leader_main_law_3_time }
+							prev = { set_ship_flag = sxx_ship_main_law_3_time }
+						}
+					}
+
+					if = {
+						limit = {
+							OR = {
+								has_leader_flag = sxx_hundun_weapon_water
+								has_leader_flag = sxx_hundun_weapon2_water
+							}
+						}
+						prev = { set_ship_flag = sxx_hundun_water }
+					}
+					if = {
+						limit = {
+							OR = {
+								has_leader_flag = sxx_hundun_weapon_illiusion
+								has_leader_flag = sxx_hundun_weapon2_illiusion
+							}
+						}
+						prev = { set_ship_flag = sxx_hundun_illiusion }
+					}
+					if = {
+						limit = {
+							OR = {
+								has_leader_flag = sxx_hundun_weapon_time
+								has_leader_flag = sxx_hundun_weapon2_time
+							}
+						}
+						prev = { set_ship_flag = sxx_hundun_time }
+					}
+					if = {
+						limit = {
+							OR = {
+								has_leader_flag = sxx_hundun_weapon_yang
+								has_leader_flag = sxx_hundun_weapon2_yang
+							}
+						}
+						prev = { set_ship_flag = sxx_hundun_yang }
+					}
+					if = {
+						limit = {
+							OR = {
+								has_leader_flag = sxx_hundun_weapon_yin
+								has_leader_flag = sxx_hundun_weapon2_yin
+							}
+						}
+						prev = { set_ship_flag = sxx_hundun_yin }
+					}
+
+					set_leader_flag = sxx_leader_of_ship@prev
+				}
+
+				ship_event = { id = sxx_ai.5 days = 90 }
+
+				repair_percentage = 1
+				repair_armor_percentage = 1
+				repair_shield_percentage = 1
+			}
+
+			copy_flags_and_variables_from = event_target:sxx_target_ship
+
+			if = {
+				limit = { exists = prev.planet }
+				set_location = {
+					target = prev.planet
+					distance = 5
+					angle = random
+				}
+			}
+			else_if = {
+				limit = { exists = prev.fleet }
+				set_location = {
+					target = prev.fleet
+					distance = 5
+					angle = random
+				}
+			}
+			else_if = {
+				limit = {
+					# 用于被击杀的领袖克隆体
+					exists = event_target:sxx_killed_leader
+					exists = event_target:sxx_killed_leader.fleet
+				}
+				set_location = {
+					target = event_target:sxx_killed_leader.fleet
+					distance = 5
+					angle = random
+				}
+			}
+			else = {
+				set_location = {
+					target = prev.owner.capital_scope
+					distance = 5
+					angle = random
+				}
+			}
+		}
+	}
+}
+
+create_sxx_leader_ship_by_state = {
+	if = {
+		limit = { check_variable = { which = sxx_leader_state value = 3 } }
+		create_sxx_leader_ship = { STATE = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 4 } }
+		create_sxx_leader_ship = { STATE = 4 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 5 } }
+		create_sxx_leader_ship = { STATE = 5 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 6 } }
+		create_sxx_leader_ship = { STATE = 6 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 7 } }
+		create_sxx_leader_ship = { STATE = 7 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 8 } }
+		create_sxx_leader_ship = { STATE = 8 }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_leader_state value = 10 } }
+		create_sxx_leader_ship = { STATE = 10 }
+	}
+}
+
+sxx_leader_battle_effect = {
+	if = {
+		limit = {
+			check_variable = { which = sxx_leader_state value >= 6 }
+			owner = {
+				NOT = {
+					country_has_situation = { SITUATION = situation_sxx_true_fairy }
+				}
+			}
+		}
+		owner = {
+			start_situation = {
+				type = situation_sxx_true_fairy
+				target = owner
+				#effect = { add_situation_progress = value:sxx_ship_damage_to_space_once|BASE|2| }
+			}
+		}
+	}
+	if = {
+		limit = {
+			NOT = { any_country = { has_country_flag = sxx_space_leader_pool_of_country@prev.owner } }
+		}
+		create_country = {
+			type = sxx_memory_pool
+			effect = {
+				set_country_flag = sxx_space_leader_pool_of_country@prev.owner
+			}
+		}
+	}
+	random_country = {
+		limit = {
+			has_country_flag = sxx_space_leader_pool_of_country@prev.owner
+		}
+		save_event_target_as = sxx_space_leader_pool
+	}
+	create_sxx_leader_ship_by_state = yes
+	unassign_leader = this
+	set_owner = event_target:sxx_space_leader_pool
+	leader_event = { id = sxx_fairy.280 days = 360 } # 出战领袖判定
+}
+
+sxx_special_leader_effect = {
+	if = {
+		limit = {
+			event_target:sxx_selected_leader_pop = {
+				has_pop_group_flag = sxx_hanli_pop
+			}
+		}
+		#change_leader_class = official
+		set_name = "NAME_Sxx_Hanli"
+		set_gender = male
+		add_trait = {
+			trait = leader_trait_sxx_zhangtian_bottle
+			show_message = no
+		}
+		add_trait = {
+			trait = leader_trait_reclusive_2
+			show_message = no
+		}
+		switch = {
+			trigger = leader_class
+			scientist = {
+				add_trait = {
+					trait = leader_trait_sxx_pills_produce_2
+					show_message = no
+				}
+				add_trait = {
+					trait = leader_trait_neurotic_2
+					show_message = no
+				}
+			}
+			commander = {
+				add_trait = {
+					trait = leader_trait_neurotic_2
+					show_message = no
+				}
+			}
+			official = {
+				add_trait = {
+					trait = leader_trait_sxx_pills_saint
+					show_message = no
+				}
+				add_trait = {
+					trait = leader_trait_sxx_pills_produce_2
+					show_message = no
+				}
+				add_trait = {
+					trait = leader_trait_insider_trading
+					show_message = no
+				}
+			}
+		}
+		save_global_event_target_as = sxx_hanli_leader # 可能有多个韩立，只保证是没失联的
+		set_leader_flag = legendary_leader
+		set_leader_flag = sxx_hanli
+		set_leader_flag = immune_to_negative_traits
+		set_leader_flag = leader_death_events_blocked
+		change_leader_portrait = sxx_hanli # 这里没效果？
+	}
+	if = {
+		limit = {
+			event_target:sxx_selected_leader_pop = {
+				has_pop_group_flag = sxx_old_heaven_zhenxian
+			}
+		}
+		add_trait = {
+			trait = leader_trait_sxx_old
+			show_message = no
+		}
+	}
+}
+
+sxx_leader_special_pills_change_effect = {
+	hidden_effect = { subtract_variable = { which = sxx_pills_$PILLS$_used value = 1 } }
+	if = {
+		limit = { check_variable = { which = sxx_pills_$PILLS$_used value = 0 } }
+		sxx_leader_change_value_pills = { FOUNDATION = $FOUNDATION$ [[AM] AM = $AM$ ] [[TALENT] TALENT = $TALENT$ ] [[COMP] COMP = $COMP$ ] BY_STATE = yes OVER = $OVER|no$ }
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_pills_$PILLS$_used value = 1 } }
+		sxx_leader_change_value_pills = { FOUNDATION = $FOUNDATION$ [[AM] AM = $AM2$ ] [[TALENT] TALENT = $TALENT2$ ] [[COMP] COMP = $COMP2$ ] BY_STATE = yes OVER = $OVER|no$ }
+	}
+	hidden_effect = {
+		change_variable = { which = sxx_pills_$PILLS$_used value = 1 }
+	}
+}
+
+sxx_luqi_change_effect = {
+	custom_tooltip_with_params = {
+		description = sxx_luqi_change_tooltip
+		description_parameters = {
+			AMOUNT = $AMOUNT$
+		}
+	}
+	hidden_effect = { owner = { change_variable = { which = sxx_luqi_amount value = $AMOUNT$ } } }
+}

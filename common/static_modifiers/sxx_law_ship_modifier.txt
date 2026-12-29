@@ -1,0 +1,76 @@
+sxx_ship_law_pills_modifier = {
+    ship_shield_regen_add_static = 2500000
+    ship_hull_regen_add_static = 2500000
+}
+sxx_ship_law_pills_modifier_2 = {
+    ship_fire_rate_mult = 0.5
+}
+
+sxx_ship_law_weapon_modifier = {
+    ship_armor_add = 5000
+    ship_target_weight_mult = 0.5
+}
+
+sxx_ship_law_array_modifier = {
+    ship_damage_reduction_mult = 0.1
+}
+
+sxx_ship_law_sword_modifier = {
+    ship_damage_reduction_mult = -0.1
+}
+
+sxx_ship_law_body_modifier = {
+    ship_damage_reduction_add = 1000000
+}
+
+sxx_ship_hundun_illiusion_modifier = {
+    ship_tracking_mult = -100
+    ship_accuracy_mult = -100
+}
+
+sxx_ship_hundun_time_modifier = {
+    ship_fire_rate_mult = -100
+    ship_base_speed_mult = -100
+    ship_evasion_mult = -100
+}
+
+sxx_ship_hundun_yin_modifier_self = {
+    ship_target_weight_mult = -1
+}
+
+
+sxx_law_metal_self_modifier = {
+    ship_armor_add = 250
+    ship_armor_damage_mult = 0.5
+    ship_base_speed_mult = 0.5
+    ship_interstellar_speed_mult = 0.5
+}
+
+sxx_law_wood_modifier_0 = {
+    ship_fire_rate_mult = -0.1
+    ship_speed_mult = -0.2
+}
+sxx_law_wood_modifier_1 = {
+    ship_fire_rate_mult = -0.2
+    ship_speed_mult = -0.4
+}
+sxx_law_wood_modifier_2 = {
+    ship_fire_rate_mult = -0.4
+    ship_speed_mult = -0.8
+}
+sxx_law_wood_modifier_3 = {
+    ship_fire_rate_mult = -0.8
+    ship_speed_mult = -1.6
+}
+
+sxx_law_fire_self_modifier = {
+    ship_shield_damage_mult = 0.25
+    ship_hull_damage_mult = 0.5
+}
+sxx_law_fire_self_modifier_niepan = {
+    ship_fire_rate_mult = 0.5
+}
+
+sxx_law_soil_self_modifier = {
+    ship_damage_reduction_mult = 0.2
+}

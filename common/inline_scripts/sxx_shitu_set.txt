@@ -1,0 +1,12 @@
+option = {
+    name = sxx_lingmai.10.$LEVEL$
+    trigger = {
+        has_deposit = d_sxx_lingmai_$LEVEL$
+        NOT = { has_deposit = d_sxx_$LAW$_$LEVEL$ }
+        exists = leader
+        leader = { check_variable = { which = sxx_leader_$LAW$_law_state value >= $LEVEL$ } }
+    }
+    hidden_effect = { sxx_planet_remove_shitu = { LAW = $LAW$ } }
+    remove_deposit = d_sxx_lingmai_$LEVEL$
+    add_deposit = d_sxx_$LAW$_$LEVEL$
+}

@@ -1,0 +1,72 @@
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 0 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_0
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 1 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_1
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 2 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_2
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 3 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_3
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 4 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_4
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 5 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_5
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 6 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_6
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 7 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_7
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 8 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_8
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 9 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_9
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 10 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_10
+}
+text = {
+    trigger = {
+        check_variable = { which = sxx_leader_$LAW$_law_state value = 11 }
+    }
+    localization_key = sxx_leader_$LAW$_law_state_show_11
+}

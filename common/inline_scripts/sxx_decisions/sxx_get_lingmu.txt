@@ -1,0 +1,61 @@
+icon = decision_sxx_lingmai
+owned_planets_only = yes
+
+enactment_time = 60
+
+resources = {
+    category = decisions
+    #cost = {
+    #	unity = 125
+    #}
+}
+
+potential = {
+    owner = { sxx_country_can_cultivate = yes }
+    has_deposit = d_sxx_lingmai_$LEVEL$
+    sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = $LEVEL$ }
+}
+
+allow = {
+    always = yes
+}
+
+abort_trigger = {
+    OR = {
+        NAND = {
+            owner = { sxx_country_can_cultivate = yes }
+            has_deposit = d_sxx_lingmai_$LEVEL$
+            sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = $LEVEL$ }
+        }
+        AND = {
+            owner = { is_ai = yes }
+            count_deposits = { type = d_sxx_lingmai_$LEVEL$ count < 2 }
+        }
+    }
+}
+
+effect = {
+    if = {
+        limit = { has_planet_flag = sxx_crystal_planet has_deposit = d_sxx_lingmai_6 }
+        set_planet_flag = sxx_crystal_planet_temp_mark
+    }
+
+    remove_deposit = d_sxx_lingmai_$LEVEL$
+    owner = {
+        add_resource = { sxx_lingyun = 125 minerals = 1250 mult = $MULT$ }
+    }
+
+    if = {
+        limit = { has_planet_flag = sxx_crystal_planet_temp_mark NOT = { has_deposit = d_sxx_lingmai_6 } }
+        remove_planet_flag = sxx_crystal_planet_temp_mark
+        planet_event = { id = sxx_other_event.1005 }
+    }
+}
+
+ai_weight = {
+    weight = 0
+    # modifier = {
+    #     add = 200
+    #     count_deposits = { type = d_sxx_lingmai_$LEVEL$ count >= 2 }
+    # }
+}

@@ -1,0 +1,1229 @@
+namespace = sxx_law
+
+ship_event = {
+    id = sxx_law.10
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_ship_flag = sxx_law_metal
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                check_variable = { which = sxx_law_state value = 5 }
+            }
+            repair_armor_percentage = 0.125
+            ship_event = { id = sxx_law.10 days = 5 }
+        }
+        else_if = {
+            limit = {
+                check_variable = { which = sxx_law_state value = 6 }
+            }
+            repair_armor_percentage = 0.25
+            ship_event = { id = sxx_law.10 days = 5 }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    check_variable = { which = sxx_law_state value = 7 }
+                    check_variable = { which = sxx_law_state value = 9 }
+                }
+            }
+            repair_armor_percentage = 0.5
+            ship_event = { id = sxx_law.10 days = 5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_law_state value = 8 } }
+            repair_armor_percentage = 1
+            ship_event = { id = sxx_law.10 days = 5 }
+        }
+    }
+}
+
+ship_event = {
+    id = sxx_law.20
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_ship_flag = sxx_law_wood
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                check_variable = { which = sxx_law_state value = 5 }
+            }
+            repair_shield_percentage = 0.125
+            repair_percentage = 0.125
+            ship_event = { id = sxx_law.20 days = 5 }
+        }
+        else_if = {
+            limit = {
+                check_variable = { which = sxx_law_state value = 6 }
+            }
+            repair_shield_percentage = 0.25
+            repair_percentage = 0.25
+            ship_event = { id = sxx_law.20 days = 5 }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    check_variable = { which = sxx_law_state value = 7 }
+                    check_variable = { which = sxx_law_state value = 9 }
+                }
+            }
+            repair_shield_percentage = 0.5
+            repair_percentage = 0.5
+            ship_event = { id = sxx_law.20 days = 5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_law_state value = 8 } }
+            repair_shield_percentage = 1
+            repair_percentage = 1
+            ship_event = { id = sxx_law.20 days = 5 }
+        }
+    }
+}
+
+ship_event = {
+    id = sxx_law.30
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        delete_ship = this
+    }
+}
+
+# 接战召唤临时化身
+# country_event = {
+#     id = sxx_law.20
+#     hide_window = yes
+#     is_triggered_only = yes
+#
+#     trigger = { #Make sure belligerants are SQ v playable country
+#         fromfrom = {
+#             any_owned_ship = {
+#                 has_ship_flag = sxx_law_shijian
+#             }
+#         }
+#     }
+#
+#     immediate = {
+#         fromfrom = {
+#             every_owned_ship = {
+#                 limit = {
+#                     has_ship_flag = sxx_law_shijian
+#                     NOT = { has_ship_flag = sxx_shijian_has_summoned_avatar }
+#                 }
+#                 set_ship_flag = sxx_shijian_has_summoned_avatar
+#                 if = {
+#                     limit = {
+#                         check_variable = { which = sxx_law_state value = 6 }
+#                     }
+#                     prev = {
+#                         while = {
+#                             count = 1
+#                             create_ship = {
+#                                 name = "NAME_SXX_Ship_HEAVEN"
+#                                 design = NAME_SXX_Fairy_6
+#                                 effect = {
+#                                     add_modifier = { modifier = sxx_heaven_ship_modifier_1 }
+#                                     set_ship_flag = sxx_shijian_avatar_temp
+#                                 }
+#                             }
+#                         }
+#                     }
+#                 }
+#                 if = {
+#                     limit = {
+#                         OR = {
+#                             check_variable = { which = sxx_law_state value = 7 }
+#                             check_variable = { which = sxx_law_state value = 9 }
+#                         }
+#                     }
+#                     check_variable = { which = sxx_law_shijian_count value < 3 }
+#                 }
+#                 else_if = {
+#                     limit = { check_variable = { which = sxx_law_state value = 8 } }
+#                     check_variable = { which = sxx_law_shijian_count value < 9 }
+#                 }
+#             }
+#         }
+#     }
+# }
+
+# 删除临时化身
+# on_fleet_exit_battle
+# fleet_event = {
+#     id = sxx_law.21
+#     hide_window = yes
+#     is_triggered_only = yes
+#
+#     trigger = { #Make sure belligerants are SQ v playable country
+#         any_owned_ship = {
+#             has_ship_flag = sxx_true_fairy_avatar_temp
+#         }
+#     }
+#
+#     immediate = {
+#         if = {
+#             limit = {
+#                 is_in_combat = yes # 触发有时有问题，用这个保底
+#             }
+#             fleet_event = { id = sxx_fairy.2005 days = 2 }
+#         }
+#         else = {
+#             every_owned_ship = {
+#                 limit = {
+#                     has_ship_flag = sxx_true_fairy_avatar_temp
+#                 }
+#                 sxx_ship_unassign_one_ship_fleet_leader = yes
+#                 delete_ship = this
+#             }
+#         }
+#     }
+# }
+
+# # on_ship_destroyed_victim
+# country_event = {
+#     id = sxx_law.11
+#     hide_window = yes
+#
+#     is_triggered_only = yes
+#
+#     trigger = {
+#         fromfrom = {
+#             has_ship_flag = sxx_law_shijian
+#             if = {
+#                 limit = {
+#                     check_variable = { which = sxx_law_state value = 6 }
+#                 }
+#                 check_variable = { which = sxx_law_shijian_count value < 1 }
+#             }
+#             if = {
+#                 limit = {
+#                     OR = {
+#                         check_variable = { which = sxx_law_state value = 7 }
+#                         check_variable = { which = sxx_law_state value = 9 }
+#                     }
+#                 }
+#                 check_variable = { which = sxx_law_shijian_count value < 3 }
+#             }
+#             else_if = {
+#                 limit = { check_variable = { which = sxx_law_state value = 8 } }
+#                 check_variable = { which = sxx_law_shijian_count value < 9 }
+#             }
+#         }
+#     }
+#
+#     immediate = {
+#         random_country = {
+#             limit = { has_country_flag = sxx_space_leader_pool_of_country@root }
+#             save_event_target_as = sxx_country
+#             random_owned_leader = {
+#                 limit = {
+#                     has_leader_flag = sxx_leader_of_ship@fromfrom
+#                 }
+#                 set_owner = root
+#                 save_event_target_as = sxx_leader
+#             }
+#         }
+#         calculate_modifier = yes
+#         event_target:sxx_leader = {
+#             space_country_create_sxx_leader_ship_in_combat_by_state = { LOCATION = fromfrom }
+#             last_created_ship = {
+#                 set_variable = { which = sxx_law_shijian_count value = fromfrom.sxx_law_shijian_count }
+#                 change_variable = { which = sxx_law_shijian_count value = 1 }
+#             }
+#             set_owner = event_target:sxx_country
+#         }
+#     }
+# }
+
+fleet_event = {
+    id = sxx_law.110
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        if = {
+            limit = { from = { check_variable = { which = sxx_ship_pills_law_state value = 7 } } }
+            from = {
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 1 days = 30 }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 1 days = 30 }
+                }
+            }
+            solar_system = {
+                random_fleet_in_system = {
+                    limit = {
+                        NOT = { is_same_value = from }
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                        any_owned_ship = { has_ship_flag = sxx_leader_ship }
+                    }
+                    random_owned_ship = {
+                        limit = { has_ship_flag = sxx_leader_ship }
+                        weights = {
+                            base = 1.01
+                            subtract = trigger:has_hp_percentage
+                        }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 1 days = 30 }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 1 days = 30 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_pills_law_state value = 8 } } }
+            from = {
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 2 days = 30 }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 2 days = 30 }
+                }
+            }
+            solar_system = {
+                random_fleet_in_system = {
+                    limit = {
+                        NOT = { is_same_value = from }
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                        any_owned_ship = { has_ship_flag = sxx_leader_ship }
+                    }
+                    random_owned_ship = {
+                        limit = { has_ship_flag = sxx_leader_ship }
+                        weights = {
+                            base = 1.01
+                            subtract = trigger:has_hp_percentage
+                        }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 2 days = 30 }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 2 days = 30 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_pills_law_state value = 9 } } }
+            from = {
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 4 days = 30 }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 3 days = 30 }
+                }
+            }
+            solar_system = {
+                random_fleet_in_system = {
+                    limit = {
+                        NOT = { is_same_value = from }
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                        any_owned_ship = { has_ship_flag = sxx_leader_ship }
+                    }
+                    random_owned_ship = {
+                        limit = { has_ship_flag = sxx_leader_ship }
+                        weights = {
+                            base = 1.01
+                            subtract = trigger:has_hp_percentage
+                        }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 4 days = 30 }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 3 days = 30 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_pills_law_state value = 10 } } }
+            from = {
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 1000 days = 30 }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 4 days = 30 }
+                }
+            }
+            solar_system = {
+                random_fleet_in_system = {
+                    limit = {
+                        NOT = { is_same_value = from }
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                        any_owned_ship = { has_ship_flag = sxx_leader_ship }
+                    }
+                    random_owned_ship = {
+                        limit = { has_ship_flag = sxx_leader_ship }
+                        weights = {
+                            base = 1.01
+                            subtract = trigger:has_hp_percentage
+                        }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 1000 days = 30 }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 4 days = 30 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_pills_law_state value = 11 } } }
+            from = {
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 2000 days = 30 }
+                    add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 5 days = 30 }
+                }
+            }
+            solar_system = {
+                random_fleet_in_system = {
+                    limit = {
+                        NOT = { is_same_value = from }
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                        any_owned_ship = { has_ship_flag = sxx_leader_ship }
+                    }
+                    random_owned_ship = {
+                        limit = { has_ship_flag = sxx_leader_ship }
+                        weights = {
+                            base = 1.01
+                            subtract = trigger:has_hp_percentage
+                        }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier mult = 2000 days = 30 }
+                        add_modifier = { modifier = sxx_ship_law_pills_modifier_2 mult = 5 days = 30 }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.120
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from = {
+            if = {
+                limit = { check_variable = { which = sxx_ship_weapon_law_state value = 7 } }
+                create_ship = {
+                    name = NAME_SXX_Weapon_Ship_7
+                    design = NAME_SXX_Cultivator_7
+                    effect = {
+                        add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                        set_ship_flag = sxx_ship_avoid_space_damage
+                        set_variable = { which = sxx_ship_state value = 7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7_ex mult = 1 }
+                        add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                        repair_percentage = 1
+                        repair_armor_percentage = 1
+                        repair_shield_percentage = 1
+
+                        ship_event = { id = sxx_law.30 days = 180 }
+                    }
+                }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_weapon_law_state value = 8 } }
+                create_ship = {
+                    name = NAME_SXX_Weapon_Ship_8
+                    design = NAME_SXX_Cultivator_7
+                    effect = {
+                        add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                        set_ship_flag = sxx_ship_avoid_space_damage
+                        set_variable = { which = sxx_ship_state value = 7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7_ex mult = 2 }
+                        add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                        repair_percentage = 1
+                        repair_armor_percentage = 1
+                        repair_shield_percentage = 1
+
+                        ship_event = { id = sxx_law.30 days = 180 }
+                    }
+                }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_weapon_law_state value = 9 } }
+                create_ship = {
+                    name = NAME_SXX_Weapon_Ship_9
+                    design = NAME_SXX_Cultivator_7
+                    effect = {
+                        add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                        set_ship_flag = sxx_ship_avoid_space_damage
+                        set_variable = { which = sxx_ship_state value = 7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7 }
+                        add_modifier = { modifier = sxx_cultivator_ship_modifier_7_ex mult = 4 }
+                        add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                        repair_percentage = 1
+                        repair_armor_percentage = 1
+                        repair_shield_percentage = 1
+
+                        ship_event = { id = sxx_law.30 days = 180 }
+                    }
+                }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_weapon_law_state value = 10 } }
+                if = {
+                    limit = {
+                        root = { has_fleet_flag = sxx_daozu_ex }
+                    }
+                    create_ship = {
+                        name = NAME_SXX_Weapon_Ship_10
+                        design = NAME_SXX_Cultivator_10_EX
+                        effect = {
+                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                            set_ship_flag = sxx_ship_avoid_space_damage
+                            set_variable = { which = sxx_ship_state value = 10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10_ex mult = 1 }
+                            add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                            repair_percentage = 1
+                            repair_armor_percentage = 1
+                            repair_shield_percentage = 1
+
+                            ship_event = { id = sxx_law.30 days = 180 }
+                        }
+                    }
+                }
+                else = {
+                    create_ship = {
+                        name = NAME_SXX_Weapon_Ship_10
+                        design = NAME_SXX_Cultivator_10
+                        effect = {
+                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                            set_ship_flag = sxx_ship_avoid_space_damage
+                            set_variable = { which = sxx_ship_state value = 10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10_ex mult = 1 }
+                            add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                            repair_percentage = 1
+                            repair_armor_percentage = 1
+                            repair_shield_percentage = 1
+
+                            ship_event = { id = sxx_law.30 days = 180 }
+                        }
+                    }
+                }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_weapon_law_state value = 11 } }
+                if = {
+                    limit = {
+                        root = { has_fleet_flag = sxx_daozu_ex }
+                    }
+                    create_ship = {
+                        name = NAME_SXX_Weapon_Ship_11
+                        design = NAME_SXX_Cultivator_10_EX
+                        effect = {
+                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                            set_ship_flag = sxx_ship_avoid_space_damage
+                            set_variable = { which = sxx_ship_state value = 10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10_ex mult = 2 }
+                            add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                            repair_percentage = 1
+                            repair_armor_percentage = 1
+                            repair_shield_percentage = 1
+
+                            ship_event = { id = sxx_law.30 days = 180 }
+                        }
+                    }
+                }
+                else = {
+                    create_ship = {
+                        name = NAME_SXX_Weapon_Ship_11
+                        design = NAME_SXX_Cultivator_10
+                        effect = {
+                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                            set_ship_flag = sxx_ship_avoid_space_damage
+                            set_variable = { which = sxx_ship_state value = 10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10_ex mult = 2 }
+                            add_modifier = { modifier = sxx_ship_law_weapon_modifier }
+
+                            repair_percentage = 1
+                            repair_armor_percentage = 1
+                            repair_shield_percentage = 1
+
+                            ship_event = { id = sxx_law.30 days = 180 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.130
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        if = {
+            limit = { from = { check_variable = { which = sxx_ship_array_law_state value = 7 } } }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = {
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                    }
+                    every_owned_ship = {
+                        add_modifier = { modifier = sxx_ship_law_array_modifier mult = 1 days = 90 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_array_law_state value = 8 } } }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = {
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                    }
+                    every_owned_ship = {
+                        add_modifier = { modifier = sxx_ship_law_array_modifier mult = 2 days = 90 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_array_law_state value = 9 } } }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = {
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                    }
+                    every_owned_ship = {
+                        add_modifier = { modifier = sxx_ship_law_array_modifier mult = 3 days = 90 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_array_law_state value = 10 } } }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = {
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                    }
+                    every_owned_ship = {
+                        add_modifier = { modifier = sxx_ship_law_array_modifier mult = 4 days = 90 }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { from = { check_variable = { which = sxx_ship_array_law_state value = 11 } } }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = {
+                        controller = {
+                            OR = {
+                                is_same_value = from.controller
+                                is_forced_friendly = from.controller
+                            }
+                        }
+                    }
+                    every_owned_ship = {
+                        add_modifier = { modifier = sxx_ship_law_array_modifier mult = 5 days = 90 }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.140
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from = {
+            random_owned_ship = {
+                limit = { has_ship_flag = sxx_leader_ship }
+                save_event_target_as = sxx_ship_destroyer
+            }
+        }
+        create_ambient_object = {
+            type = "star_explosion"
+            play_animation_once = yes
+            location = from
+        }
+        last_created_ambient_object = {
+            set_location = {
+                target = from
+                distance = 0
+                angle = random
+            }
+        }
+        if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 7 } }
+            from.owner.capital_scope = { remove_deposit = d_sxx_lingmai_7 }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = { controller = { is_hostile = from.controller } }
+                    every_owned_ship = {
+                        damage_ship = { amount = 10000000 attacker = event_target:sxx_ship_destroyer }
+                        # if = {
+                        #     limit = { has_hp <= 0 }
+                        #     sxx_destroy_ship_effect = yes
+                        # }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 8 } }
+            from.owner.capital_scope = { remove_deposit = d_sxx_lingmai_8 }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = { controller = { is_hostile = from.controller } }
+                    every_owned_ship = {
+                        damage_ship = { amount = 20000000 attacker = event_target:sxx_ship_destroyer }
+                        # if = {
+                        #     limit = { has_hp <= 0 }
+                        #     sxx_destroy_ship_effect = yes
+                        # }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 9 } }
+            from.owner.capital_scope = { remove_deposit = d_sxx_lingmai_9 }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = { controller = { is_hostile = from.controller } }
+                    every_owned_ship = {
+                        damage_ship = { amount = 40000000 attacker = event_target:sxx_ship_destroyer }
+                        # if = {
+                        #     limit = { has_hp <= 0 }
+                        #     sxx_destroy_ship_effect = yes
+                        # }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 10 } }
+            from.owner.capital_scope = { remove_deposit = d_sxx_lingmai_10 }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = { controller = { is_hostile = from.controller } }
+                    every_owned_ship = {
+                        damage_ship = { amount = 10000000000 attacker = event_target:sxx_ship_destroyer }
+                        # if = {
+                        #     limit = { has_hp <= 0 }
+                        #     sxx_destroy_ship_effect = yes
+                        # }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 11 } }
+            from.owner.capital_scope = { remove_deposit = d_sxx_lingmai_11 }
+            solar_system = {
+                every_fleet_in_system = {
+                    limit = { controller = { is_hostile = from.controller } }
+                    every_owned_ship = {
+                        damage_ship = { amount = 20000000000 attacker = event_target:sxx_ship_destroyer }
+                        # if = {
+                        #     limit = { has_hp <= 0 }
+                        #     sxx_destroy_ship_effect = yes
+                        # }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.150
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from = {
+            every_owned_ship = {
+                limit = { has_ship_flag = sxx_leader_ship }
+                set_timed_ship_flag = { flag = sxx_ship_law_sword_activated days = 30 }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.160
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from = {
+            every_owned_ship = {
+                limit = { has_ship_flag = sxx_leader_ship }
+                if = {
+                    limit = { check_variable = { which = sxx_ship_body_law_state value = 7 } }
+                    add_modifier = { modifier = sxx_ship_law_body_modifier mult = 1 days = 30 }
+                }
+                else_if = {
+                    limit = { check_variable = { which = sxx_ship_body_law_state value = 8 } }
+                    add_modifier = { modifier = sxx_ship_law_body_modifier mult = 2 days = 30 }
+                }
+                else_if = {
+                    limit = { check_variable = { which = sxx_ship_body_law_state value = 9 } }
+                    add_modifier = { modifier = sxx_ship_law_body_modifier mult = 4 days = 30 }
+                }
+                else_if = {
+                    limit = { check_variable = { which = sxx_ship_body_law_state value = 10 } }
+                    add_modifier = { modifier = sxx_ship_law_body_modifier mult = 1000 days = 30 }
+                }
+                else_if = {
+                    limit = { check_variable = { which = sxx_ship_body_law_state value = 11 } }
+                    add_modifier = { modifier = sxx_ship_law_body_modifier mult = 2000 days = 30 }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.170
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        solar_system = {
+            every_fleet_in_system = {
+                limit = { controller = { is_hostile = from.controller } }
+                every_owned_ship = {
+                    add_modifier = { modifier = sxx_ship_hundun_time_modifier days = 10 }
+                }
+            }
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_law.200
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from = {
+            if = {
+                limit = { has_fleet_flag = sxx_daozu_ex }
+                remove_fleet_flag = sxx_daozu_ex
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship check_variable = { which = sxx_ship_state value = 10 } }
+                    if = {
+                        limit = { is_variable_set = sxx_ship_body_law_state }
+                        set_ship_design = { design = NAME_SXX_Cultivator_2_10 }
+                    }
+                    else = {
+                        set_ship_design = { design = NAME_SXX_Cultivator_10 }
+                    }
+                }
+            }
+            else = {
+                set_fleet_flag = sxx_daozu_ex
+                every_owned_ship = {
+                    limit = { has_ship_flag = sxx_leader_ship check_variable = { which = sxx_ship_state value = 10 } }
+                    if = {
+                        limit = { is_variable_set = sxx_ship_body_law_state }
+                        if = {
+                            limit = { has_ship_flag = sxx_hundun_yang }
+                            set_ship_design = { design = NAME_SXX_Cultivator_2_10_AOE_EX }
+                        }
+                        else = {
+                            set_ship_design = { design = NAME_SXX_Cultivator_2_10_EX }
+                        }
+                    }
+                    else = {
+                        if = {
+                            limit = { has_ship_flag = sxx_hundun_yang }
+                            set_ship_design = { design = NAME_SXX_Cultivator_10_AOE_EX }
+                        }
+                        else = {
+                            set_ship_design = { design = NAME_SXX_Cultivator_10_EX }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        owner = {
+                            NOT = {
+                                country_has_situation = { SITUATION = situation_sxx_true_fairy }
+                            }
+                        }
+                    }
+                    owner = {
+                        start_situation = {
+                            type = situation_sxx_true_fairy
+                            target = owner
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_law.210
+
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        from.owner = {
+            country_event = { id = sxx_law.211 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_law.211
+    title = sxx_law.211.name
+    desc = sxx_law.211.desc
+    picture = GFX_evt_binary_stars
+    location = event_target:sxx_planet
+
+    is_triggered_only = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = { from = { save_event_target_as = sxx_planet } }
+
+    option = {
+        name = sxx_law.211.a
+        allow = {
+            event_target:sxx_planet = {
+                is_moon = no
+                #NOT = { has_moon = yes }
+            }
+            resource_stockpile_compare = { resource = minerals value >= 1000000 }
+            resource_stockpile_compare = { resource = sxx_stones value >= 100000 }
+        }
+        add_resource = { minerals = -1000000 sxx_stones = -100000 }
+        custom_tooltip = sxx_law.211.a.tt
+        hidden_effect = {
+            event_target:sxx_planet = {
+                random_list = {
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 30 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 35 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 40 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 45 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 50 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 55 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 60 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 65 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 70 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 75 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 80 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 85 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 90 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 95 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 100 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 105 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 110 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 115 } }
+                    10 = { set_variable = { which = sxx_planet_orbit_distance value = 120 } }
+                }
+                if = {
+                    limit = { is_star = yes }
+                    solar_system = {
+                        sxx_create_planet_random_angle = { SIZE = 20 DISTANCE = event_target:sxx_planet.sxx_planet_orbit_distance }
+                    }
+                }
+                else = {
+                    solar_system = {
+                        sxx_create_planet_random_angle = { SIZE = 10 DISTANCE = 15 }
+                    }
+                }
+                clear_variable = sxx_planet_orbit_distance
+            }
+        }
+    }
+    option = {
+        name = sxx_law.211.b
+        allow = {
+            event_target:sxx_planet = {
+                NAND = {
+                    exists = leader
+                    leader = { is_sxx_state_10_leader = yes }
+                }
+                OR = {
+                    custom_tooltip = {
+                        fail_text = is_not_a_standard_planet_or_megastructure
+                        is_a_planet_megastructure = yes
+                    }
+                    custom_tooltip = {
+                        fail_text = fotd_cant_collossus
+                        NOT = { has_planet_flag = fotd_seperatist_planet@root }
+                        exists = root
+                        root = {
+                            NOT = { has_country_flag = fotd_seperatist_country@root }
+                        }
+                    }
+                    OR = {
+                        custom_tooltip = {
+                            text = is_not_hostile_cracker
+                            OR = {
+                                AND = {
+                                    exists = space_owner
+                                    space_owner = {
+                                        OR = {
+                                            is_at_war_with = root
+                                            is_country_type = swarm
+                                            is_country_type = extradimensional
+                                            is_country_type = extradimensional_2
+                                            is_country_type = extradimensional_3
+                                            is_country_type = ai_empire
+                                        }
+                                    }
+                                }
+                                AND = { # colony
+                                    exists = owner
+                                    owner = {
+                                        OR = {
+                                            is_at_war_with = root
+                                            is_country_type = swarm
+                                            is_country_type = extradimensional
+                                            is_country_type = extradimensional_2
+                                            is_country_type = extradimensional_3
+                                            is_country_type = ai_empire
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        AND = {
+                            # primitive target
+                            custom_tooltip = {
+                                text = cannot_crack_pre_ftl_planet_ownership
+                                exists = space_owner
+                                exists = owner
+                                owner = {
+                                    is_primitive = yes
+                                }
+                                space_owner = {
+                                    OR = {
+                                        is_same_value = root
+                                        is_at_war_with = root
+                                        is_country_type = swarm
+                                        is_country_type = extradimensional
+                                        is_country_type = extradimensional_2
+                                        is_country_type = extradimensional_3
+                                        is_country_type = ai_empire
+                                    }
+                                }
+                            }
+                            custom_tooltip = {
+                                text = cannot_crack_pre_ftl_planet_interference
+                                # primitive
+                                exists = owner
+                                owner = {
+                                    is_primitive = yes
+                                }
+                                root = {
+                                    has_policy_flag = interference_aggressive
+                                }
+                            }
+                        }
+                        custom_tooltip = {
+                            text = not_barren_molten_frozen_toxic_test_fire
+                            NOT = { exists = owner }
+                            OR = {
+                                NOT = { exists = space_owner }
+                                AND = {
+                                    exists = space_owner
+                                    space_owner = { is_same_value = root }
+                                }
+                            }
+                            OR = {
+                                is_planet_class = pc_barren
+                                is_planet_class = pc_barren_cold
+                                is_planet_class = pc_frozen
+                                is_planet_class = pc_molten
+                                is_planet_class = pc_toxic
+                                is_planet_class = pc_desert
+                                is_planet_class = pc_tropical
+                                is_planet_class = pc_arid
+                                is_planet_class = pc_continental
+                                is_planet_class = pc_ocean
+                                is_planet_class = pc_tundra
+                                is_planet_class = pc_arctic
+                                is_planet_class = pc_alpine
+                                is_planet_class = pc_savannah
+                                is_planet_class = pc_gaia
+                                is_planet_class = pc_relic
+                                is_planet_class = pc_nuked
+                                is_planet_class = pc_ringworld_habitable
+                                is_planet_class = pc_habitat
+                                is_planet_class = pc_sxx_blessed_spot
+                                is_planet_class = pc_sxx_heaven
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        event_target:sxx_planet = {
+            fire_on_action = {
+                on_action = on_destroy_planet_with_PLANET_KILLER_CRACKER_SXX
+                scopes = { from = fromfrom }
+            }
+        }
+    }
+    option = {
+        name = sxx_law.211.c
+        allow = {
+            event_target:sxx_planet = {
+                is_star = no
+                #NOT = { has_moon = yes }
+                is_colony = no
+            }
+        }
+        add_resource = { minerals = 500000 sxx_stones = 50000 }
+        event_target:sxx_planet = {
+            remove_planet = yes
+        }
+    }
+    option = {
+        name = sxx_law.211.d
+        trigger = { fromfrom = { has_fleet_flag = sxx_ship_main_law_3_lingmai } }
+        allow = {
+            event_target:sxx_planet = {
+                is_colony = no
+                is_star = no
+                is_artificial = no
+                custom_tooltip = {
+                    text = sxx_law.211.d.pc.tt
+                    NOR = {
+                        is_planet_class = pc_sxx_blessed_spot
+                        is_planet_class = pc_sxx_heaven
+                        is_planet_class = pc_sxx_battlefield
+                    }
+                }
+            }
+            resource_stockpile_compare = { resource = sxx_stones value >= 20000000 }
+        }
+        add_resource = { sxx_stones = -20000000 }
+        event_target:sxx_planet = {
+            change_pc = pc_sxx_blessed_spot
+            remove_all_buildings = yes
+            #remove_all_districts = yes
+            clear_deposits = yes
+            add_deposit = d_sxx_lingmai_10
+        }
+    }
+    option = {
+        name = sxx_law.211.back
+    }
+}

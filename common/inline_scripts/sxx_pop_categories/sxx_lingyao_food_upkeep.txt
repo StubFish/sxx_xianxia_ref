@@ -1,0 +1,50 @@
+upkeep = {
+	trigger = {
+		owner = {
+			has_valid_civic = civic_sxx_lingyao
+			has_policy_flag = sxx_lingyao_use_1
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	food = 1
+}
+upkeep = {
+	trigger = {
+		owner = {
+			has_valid_civic = civic_sxx_lingyao
+			has_policy_flag = sxx_lingyao_use_2
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	food = 2
+}
+upkeep = {
+	trigger = {
+		owner = {
+			has_valid_civic = civic_sxx_lingyao
+			has_policy_flag = sxx_lingyao_use_3
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	food = 3
+}
+upkeep = {
+	trigger = {
+		owner = {
+			has_valid_civic = civic_sxx_lingyao
+			has_policy_flag = sxx_lingyao_use_4
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	food = 4
+}
+upkeep = {
+	trigger = {
+		owner = {
+			has_valid_civic = civic_sxx_lingyao
+			has_policy_flag = sxx_lingyao_use_5
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	food = 5
+}

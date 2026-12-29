@@ -1,0 +1,124 @@
+﻿l_simp_chinese:
+
+ tech_sxx_array_juling:0"聚灵阵"
+ tech_sxx_array_juling_desc:0"通过吸引灵气的阵纹汇聚广袤的宇宙空间中游离的天地灵气。"
+ unlock_sxx_planet_array:0"§H解锁行星阵法：§!聚灵阵"
+
+ TECH_UNLOCK_SXX_ARRAY_JULING_TITLE:0"§H解锁行星阵法：§!聚灵阵"
+ TECH_UNLOCK_SXX_ARRAY_JULING_DESC:0"$sxx_array_juling_desc$"
+
+ sxx_array_juling:0"行星阵法：聚灵阵"
+ sxx_array_juling_desc:0"汇聚宇宙中天地灵气的行星阵法，可以增加星球上的灵气浓度，加快修炼速度。"
+ sxx_array_juling_2:0"$sxx_array_juling$"
+ sxx_array_juling_2_desc:0"$sxx_array_juling_desc$"
+
+ tech_sxx_array_huzong:0"护宗大阵"
+ tech_sxx_array_huzong_desc:0"将遍布全球的特定防御阵纹同时激发，可以构建出一个笼罩全球的灵力护罩。"
+ unlock_sxx_array_huzong:0"§H解锁行星阵法：§!护宗大阵"
+
+ TECH_UNLOCK_SXX_ARRAY_HUZONG_TITLE:0"§H解锁行星阵法：§!护宗大阵"
+ TECH_UNLOCK_SXX_ARRAY_HUZONG_DESC:0"$sxx_array_huzong_desc$"
+
+ sxx_array_huzong:0"行星阵法：护宗大阵"
+ sxx_array_huzong_desc:0"笼罩行星表面的大阵，可以隔绝外来的攻击。"
+ sxx_array_huzong_2:0"$sxx_array_huzong$"
+ sxx_array_huzong_2_desc:0"$sxx_array_huzong_desc$"
+
+ tech_sxx_array_yangchun:0"阳春阵"
+ tech_sxx_array_yangchun_desc:0"通过研究万灵生机的奥秘，我们可以通过阵法激发阳春之力。"
+ unlock_sxx_array_yangchun:0"§H解锁行星阵法：§!阳春阵"
+
+ TECH_UNLOCK_SXX_ARRAY_YANGCHUN_TITLE:0"§H解锁行星阵法：§!阳春阵"
+ TECH_UNLOCK_SXX_ARRAY_YANGCHUN_DESC:0"$sxx_array_yangchun_desc$"
+
+ sxx_array_yangchun:0"行星阵法：阳春阵"
+ sxx_array_yangchun_desc:0"阵法运转产生阳春之力，可以使星球焕发无限生机。"
+ sxx_array_yangchun_2:0"$sxx_array_yangchun$"
+ sxx_array_yangchun_2_desc:0"$sxx_array_yangchun_desc$"
+
+ tech_sxx_array_ningshen:0"凝神阵"
+ tech_sxx_array_ningshen_desc:0"通过研究阵法对识海的影响，我们可以用阵法刺激识海，使其更加专注。"
+ unlock_sxx_array_ningshen:0"§H解锁行星阵法：§!凝神阵"
+
+ TECH_UNLOCK_SXX_ARRAY_NINGSHEN_TITLE:0"§H解锁行星阵法：§!凝神阵"
+ TECH_UNLOCK_SXX_ARRAY_NINGSHEN_DESC:0"$sxx_array_ningshen_desc$"
+
+ sxx_array_ningshen:0"行星阵法：凝神阵"
+ sxx_array_ningshen_desc:0"阵法波动影响识海，使人更加专注。"
+ sxx_array_ningshen_2:0"$sxx_array_ningshen$"
+ sxx_array_ningshen_2_desc:0"$sxx_array_ningshen_desc$"
+
+ tech_sxx_array_dihuo:0"地火阵"
+ tech_sxx_array_dihuo_desc:0"我们可以通过大阵引动星球地火。"
+ unlock_sxx_array_dihuo:0"§H解锁行星阵法：§!地火阵"
+
+ TECH_UNLOCK_SXX_ARRAY_DIHUO_TITLE:0"§H解锁行星阵法：§!地火阵"
+ TECH_UNLOCK_SXX_ARRAY_DIHUO_DESC:0"$sxx_array_dihuo_desc$"
+
+ sxx_array_dihuo:0"行星阵法：地火阵"
+ sxx_array_dihuo_desc:0"大阵引出地火，增加炼丹炼器效率。"
+ sxx_array_dihuo_2:0"$sxx_array_dihuo$"
+ sxx_array_dihuo_2_desc:0"$sxx_array_dihuo_desc$"
+
+ ############## 翻译 ###############
+ tech_sxx_array_xueling:0"血灵阵"
+ tech_sxx_array_xueling_desc:0"通过研究利用阵法影响血气的方法，我们对血气的利用率将直线上升。"
+ unlock_sxx_array_xueling:0"§H解锁行星阵法：§!血灵阵"
+
+ TECH_UNLOCK_SXX_ARRAY_XUELING_TITLE:0"§H解锁行星阵法：§!血灵阵"
+ TECH_UNLOCK_SXX_ARRAY_XUELING_DESC:0"$sxx_array_xueling_desc$"
+
+ sxx_array_xueling:0"行星阵法：血灵阵"
+ sxx_array_xueling_desc:0"覆盖整个星球的血灵大阵时时刻刻监察着修士的状态，一旦有修士死亡，大阵会立刻将其化为浓郁的血气，做到物尽其用。"
+ sxx_array_xueling_2:0"$sxx_array_xueling$"
+ sxx_array_xueling_2_desc:0"$sxx_array_xueling_desc$"
+
+ tech_sxx_array_huasheng:0"天元化生阵"
+ tech_sxx_array_huasheng_desc:0"通过研究利用阵法吸取他人精气并回馈自身的方法，我们可以做到延长自己的寿命。"
+ unlock_sxx_array_huasheng:0"§H解锁行星阵法：§!天元化生阵"
+
+ TECH_UNLOCK_SXX_ARRAY_HUASHENG_TITLE:0"§H解锁行星阵法：§!天元化生阵"
+ TECH_UNLOCK_SXX_ARRAY_HUASHENG_DESC:0"$sxx_array_huasheng_desc$"
+
+ sxx_array_huasheng:0"行星阵法：天元化生阵"
+ sxx_array_huasheng_desc:0"大阵抽取整个星球的凡人的生命之力，用于滋养修士根基。区区凡人几十载寿元的代价，简直微不足道。"
+ sxx_array_huasheng_2:0"$sxx_array_huasheng$"
+ sxx_array_huasheng_2_desc:0"$sxx_array_huasheng_desc$"
+
+ tech_sxx_array_lianxin:0"寒月炼心阵"
+ tech_sxx_array_lianxin_desc:0"研究出利用阵法构筑寒月幻境的方法，我们的修士就能随时接受寒月之力的洗礼。"
+ unlock_sxx_array_lianxin:0"§H解锁行星阵法：§!寒月炼心阵"
+
+ TECH_UNLOCK_SXX_ARRAY_LIANXIN_TITLE:0"§H解锁行星阵法：§!寒月炼心阵"
+ TECH_UNLOCK_SXX_ARRAY_LIANXIN_DESC:0"$sxx_array_lianxin_desc$"
+
+ sxx_array_lianxin:0"行星阵法：寒月炼心阵"
+ sxx_array_lianxin_desc:0"阵法笼罩之下，修士可随时进入霜天寒月幻境，借太阴寒月之力洗礼神魂，使得道心通明。"
+ sxx_array_lianxin_2:0"$sxx_array_lianxin$"
+ sxx_array_lianxin_2_desc:0"$sxx_array_lianxin_desc$"
+ ##############################
+
+ decision_sxx_array:0"行星阵法"
+ decision_sxx_array_desc:0"这是覆盖整个星球的阵法。"
+ ################### 翻译 ###################
+ decision_sxx_array_2:0"行星阵法·复合"
+ decision_sxx_array_2_desc:0"在原本行星阵法的基础上复合另一种阵法。"
+ ###########################################
+ decision_sxx_array_tooltip:0"设置§Y行星阵法§!"
+ sxx_planet_array_set_cd_tooltip:0"§R行星阵法变动后需要冷却1年方可再次变动§!"
+ sxx_planet_array_event_ongoing_tooltip:0"§R正在设置行星阵法§!"
+ fail_text_sxx_planet_can_set_array:0"星球上需要有£job_sxx_array_master£§Y$job_sxx_array_master_plural$§!或£building£§Y$building_sxx_keji_zhenfa$§!"
+
+ sxx_event.120.name:0"$decision_sxx_array$"
+ sxx_event.120.desc:0"我们将重新设置我们的行星阵法。\n\n行星阵法的效果与星球上的§Y$mod_sxx_array_strength_add$§!成正比，其中有些阵法对高境界领袖的效果会降低。"
+ sxx_event.120.a:0"聚灵阵"
+ sxx_event.120.b:0"护宗大阵"
+ sxx_event.120.c:0"阳春阵"
+ sxx_event.120.d:0"凝神阵"
+ sxx_event.120.e:0"地火阵"
+ ################ 翻译 #################
+ sxx_event.120.f:0"血灵阵"
+ sxx_event.120.1:0"天元化生阵"
+ sxx_event.120.2:0"寒月炼心阵"
+ ######################################
+ sxx_event.120.close:0"以后再说"

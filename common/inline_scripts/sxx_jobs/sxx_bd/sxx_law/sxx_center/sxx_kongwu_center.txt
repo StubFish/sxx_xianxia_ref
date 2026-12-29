@@ -1,0 +1,12 @@
+resources = {
+    category = planet_sxx_center_kongwu_$LEVEL$s
+    upkeep = {
+        sxx_weapon = 2.5
+        sxx_stones = 25 #50 没有科研产出，减一点灵石维护
+        mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|bd_law|POW|-1| # 效率越低维护越高
+    }
+}
+
+planet_modifier = {
+    sxx_zhantan_scale_add = 5
+}

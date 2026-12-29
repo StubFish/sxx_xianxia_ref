@@ -1,0 +1,52 @@
+# create_sxx_fairy_ship = {
+# 	create_fleet = {
+# 		name = "NAME_SXX_Fairy_Fleet"
+# 		settings = {
+# 			#is_boss = yes
+# 			can_upgrade = no
+# 			#	can_change_composition = no
+# 			#	can_change_leader = no
+# 			#uses_naval_capacity = no
+# 			spawn_debris = no
+# 		}
+# 		effect = {
+# 			set_owner = PREVPREV
+# 			while = {
+# 				count = $NUM|1$
+# 				create_ship = {
+# 					name = NAME_SXX_Ship_Fairy_$STATE$
+# 					design = NAME_SXX_Fairy_$STATE$
+# 					effect = {
+# 						add_modifier = { modifier = sxx_fairy_ship_modifier_$STATE$ }
+# 					}
+# 				}
+# 			}
+# 			set_location = {
+# 				target = PREV
+# 				distance = 5
+# 				angle = random
+# 			}
+# 		}
+# 	}
+# }
+
+sxx_create_yaoshou_ship_effect = {
+	set_variable = { which = sxx_ship_state value = $STATE$ }
+	add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$ }
+	add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+	random_list = {
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.1 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.2 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.3 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.4 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.5 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.6 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.7 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.8 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 0.9 } }
+		10 = { add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = 1 } }
+	}
+	set_ship_flag = sxx_yaoshou_ship
+	set_ship_flag = sxx_yaoshou_$TYPE|dragon$
+}

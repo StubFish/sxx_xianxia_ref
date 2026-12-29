@@ -1,0 +1,2679 @@
+namespace = sxx_enclave
+
+
+# Traders gatekeeper event
+# Via on_custom_diplomacy | this = target country (player); from = country being contacted
+country_event = {
+    id = sxx_enclave.100
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        from = { has_country_flag = sxx_trader_enclave_country_1 }
+        NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        has_trader_event = no
+    }
+
+    immediate = {
+        country_event = { id = sxx_enclave.105 }
+    }
+}
+
+# Triggered when two empires discover each other
+# This = Empire 1
+# From = Empire 2
+# Fromfromfrom = System where contact occurred
+#country_event = {
+#    id = sxx_enclave.101
+#    is_triggered_only = yes
+#    hide_window = yes
+#
+#    trigger = {
+#        first_contact_handled = no
+#        NOT = { has_communications = from }
+#    }
+#
+#    immediate = {
+#        if = {
+#            limit = {
+#                from = {
+#                    has_country_flag = sxx_trader_enclave_country_1
+#                }
+#            }
+#            establish_communications_no_message = from
+#            country_event = { id = sxx_enclave.102 }
+#        }
+#    }
+#}
+
+# Trader Introduction (all Traders)
+# this = player country | from = Trader Enclave country | event_target:trader_system = Trader Enclave system
+country_event = {
+    id = sxx_enclave.102
+    title = sxx_enclave.102.name
+    desc = sxx_enclave.102.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = from
+        room = enclave_trader_room
+    }
+
+    option = {
+        name = {
+            trigger = { has_valid_civic = civic_fanatic_purifiers }
+            text = SCUM
+        }
+        name = {
+            trigger = { has_valid_civic = civic_hive_devouring_swarm }
+            text = TASTY
+        }
+        name = {
+            trigger = { has_valid_civic = civic_machine_terminator }
+            text = EXTERMINATE
+        }
+        name = {
+            trigger = {
+                NOR = {
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+                sxx_country_can_cultivate = yes
+            }
+            text = sxx_enclave.102.a
+        }
+        name = {
+            trigger = {
+                NOR = {
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+                sxx_country_can_cultivate = no
+            }
+            text = sxx_enclave.102.b
+        }
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_enclave.103
+    title = sxx_enclave.103.name
+    desc = sxx_enclave.102.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                NOT = { has_communications = event_target:sxx_wanjiechamber_country }
+            }
+            establish_communications_no_message = event_target:sxx_wanjiechamber_country
+        }
+    }
+
+    option = {
+        name = {
+            trigger = { has_valid_civic = civic_fanatic_purifiers }
+            text = SCUM
+        }
+        name = {
+            trigger = { has_valid_civic = civic_hive_devouring_swarm }
+            text = TASTY
+        }
+        name = {
+            trigger = { has_valid_civic = civic_machine_terminator }
+            text = EXTERMINATE
+        }
+        name = {
+            trigger = {
+                NOR = {
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+                sxx_country_can_cultivate = yes
+            }
+            text = sxx_enclave.102.a
+        }
+        name = {
+            trigger = {
+                NOR = {
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+                sxx_country_can_cultivate = no
+            }
+            text = sxx_enclave.102.b
+        }
+        default_hide_option = yes
+    }
+}
+
+# MAIN MENUS
+
+# XuraCorp Main Menu
+# fromfrom / event_target:sxx_wanjiechamber_country = XuraCorp
+country_event = {
+    id = sxx_enclave.105
+    title = sxx_enclave.100.name
+    desc = sxx_enclave.100a.desc
+    desc = sxx_enclave.100b.desc
+    desc = sxx_enclave.100c.desc
+    desc = sxx_enclave.100d.desc
+    desc = sxx_enclave.100e.desc
+    desc = sxx_enclave.100f.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    trigger = { #for events which inherit from this one
+        NOR = {
+            has_global_flag = sxx_wanjiechamber_destroyed
+            has_country_flag = attacked_sxx_wanjiechamber
+        }
+    }
+
+    option = {
+        name = {
+            trigger = {
+                has_valid_civic = civic_fanatic_purifiers
+            }
+            text = SCUM
+        }
+        name = {
+            trigger = {
+                has_valid_civic = civic_hive_devouring_swarm
+            }
+            text = TASTY
+        }
+        name = {
+            trigger = {
+                has_valid_civic = civic_machine_terminator
+            }
+            text = EXTERMINATE
+        }
+        trigger = { is_homicidal = yes }
+    }
+
+    option = {
+        name = sxx_enclave.105.not_sect
+        trigger = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    option = { # Strategic Resource
+        name = sxx_enclave.105.a
+        custom_tooltip = trader_tt_sxx_pills
+        trigger = { is_homicidal = no sxx_country_can_cultivate = yes }
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_enclave.105.a.fail
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        hidden_effect = {
+            country_event = { id = sxx_enclave.130 }
+        }
+    }
+
+    option = { # Strategic Resource
+        name = sxx_enclave.105.b
+        custom_tooltip = trader_tt_sxx_weapon
+        trigger = { is_homicidal = no sxx_country_can_cultivate = yes }
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_enclave.105.b.fail
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        hidden_effect = {
+            country_event = { id = sxx_enclave.135 }
+        }
+    }
+
+    option = { # Strategic Resource
+        name = sxx_enclave.105.c
+        custom_tooltip = trader_tt_sxx_sp_pills
+        trigger = { is_homicidal = no sxx_country_can_cultivate = yes }
+        allow = {
+            always = yes
+        }
+        hidden_effect = {
+            country_event = { id = sxx_enclave.1200 }
+        }
+    }
+
+    option = { # Strategic Resource
+        name = sxx_enclave.105.mirror
+        trigger = {
+            sxx_has_origin_mirror = yes
+            has_point_of_interest = { poi = sxx_mirror_poi.2 }
+        }
+        hidden_effect = {
+            country_event = { id = sxx_origin.322 }
+        }
+    }
+
+    option = { # 雇佣商会领袖
+        name = sxx_enclave.105.d
+        custom_tooltip = trader_tt_official
+        trigger = {
+            always = no
+            event_target:sxx_wanjiechamber_country = {
+                NOT = {
+                    has_country_flag = sxx_given_faramita
+                }
+            }
+        }
+        allow = {
+            custom_tooltip = {
+                text = leviathans.105.c.trust
+                event_target:sxx_wanjiechamber_country = {
+                    trust = {
+                        who = root
+                        value >= 50
+                    }
+                }
+            }
+        }
+        hidden_effect = {
+            country_event = { id = sxx_enclave.1000 }
+        }
+    }
+
+    option = { # End Resource Deal
+        name = sxx_enclave.105.e
+        trigger = {
+            has_active_sxx_enclave_pills_trade = yes
+        }
+        custom_tooltip = end_sxx_pills_trade
+        custom_tooltip = opinion_sxx_canceled_pills_trade
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = value:sxx_enclave_cancel_pills_trade_trust
+                }
+            }
+            remove_sxx_enclave_pills_trades = yes
+        }
+        is_dialog_only = yes
+        response_text = sxx_enclave.105.e.response
+    }
+
+    option = { # End Resource Deal
+        name = sxx_enclave.105.f
+        trigger = {
+            has_active_sxx_enclave_weapon_trade = yes
+        }
+        custom_tooltip = end_sxx_weapon_trade
+        custom_tooltip = opinion_sxx_canceled_weapon_trade
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = value:sxx_enclave_cancel_weapon_trade_trust
+                }
+            }
+            remove_sxx_enclave_weapon_trades = yes
+        }
+        is_dialog_only = yes
+        response_text = sxx_enclave.105.f.response
+    }
+
+    option = {
+        name = sxx_enclave.105.back
+        default_hide_option = yes
+        trigger = { is_homicidal = no sxx_country_can_cultivate = yes }
+    }
+}
+
+country_event = {
+    id = sxx_enclave.130
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    desc = sxx_enclave.130.desc
+
+    option = {
+        name = sxx_enclave.130.a
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_pills_deal_in_place
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -1000 }
+        custom_tooltip = opinion5
+        add_modifier = {
+            modifier = sxx_enclave_pills_trade_1
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_1
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 5
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.133 } #Post-sales
+            country_event = { id = sxx_enclave.150 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.130.b
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_pills_deal_in_place
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -10000 }
+        custom_tooltip = opinion10
+        add_modifier = {
+            modifier = sxx_enclave_pills_trade_2
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_1
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 10
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.133 } #Post-sales
+            country_event = { id = sxx_enclave.150 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.130.c
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 100000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_pills_deal_in_place
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -100000 }
+        custom_tooltip = opinion15
+        add_modifier = {
+            modifier = sxx_enclave_pills_trade_3
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_2
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 15
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.133 } #Post-sales
+            country_event = { id = sxx_enclave.150 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.130.d
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_pills_deal_in_place
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -1000000 }
+        custom_tooltip = opinion20
+        add_modifier = {
+            modifier = sxx_enclave_pills_trade_4
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_2
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 20
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.133 } #Post-sales
+            country_event = { id = sxx_enclave.150 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.130.e
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 10000000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_pills_deal_in_place
+                has_active_sxx_enclave_pills_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -10000000 }
+        custom_tooltip = opinion25
+        add_modifier = {
+            modifier = sxx_enclave_pills_trade_5
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_3
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 25
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.133 } #Post-sales
+            country_event = { id = sxx_enclave.150 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.110.d
+        hidden_effect = {
+            country_event = { id = sxx_enclave.105 }
+        }
+    }
+    option = {
+        name = sxx_enclave.110.e
+        default_hide_option = yes
+    }
+}
+
+# Post-Sales Thanks (XuraCorp)
+country_event = {
+    id = sxx_enclave.133
+    base = sxx_enclave.105
+    desc_clear = yes
+    desc = sxx_enclave.130.a.reply
+}
+
+country_event = {
+    id = sxx_enclave.135
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    desc = sxx_enclave.135.desc
+
+    option = {
+        name = sxx_enclave.135.a
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_weapon_deal_in_place
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -1000 }
+        custom_tooltip = opinion5
+        add_modifier = {
+            modifier = sxx_enclave_weapon_trade_1
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_1
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 5
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.138 } #Post-sales
+            country_event = { id = sxx_enclave.151 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.135.b
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_weapon_deal_in_place
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -10000 }
+        custom_tooltip = opinion10
+        add_modifier = {
+            modifier = sxx_enclave_weapon_trade_2
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_1
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 10
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.138 } #Post-sales
+            country_event = { id = sxx_enclave.151 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.135.c
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 100000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_weapon_deal_in_place
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -100000 }
+        custom_tooltip = opinion15
+        add_modifier = {
+            modifier = sxx_enclave_weapon_trade_3
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_2
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 15
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.138 } #Post-sales
+            country_event = { id = sxx_enclave.151 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.135.d
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_weapon_deal_in_place
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -1000000 }
+        custom_tooltip = opinion20
+        add_modifier = {
+            modifier = sxx_enclave_weapon_trade_4
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_2
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 20
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.138 } #Post-sales
+            country_event = { id = sxx_enclave.151 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.135.e
+        trigger = {
+            NOT = { has_country_flag = attacked_sxx_wanjiechamber }
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 10000000 }
+            custom_tooltip = {
+                fail_text = sxx_enclave_weapon_deal_in_place
+                has_active_sxx_enclave_weapon_trade = no
+            }
+        }
+        add_resource = { sxx_stones = -10000000 }
+        custom_tooltip = opinion25
+        add_modifier = {
+            modifier = sxx_enclave_weapon_trade_5
+            days = @traderDealDuration
+        }
+        #custom_tooltip = opinion_enclave_trade_deal_3
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = 25
+                }
+            }
+            set_timed_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+                days = @traderDealDuration
+            }
+            country_event = { id = sxx_enclave.138 } #Post-sales
+            country_event = { id = sxx_enclave.151 days = @traderDealDuration }
+        }
+    }
+    option = {
+        name = sxx_enclave.110.d
+        hidden_effect = {
+            country_event = { id = sxx_enclave.105 }
+        }
+    }
+    option = {
+        name = sxx_enclave.110.e
+        default_hide_option = yes
+    }
+}
+
+# Post-Sales Thanks (XuraCorp)
+country_event = {
+    id = sxx_enclave.138
+    base = sxx_enclave.105
+    desc_clear = yes
+    desc = sxx_enclave.135.a.reply
+}
+
+# Trader Destroyed (HIDDEN)
+# this = owner of destroyed ship | from = owner of aggressor ship | fromfrom = destroyed ship | fromfromfrom = attacking ship
+country_event = {
+    id = sxx_enclave.140
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = enclave
+        has_country_flag = sxx_trader_enclave_country_1
+        FROMFROM = {
+            is_ship_size = enclave_station
+        }
+    }
+
+    immediate = {
+        FROMFROM = {
+            solar_system = { save_event_target_as = trader_system }
+        }
+        FROM = {
+            country_event = { id = sxx_enclave.141 }
+            save_event_target_as = trader_destroyer
+        }
+        every_country = {
+            limit = {
+                is_country_type = default
+                has_communications = ROOT
+                NOT = { is_country = event_target:trader_destroyer }
+            }
+            if = {
+                limit = {
+                    ROOT = { has_country_flag = sxx_trader_enclave_country_1 }
+                }
+                country_event = { id = sxx_enclave.142 }
+            }
+        }
+    }
+}
+
+# Any Trader Destroyed (Destroyer)
+country_event = {
+    id = sxx_enclave.141
+    title = "sxx_enclave.141"
+    desc = "sxx_enclave.141.desc"
+    picture = GFX_evt_space_debris
+    location = event_target:trader_system
+    show_sound = event_ship_bridge
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = destroyed_trader
+        every_country = {
+            limit = {
+                is_country_type = default
+                NOR = {
+                    is_same_value = root
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+            }
+            add_opinion_modifier = {
+                who = root
+                modifier = opinion_destroyed_trader
+            }
+        }
+        if = {
+            limit = { FROM = { has_country_flag = sxx_trader_enclave_country_1 } }
+            remove_sxx_enclave_trades = yes
+            remove_relation_flag = {
+                who = FROM
+                flag = sxx_wanjiechamber_trade
+            }
+        }
+    }
+
+    option = {
+        name = EXCELLENT
+        add_resource = {
+            sxx_stones = 50000
+            sxx_pills = 5000
+            sxx_weapon = 5000
+        }
+    }
+}
+
+# XuraCorp Destroyed
+country_event = {
+    id = sxx_enclave.142
+    title = "sxx_enclave.141"
+    # We're not trading with XuraCorp and we know the attacker
+    desc = {
+        text = sxx_enclave.142.a.desc
+        trigger = {
+            NOT = {
+                has_relation_flag = {
+                    who = FROM
+                    flag = sxx_wanjiechamber_trade
+                }
+            }
+            has_communications = event_target:trader_destroyer
+        }
+    }
+    # We're not trading with XuraCorp and we don't know the attacker
+    desc = {
+        text = sxx_enclave.142.b.desc
+        trigger = {
+            NOT = {
+                has_relation_flag = {
+                    who = FROM
+                    flag = sxx_wanjiechamber_trade
+                }
+            }
+            NOT = { has_communications = event_target:trader_destroyer }
+        }
+    }
+    # We're trading with XuraCorp and we know the attacker
+    desc = {
+        text = sxx_enclave.142.c.desc
+        trigger = {
+            has_relation_flag = {
+                who = FROM
+                flag = sxx_wanjiechamber_trade
+            }
+            has_communications = event_target:trader_destroyer
+        }
+    }
+    # We're trading with XuraCorp and we don't know the attacker
+    desc = {
+        text = sxx_enclave.142.d.desc
+        trigger = {
+            has_relation_flag = {
+                who = FROM
+                flag = sxx_wanjiechamber_trade
+            }
+            NOT = { has_communications = event_target:trader_destroyer }
+        }
+    }
+    picture = GFX_evt_exploding_ship
+    location = event_target:trader_system
+    show_sound = event_ship_explosion
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_global_flag = sxx_wanjiechamber_destroyed
+        remove_sxx_enclave_trades = yes
+        remove_relation_flag = {
+            who = FROM
+            flag = sxx_wanjiechamber_trade
+        }
+    }
+
+    option = {
+        name = "sxx_enclave.142.a"
+    }
+}
+
+# RENEWING STRATEGIC RESOURCE DEALS
+
+# Continue Trade? (XuraCorp)
+country_event = {
+    id = sxx_enclave.150
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    title = sxx_enclave.100.name
+    desc = sxx_enclave.150.desc
+
+    # Renew (to sales menu)
+    option = {
+        name = sxx_enclave.150.a
+        hidden_effect = {
+            country_event = { id = sxx_enclave.130 }
+        }
+    }
+    # Something else (to main menu)
+    option = {
+        name = sxx_enclave.110.d
+        hidden_effect = {
+            country_event = { id = sxx_enclave.105 }
+        }
+    }
+    # Goodbye
+    option = {
+        name = sxx_enclave.150.b
+        default_hide_option = yes
+    }
+}
+
+# Continue Trade? (XuraCorp)
+country_event = {
+    id = sxx_enclave.151
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    title = sxx_enclave.100.name
+    desc = sxx_enclave.151.desc
+
+    # Renew (to sales menu)
+    option = {
+        name = sxx_enclave.150.a
+        hidden_effect = {
+            country_event = { id = sxx_enclave.135 }
+        }
+    }
+    # Something else (to main menu)
+    option = {
+        name = sxx_enclave.110.d
+        hidden_effect = {
+            country_event = { id = sxx_enclave.105 }
+        }
+    }
+    # Goodbye
+    option = {
+        name = sxx_enclave.151.b
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_enclave.155
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = default
+        FROM = {
+            has_country_flag = sxx_trader_enclave_country_1
+        }
+    }
+
+    immediate = {
+        country_event = { id = sxx_enclave.156 }
+    }
+}
+
+# Attacked XuraCorp (canceling trade deals if applicable)
+country_event = {
+    id = sxx_enclave.156
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    desc = {
+        trigger = { has_active_sxx_enclave_trade = yes }
+        text = sxx_enclave.156.desc
+    }
+    desc = {
+        trigger = { has_active_sxx_enclave_trade = no }
+        text = sxx_enclave.156.desc.notrade
+    }
+
+    immediate = {
+        set_country_flag = attacked_sxx_wanjiechamber
+        if = {
+            limit = {
+                any_owned_leader = {
+                    has_leader_flag = sxx_faramita
+                }
+            }
+            set_country_flag = sxx_losing_asylum
+        }
+        if = {
+            limit = {
+                has_active_sxx_enclave_trade = yes
+            }
+            remove_sxx_enclave_trades = yes
+            remove_relation_flag = {
+                who = event_target:sxx_wanjiechamber_country
+                flag = sxx_wanjiechamber_trade
+            }
+        }
+        event_target:sxx_wanjiechamber_country = {
+            add_trust = {
+                who = ROOT
+                amount = -100
+            }
+        }
+    }
+
+    option = {
+        name = sxx_enclave.156.a
+        tooltip = {
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = ROOT
+                    amount = -100
+                }
+            }
+        }
+        #if = {
+        #    limit = {
+        #        any_owned_leader = {
+        #            has_trait = leader_trait_xuracorp_liaison
+        #        }
+        #    }
+        #    random_owned_leader = {
+        #        limit = {
+        #            has_trait = leader_trait_xuracorp_liaison
+        #        }
+        #        leader_event = {
+        #            id = enclave.8000
+        #            days = 5
+        #            scopes = {
+        #                FROM = event_target:sxx_wanjiechamber_country
+        #            }
+        #        }
+        #    }
+        #}
+    }
+}
+
+# XuraCorp Refuses Communications
+country_event = {
+    id = sxx_enclave.157
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    desc = sxx_enclave.157a.desc
+    desc = sxx_enclave.157b.desc
+    desc = sxx_enclave.157c.desc
+
+    trigger = {
+        from = { has_country_flag = sxx_trader_enclave_country_1 }
+        has_country_flag = attacked_sxx_wanjiechamber
+    }
+
+    option = {
+        name = {
+            trigger = { has_valid_civic = civic_fanatic_purifiers }
+            text = SCUM
+        }
+        name = {
+            trigger = { has_valid_civic = civic_hive_devouring_swarm }
+            text = TASTY
+        }
+        name = {
+            trigger = { has_valid_civic = civic_machine_terminator }
+            text = EXTERMINATE
+        }
+        name = {
+            trigger = {
+                NOR = {
+                    has_valid_civic = civic_fanatic_purifiers
+                    has_valid_civic = civic_hive_devouring_swarm
+                    has_valid_civic = civic_machine_terminator
+                }
+            }
+            text = sxx_enclave.156.a
+        }
+        default_hide_option = yes
+    }
+}
+
+# AUTO-CANCELING STRATEGIC RESOURCE DEALS
+
+# No More Energy (cancels Strategic Resource deals)
+# via on_monthly_pulse | no scope
+event = {
+    id = sxx_enclave.170
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        any_country = {
+            is_country_type = default
+            resource_stockpile_compare = { resource = sxx_stones value <= 0 }
+            has_active_sxx_enclave_trade = yes
+        }
+    }
+
+    immediate = {
+        every_country = {
+            limit = {
+                is_country_type = default
+                resource_stockpile_compare = { resource = sxx_stones value <= 0 }
+                has_active_sxx_enclave_trade = yes
+            }
+            country_event = { id = sxx_enclave.171 }
+        }
+    }
+}
+# No More Energy: Notification (via an every_country)
+# this = country
+country_event = {
+    id = sxx_enclave.171
+    title = sxx_enclave.171.name
+    desc = sxx_enclave.171.desc
+    picture = GFX_evt_strategic_resources
+    show_sound = event_administrative_work
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                has_active_sxx_enclave_trade = yes
+            }
+            remove_sxx_enclave_trades = yes
+            event_target:sxx_wanjiechamber_country = {
+                add_trust = {
+                    who = root
+                    amount = -20
+                }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_enclave.171.a
+        custom_tooltip = enclave_sxx_stones_trade_ended
+        custom_tooltip = opinion-20
+    }
+}
+
+# 第一届拍卖会触发
+country_event = {
+    id = sxx_enclave.400
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_trader_enclave_country_1
+        any_country = {
+            sxx_country_can_cultivate = yes
+            is_sxx_fallen_1 = no
+        }
+    }
+
+    immediate = {
+        set_variable = { which = sxx_auction_session value = 1 }
+        sxx_aution_create_other_country = yes
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+                is_sxx_fallen_1 = no
+            }
+            country_event = { id = sxx_enclave.401 }
+        }
+        country_event = { id = sxx_enclave.405 days = 180 }
+    }
+}
+
+country_event = {
+    id = sxx_enclave.401
+    title = sxx_enclave.401.name
+    desc = sxx_enclave.401.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    immediate = {
+        if = {
+            limit = {
+                NOT = { has_communications = from }
+            }
+            establish_communications_no_message = from
+        }
+    }
+
+    option = {
+        name = sxx_enclave.401.a
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000 }
+        }
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_same_value = event_target:sxx_evil_invasion_country
+                }
+                while = {
+                    limit = {
+                        resource_stockpile_compare = { resource = sxx_stones value > @sxx_auction_evil_stones_session1 } # 每场+40000
+                    }
+                    add_resource = { sxx_stones = -10000 }
+                }
+            }
+        }
+        add_resource = { sxx_stones = -1000 }
+        set_country_flag = sxx_country_join_auction
+
+        ai_chance = {
+            factor = 100
+        }
+    }
+    option = {
+        name = sxx_enclave.401.b
+    }
+}
+
+# 第二届拍卖会触发
+country_event = {
+    id = sxx_enclave.402
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_trader_enclave_country_1
+        any_country = {
+            sxx_country_can_cultivate = yes
+            is_sxx_fallen_1 = no
+        }
+    }
+
+    immediate = {
+        clear_global_event_target = sxx_auction_offering_country # 不知道为什么有时没清除
+        remove_global_flag = sxx_auction_ended
+        set_variable = { which = sxx_auction_session value = 2 }
+        sxx_aution_create_other_country = yes
+        every_country = {
+            limit = { has_country_flag = sxx_country_join_auction }
+            remove_country_flag = sxx_country_join_auction
+        }
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+                is_sxx_fallen_1 = no
+            }
+            country_event = { id = sxx_enclave.403 }
+        }
+        country_event = { id = sxx_enclave.405 days = 180 }
+    }
+}
+
+country_event = {
+    id = sxx_enclave.403
+    title = sxx_enclave.401.name
+    desc = sxx_enclave.403.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    immediate = {
+        if = {
+            limit = {
+                NOT = { has_communications = from }
+            }
+            establish_communications_no_message = from
+        }
+    }
+
+    option = {
+        name = sxx_enclave.401.a
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 1000 }
+        }
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_same_value = event_target:sxx_evil_invasion_country
+                }
+                while = {
+                    limit = {
+                        resource_stockpile_compare = { resource = sxx_stones value > @sxx_auction_evil_stones_session2 } #每场+200000
+                    }
+                    add_resource = { sxx_stones = -50000 }
+                }
+            }
+        }
+        add_resource = { sxx_stones = -1000 }
+        set_country_flag = sxx_country_join_auction
+        ai_chance = {
+            factor = 100
+        }
+    }
+    option = {
+        name = sxx_enclave.401.b
+    }
+}
+
+country_event = {
+    id = sxx_enclave.405
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_trader_enclave_country_1
+        any_country = {
+            has_country_flag = sxx_country_join_auction
+        }
+    }
+
+    immediate = {
+        remove_global_flag = sxx_auction_stop
+        clear_global_event_target = sxx_auction_offering_country
+        every_country = {
+            limit = {
+                has_country_flag = sxx_abandoned_auction
+            }
+            remove_country_flag = sxx_abandoned_auction
+        }
+        change_variable = { which = sxx_auction_state value = 1 }
+        if = {
+            limit = {
+                check_variable = { which = sxx_auction_state value = 1 }
+            }
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                random_list = {
+                    50 = { set_variable = { which = sxx_auction_thing value = 1 } }
+                    50 = { set_variable = { which = sxx_auction_thing value = 2 } }
+                }
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                random_list = {
+                    50 = { set_variable = { which = sxx_auction_thing value = 3 } }
+                    50 = { set_variable = { which = sxx_auction_thing value = 4 } }
+                    #50 = { set_variable = { which = sxx_auction_thing value = 5 } }
+                }
+            }
+            country_event = { id = sxx_enclave.407 days = 180 }
+            every_country = {
+                limit = {
+                    has_country_flag = sxx_country_join_auction
+                }
+                country_event = { id = sxx_enclave.410 }
+            }
+        }
+        else_if = {
+            limit = {
+                check_variable = { which = sxx_auction_state value = 2 }
+            }
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                random_list = {
+                    50 = { set_variable = { which = sxx_auction_thing value = 11 } }
+                    50 = { set_variable = { which = sxx_auction_thing value = 12 } }
+                    0 = {
+                        set_variable = { which = sxx_auction_thing value = 15 }
+                        modifier = {
+                            add = 9900
+                            any_country = {
+                                is_ai = no
+                                sxx_has_origin_wuxing = yes
+                                NOT = { has_country_flag = sxx_get_practice_51 }
+                            }
+                        }
+                    }
+                    0 = {
+                        set_variable = { which = sxx_auction_thing value = 16 }
+                        modifier = {
+                            add = 9900
+                            any_country = {
+                                is_ai = no
+                                sxx_has_origin_wuxing = yes
+                                NOT = { has_country_flag = sxx_get_practice_53 }
+                            }
+                        }
+                    }
+                    0 = {
+                        set_variable = { which = sxx_auction_thing value = 17 }
+                        modifier = {
+                            add = 9900
+                            any_country = {
+                                is_ai = no
+                                sxx_has_origin_wuxing = yes
+                                NOT = { has_country_flag = sxx_get_practice_54 }
+                            }
+                        }
+                    }
+                    0 = {
+                        set_variable = { which = sxx_auction_thing value = 18 }
+                        modifier = {
+                            add = 9900
+                            any_country = {
+                                is_ai = no
+                                sxx_has_origin_wuxing = yes
+                                NOT = { has_country_flag = sxx_get_practice_55 }
+                            }
+                        }
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                random_list = {
+                    50 = { set_variable = { which = sxx_auction_thing value = 13 } }
+                    50 = { set_variable = { which = sxx_auction_thing value = 14 } }
+                }
+            }
+            country_event = { id = sxx_enclave.407 days = 180 }
+            every_country = {
+                limit = {
+                    has_country_flag = sxx_country_join_auction
+                }
+                country_event = { id = sxx_enclave.410 }
+            }
+        }
+        else_if = {
+           limit = {
+               check_variable = { which = sxx_auction_state value = 3 }
+           }
+           if = {
+               limit = {
+                   event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+               }
+               random_list = {
+                   50 = { set_variable = { which = sxx_auction_thing value = 21 } }
+                   50 = { set_variable = { which = sxx_auction_thing value = 22 } }
+               }
+           }
+           else_if = {
+               limit = {
+                   event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+               }
+               random_list = {
+                   50 = { set_variable = { which = sxx_auction_thing value = 23 } }
+                   50 = { set_variable = { which = sxx_auction_thing value = 24 } }
+               }
+           }
+           country_event = { id = sxx_enclave.407 days = 180 }
+           every_country = {
+               limit = {
+                   has_country_flag = sxx_country_join_auction
+               }
+               country_event = { id = sxx_enclave.410 }
+           }
+        }
+        else_if = {
+            limit = {
+                check_variable = { which = sxx_auction_state value = 4 }
+            }
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                random_list = {
+                    50 = { set_variable = { which = sxx_auction_thing value = 91 } }
+                    50 = { set_variable = { which = sxx_auction_thing value = 92 } }
+                }
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                random_list = {
+                    50 = {
+                        set_variable = { which = sxx_auction_thing value = 93 }
+                        modifier = {
+                            factor = 0
+                            has_global_flag = no_sxx_cube
+                        }
+                    }
+                    50 = { set_variable = { which = sxx_auction_thing value = 94 } }
+                }
+            }
+            country_event = { id = sxx_enclave.407 days = 180 }
+            every_country = {
+                limit = {
+                    has_country_flag = sxx_country_join_auction
+                }
+                country_event = { id = sxx_enclave.410 }
+            }
+        }
+        else = {
+            set_global_flag = sxx_auction_ended
+            sxx_aution_delete_other_country = yes
+            clear_variable = sxx_auction_state
+            every_country = {
+                limit = {
+                    has_country_flag = sxx_country_join_auction
+                }
+                country_event = { id = sxx_enclave.406 }
+            }
+        }
+        set_variable = { which = sxx_auction_base_price value = value:value_sxx_auction_thing_base_price }
+        set_variable = { which = sxx_auction_low_price_add value = value:value_sxx_auction_lowest_price_add }
+        set_variable = { which = sxx_auction_now_price value = sxx_auction_base_price }
+    }
+}
+
+country_event = {
+    id = sxx_enclave.406
+    title = sxx_enclave.406.name
+    desc = sxx_enclave.406.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    immediate = {
+        clear_variable = sxx_auction_ai_highest_price
+    }
+
+    option = {
+        name = sxx_enclave.406.a
+    }
+    option = {
+        name = sxx_enclave.406.b
+    }
+}
+
+country_event = {
+    id = sxx_enclave.407
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        NOT = { exists = event_target:sxx_auction_offering_country }
+    }
+
+    immediate = {
+        every_country = {
+            limit = {
+                has_country_flag = sxx_country_join_auction
+            }
+            country_event = { id = sxx_enclave.408 }
+        }
+        set_global_flag = sxx_auction_stop
+        event_target:sxx_wanjiechamber_country = {
+            country_event = { id = sxx_enclave.405 days = 180 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_enclave.408
+    title = sxx_enclave.408.name
+    desc = sxx_enclave.408.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    option = {
+        name = OK
+    }
+}
+
+country_event = {
+    id = sxx_enclave.410
+    title = sxx_enclave.500.name
+    desc = {
+        text = sxx_enclave.410.desc1
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 1 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc2
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 2 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc3
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 3 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc4
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 4 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc5
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 5 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc11
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 11 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc12
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 12 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc13
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 13 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc14
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 14 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc15
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 15 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc16
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 16 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc17
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 17 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc18
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 18 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc21
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 21 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc22
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 22 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc23
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 23 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc24
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 24 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc91
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 91 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc92
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 92 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc93
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 93 }
+            }
+        }
+    }
+    desc = {
+        text = sxx_enclave.410.desc94
+        trigger = {
+            event_target:sxx_wanjiechamber_country = {
+                check_variable = { which = sxx_auction_thing value = 94 }
+            }
+        }
+    }
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_wanjiechamber_enclave_system
+
+    immediate = {
+        if = {
+            limit = {
+                is_ai = yes
+            }
+            country_event = { id = sxx_enclave.500 days = 11 random = 9 }
+        }
+        else = {
+            country_event = { id = sxx_enclave.500 days = 10 }
+        }
+        sxx_auction_set_ai_highest_price = yes
+    }
+
+    option = {
+        name = sxx_enclave.410.a
+    }
+}
+
+country_event = {
+    id = sxx_enclave.500
+    title = sxx_enclave.500.name
+    desc = sxx_enclave.500.desc
+    picture = GFX_evt_analyzing_artifacts
+    is_triggered_only = yes
+
+    trigger = {
+        exists = event_target:sxx_wanjiechamber_country
+        NOR = {
+            has_global_flag = sxx_auction_stop
+            has_global_flag = sxx_auction_ended
+            has_country_flag = sxx_abandoned_auction
+        }
+    }
+
+    after = {
+        custom_tooltip = show_sxx_auction_now_price
+    }
+
+    option = {
+        name = sxx_enclave.500.1
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= value:sxx_auction_price_will_reach|MULT|1| }
+            custom_tooltip = {
+                fail_text = sxx_auction_stopped
+                NOT = { has_global_flag = sxx_auction_stop }
+            }
+            hidden_trigger = { NOT = { is_same_value = event_target:sxx_auction_offering_country } }
+        }
+        custom_tooltip = show_sxx_auction_price_will_reach1
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                set_variable = { which = sxx_auction_now_price value = value:sxx_auction_price_will_reach|MULT|1| }
+            }
+            save_global_event_target_as = sxx_auction_offering_country
+            set_timed_global_flag = { flag = sxx_auction_recently_offered days = 30 }
+            if = {
+                limit = {
+                    is_ai = yes
+                }
+                country_event = { id = sxx_enclave.500 days = 1 random = 19 }
+            }
+            else = {
+                country_event = { id = sxx_enclave.500 }
+            }
+        }
+        ai_chance = {
+            factor = 100
+            modifier = {
+                factor = 0
+                check_variable = { which = sxx_auction_ai_highest_price value < value:sxx_auction_price_will_reach|MULT|1| }
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.500.10
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= value:sxx_auction_price_will_reach|MULT|10| }
+            custom_tooltip = {
+                fail_text = sxx_auction_stopped
+                NOT = { has_global_flag = sxx_auction_stop }
+            }
+            hidden_trigger = { NOT = { is_same_value = event_target:sxx_auction_offering_country } }
+        }
+        custom_tooltip = show_sxx_auction_price_will_reach10
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                set_variable = { which = sxx_auction_now_price value = value:sxx_auction_price_will_reach|MULT|10| }
+            }
+            save_global_event_target_as = sxx_auction_offering_country
+            set_timed_global_flag = { flag = sxx_auction_recently_offered days = 30 }
+            if = {
+                limit = {
+                    is_ai = yes
+                }
+                country_event = { id = sxx_enclave.500 days = 1 random = 19 }
+            }
+            else = {
+                country_event = { id = sxx_enclave.500 }
+            }
+        }
+        ai_chance = {
+            factor = 1000
+            modifier = {
+                factor = 0
+                check_variable = { which = sxx_auction_ai_highest_price value < value:sxx_auction_price_will_reach|MULT|10| }
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.500.100
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= value:sxx_auction_price_will_reach|MULT|100| }
+            custom_tooltip = {
+                fail_text = sxx_auction_stopped
+                NOT = { has_global_flag = sxx_auction_stop }
+            }
+            hidden_trigger = { NOT = { is_same_value = event_target:sxx_auction_offering_country } }
+        }
+        custom_tooltip = show_sxx_auction_price_will_reach100
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = {
+                set_variable = { which = sxx_auction_now_price value = value:sxx_auction_price_will_reach|MULT|100| }
+            }
+            save_global_event_target_as = sxx_auction_offering_country
+            set_timed_global_flag = { flag = sxx_auction_recently_offered days = 30 }
+            if = {
+                limit = {
+                    is_ai = yes
+                }
+                country_event = { id = sxx_enclave.500 days = 1 random = 19 }
+            }
+            else = {
+                country_event = { id = sxx_enclave.500 }
+            }
+        }
+        ai_chance = {
+            factor = 10000
+            modifier = {
+                factor = 0
+                check_variable = { which = sxx_auction_ai_highest_price value < value:sxx_auction_price_will_reach|MULT|100| }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_enclave.500.a
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_ai = yes
+                }
+                country_event = { id = sxx_enclave.500 days = 1 random = 19 }
+            }
+            else = {
+                country_event = { id = sxx_enclave.500 }
+            }
+        }
+        ai_chance = {
+            modifier = {
+                factor = 100000
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.500.b
+        allow = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+            custom_tooltip = {
+                fail_text = sxx_auction_stopped
+                NOT = { has_global_flag = sxx_auction_stop }
+            }
+        }
+        set_country_flag = sxx_abandoned_auction
+        ai_chance = {
+            factor = 10
+        }
+    }
+}
+
+# 每月
+# 第一次
+country_event = {
+    id = sxx_enclave.501
+    title = sxx_enclave.500.name
+    desc = sxx_enclave.501.desc
+    picture = GFX_evt_analyzing_artifacts
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_country_join_auction
+        NOR = {
+            has_global_flag = sxx_auction_recently_offered
+            has_global_flag = sxx_auction_stop
+            has_global_flag = sxx_auction_ended
+            #has_country_flag = sxx_abandoned_auction
+        }
+        exists = event_target:sxx_wanjiechamber_country
+        exists = event_target:sxx_auction_offering_country
+    }
+
+    immediate = {
+        country_event = { id = sxx_enclave.502 days = 10 }
+    }
+
+    option = {
+        name = sxx_enclave.501.a
+        trigger = {
+            is_same_value = event_target:sxx_auction_offering_country
+        }
+    }
+    option = {
+        name = sxx_enclave.501.b
+        trigger = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.501.c
+        trigger = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.501.d
+    }
+}
+
+country_event = {
+    id = sxx_enclave.502
+    title = sxx_enclave.500.name
+    desc = sxx_enclave.502.desc
+    picture = GFX_evt_analyzing_artifacts
+    is_triggered_only = yes
+
+    trigger = {
+        exists = event_target:sxx_wanjiechamber_country
+        has_country_flag = sxx_country_join_auction
+        NOT = {
+            has_global_flag = sxx_auction_recently_offered
+        }
+        exists = event_target:sxx_wanjiechamber_country
+        exists = event_target:sxx_auction_offering_country
+    }
+
+    immediate = {
+        country_event = { id = sxx_enclave.503 days = 10 }
+    }
+
+    option = {
+        name = sxx_enclave.501.a
+        trigger = {
+            is_same_value = event_target:sxx_auction_offering_country
+        }
+    }
+    option = {
+        name = sxx_enclave.501.b
+        trigger = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.501.c
+        trigger = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.501.d
+    }
+}
+
+country_event = {
+    id = sxx_enclave.503
+    title = sxx_enclave.500.name
+    desc = sxx_enclave.503.desc
+    picture = GFX_evt_analyzing_artifacts
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_country_join_auction
+        NOT = {
+            has_global_flag = sxx_auction_recently_offered
+        }
+        exists = event_target:sxx_wanjiechamber_country
+        exists = event_target:sxx_auction_offering_country
+    }
+
+    immediate = {
+        set_global_flag = sxx_auction_stop
+    }
+
+    option = {
+        name = sxx_enclave.503.a
+        trigger = {
+            is_same_value = event_target:sxx_auction_offering_country
+        }
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= event_target:sxx_wanjiechamber_country.sxx_auction_now_price }
+        }
+        hidden_effect = { observer_event = { id = sxx_observer.200 } }
+        add_resource = { sxx_stones = -1 mult = event_target:sxx_wanjiechamber_country.sxx_auction_now_price }
+        if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 1 }
+                }
+            }
+            hidden_effect = { change_variable = { which = sxx_pills_xuangu_count value = 7 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 2 }
+                }
+            }
+            give_technology = { tech = tech_sxx_pill_huangquan message = yes }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 3 }
+                }
+            }
+            add_relic = r_sxx_yunmai
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 4 }
+                }
+            }
+            add_relic = r_sxx_pomai
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 5 }
+                }
+            }
+            custom_tooltip = sxx_get_sxx_auction_thing_5_tooltip
+            hidden_effect = { change_variable = { which = sxx_lingmu value = 20 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 11 }
+                }
+            }
+            set_country_flag = sxx_get_practice_25
+            custom_tooltip = sxx_get_practice_25_tooltip
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 12 }
+                }
+            }
+            set_country_flag = sxx_get_practice_26
+            custom_tooltip = sxx_get_practice_26_tooltip
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 13 }
+                }
+            }
+            add_relic = r_sxx_heaven_repairing_stone
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 14 }
+                }
+            }
+            add_research_option = tech_sxx_array_lianxin
+            #give_technology = { tech = tech_sxx_array_lianxin message = yes }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 15 }
+                }
+            }
+            set_country_flag = sxx_get_practice_51
+            custom_tooltip = sxx_get_practice_51_tooltip
+            hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 16 }
+                }
+            }
+            set_country_flag = sxx_get_practice_53
+            custom_tooltip = sxx_get_practice_53_tooltip
+            hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 17 }
+                }
+            }
+            set_country_flag = sxx_get_practice_54
+            custom_tooltip = sxx_get_practice_54_tooltip
+            hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 18 }
+                }
+            }
+            set_country_flag = sxx_get_practice_55
+            custom_tooltip = sxx_get_practice_55_tooltip
+            hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 21 }
+                }
+            }
+            custom_tooltip = sxx_get_guiyi_ming_tt
+            set_country_flag = sxx_get_guiyi_ming
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 22 }
+                }
+            }
+            add_resource = { sxx_qiyun = 500 }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 23 }
+                }
+            }
+            sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 1 }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 24 }
+                }
+            }
+            sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 91 }
+                }
+            }
+            add_relic = r_sxx_seed
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 92 }
+                }
+            }
+            add_relic = r_sxx_sheji_map
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 93 }
+                }
+            }
+            add_relic = r_sxx_cube
+        }
+        else_if = {
+            limit = {
+                event_target:sxx_wanjiechamber_country = {
+                    check_variable = { which = sxx_auction_thing value = 94 }
+                }
+            }
+            add_relic = r_sxx_coffin
+        }
+
+        hidden_effect = {
+            #set_global_flag = sxx_auction_stop
+            event_target:sxx_wanjiechamber_country = {
+                country_event = { id = sxx_enclave.405 days = 180 }
+            }
+        }
+        ai_chance = {
+            factor = 100
+        }
+    }
+    option = {
+        name = sxx_enclave.503.b
+        trigger = {
+            NOT = {
+                is_same_value = event_target:sxx_auction_offering_country
+            }
+        }
+    }
+    option = {
+        name = sxx_enclave.503.c
+        trigger = {
+            is_same_value = event_target:sxx_auction_offering_country
+            resource_stockpile_compare = { resource = sxx_stones value < event_target:sxx_wanjiechamber_country.sxx_auction_now_price }
+        }
+        hidden_effect = {
+            #set_global_flag = sxx_auction_stop
+            event_target:sxx_wanjiechamber_country = {
+                country_event = { id = sxx_enclave.405 days = 180 }
+            }
+        }
+    }
+}
+
+# 雇佣领袖
+country_event = {
+    id = sxx_enclave.1000
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    title = sxx_enclave.100.name
+    desc = sxx_enclave.1000.desc
+
+    after = {
+        country_event = { id = sxx_enclave.1001 }
+    }
+
+    option = {
+        name = sxx_enclave.1000.a
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_enclave.1001
+    title = sxx_enclave.1001.name
+    desc = sxx_enclave.1001.desc
+    location = from
+    is_triggered_only = yes
+
+    event_window_type = leader_recruit
+    picture_event_data = {
+        portrait = event_target:sxx_faramita_leader
+    }
+    picture = GFX_leader_recruitment_bg_legendary_beholder
+
+    immediate = {
+        create_country = {
+            name = "NAME_sxx_faramita"
+            type = global_event
+            auto_delete = yes
+            flag = {
+                icon = {
+                    category = "special"
+                    file = "unknown.dds"
+                }
+                background = {
+                    category = "backgrounds"
+                    file = "00_solid.dds"
+                }
+                colors = {
+                    "red"
+                    "red"
+                    "null"
+                    "null"
+                }
+            }
+            effect = {
+                save_event_target_as = sxx_faramita_country
+            }
+        }
+        create_species = {
+            name = "NAME_Unknown"
+            class = SXX_PARAGON
+            portrait = sxx_faramita
+            namelist = "PRT1"
+            traits = random
+            effect = {
+                save_event_target_as = sxx_faramita_species
+            }
+        }
+        event_target:sxx_faramita_country = {
+            create_leader = {
+                species = event_target:sxx_faramita_species
+                event_leader = yes
+                class = official
+                name = "NAME_Sxx_Faramita"
+                skill = 1
+                immortal = yes
+                randomize_traits = no
+                #can_manually_change_location = no
+                #homeplanet = from ?
+                skip_background_generation = yes
+                background_ethic = ethic_pacifist
+                custom_catch_phrase = sxx_faramita_catch_phrase
+                custom_description = sxx_faramita_backstory
+                traits = {
+                    trait = leader_trait_sxx_faramita
+                    trait = leader_trait_trade_focus_2
+                    trait = leader_trait_irenic
+                }
+                gender = indeterminable
+                hide_age = yes
+                effect = {
+                    change_leader_portrait = sxx_faramita
+                    save_global_event_target_as = sxx_faramita_leader
+                    set_leader_flag = sxx_xiuxian_leader
+                    set_leader_flag = legendary_leader
+                    set_leader_flag = sxx_faramita
+                    set_leader_flag = immune_to_negative_traits
+                    set_leader_flag = leader_death_events_blocked
+                    set_variable = { which = sxx_leader_state value = 20 }
+                    set_owner = root
+                    exile_leader_as = sxx_faramita_leader
+                }
+            }
+        }
+    }
+
+    option = { # HIRE
+        name = HIRE
+        tag = hire_leader
+        custom_tooltip = paragon_sxx_faramita_joins
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 100000 }
+        }
+        add_resource = { sxx_stones = 100000 }
+        hidden_effect = {
+            event_target:sxx_wanjiechamber_country = { set_country_flag = sxx_given_faramita }
+            clone_leader = {
+                target = event_target:sxx_faramita_leader
+            }
+            last_created_leader = {
+                change_leader_portrait = sxx_faramita
+                save_global_event_target_as = sxx_faramita_leader
+                set_leader_flag = sxx_xiuxian_leader
+                set_leader_flag = legendary_leader
+                set_leader_flag = sxx_faramita
+                set_leader_flag = immune_to_negative_traits
+                set_leader_flag = leader_death_events_blocked
+                set_variable = { which = sxx_leader_state value = 20 }
+                add_skill_without_trait_selection = owner.modifier:leader_initial_skill
+                add_skill_without_trait_selection = owner.modifier:official_initial_skill
+                change_background_job = executive
+            }
+            create_message = {
+                type = MESSAGE_RECRUITED_LEADER
+                localization =  MESSAGE_RECRUITED_LEADER_DESC
+                days = @toast_message_days
+                target = event_target:sxx_faramita_leader
+                variable = {
+                    type = name
+                    localization = LEADER
+                    scope = event_target:sxx_faramita_leader
+                }
+                variable = {
+                    key = "border"
+                    value = "GFX_border_legendary"
+                }
+            }
+        }
+
+        ai_chance = {
+            factor = 100
+        }
+    }
+
+    option = { # DISMISS
+        name = DISMISS
+        tag = dismiss_leader
+        hidden_effect = {
+            event_target:sxx_faramita_leader = {
+                kill_leader = { show_notification = no }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_enclave.1001.a
+        response_text = sxx_enclave.1001.a.response
+        is_dialog_only = yes
+    }
+    option = {
+        name = sxx_enclave.1001.b
+        trigger = {
+            NOR = {
+                has_global_flag = sxx_fairy_environment_1_0
+                has_global_flag = sxx_fairy_environment_1_1
+                has_global_flag = sxx_fairy_environment_1_2
+            }
+        }
+        response_text = sxx_enclave.1001.b.response.before
+        is_dialog_only = yes
+    }
+    option = {
+        name = sxx_enclave.1001.b
+        trigger = {
+            OR = {
+                has_global_flag = sxx_fairy_environment_1_0
+                has_global_flag = sxx_fairy_environment_1_1
+            }
+        }
+        response_text = sxx_enclave.1001.b.response.now
+        is_dialog_only = yes
+    }
+    option = {
+        name = sxx_enclave.1001.b
+        trigger = {
+            has_global_flag = sxx_fairy_environment_1_2
+        }
+        response_text = sxx_enclave.1001.b.response.after
+        is_dialog_only = yes
+    }
+    option = {
+        name = sxx_enclave.1001.c
+        response_text = sxx_enclave.1001.c.response
+        is_dialog_only = yes
+    }
+}
+
+# 特殊丹药
+country_event = {
+    id = sxx_enclave.1200
+    base = sxx_enclave.105
+    desc_clear = yes
+    option_clear = yes
+
+    desc = sxx_enclave.1200.desc
+
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = caohuan PRICE = 2000 TRUST = 1 }
+        tooltip = { sxx_leader_change_value = { TALENT = 4 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = zaizao PRICE = 10000 TRUST = 2 }
+        tooltip = { sxx_leader_change_value = { TALENT = 8 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = xiusui PRICE = 50000 TRUST = 5 }
+        tooltip = { sxx_leader_change_value = { TALENT = 12 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = qiling PRICE = 2000 TRUST = 1 }
+        tooltip = { sxx_leader_change_value = { COMP = 2 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = xuanyuan PRICE = 10000 TRUST = 2 }
+        tooltip = { sxx_leader_change_value = { COMP = 4 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = haoyuan PRICE = 50000 TRUST = 5 }
+        tooltip = { sxx_leader_change_value = { COMP = 6 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = xuming PRICE = 1000 TRUST = 1 }
+        tooltip = { sxx_leader_change_value = { AM = 20 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = yanshou PRICE = 5000 TRUST = 2 }
+        tooltip = { sxx_leader_change_value = { AM = 50 } }
+    }
+    option = {
+        inline_script = { script = sxx_enclave_pills PILLS = qingming PRICE = 25000 TRUST = 5 }
+        tooltip = { sxx_leader_change_value = { AM = 100 } }
+    }
+    option = {
+        name = sxx_enclave.110.d
+        hidden_effect = {
+            country_event = { id = sxx_enclave.105 }
+        }
+    }
+    option = {
+        name = sxx_enclave.110.e
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_enclave.1210
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+        every_playable_country = {
+            clear_variable = sxx_enclave_pills_caohuan
+            clear_variable = sxx_enclave_pills_zaizao
+            clear_variable = sxx_enclave_pills_xiusui
+            clear_variable = sxx_enclave_pills_qiling
+            clear_variable = sxx_enclave_pills_xuanyuan
+            clear_variable = sxx_enclave_pills_haoyuan
+            clear_variable = sxx_enclave_pills_xuming
+            clear_variable = sxx_enclave_pills_yanshou
+            clear_variable = sxx_enclave_pills_qingming
+
+            while = {
+                count = 2
+                random_list = {
+                    50 = {
+                        change_variable = { which = sxx_enclave_pills_caohuan value = 5 }
+                        modifier = {
+                            factor = 0.5
+                            years_passed > 50
+                        }
+                    }
+                    20 = {
+                        change_variable = { which = sxx_enclave_pills_zaizao value = 2 }
+                    }
+                    5 = {
+                        change_variable = { which = sxx_enclave_pills_xiusui value = 1 }
+                        modifier = {
+                            factor = 0
+                            years_passed <= 25
+                        }
+                    }
+                    50 = {
+                        change_variable = { which = sxx_enclave_pills_qiling value = 5 }
+                        modifier = {
+                            factor = 0.5
+                            years_passed > 50
+                        }
+                    }
+                    20 = {
+                        change_variable = { which = sxx_enclave_pills_xuanyuan value = 2 }
+                    }
+                    5 = {
+                        change_variable = { which = sxx_enclave_pills_haoyuan value = 1 }
+                        modifier = {
+                            factor = 0
+                            years_passed <= 25
+                        }
+                    }
+                    50 = {
+                        change_variable = { which = sxx_enclave_pills_xuming value = 5 }
+                        modifier = {
+                            factor = 0.5
+                            years_passed > 50
+                        }
+                    }
+                    20 = {
+                        change_variable = { which = sxx_enclave_pills_yanshou value = 2 }
+                    }
+                    5 = {
+                        change_variable = { which = sxx_enclave_pills_qingming value = 1 }
+                        modifier = {
+                            factor = 0
+                            years_passed <= 25
+                        }
+                    }
+                }
+            }
+        }
+
+        country_event = { id = sxx_enclave.1210 days = 7200 }
+    }
+}

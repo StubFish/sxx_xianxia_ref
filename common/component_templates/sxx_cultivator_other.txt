@@ -1,0 +1,620 @@
+################################## 巨像武器 #######################################
+
+weapon_component_template = {
+	key = "PLANET_KILLER_NEUTRON_SXX"
+	size = planet_killer
+	type = planet_killer
+
+	can_destroy_stars = yes
+
+	icon = GFX_ship_part_neutron_sweep
+	icon_frame = 1
+	power = 0
+
+	damage = { min = 0 max = 0 }
+	windup = { min = 5 max = 5 }
+	total_fire_time = 15
+	accuracy = 1
+
+	#size_restriction = { sxx_fairy sxx_cultivator }
+
+	planet_destruction_gfx = "neutron_planet_gfx"
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "PLANET_KILLER_CRACKER_SXX"
+	size = planet_killer
+	type = planet_killer
+
+	can_destroy_stars = yes
+
+	icon = GFX_ship_part_nanobot_diffuser
+	icon_frame = 1
+	power = 0
+
+	damage = { min = 0 max = 0 }
+	windup = { min = 5 max = 5 }
+	total_fire_time = 15
+	accuracy = 1
+
+	#size_restriction = { sxx_fairy sxx_cultivator }
+
+	planet_destruction_gfx = "shatter_planet_gfx"
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "PLANET_KILLER_STAR_CRACKER_SXX"
+	size = planet_killer
+	type = planet_killer
+
+	can_destroy_stars = yes
+
+	icon = GFX_ship_part_nanobot_diffuser
+	icon_frame = 1
+	power = 0
+
+	damage = { min = 0 max = 0 }
+	windup = { min = 5 max = 5 }
+	total_fire_time = 15
+	accuracy = 1
+
+	#size_restriction = { sxx_fairy sxx_cultivator }
+
+	planet_destruction_gfx = "star_destroyer_effect_gfx"
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+	size = planet_killer
+	type = planet_killer
+
+	can_destroy_stars = yes
+
+	icon = GFX_ship_part_nanobot_diffuser
+	icon_frame = 1
+	power = 0
+
+	damage = { min = 0 max = 0 }
+	windup = { min = 15 max = 15 }
+	total_fire_time = 45
+	accuracy = 1
+
+	#size_restriction = { sxx_fairy }
+
+	planet_destruction_gfx = "star_destroyer_effect_gfx"
+
+	hidden = yes
+}
+
+################################## 光环 #######################################
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_4"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 10
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -0.25
+			ship_speed_mult = -0.25
+		}
+		damage_per_day = {
+			damage = {
+				min = 100
+				max = 200
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_5"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 12
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -0.5
+			ship_speed_mult = -0.5
+		}
+		damage_per_day = {
+			damage = {
+				min = 1000
+				max = 2000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_6"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 14
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -0.75
+			ship_speed_mult = -0.75
+		}
+		damage_per_day = {
+			damage = {
+				min = 10000
+				max = 20000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_7"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	scripted_action = {
+		sxx_law2_pills
+		sxx_law2_weapon
+		sxx_law2_array
+		sxx_law2_lingmai
+		sxx_law2_sword
+		sxx_law2_body
+		sxx_law2_time
+	}
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 16
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -1
+			ship_speed_mult = -1
+		}
+		damage_per_day = {
+			damage = {
+				min = 100000
+				max = 200000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_8"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 18
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -1.25
+			ship_speed_mult = -1.25
+		}
+		damage_per_day = {
+			damage = {
+				min = 1000000
+				max = 2000000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_10"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	scripted_action = {
+		sxx_daozu_ex
+		sxx_daozu_planet
+		sxx_law3_pills
+		sxx_law3_weapon
+		sxx_law3_array
+		sxx_law3_lingmai
+		sxx_law3_sword
+		sxx_law3_body
+		sxx_law3_time
+	}
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 22
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -1.75
+			ship_speed_mult = -1.75
+		}
+		damage_per_day = {
+			damage = {
+				min = 100000000
+				max = 200000000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_6_GUIYI"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 14
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -0.75
+			ship_speed_mult = -0.75
+			ship_damage_reduction_mult = -0.25
+		}
+		damage_per_day = {
+			damage = {
+				min = 10000
+				max = 20000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_7_GUIYI"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 16
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -1
+			ship_speed_mult = -1
+			ship_damage_reduction_mult = -0.25
+		}
+		damage_per_day = {
+			damage = {
+				min = 100000
+				max = 200000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_10_GUIYI"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	hostile_aura = {
+		name = "aura_sxx_fairy"
+		system_wide = yes
+		apply_on = ships
+
+		stack_info = {
+			id = hostile_sxx_fairy
+			priority = 18
+		}
+
+		modifier = {
+			ship_weapon_range_mult = -1.75
+			ship_speed_mult = -1.75
+			ship_damage_reduction_mult = -0.25
+		}
+		damage_per_day = {
+			damage = {
+				min = 100000000
+				max = 200000000
+			}
+			accuracy = 1
+		}
+
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+
+	hidden = yes
+}
+
+utility_component_template = {
+	key = "SHIP_AURA_SXX_CULTIVATOR_10_EX"
+	size = medium
+	icon = "GFX_ship_part_sxx_fairy_aura"
+	icon_frame = 1
+	power = 0
+
+	component_set = "ship_aura_components"
+
+	# ship_modifier = {
+	# 	ship_damage_reduction_add = 100000000
+	# 	ship_speed_reduction = -10
+	# 	ship_interstellar_speed_mult = 10
+	# }
+	#
+	# hostile_aura = {
+	# 	name = "aura_sxx_fairy_ex"
+	# 	system_wide = yes
+	# 	apply_on = ships
+	#
+	# 	stack_info = {
+	# 		id = hostile_sxx_fairy_ex
+	# 		priority = 20
+	# 	}
+	#
+	# 	limit = {
+	# 		check_variable = { which = sxx_ship_state value <= 10 }
+	# 	}
+	#
+	# 	modifier = {
+	# 		ship_weapon_range_mult = -100
+	# 		ship_speed_mult = -100
+	# 		ship_fire_rate_mult = -100
+	# 		ship_base_speed_mult = -100
+	# 	}
+	# 	damage_per_day = {
+	# 		damage = {
+	# 			min = 10000000000
+	# 			max = 20000000000
+	# 		}
+	# 		accuracy = 1
+	# 	}
+	#
+	# 	graphics = {
+	# 		area_effect = {
+	# 			entity = "circle_area_entity"
+	# 			dynamic_scale = yes
+	# 		}
+	# 		ship_effect = {
+	# 			entity = "ship_aura_negative_entity"
+	# 			dynamic_scale = no
+	# 		}
+	# 	}
+	# }
+
+	hidden = yes
+}
+
+##############################################################################
+
+# 暂时废弃
+utility_component_template = {
+	key = "SXX_CLOAKING"
+	size = aux
+	icon = "GFX_ship_part_cloak_psi"
+	icon_frame = 1
+	power = 0
+
+	#modifier = {
+	#	ship_cloaking_strength_add = 1
+	#}
+
+	triggered_ship_design_modifier = {
+		potential = {
+			exists = from
+			from = { is_ai = no }
+		}
+		ship_cloaking_strength_add = 1
+	}
+
+	ai_tags = {
+		gunship_stealth
+		explosive_stealth
+		carrier_stealth
+		screen_stealth
+		artillery_stealth
+		brawler_stealth
+		energy_torpedoes_stealth
+	}
+
+	hidden = yes
+}

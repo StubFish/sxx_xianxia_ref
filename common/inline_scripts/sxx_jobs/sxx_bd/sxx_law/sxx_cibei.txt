@@ -1,0 +1,7 @@
+resources = {
+    category = planet_sxx_$CENTER$_cibei_$LEVEL$s
+    produces = {
+        sxx_qiyun = 10
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+}

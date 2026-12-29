@@ -1,0 +1,317 @@
+namespace = sxx_leader
+
+leader_event = {
+    id = sxx_leader.5
+    title = sxx_leader.5.name
+    desc = {
+        text = sxx_leader.5.desc
+        trigger = { NOT = { has_trait = leader_trait_sxx_fuzhong } }
+    }
+    desc = {
+        text = sxx_leader.5.desc.fuzhong
+        trigger = { has_trait = leader_trait_sxx_fuzhong }
+    }
+    picture = GFX_evt_zro_4
+
+    is_triggered_only = yes
+
+    immediate = {
+        owner = { add_resource = { sxx_qiyun = 1 mult = root.value:sxx_old_leader_die_qiyun_amount } }
+    }
+
+    after = { custom_tooltip = sxx_leader.5.tt }
+
+    option = {
+        name = sxx_leader.5.a
+    }
+}
+
+# 领袖复活变船
+country_event = {
+    id = sxx_leader.10
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        from = { is_variable_set = sxx_leader_state }
+        sxx_country_can_cultivate = yes
+    }
+
+    immediate = {
+        if = {
+            limit = { from = { check_variable = { which = sxx_leader_state value >= 3 } } }
+            from = {
+                save_event_target_as = sxx_killed_leader
+            }
+            clone_leader = {
+                target = from
+                effect = {
+                    save_event_target_as = sxx_cloned_leader
+                    set_owner = root
+                    copy_flags_and_variables_from = from
+                    fire_on_action = {
+                        on_action = on_sxx_leader_replaced_by_cloned
+                        scopes = { from = from }
+                    }
+                    #sxx_leader_battle_effect = yes # prevprev域有问题，放到下面写
+                }
+            }
+            event_target:sxx_cloned_leader = {
+                sxx_leader_battle_effect = yes
+            }
+            from = {
+                sxx_kill_leader_before_effect = yes
+            }
+        }
+        else = {
+            from = {
+                sxx_leader_really_die_effect_no_kill = yes
+            }
+        }
+    }
+}
+
+# Executed as a leader has been fired
+# This = Country
+# From = Leader
+# on_leader_fired
+country_event = {
+    id = sxx_leader.20
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        from = { is_variable_set = sxx_leader_weapon_level }
+    }
+
+    immediate = {
+        from = {
+            sxx_leader_weapon_back_effect = yes
+            sxx_leader_weapon2_back_effect = yes
+        }
+    }
+}
+
+# 深渊一瞥随机数
+leader_event = {
+    id = sxx_leader.30
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_variable = { which = sxx_seen_by_abyss_value value = sxx_leader_foundation }
+        round_variable = sxx_seen_by_abyss_value
+        random_list = {
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = sxx_leader_talent } }
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = 367 } }
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = 151 } }
+        }
+        random_list = {
+            10 = { modulo_variable = { which = sxx_seen_by_abyss_value value = sxx_leader_comprehension } }
+            10 = { modulo_variable = { which = sxx_seen_by_abyss_value value = 279 } }
+            10 = { modulo_variable = { which = sxx_seen_by_abyss_value value = 723 } }
+        }
+        random_list = {
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = 471 } }
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = 632 } }
+            10 = { change_variable = { which = sxx_seen_by_abyss_value value = 563 } }
+        }
+        random_list = {
+            10 = { multiply_variable = { which = sxx_seen_by_abyss_value value = 27 } }
+            10 = { multiply_variable = { which = sxx_seen_by_abyss_value value = 28 } }
+            10 = { multiply_variable = { which = sxx_seen_by_abyss_value value = 29 } }
+        }
+        modulo_variable = { which = sxx_seen_by_abyss_value value = 10000 }
+
+        if = {
+            limit = { has_trait = leader_trait_sxx_seen_by_abyss }
+            leader_event = { id = sxx_leader.30 days = 360 }
+        }
+        else = {
+            clear_variable = sxx_seen_by_abyss_value
+        }
+    }
+}
+
+country_event = {
+    id = sxx_leader.100
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        has_active_tradition = tr_sxx_linfan_shengwang
+    }
+
+    immediate = {
+        every_owned_leader = {
+            limit = {
+                is_variable_set = sxx_leader_state
+                is_ruler = yes
+                NOR = {
+                    has_trait = leader_trait_sxx_shengwang
+                    has_trait = leader_trait_sxx_shenghuang
+                }
+            }
+            add_trait = { trait = leader_trait_sxx_shengwang }
+            leader_event = { id = sxx_leader.101 days = 360 }
+        }
+    }
+}
+
+leader_event = {
+    id = sxx_leader.101
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            has_trait = leader_trait_sxx_shengwang
+            has_trait = leader_trait_sxx_shenghuang
+        }
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                is_ruler = yes
+            }
+            change_variable = { which = sxx_shengwang_value value = 1 }
+            if = {
+                limit = {
+                    has_trait = leader_trait_sxx_shengwang
+                    check_variable = { which = sxx_shengwang_value value >= 50 }
+                }
+                remove_trait = leader_trait_sxx_shengwang
+                add_trait = { trait = leader_trait_sxx_shenghuang }
+            }
+        }
+        else = {
+            subtract_variable = { which = sxx_shengwang_value value = 2 }
+            if = {
+                limit = {
+                    check_variable = { which = sxx_shengwang_value value <= 0 }
+                }
+                remove_trait = leader_trait_sxx_shengwang
+                remove_trait = leader_trait_sxx_shenghuang
+            }
+        }
+        leader_event = { id = sxx_leader.101 days = 360 }
+    }
+}
+
+
+# on_sxx_leader_replaced_by_cloned
+# 领袖被复制替换
+leader_event = {
+    id = sxx_leader.1000
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        remove_trait = leader_trait_sxx_practice_changing
+        leader_event = { id = sxx_leader.101 days = 360 } # 圣王
+        if = {
+            limit = { exists = event_target:sxx_ss_avatar_of@from }
+            event_target:sxx_ss_avatar_of@from = {
+                save_global_event_target_as = sxx_ss_avatar_of@root
+                clear_global_event_target =  sxx_ss_avatar_of@from
+            }
+        }
+        if = {
+            limit = { exists = event_target:sxx_ss_main_of@from }
+            event_target:sxx_ss_main_of@from = {
+                save_global_event_target_as = sxx_ss_main_of@root
+                clear_global_event_target =  sxx_ss_main_of@from
+            }
+        }
+    }
+}
+
+# 现任首领获得资质/悟性特质；卸任者移除。
+country_event = {
+    id = sxx_leader.200
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        exists = ruler
+    }
+
+    immediate = {
+        every_owned_leader = {
+            limit = {
+                has_trait = leader_trait_sxx_ruler_aptitude
+                is_ruler = no
+            }
+            remove_trait = leader_trait_sxx_ruler_aptitude
+            clear_variable = sxx_ruler_tenure_years
+            clear_variable = sxx_ruler_trait_bonus
+        }
+        ruler = {
+            if = {
+                limit = { NOT = { has_trait = leader_trait_sxx_ruler_aptitude } }
+                add_trait = { trait = leader_trait_sxx_ruler_aptitude show_message = no }
+            }
+            if = {
+                limit = { NOT = { is_variable_set = sxx_ruler_trait_bonus } }
+                set_variable = { which = sxx_ruler_tenure_years value = 0 }
+                set_variable = { which = sxx_ruler_trait_bonus value = 5 }
+            }
+        }
+    }
+}
+
+# 首领在位每满五年，特质的资质与悟性再+1。
+country_event = {
+    id = sxx_leader.201
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        exists = ruler
+    }
+
+    immediate = {
+        every_owned_leader = {
+            limit = {
+                has_trait = leader_trait_sxx_ruler_aptitude
+                is_ruler = no
+            }
+            remove_trait = leader_trait_sxx_ruler_aptitude
+            clear_variable = sxx_ruler_tenure_years
+            clear_variable = sxx_ruler_trait_bonus
+        }
+        ruler = {
+            if = {
+                limit = { NOT = { has_trait = leader_trait_sxx_ruler_aptitude } }
+                add_trait = { trait = leader_trait_sxx_ruler_aptitude show_message = no }
+            }
+            if = {
+                limit = { NOT = { is_variable_set = sxx_ruler_trait_bonus } }
+                set_variable = { which = sxx_ruler_tenure_years value = 0 }
+                set_variable = { which = sxx_ruler_trait_bonus value = 5 }
+            }
+            if = {
+                limit = { NOT = { is_variable_set = sxx_ruler_tenure_years } }
+                set_variable = { which = sxx_ruler_tenure_years value = 0 }
+            }
+            change_variable = { which = sxx_ruler_tenure_years value = 1 }
+            if = {
+                limit = { check_variable = { which = sxx_ruler_tenure_years value >= 5 } }
+                set_variable = { which = sxx_ruler_tenure_years value = 0 }
+                change_variable = { which = sxx_ruler_trait_bonus value = 1 }
+            }
+        }
+    }
+}

@@ -1,0 +1,1255 @@
+@activation_cost = 3000
+@triumph_duration = 3600
+@triumph_duration_short = 1800
+@triumph_duration_veryshort = 900
+
+r_sxx_sword_fragment = {
+	activation_duration = @triumph_duration_veryshort
+	portrait = "GFX_relic_sxx_sword_fragment"
+	sound = "relic_activation_blade_of_the_huntress"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+			sxx_stones = 100
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 1000
+			has_global_flag = sxx_crisis_god_appeared
+			NOT = { has_global_flag = sxx_crisis_god_died }
+		}
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_sword_fragment_active
+		custom_tooltip = relic_triumph_cooldown_veryshort
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration_veryshort
+			}
+			country_event = { id = sxx_crisis.2050 days = 30 random = 330 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_sword_fragment
+		}
+	}
+}
+
+r_sxx_zhumo_sword = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_zhumo_sword"
+	sound = "relic_activation_blade_of_the_huntress"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+		#	sxx_stones = 100
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 500
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		ship_archaeological_site_clues_add = 1
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_zhumo_sword_active
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			country_event = { id = sxx_other_event.150 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_zhumo_sword
+		}
+	}
+}
+
+r_sxx_zhumo_sword_no_soul = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_zhumo_sword"
+	sound = "relic_activation_blade_of_the_huntress"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+		#	sxx_stones = 100
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_zhumo_sword_no_soul_active
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_zhumo_sword_no_soul
+		}
+	}
+}
+
+r_sxx_zaohua = {
+	activation_duration = 0
+	portrait = "GFX_relic_sxx_zaohua"
+	sound = "relic_activation_extradimensional_warlock"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+			#	sxx_stones = 100
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			NOT = { has_country_flag = sxx_zaohua_unseal_3 }
+		}
+		custom_tooltip = sxx_zaohua_unseal_progress_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_1
+		}
+		custom_tooltip = sxx_zaohua_unseal_1_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_2
+		}
+		custom_tooltip = sxx_zaohua_unseal_2_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_3
+		}
+		custom_tooltip = sxx_zaohua_unseal_3_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_1
+		}
+		country_resource_max_add = 1000000
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_2
+		}
+		country_resource_max_add = 10000000
+	}
+	triggered_country_modifier = {
+		potential = {
+			has_country_flag = sxx_zaohua_unseal_3
+		}
+		country_resource_max_add = 100000000
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_zaohua_active
+		hidden_effect = {
+			country_event = { id = sxx_other_event.365 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_zaohua
+		}
+		custom_tooltip_fail = {
+			text = relic_sxx_zaohua_active_fail
+			OR = {
+				has_country_flag = sxx_zaohua_unseal_2
+				has_country_flag = sxx_zaohua_unseal_3
+			}
+		}
+	}
+}
+
+r_sxx_zhangtian_bottle = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_zhangtian_bottle"
+	sound = "relic_activation_generic"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_zhangtian_bottle_passive_effect
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_zhangtian_bottle_active
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			country_event = { id = sxx_other_event.275 } # 为了隐藏tooltip，用事件
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_zhangtian_bottle
+		}
+	}
+}
+
+# r_sxx_ruomu_tree = {
+# 	activation_duration = 0
+# 	portrait = "GFX_relic_sxx_ruomu_tree"
+# 	sound = "relic_activation_the_last_baol"
+#
+# 	resources = {
+# 		category = relics
+# 	}
+#
+# 	can_be_stolen = no
+#
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+#
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			check_variable = { which = sxx_ruomu_tree_level value >= 1 }
+# 		}
+# 		custom_tooltip = sxx_ruomu_level_1.tt
+# 	}
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			check_variable = { which = sxx_ruomu_tree_level value >= 2 }
+# 		}
+# 		custom_tooltip = sxx_ruomu_level_2.tt
+# 	}
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			check_variable = { which = sxx_ruomu_tree_level value >= 3 }
+# 		}
+# 		custom_tooltip = sxx_ruomu_level_3.tt
+# 	}
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			check_variable = { which = sxx_ruomu_tree_level value >= 4 }
+# 		}
+# 		custom_tooltip = sxx_ruomu_level_4.tt
+# 	}
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			check_variable = { which = sxx_ruomu_tree_level value = 5 }
+# 		}
+# 		custom_tooltip = sxx_ruomu_level_5.tt
+# 	}
+#
+# 	score = 0
+#
+# 	active_effect = {
+# 		if = {
+# 			limit = { check_variable = { which = sxx_ruomu_tree_level value = 1 } }
+# 			custom_tooltip = r_sxx_ruomu_tree_active_tt_1
+# 			hidden_effect = {
+# 				country_event = { id = sxx_origin.212 }
+# 			}
+# 		}
+# 		else_if = {
+# 			limit = { check_variable = { which = sxx_ruomu_tree_level value = 2 } }
+# 			custom_tooltip = r_sxx_ruomu_tree_active_tt_2
+# 			hidden_effect = {
+# 				country_event = { id = sxx_origin.213 }
+# 			}
+# 		}
+# 		else_if = {
+# 			limit = { check_variable = { which = sxx_ruomu_tree_level value = 3 } }
+# 			custom_tooltip = r_sxx_ruomu_tree_active_tt_3
+# 			hidden_effect = {
+# 				country_event = { id = sxx_origin.214 }
+# 			}
+# 		}
+# 		else_if = {
+# 			limit = { check_variable = { which = sxx_ruomu_tree_level value = 4 } }
+# 			custom_tooltip = r_sxx_ruomu_tree_active_tt_4
+# 			hidden_effect = {
+# 				country_event = { id = sxx_origin.215 }
+# 			}
+# 		}
+# 	}
+#
+# 	possible = {
+# 		custom_tooltip = {
+# 			fail_text = r_sxx_ruomu_tree_fail_tt_1
+# 			is_variable_set = sxx_ruomu_tree_level
+# 		}
+# 		custom_tooltip = {
+# 			fail_text = r_sxx_ruomu_tree_fail_tt_2
+# 			NOT = {
+# 				check_variable = { which = sxx_ruomu_tree_level value = 5 }
+# 			}
+# 		}
+# 	}
+# }
+
+r_sxx_mirror = {
+	activation_duration = 0
+	portrait = "GFX_relic_sxx_mirror"
+	sound = "relic_activation_extradimensional_warlock"
+
+	resources = {
+		category = relics
+	}
+
+	can_be_stolen = no
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		custom_tooltip = sxx_mirror_level_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			check_variable = { which = sxx_mirror_count value >= 2 }
+		}
+		custom_tooltip = sxx_mirror_luqi_tt
+	}
+	triggered_country_modifier = {
+		potential = {
+			check_variable = { which = sxx_mirror_count value >= 4 }
+		}
+		sxx_speed_extra_mult = 0.02
+		leaders_sxx_gongfa_produces_mult = 0.05
+		mult = sxx_mirror_level
+	}
+
+	score = 0
+
+	active_effect = {
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = r_sxx_mirror_not_possible_tt
+			always = no
+		}
+	}
+}
+
+r_sxx_hunyuan_pot = {
+	activation_duration = @triumph_duration_veryshort
+	portrait = "GFX_relic_sxx_hunyuan_pot"
+	sound = "relic_activation_generic"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		cost = {
+			trigger = {
+				check_variable = { which = sxx_hunyuan_pot_count value = 0 }
+			}
+			food = 200
+		}
+		cost = {
+			trigger = {
+				check_variable = { which = sxx_hunyuan_pot_count value >= 1 }
+			}
+			food = 200
+			multiplier = sxx_hunyuan_pot_count
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_hunyuan_pot_passive_effect
+	}
+
+	score = 5000
+
+	active_effect = {
+		if = {
+			limit = {
+				check_variable = { which = sxx_hunyuan_pot_count value = 0 }
+			}
+			if = {
+				limit = {
+					has_country_flag = sxx_precursor1_str
+				}
+				add_resource = {
+					sxx_pills = 100
+				}
+			}
+			else = {
+				add_resource = {
+					sxx_pills = 50
+				}
+			}
+			hidden_effect = {
+				set_variable = { which = sxx_hunyuan_pot_count value = 1 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					has_country_flag = sxx_precursor1_str
+				}
+				add_resource = {
+					sxx_pills = 100
+					mult = sxx_hunyuan_pot_count
+				}
+			}
+			else = {
+				add_resource = {
+					sxx_pills = 50
+					mult = sxx_hunyuan_pot_count
+				}
+			}
+		}
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration_veryshort
+			}
+		}
+		custom_tooltip = "relic_triumph_cooldown_veryshort"
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = {
+						which = sxx_hunyuan_pot_count
+						value <= 49
+					}
+				}
+				change_variable = {
+					which = sxx_hunyuan_pot_count
+					value = 1
+				}
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_hunyuan_pot
+		}
+		sxx_country_can_cultivate = yes
+	}
+}
+
+r_sxx_sword_tomb = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_sword_tomb"
+	sound = "relic_activation_blade_of_the_huntress"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		#produces = {
+		#	sxx_gongfa = 100
+		#}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = { always = yes }
+		sxx_leader_sword_exp_extra_gain = 0.25
+	}
+
+	score = 5000
+
+	active_effect = {
+		if = {
+			limit = {
+				has_country_flag = sxx_precursor2_str
+			}
+			custom_tooltip = relic_sxx_sword_tomb_active_str
+		}
+		else = {
+			custom_tooltip = relic_sxx_sword_tomb_active
+		}
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			if = {
+				limit = {
+					has_country_flag = sxx_precursor2_str
+				}
+				every_owned_leader = {
+					limit = {
+						is_variable_set = sxx_leader_state
+						has_leader_flag = sxx_potential_depletion
+					}
+					sxx_leader_remove_pd = yes
+					sxx_leader_change_value = { COMP = 2 }
+				}
+			}
+			else = {
+				every_owned_leader = {
+					limit = {
+						is_variable_set = sxx_leader_state
+						has_leader_flag = sxx_potential_depletion
+					}
+					random_list = {
+						50 = { sxx_leader_remove_pd = yes sxx_leader_change_value = { COMP = 2 } }
+						50 = {}
+					}
+				}
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_sword_tomb
+		}
+		sxx_country_can_cultivate = yes
+	}
+}
+
+r_sxx_array_disk = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_array_disk"
+	sound = "relic_activation_extradimensional_warlock"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_leader_array_exp_extra_gain = 0.25
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_array_disk_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			set_country_flag = can_set_sxx_jinshen_array_disk
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_array_disk
+		}
+		sxx_country_can_cultivate = yes
+		NOT = {
+			any_owned_planet = {
+				OR = {
+					has_modifier = sxx_jinshen_array_disk_add_modifier
+					has_modifier = sxx_jinshen_array_disk_mult_modifier
+				}
+			}
+		}
+	}
+}
+
+r_sxx_star_eye = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_star_eye"
+	sound = "relic_activation_intact_zro_soulstone"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		all_technology_research_speed = 0.2
+		sxx_leader_law_exp_extra_gain = 0.2
+		pop_happiness = -0.05
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_star_eye_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			every_owned_leader = {
+				limit = { is_variable_set = sxx_leader_state }
+				add_timed_trait = { trait = leader_trait_sxx_seen_by_abyss days = 1800 }
+				leader_event = { id = sxx_leader.30 }
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_star_eye
+		}
+		sxx_country_can_cultivate = yes
+	}
+}
+
+r_sxx_sheji_map = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_sheji_map"
+	sound = "relic_activation_the_last_baol"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 400
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		country_society_tech_research_speed = 0.25
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_sheji_map_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			random_system_within_border = {
+				limit = {
+					any_system_planet = {
+						is_colony = no
+						uninhabitable_regular_planet = yes
+						planet_size >= 10
+						has_anomaly = no
+						NOR = {
+							has_modifier = sxx_furnace_build_chosen
+							has_modifier = sxx_furnace_artifice_chosen
+						}
+					}
+				}
+				random_system_planet = {
+					limit = {
+						is_colony = no
+						uninhabitable_regular_planet = yes
+						planet_size >= 10
+						has_anomaly = no
+						NOR = {
+							has_modifier = sxx_furnace_build_chosen
+							has_modifier = sxx_furnace_artifice_chosen
+						}
+					}
+					change_pc = pc_sxx_blessed_spot
+					set_owner = root
+					remove_all_buildings = yes
+					#remove_all_districts = yes
+					clear_deposits = yes
+
+					while = {
+						count = trigger:planet_size
+						random_list = {
+							1 = { add_deposit = d_sxx_lingmai_6 }
+							3 = { add_deposit = d_sxx_lingmai_5 }
+							10 = { add_deposit = d_sxx_lingmai_4 }
+							30 = { add_deposit = d_sxx_lingmai_3 }
+							100 = { add_deposit = d_sxx_lingmai_2 }
+							300 = { add_deposit = d_sxx_lingmai_1 }
+							556 = {}
+						}
+					}
+					if = {
+						limit = { has_sxx_lingmai = no }
+						add_deposit = d_sxx_lingmai_1
+					}
+
+					while = {
+						count = 2
+						add_district = { district_type = district_sxx_city ignore_cap = yes }
+					}
+					while = {
+						count = 1
+						add_district = { district_type = district_sxx_stones ignore_cap = yes }
+					}
+					while = {
+						count = 1
+						add_district = { district_type = district_sxx_lingyao ignore_cap = yes }
+					}
+					add_zone = {
+						district = district_sxx_city
+						zone = zone_research_unity
+					}
+					add_zone = {
+						district = district_sxx_city
+						zone = zone_industrial
+					}
+					add_building = {
+						zone = zone_sxx_default
+						building = building_major_capital
+					}
+					add_building = {
+						zone = zone_sxx_default
+						building = building_commercial_zone
+					}
+					add_building = {
+						zone = zone_sxx_default
+						building = building_luxury_residence
+					}
+					add_building = {
+						zone = zone_research_unity
+						building = building_research_lab_1
+					}
+					add_building = {
+						zone = zone_industrial
+						building = building_factory_1
+					}
+
+					root = {
+						random_owned_species = {
+							limit = {
+								is_same_species = owner_main_species
+								sxx_species_has_xiuxian_trait = no
+							}
+							save_event_target_as = sxx_species
+						}
+					}
+					while = {
+						count = 17
+						random_list = {
+							50 = { create_pop_group = { species = event_target:sxx_species } }
+							50 = { create_pop_group = { species = event_target:sxx_species size = 120 } }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_sheji_map
+		}
+		sxx_country_can_cultivate = yes
+	}
+}
+
+r_sxx_yunmai = {
+	activation_duration = 1
+	portrait = "GFX_relic_sxx_yunmai"
+	sound = "relic_activation_generic"
+
+	resources = {
+		category = relics
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_yunmai_passive_effect
+	}
+
+	score = 0
+
+	active_effect = {
+		custom_tooltip = relic_sxx_yunmai_active_tooltip
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+r_sxx_pomai = {
+	activation_duration = 1
+	portrait = "GFX_relic_sxx_pomai"
+	sound = "relic_activation_generic"
+
+	resources = {
+		category = relics
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_pomai_passive_effect
+	}
+
+	score = 0
+
+	active_effect = {
+		custom_tooltip = relic_sxx_pomai_active_tooltip
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+r_sxx_heaven_repairing_stone = {
+	activation_duration = 0
+	portrait = "GFX_relic_sxx_heaven_repairing_stone"
+	sound = "relic_activation_intact_zro_soulstone"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 1000
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_heaven_repairing_stone_passive_effect
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_heaven_repairing_stone_active_tooltip
+		remove_relic = r_sxx_heaven_repairing_stone
+		hidden_effect = {
+			event_target:sxx_outer_demon_portal = {
+				set_timed_fleet_flag = { flag = sxx_outer_demon_portal_disabled days = 3600 }
+			}
+			country_event = { id = sxx_other_event.505 }
+			every_country = {
+				limit = {
+					is_ai = no
+					NOT = { is_same_value = root }
+				}
+				country_event = { id = sxx_other_event.506 }
+			}
+		}
+	}
+
+	possible = {
+		sxx_country_can_cultivate = yes
+		custom_tooltip = {
+			fail_text = relic_sxx_heaven_repairing_stone_fail_to_active_tooltip
+			exists = event_target:sxx_outer_demon_portal
+		}
+	}
+}
+
+r_sxx_seed = {
+	activation_duration = 0
+	portrait = "GFX_relic_sxx_seed"
+	sound = "relic_activation_generic"
+
+	resources = {
+		category = relics
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_seed_passive_effect
+	}
+
+	score = 0
+
+	active_effect = {
+		custom_tooltip = relic_sxx_seed_active_tooltip
+	}
+
+	possible = {
+		always = no
+	}
+}
+
+r_sxx_coffin = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_coffin"
+	sound = "relic_activation_yuht_cryo_core"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+	}
+
+	ai_weight = {
+		weight = 200
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_coffin_passive_effect
+	}
+
+	score = 5000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_coffin_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			country_event = { id = sxx_other_event.520 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_coffin
+		}
+		sxx_country_can_cultivate = yes
+	}
+}
+
+r_sxx_sphere = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_sphere"
+	sound = "relic_activation_scales_of_the_worm"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+			trigger = {
+				has_relic = r_sxx_crystal
+				has_relic = r_sxx_cube
+			}
+			sxx_qiyun = 10
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_sphere_passive_effect
+	}
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_speed_3_extra_mult = 0.1
+	}
+
+	score = 10000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_sphere_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			subtract_variable = { which = r_sxx_sphere_count value = 10 }
+			change_variable = { which = sxx_pills_sphere_count value = 1 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_sphere
+		}
+		sxx_country_can_cultivate = yes
+		custom_tooltip = {
+			fail_text = r_sxx_sphere_count_not_enough
+			check_variable = { which = r_sxx_sphere_count value >= 10 }
+		}
+	}
+}
+
+r_sxx_crystal = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_crystal"
+	sound = "ap_rift_event_15_time_crystal"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+			trigger = {
+				has_relic = r_sxx_sphere
+				has_relic = r_sxx_cube
+			}
+			sxx_qiyun = 10
+		}
+	}
+
+	ai_weight = {
+		weight = 300
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_crystal_passive_effect
+	}
+	triggered_country_modifier = {
+		potential = {
+			NOT = { has_country_flag = r_sxx_crystal_activing }
+		}
+		sxx_speed_2_extra_mult = 0.1
+	}
+
+	score = 10000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_crystal_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			subtract_variable = { which = r_sxx_crystal_count value = 10 }
+			change_variable = { which = sxx_pills_crystal_count value = 1 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_crystal
+		}
+		sxx_country_can_cultivate = yes
+		custom_tooltip = {
+			fail_text = r_sxx_crystal_count_not_enough
+			check_variable = { which = r_sxx_crystal_count value >= 10 }
+		}
+	}
+}
+
+r_sxx_cube = {
+	activation_duration = @triumph_duration
+	portrait = "GFX_relic_sxx_cube"
+	sound = "relic_activation_intact_zro_soulstone"
+
+	resources = {
+		category = relics
+		# Activation cost
+		cost = {
+			unity = @activation_cost
+		}
+		produces = {
+			trigger = {
+				has_relic = r_sxx_sphere
+				has_relic = r_sxx_crystal
+			}
+			sxx_qiyun = 10
+		}
+	}
+
+	ai_weight = {
+		weight = 300
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		custom_tooltip = sxx_cube_passive_effect
+	}
+	triggered_country_modifier = {
+		potential = {
+			NOT = { has_country_flag = r_sxx_cube_activing }
+		}
+		sxx_speed_1_extra_mult = 0.1
+	}
+
+	score = 10000
+
+	active_effect = {
+		custom_tooltip = relic_sxx_cube_active_tooltip
+		custom_tooltip = relic_triumph_cooldown
+		hidden_effect = {
+			add_modifier = {
+				modifier = "relic_activation_cooldown"
+				days = @triumph_duration
+			}
+			subtract_variable = { which = r_sxx_cube_count value = 10 }
+			change_variable = { which = sxx_pills_cube_count value = 1 }
+		}
+	}
+
+	possible = {
+		inline_script = {
+			script = relics/activation_checks
+			RELIC = r_sxx_cube
+		}
+		sxx_country_can_cultivate = yes
+		custom_tooltip = {
+			fail_text = r_sxx_cube_count_not_enough
+			check_variable = { which = r_sxx_cube_count value >= 10 }
+		}
+	}
+}

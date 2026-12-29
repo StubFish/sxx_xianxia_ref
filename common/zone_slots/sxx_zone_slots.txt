@@ -1,0 +1,104 @@
+slot_sxx_city_government = {
+	start = zone_sxx_default
+
+	include = {
+		zone_sxx_default
+	}
+
+	potential = { # planet scope
+		always = yes
+	}
+
+	unlock = { # planet scope
+		always = yes
+	}
+}
+
+slot_sxx_dongfu = {
+	#start = zone_default
+
+	include = {
+		zone_sxx_dongfu
+		zone_sxx_dongfu_physics
+		zone_sxx_dongfu_array
+	}
+
+	potential = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	unlock = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+}
+
+slot_sxx_stones = {
+	#start = zone_default
+
+	include = {
+		zone_sxx_stones
+		zone_sxx_stones_engineering
+		zone_sxx_stones_weapon
+	}
+
+	potential = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	unlock = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+}
+
+slot_sxx_lingyao = {
+	#start = zone_default
+
+	include = {
+		zone_sxx_lingyao
+		zone_sxx_lingyao_society
+		zone_sxx_lingyao_pills
+	}
+
+	potential = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	unlock = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+}
+
+slot_sxx_pw = {
+	#start = zone_default
+
+	include = {
+		zone_sxx_pw
+		zone_sxx_pills
+		zone_sxx_weapon
+	}
+
+	potential = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	unlock = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+}
+
+slot_sxx_battlefield = {
+	#start = zone_default
+
+	include = {
+		zone_sxx_battlefield
+	}
+
+	potential = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+		uses_district_set = sxx_battlefield
+	}
+
+	unlock = { # planet scope
+		owner = { sxx_country_can_cultivate = yes }
+	}
+}

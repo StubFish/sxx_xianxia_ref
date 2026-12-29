@@ -1,0 +1,982 @@
+civic_sxx_pills_master = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+	modifier = {
+		category_particles_research_speed_mult = 0.2
+		leaders_sxx_pills_produces_mult = 0.2
+		planet_jobs_sxx_pills_produces_mult = 0.2
+		sxx_leader_pills_exp_extra_gain = 0.5
+	}
+	
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = { 
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_pills_master
+}
+
+civic_sxx_weapon_master = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+	modifier = {
+		category_materials_research_speed_mult = 0.2
+		leaders_sxx_weapon_produces_mult = 0.2
+		planet_jobs_sxx_weapon_produces_mult = 0.2
+		sxx_leader_weapon_exp_extra_gain = 0.5
+	}
+	
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = { 
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_weapon_master
+}
+
+civic_sxx_zhenfa = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+		category_field_manipulation_research_speed_mult = 0.2
+		sxx_array_strength_mult = 0.2
+		sxx_leader_array_exp_extra_gain = 0.5
+	}
+	
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = { 
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_zhenfa
+}
+
+civic_sxx_lingmai = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+		category_new_worlds_research_speed_mult = 0.2
+		sxx_speed_2_extra_mult = 0.1
+		sxx_pop_speed_2_mult = 0.1
+		leaders_sxx_lingyun_produces_mult = 0.2
+		leaders_sxx_stones_produces_mult = 0.3
+		planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.3
+		planet_sxx_cult_stones_miners_sxx_stones_produces_mult = 0.3
+		sxx_leader_lingmai_exp_extra_gain = 0.5
+	}
+
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = {
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_lingmai
+}
+
+civic_sxx_sword = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+		sxx_leader_sword_exp_extra_gain = 0.5
+	}
+
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = {
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_sword
+}
+
+civic_sxx_body = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+		sxx_speed_2_rate = 0.05
+		sxx_speed_3_rate = 0.05
+		sxx_leader_body_exp_extra_gain = 0.5
+	}
+
+	random_weight = {
+		base = 150 #15 #5
+	}
+	ai_weight = {
+		base = 150 #15
+	}
+
+	description = civic_tooltip_sxx_body
+}
+
+civic_sxx_kuilei = {
+	potential = {
+		always = no
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		ethics = {
+			NOR = {
+				value = ethic_spiritualist
+				value = ethic_fanatic_spiritualist
+			}
+		}
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+	modifier = {
+		country_engineering_tech_research_speed = 0.2
+	}
+	
+	random_weight = {
+		base = 100 #10 #5
+		modifier = {
+			factor = 2
+			has_ethic = ethic_materialist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_materialist = yes
+		}
+	}
+	ai_weight = { 
+		base = 100 #10 #5
+		modifier = {
+			factor = 2
+			has_ethic = ethic_materialist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_materialist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_kuilei
+}
+
+civic_sxx_hehuan = {
+	potential = {
+		always = no
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+	modifier = {
+		logistic_growth_mult = 0.1
+		sxx_cultivator_spawn_chance_mult = 0.1
+	}
+	
+	random_weight = {
+		base = 150 #10 #5
+	}
+	ai_weight = { 
+		base = 150 #10
+	}
+
+	description = civic_tooltip_sxx_hehuan
+}
+
+civic_sxx_faith = {
+	potential = {
+		always = no
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		ethics = {
+			OR = {
+				value = ethic_fanatic_spiritualist
+				value = ethic_spiritualist
+			}
+		}
+	}
+
+	modifier = {
+	}
+	
+	random_weight = {
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_spiritualist = yes
+		}
+	}
+	ai_weight = { 
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_spiritualist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_faith
+}
+
+civic_sxx_education = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		ethics = {
+			OR = {
+				value = ethic_fanatic_egalitarian
+				value = ethic_absolute_egalitarian
+				value = ethic_egalitarian
+			}
+		}
+	}
+
+	modifier = {
+		all_technology_research_speed = 0.25
+	}
+
+	random_weight = {
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_egalitarian = yes
+		}
+	}
+	ai_weight = {
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_egalitarian = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_education
+}
+
+civic_sxx_keji = {
+	potential = {
+		always = no
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		ethics = {
+			OR = {
+				value = ethic_fanatic_materialist
+				value = ethic_materialist
+			}
+		}
+	}
+
+	modifier = {
+		all_technology_research_speed = 0.25
+		scientist_exp_gain = 0.25
+	}
+
+	random_weight = {
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_materialist = yes
+		}
+	}
+	ai_weight = {
+		base = 200 #20
+		modifier = {
+			factor = 2.5
+			is_fanatic_materialist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_keji
+}
+
+civic_sxx_lingyao = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	modifier = {
+		category_biology_research_speed_mult = 0.2
+		planet_sxx_secular_farmer_disciples_food_produces_mult = 0.3
+		planet_sxx_cult_farmer_disciples_food_produces_mult = 0.3
+	}
+
+	random_weight = {
+		base = 150
+	}
+	ai_weight = {
+		base = 150
+	}
+
+	description = civic_tooltip_sxx_lingyao
+}
+
+civic_sxx_ghost = {
+	modification = no
+
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	modifier = {
+	}
+
+	random_weight = {
+		base = 150
+	}
+	ai_weight = {
+		base = 150
+	}
+
+	description = civic_tooltip_sxx_ghost
+}
+
+civic_sxx_fate = {
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		ethics = {
+			NOR = {
+				value = ethic_fanatic_materialist
+				value = ethic_materialist
+			}
+		}
+	}
+
+	modifier = {
+		# sxx_leader_initial_talent = 10
+		# sxx_leader_initial_comp = 2
+	}
+
+	random_weight = {
+		base = 20
+		modifier = {
+			factor = 2
+			has_ethic = ethic_spiritualist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_spiritualist = yes
+		}
+	}
+	ai_weight = {
+		base = 20
+		modifier = {
+			factor = 2
+			has_ethic = ethic_spiritualist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_spiritualist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_fate
+}
+
+civic_sxx_fuqiyangxing = {
+	modification = no
+
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		ethics = {
+			NOR = {
+				value = ethic_fanatic_spiritualist
+				value = ethic_absolute_spiritualist
+				value = ethic_fanatic_materialist
+				value = ethic_absolute_materialist
+				value = ethic_fanatic_egalitarian
+				value = ethic_absolute_egalitarian
+				value = ethic_fanatic_authoritarian
+				value = ethic_absolute_authoritarian
+				value = ethic_fanatic_militarist
+				value = ethic_absolute_militarist
+				value = ethic_fanatic_pacifist
+				value = ethic_absolute_pacifist
+				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
+				value = ethic_fanatic_xenophile
+				value = ethic_absolute_xenophile
+			}
+		}
+	}
+
+	modifier = {
+		country_government_civic_points_add = 1
+	}
+
+	random_weight = {
+		base = 10
+	}
+	ai_weight = {
+		base = 10
+	}
+
+	description = civic_tooltip_sxx_fuqiyangxing
+}
+civic_sxx_fuqiyangxing_invalid = {
+	playable = { always = no }
+	modification = no
+
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		ethics = {
+			NOR = {
+				value = ethic_fanatic_spiritualist
+				value = ethic_fanatic_materialist
+				value = ethic_fanatic_egalitarian
+				value = ethic_fanatic_authoritarian
+				value = ethic_fanatic_militarist
+				value = ethic_fanatic_pacifist
+				value = ethic_fanatic_xenophobe
+				value = ethic_fanatic_xenophile
+			}
+		}
+	}
+
+	modifier = {
+	}
+
+	random_weight = {
+		base = 0
+	}
+	ai_weight = {
+		base = 0
+	}
+}
+
+civic_sxx_sect = {
+	modification = no
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		authority = {
+			NOR = {
+				value = auth_sxx_sect
+				value = auth_sxx_buddhism
+			}
+		}
+		civics = {
+			NOR = {
+				value = civic_sxx_buddhism
+				value = civic_byzantine_bureaucracy
+			}
+		}
+	}
+	modifier = {
+		empire_size_pops_mult = -0.1
+		country_edict_fund_mult = 1
+	}
+	
+	random_weight = {
+		base = 0
+	}
+
+	description = civic_tooltip_sxx_sect
+}
+
+@sxx_base_buddhism_civic_weight = 1000
+civic_sxx_kongwu = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_cibei
+				value = civic_sxx_shanle
+				value = civic_sxx_dayu
+				value = civic_sxx_fennu
+				value = civic_sxx_jielv
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_kongwu_exp_extra_gain = 0.25
+		sxx_leader_comp_after_add = 30
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 2
+			has_ethic = ethic_spiritualist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_spiritualist = yes
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 2
+			has_ethic = ethic_spiritualist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_spiritualist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_kongwu
+}
+civic_sxx_cibei = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_kongwu
+				value = civic_sxx_shanle
+				value = civic_sxx_dayu
+				value = civic_sxx_fennu
+				value = civic_sxx_jielv
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_cibei_exp_extra_gain = 0.25
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 2
+			has_ethic = ethic_pacifist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_pacifist = yes
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 2
+			has_ethic = ethic_pacifist
+		}
+		modifier = {
+			factor = 5
+			is_fanatic_pacifist = yes
+		}
+	}
+
+	description = civic_tooltip_sxx_cibei
+}
+civic_sxx_shanle = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_kongwu
+				value = civic_sxx_cibei
+				value = civic_sxx_dayu
+				value = civic_sxx_fennu
+				value = civic_sxx_jielv
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_shanle_exp_extra_gain = 0.25
+		sxx_law_trait_max_add = 1
+		species_leader_exp_gain = 0.25
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+
+	description = civic_tooltip_sxx_shanle
+}
+civic_sxx_dayu = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_kongwu
+				value = civic_sxx_cibei
+				value = civic_sxx_shanle
+				value = civic_sxx_fennu
+				value = civic_sxx_jielv
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_dayu_exp_extra_gain = 0.25
+		sxx_speed_1_rate = 0.2
+		sxx_speed_2_rate = 0.1
+		sxx_speed_3_rate = 0.1
+		logistic_growth_mult = 0.2
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+
+	description = civic_tooltip_sxx_dayu
+}
+civic_sxx_fennu = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_kongwu
+				value = civic_sxx_cibei
+				value = civic_sxx_shanle
+				value = civic_sxx_dayu
+				value = civic_sxx_jielv
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_fennu_exp_extra_gain = 0.25
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+
+	description = civic_tooltip_sxx_fennu
+}
+civic_sxx_jielv = {
+	modification = no
+	potential = {
+		OR = {
+			authority = { value = auth_sxx_buddhism }
+			civics = { value = civic_sxx_buddhism }
+		}
+	}
+
+	possible = {
+		civics = {
+			NOR = {
+				value = civic_sxx_kongwu
+				value = civic_sxx_cibei
+				value = civic_sxx_shanle
+				value = civic_sxx_dayu
+				value = civic_sxx_fennu
+			}
+		}
+	}
+
+	modifier = {
+		sxx_leader_jielv_exp_extra_gain = 0.25
+		planet_stability_add = 10
+		sxx_zhantan_efficiency_max_add = 0.1
+	}
+
+	random_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+	ai_weight = {
+		base = @sxx_base_buddhism_civic_weight
+		modifier = {
+			factor = 1.25
+		}
+	}
+
+	description = civic_tooltip_sxx_jielv
+}
+
+civic_sxx_buddhism = {
+	modification = no
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	possible = {
+		authority = {
+			NOR = {
+				value = auth_sxx_sect
+				value = auth_sxx_buddhism
+			}
+		}
+		civics = {
+			NOR = {
+				value = civic_sxx_sect
+				value = civic_byzantine_bureaucracy
+			}
+		}
+	}
+	modifier = {
+		country_society_tech_research_speed = 0.25
+		sxx_pop_speed_mult = -0.25
+	}
+
+	random_weight = {
+		base = 0
+	}
+
+	description = civic_tooltip_sxx_buddhism
+}
+
+civic_sxx_fe = {
+	modification = no
+
+	icon = "gfx/interface/icons/governments/civics/civic_empire_in_decline.dds"
+
+	potential = {
+		country_type = { value = sxx_fallen_guardian }
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	
+	random_weight = { base = 5 }
+
+	modifier = {
+		country_civics_influence_upkeep_add = 1
+	}
+
+	description = civic_tooltip_sxx_fe
+}
+
+civic_sxx_afe = {
+	modification = no
+
+	icon = "gfx/interface/icons/governments/civics/civic_ancient_caches_of_technology.dds"
+
+	potential = {
+		country_type = { value = sxx_awakened_fallen_guardian }
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+	}
+	
+	random_weight = { base = 5 }
+
+	modifier = {
+		ship_fire_rate_mult = 1
+	}
+
+	description = civic_tooltip_sxx_afe
+}

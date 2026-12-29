@@ -1,0 +1,13 @@
+resources = {
+    category = planet_sxx_$CENTER$_fennu_$LEVEL$s
+    produces = {
+        sxx_weapon = 20
+        engineering_research = 200
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    upkeep = {
+        minerals = 100
+        sxx_stones = 50
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+}

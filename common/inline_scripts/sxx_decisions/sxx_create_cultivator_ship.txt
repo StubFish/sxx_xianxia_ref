@@ -1,0 +1,54 @@
+icon = decision_sxx_cultivator_ship
+owned_planets_only = yes
+
+resources = {
+	category = decisions
+	cost = {
+		unity = 62.5
+		mult = value:sxx_leader_state_pow
+	}
+}
+
+potential = {
+	owner = { sxx_country_can_cultivate = yes }
+	exists = leader
+	leader = { check_variable = { which = sxx_leader_state value = $STATE$ } }
+}
+
+allow = {
+	leader = {
+		sxx_leader_not_in_tianjie_or_highbreak = yes
+		custom_tooltip = {
+			fail_text = text_sxx_leader_cannot_to_space
+			NOT = { has_leader_flag = sxx_leader_cannot_to_space }
+		}
+	}
+}
+
+effect = {
+	custom_tooltip = decision_sxx_leader_to_space_$STATE$_effect
+	hidden_effect = {
+		leader = {
+			sxx_leader_battle_effect = yes
+		}
+	}
+}
+
+ai_weight = {
+	weight = 0
+	# modifier = {
+	# 	add = 1000
+	# 	solar_system = {
+	# 		any_fleet_in_system = {
+	# 			controller = {
+	# 				is_hostile = root.owner
+	# 			}
+	# 			NOT = {
+	# 				any_owned_ship = {
+	# 					check_variable = { which = sxx_ship_state value > $STATE$ }
+	# 				}
+	# 			}
+	# 		}
+	# 	}
+	# }
+}

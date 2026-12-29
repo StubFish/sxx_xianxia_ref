@@ -1,0 +1,1128 @@
+namespace = sxx_shroud
+
+country_event = {
+    id = sxx_shroud.10
+    title = sxx_shroud.10.name
+    desc = {
+        text = sxx_shroud.10.desc.first
+        trigger = {
+            NOT = { has_country_flag = sxx_shroud_god_called }
+        }
+    }
+    desc = {
+        text = sxx_shroud.10.desc.not_first
+        trigger = {
+            has_country_flag = sxx_shroud_god_called
+        }
+    }
+    picture = GFX_evt_shroudwalker_enclave
+    show_sound = event_psionic
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        has_country_flag = breached_shroud
+        NOR = {
+            has_country_flag = sxx_shroud_god_1_covenant_confirmed
+            has_country_flag = sxx_shroud_god_2_covenant_confirmed
+            has_country_flag = sxx_shroud_god_3_covenant_confirmed
+            has_country_flag = sxx_shroud_god_4_covenant_confirmed
+            has_country_flag = sxx_shroud_god_5_covenant_confirmed
+        }
+    }
+
+    after = {
+        set_country_flag = sxx_shroud_god_called
+    }
+
+    option = {
+        name = sxx_shroud.10.a
+        hidden_effect = {
+            country_event = { id = sxx_shroud.11 }
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = sxx_shroud.10.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.11
+    title = sxx_shroud.11.name
+    desc = sxx_shroud.11.desc
+    picture = GFX_evt_shroudwalker_enclave
+    show_sound = event_psionic
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        has_country_flag = breached_shroud
+        NOR = {
+            has_country_flag = sxx_shroud_god_1_covenant_confirmed
+            has_country_flag = sxx_shroud_god_2_covenant_confirmed
+            has_country_flag = sxx_shroud_god_3_covenant_confirmed
+            has_country_flag = sxx_shroud_god_4_covenant_confirmed
+            has_country_flag = sxx_shroud_god_5_covenant_confirmed
+        }
+    }
+
+    option = {
+        name = sxx_shroud.11.a
+        custom_tooltip = sxx_shroud.11.a.tt
+        hidden_effect = {
+            random_list = {
+                5 = { country_event = { id = sxx_shroud.100 } }
+                5 = { country_event = { id = sxx_shroud.200 } }
+                5 = { country_event = { id = sxx_shroud.300 } }
+                5 = { country_event = { id = sxx_shroud.400 } }
+                1 = {
+                    country_event = { id = sxx_shroud.500 }
+                    modifier = {
+                        factor = 0
+                        has_global_flag = sxx_shroud_god_5_appeared
+                    }
+                }
+            }
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = sxx_shroud.11.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.100
+    title = sxx_shroud.100.name
+    desc = sxx_shroud.100.desc
+    diplomatic = yes
+    diplomatic_title = BLANK_STRING
+    force_open = yes
+
+    picture_event_data = {
+        portrait = shroud1
+        room = shroud_room
+    }
+
+    is_triggered_only = yes
+
+    option = {
+        name = "sxx_shroud.100.a"
+        custom_tooltip = "sxx_covenant.tooltip"
+        add_modifier = { modifier = covenant_sxx_patron_1 }
+        hidden_effect = {
+            set_country_flag = sxx_shroud_god_1_covenant_confirmed
+            country_event = { id = sxx_shroud.110 } # Covenant Sealed
+            every_owned_pop_group = {
+                limit = { has_modifier = sxx_pop_recently_spawned_cultivator }
+                remove_modifier = sxx_pop_recently_spawned_cultivator
+            }
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = "exit.shroud"
+        custom_tooltip = "exit.shroud.tooltip"
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_shroud.200
+    title = sxx_shroud.100.name
+    desc = sxx_shroud.200.desc
+    diplomatic = yes
+    diplomatic_title = BLANK_STRING
+    force_open = yes
+
+    picture_event_data = {
+        portrait = shroud1
+        room = shroud_room
+    }
+
+    is_triggered_only = yes
+
+    option = {
+        name = "sxx_shroud.200.a"
+        custom_tooltip = "sxx_covenant.tooltip"
+        add_modifier = { modifier = covenant_sxx_patron_2 }
+        hidden_effect = {
+            set_country_flag = sxx_shroud_god_2_covenant_confirmed
+            country_event = { id = sxx_shroud.210 } # Covenant Sealed
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = "exit.shroud"
+        custom_tooltip = "exit.shroud.tooltip"
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_shroud.300
+    title = sxx_shroud.100.name
+    desc = sxx_shroud.300.desc
+    diplomatic = yes
+    diplomatic_title = BLANK_STRING
+    force_open = yes
+
+    picture_event_data = {
+        portrait = shroud1
+        room = shroud_room
+    }
+
+    is_triggered_only = yes
+
+    option = {
+        name = "sxx_shroud.300.a"
+        custom_tooltip = "sxx_covenant.tooltip"
+        add_modifier = { modifier = covenant_sxx_patron_3 }
+        hidden_effect = {
+            set_country_flag = sxx_shroud_god_3_covenant_confirmed
+            country_event = { id = sxx_shroud.310 } # Covenant Sealed
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = "exit.shroud"
+        custom_tooltip = "exit.shroud.tooltip"
+        default_hide_option = yes
+    }
+}
+
+# The Whisperers in the Void
+country_event = {
+    id = sxx_shroud.400
+    title = sxx_shroud.100.name
+    desc = sxx_shroud.400.desc
+    diplomatic = yes
+    diplomatic_title = BLANK_STRING
+    force_open = yes
+
+    picture_event_data = {
+        portrait = shroud1
+        room = shroud_room
+    }
+
+    is_triggered_only = yes
+
+    option = {
+        name = "sxx_shroud.400.a"
+        custom_tooltip = "sxx_covenant.tooltip"
+        add_modifier = { modifier = covenant_sxx_patron_4 }
+        hidden_effect = {
+            set_country_flag = sxx_shroud_god_4_covenant_confirmed
+            country_event = { id = sxx_shroud.410 } # Covenant Sealed
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = "exit.shroud"
+        custom_tooltip = "exit.shroud.tooltip"
+        default_hide_option = yes
+    }
+}
+
+# The End of the Cycle
+country_event = {
+    id = sxx_shroud.500
+    title = sxx_shroud.100.name
+    desc = "sxx_shroud.500.desc"
+    diplomatic = yes
+    diplomatic_title = BLANK_STRING
+    force_open = yes
+
+    picture_event_data = {
+        portrait = shroud1
+        room = shroud_room
+    }
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.500.a
+        allow = {
+            NOT = { has_global_flag = sxx_shroud_god_5_appeared }
+        }
+        custom_tooltip = "sxx_covenant.5.tooltip"
+        add_modifier = { modifier = covenant_sxx_patron_5 days = 18000 } # You really shouldn't have done that...
+        hidden_effect = {
+            set_global_flag = sxx_shroud_god_5_appeared
+            set_country_flag = sxx_shroud_god_5_covenant_confirmed
+            country_event = { id = sxx_shroud.510 } # Covenant Sealed
+            country_event = { id = sxx_shroud.570 days = 9000 }
+            country_event = { id = sxx_shroud.550 days = 18000 }
+        }
+        ai_chance = {
+            factor = 10
+        }
+    }
+    option = {
+        name = "exit.shroud"
+        custom_tooltip = "exit.shroud.tooltip"
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_shroud.150
+    title = sxx_shroud.150.name
+    desc = sxx_shroud.150.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_shroud_god_1_covenant_confirmed
+        any_owned_pop_group = {
+            NOT = { is_variable_set = sxx_pop_state }
+        }
+    }
+
+    immediate = {
+        create_country = {
+            name = "NAME_SXX_Mortal_Monster"
+            type = faction
+            effect = {
+                establish_communications_no_message = root.owner
+            }
+        }
+        random_owned_pop_group = {
+            limit = {
+                NOT = { is_variable_set = sxx_pop_state }
+            }
+            planet = {
+                while = {
+                    count = 10
+                    create_army = {
+                        name = "NAME_SXX_Mortal_Monster"
+                        owner = last_created_country
+                        #species = prevprev.species
+                        type = "sxx_mortal_monster_army"
+                    }
+                }
+            }
+            kill_single_pop = yes
+        }
+    }
+
+    option = {
+        name = sxx_shroud.150.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.250
+    title = sxx_shroud.250.name
+    desc = sxx_shroud.250.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_shroud_god_2_covenant_confirmed
+        any_owned_pop_group = {
+            is_sxx_cultivable_cultivator = yes
+            is_sxx_fairy_leader = no
+        }
+    }
+
+    immediate = {
+        random_owned_pop_group = {
+            limit = {
+                is_sxx_cultivable_cultivator = yes
+                is_sxx_fairy_leader = no
+            }
+            kill_single_pop = yes
+        }
+    }
+
+    option = {
+        name = sxx_shroud.250.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.350
+    title = sxx_shroud.350.name
+    desc = sxx_shroud.350.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_shroud_god_3_covenant_confirmed
+    }
+
+    immediate = {
+        every_owned_pop_group = {
+            limit = {
+                is_variable_set = sxx_pop_state
+                is_sxx_fairy_leader = no
+            }
+            random_list = {
+                20 = { add_modifier = { modifier = sxx_shroud_god_3_pop_modidier days = 1800 } }
+                80 = {}
+            }
+        }
+    }
+
+    option = {
+        name = sxx_shroud.350.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.450
+    title = sxx_shroud.450.name
+    desc = sxx_shroud.450.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_country_flag = sxx_shroud_god_4_covenant_confirmed
+        any_owned_pop_group = {
+            sxx_species_is_not_under_state_3 = yes
+            is_sxx_fairy_leader = no
+        }
+    }
+
+    immediate = {
+        create_country = {
+            name = "NAME_SXX_Mad_Cultivator"
+            type = sxx_mad_cultivator
+            effect = {
+                establish_communications_no_message = root.owner
+            }
+        }
+        random_owned_pop_group = {
+            limit = {
+                sxx_species_is_not_under_state_3 = yes
+                is_sxx_fairy_leader = no
+            }
+            create_fleet = {
+                name = "NAME_SXX_Mad_Cultivator"
+                settings = {
+                    can_upgrade = no
+                    can_change_composition = no
+                    can_change_leader = no
+                    uses_naval_capacity = no
+                    spawn_debris = no
+                }
+                effect = {
+                    set_owner = last_created_country
+                    prev = {
+                        switch = {
+                            trigger = has_pop_group_flag
+                            sxx_state_3 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_3"
+                                        design = "NAME_SXX_Cultivator_state_3"
+                                        effect = { add_modifier = { modifier = sxx_ship_start_modifier days = 1 } }
+                                    }
+                                }
+                            }
+                            sxx_state_4 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_4"
+                                        design = "NAME_SXX_Cultivator_General"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_4 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                            sxx_state_5 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_5"
+                                        design = "NAME_SXX_Cultivator_General"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_5 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                            sxx_state_6 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_6"
+                                        design = "NAME_SXX_Cultivator_General"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_6 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                            sxx_state_7 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_7"
+                                        design = "NAME_SXX_Cultivator_state_7"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_7 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                            sxx_state_10 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_10"
+                                        design = "NAME_SXX_Cultivator_state_10"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_10 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                            sxx_state_13 = {
+                                prev = {
+                                    create_ship = {
+                                        name = "NAME_SXX_Ship_state_13"
+                                        design = "NAME_SXX_Cultivator_state_13"
+                                        effect = {
+                                            add_modifier = { modifier = sxx_cultivator_ship_modifier_13 }
+                                            add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    set_location = {
+                        target = prev.planet
+                        distance = 5
+                        angle = random
+                    }
+                    set_fleet_stance = aggressive
+                    set_aggro_range = 500
+                    set_aggro_range_measure_from = self
+                }
+            }
+            kill_single_pop = yes
+        }
+    }
+
+    option = {
+        name = sxx_shroud.450.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.550
+    title = sxx_shroud.550.name
+    desc = {
+        text = sxx_shroud.550.desc.a
+        trigger = { NOT = { any_owned_pop_group = { is_sxx_fairy_leader = yes } } }
+    }
+    desc = {
+        text = sxx_shroud.550.desc.b
+        trigger = { any_owned_pop_group = { is_sxx_fairy_leader = yes } }
+    }
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_shroud.555 }
+        }
+        country_event = { id = sxx_shroud.560 days = 2 }
+    }
+
+    option = {
+        name = sxx_shroud.550.a
+        hidden_effect = {
+            every_owned_ship = {
+                limit = {
+                    is_ship_size = sxx_cultivator
+                }
+                sxx_ship_unassign_one_ship_fleet_leader = yes
+                destroy_ship = this
+            }
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_state
+                    check_variable = { which = sxx_leader_state value <= 7 }
+                }
+                sxx_kill_leader_before_effect = yes
+                kill_leader = { show_notification = no }
+            }
+            every_owned_pop_group = {
+                limit = {
+                    is_variable_set = sxx_pop_state
+                    is_sxx_fairy_leader = no
+                }
+                kill_single_pop = yes
+            }
+            every_subject = {
+                every_owned_ship = {
+                    limit = {
+                        is_ship_size = sxx_cultivator
+                    }
+                    sxx_ship_unassign_one_ship_fleet_leader = yes
+                    destroy_ship = this
+                }
+                every_owned_leader = {
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_state value <= 7 }
+                    }
+                    sxx_kill_leader_before_effect = yes
+                    kill_leader = { show_notification = no }
+                }
+                every_owned_pop_group = {
+                    limit = {
+                        is_variable_set = sxx_pop_state
+                        is_sxx_fairy_leader = no
+                    }
+                    kill_single_pop = yes
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.555
+    title = sxx_shroud.550.name
+    desc = sxx_shroud.555.desc.a
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.555.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.560
+    title = sxx_shroud.560.name
+    desc = {
+        text = sxx_shroud.560.desc.a
+        trigger = { has_global_flag = sxx_circle_rule_1 }
+    }
+    desc = {
+        text = sxx_shroud.560.desc.b
+        trigger = { has_global_flag = sxx_circle_rule_2 }
+    }
+    desc = {
+        text = sxx_shroud.560.desc.c
+        trigger = { has_global_flag = sxx_circle_rule_3 }
+    }
+    desc = {
+        text = sxx_shroud.560.desc.d
+        trigger = { has_global_flag = sxx_circle_rule_4 }
+    }
+    desc = {
+        text = sxx_shroud.560.desc.e
+        trigger = { has_global_flag = sxx_circle_rule_5 }
+    }
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_bring_circle_rule
+        random_list = {
+            20 = { set_global_flag = sxx_circle_rule_1 }
+            20 = { set_global_flag = sxx_circle_rule_2 }
+            20 = { set_global_flag = sxx_circle_rule_3 }
+            20 = { set_global_flag = sxx_circle_rule_4 }
+            20 = { set_global_flag = sxx_circle_rule_5 }
+        }
+        sxx_circle_rule_effect = yes
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_shroud.565 }
+        }
+    }
+
+    after = {
+        tooltip = {
+            sxx_circle_rule_effect = yes
+        }
+    }
+
+    option = {
+        name = sxx_shroud.560.a
+    }
+
+    option = {
+        name = sxx_shroud.560.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.565
+    title = sxx_shroud.565.name
+    desc = {
+        text = sxx_shroud.565.desc.a
+        trigger = { has_global_flag = sxx_circle_rule_1 }
+    }
+    desc = {
+        text = sxx_shroud.565.desc.b
+        trigger = { has_global_flag = sxx_circle_rule_2 }
+    }
+    desc = {
+        text = sxx_shroud.565.desc.c
+        trigger = { has_global_flag = sxx_circle_rule_3 }
+    }
+    desc = {
+        text = sxx_shroud.565.desc.d
+        trigger = { has_global_flag = sxx_circle_rule_4 }
+    }
+    desc = {
+        text = sxx_shroud.565.desc.e
+        trigger = { has_global_flag = sxx_circle_rule_5 }
+    }
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    immediate = {
+        sxx_circle_rule_effect = yes
+    }
+
+    option = {
+        name = sxx_shroud.565.a
+        tooltip = {
+            sxx_circle_rule_effect = yes
+        }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.570
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_shroud.571 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.571
+    title = sxx_shroud.571.name
+    desc = sxx_shroud.571.desc.a
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_red_alert
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.571.a
+    }
+}
+
+# Covenant Sealed
+country_event = {
+    id = sxx_shroud.110
+    title = "sxx_shroud.110.name"
+    desc = sxx_shroud.110.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_mystic_reveal
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.510.a
+    }
+}
+
+country_event = {
+    id = sxx_shroud.210
+    title = "sxx_shroud.110.name"
+    desc = sxx_shroud.210.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_mystic_reveal
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.210.a
+    }
+}
+country_event = {
+    id = sxx_shroud.310
+    title = "sxx_shroud.110.name"
+    desc = sxx_shroud.310.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_mystic_reveal
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.310.a
+    }
+}
+country_event = {
+    id = sxx_shroud.410
+    title = "sxx_shroud.110.name"
+    desc = sxx_shroud.410.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_mystic_reveal
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.410.a
+    }
+}
+country_event = {
+    id = sxx_shroud.510
+    title = "sxx_shroud.110.name"
+    desc = sxx_shroud.510.desc
+    picture = GFX_evt_unspeakable_horror
+    show_sound = event_mystic_reveal
+    location = root
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_shroud.510.a
+    }
+}
+
+
+country_event = {
+    id = sxx_shroud.1
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        OR = {
+            AND = {
+                has_covenant_with_the_eater_of_worlds = yes
+                NOT = { has_country_flag = sxx_patron_1_meet_locked }
+            }
+            AND = {
+                has_covenant_with_the_cradle_of_souls = yes
+                NOT = { has_country_flag = sxx_patron_2_meet_locked }
+            }
+            AND = {
+                has_covenant_with_the_composer_of_strands = yes
+                NOT = { has_country_flag = sxx_patron_3_meet_locked }
+            }
+            AND = {
+                has_covenant_with_the_instrument_of_desire = yes
+                NOT = { has_country_flag = sxx_patron_4_meet_locked }
+            }
+            AND = {
+                has_covenant_with_whisperers_in_the_void = yes
+                NOT = { has_country_flag = sxx_patron_5_meet_locked }
+            }
+            AND = {
+                has_country_flag = forging_our_own_path
+                NOT = { has_country_flag = sxx_patron_6_meet_locked }
+            }
+        }
+    }
+
+    immediate = {
+        if = {
+            limit = { has_covenant_with_the_eater_of_worlds = yes }
+            country_event = { id = sxx_shroud.1001 }
+        }
+        else_if = {
+            limit = { has_covenant_with_the_cradle_of_souls = yes }
+            country_event = { id = sxx_shroud.1002 }
+        }
+        else_if = {
+            limit = { has_covenant_with_the_composer_of_strands = yes }
+            country_event = { id = sxx_shroud.1003 }
+        }
+        else_if = {
+            limit = { has_covenant_with_the_instrument_of_desire = yes }
+            country_event = { id = sxx_shroud.1004 }
+        }
+        else_if = {
+            limit = { has_covenant_with_whisperers_in_the_void = yes }
+            country_event = { id = sxx_shroud.1005 }
+        }
+        else_if = {
+            limit = { has_country_flag = forging_our_own_path }
+            country_event = { id = sxx_shroud.1007 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.2
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        has_covenant_with_end_of_the_cycle = yes
+        NOT = { has_country_flag = sxx_patron_6_meet_locked }
+    }
+
+    immediate = {
+        country_event = { id = sxx_shroud.1006 }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1100
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { has_covenant_with_the_eater_of_worlds = no }
+            remove_modifier = covenant_sxx_patron_1
+        }
+        if = {
+            limit = { has_covenant_with_the_cradle_of_souls = no }
+            remove_modifier = covenant_sxx_patron_2
+        }
+        if = {
+            limit = { has_covenant_with_the_composer_of_strands = no }
+            remove_modifier = covenant_sxx_patron_3
+        }
+        if = {
+            limit = { has_covenant_with_the_instrument_of_desire = no }
+            remove_modifier = covenant_sxx_patron_4
+        }
+        if = {
+            limit = { has_covenant_with_whisperers_in_the_void = no }
+            remove_modifier = covenant_sxx_patron_5
+        }
+        if = {
+            limit = { has_covenant_with_end_of_the_cycle = no }
+            remove_modifier = covenant_sxx_patron_6
+        }
+        if = {
+            limit = { NOT = { has_country_flag = forging_our_own_path } }
+            remove_modifier = covenant_sxx_patron_7
+        }
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1001
+    title = sxx_shroud.1001.title
+    desc = sxx_shroud.1001.desc
+    picture = GFX_evt_shroud_eater_of_worlds
+    show_sound = event_the_eater_of_worlds
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_1_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_1 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1002
+    title = sxx_shroud.1002.title
+    desc = sxx_shroud.1002.desc
+    picture = GFX_evt_shroud_cradle_of_souls
+    show_sound = event_the_cradle_of_souls
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_2_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_2 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1003
+    title = sxx_shroud.1003.title
+    desc = sxx_shroud.1003.desc
+    picture = GFX_evt_shroud_composer_of_strands
+    show_sound = event_the_composer_of_strands
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_3_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_3 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1004
+    title = sxx_shroud.1004.title
+    desc = sxx_shroud.1004.desc
+    picture = GFX_evt_shroud_instrument_of_desire
+    show_sound = event_the_instrument_of_desire
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_4_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_4 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1005
+    title = sxx_shroud.1005.title
+    desc = sxx_shroud.1005.desc
+    picture = GFX_evt_shroud_whisperers_in_the_void
+    show_sound = event_whisperers_in_the_void
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_5_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_5 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1006
+    title = sxx_shroud.1006.title
+    desc = sxx_shroud.1006.desc
+    picture = GFX_evt_shroud_end_of_the_cycle
+    show_sound = event_end_of_the_cycle
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_6_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1001.a
+        add_modifier = { modifier = covenant_sxx_patron_6 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}
+
+country_event = {
+    id = sxx_shroud.1007
+    title = sxx_shroud.1007.title
+    desc = sxx_shroud.1007.desc
+    picture = GFX_evt_chosen_leader
+    show_sound = event_mystic_reveal
+    is_triggered_only = yes
+
+    immediate = {
+        set_country_flag = sxx_patron_7_meet_locked
+    }
+
+    # Embrace the Patron
+    option = {
+        name = sxx_shroud.1007.a
+        add_modifier = { modifier = covenant_sxx_patron_7 }
+        ai_chance = { factor = 10 }
+    }
+    option = {
+        name = sxx_shroud.1001.b
+    }
+}

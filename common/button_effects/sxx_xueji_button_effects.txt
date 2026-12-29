@@ -1,0 +1,737 @@
+
+#Scope type varies depending on what is selected
+# This = selected object (if planet, ship, fleet, system, ambient object, megastructure, federation, espionage operation, arc site or first contact) or player country
+# From = player country
+# Note: It's advised to check is_scope_type = planet/whatever in the allow trigger, since it's possible to confuse the scopes if multiple interfaces are open
+
+# Usage example in a .gui file:
+#	effectbuttonType = {
+#		name = button_effect_test
+#		quadTextureSprite = GFX_fleetview_destroy_fleet
+#		position = { x = 283 y = 0 }
+#		scale = 1
+#		orientation = UPPER_LEFT
+#		effect = example_button_effect
+#	}
+
+
+sxx_button_xueji_1_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_1 }
+	}
+	allow = {
+		owner = { is_sxx_state_1_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_1_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_1
+		}
+	}
+}
+
+sxx_button_xueji_1_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_1
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_1
+		}
+	}
+}
+
+sxx_button_xueji_2_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_2 }
+	}
+	allow = {
+		owner = { is_sxx_state_2_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_2_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_2
+		}
+	}
+}
+
+sxx_button_xueji_2_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_2
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_2
+		}
+	}
+}
+
+sxx_button_xueji_3_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_3 }
+	}
+	allow = {
+		owner = { is_sxx_state_3_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_3_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_3
+		}
+	}
+}
+
+sxx_button_xueji_3_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_3
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_3
+		}
+	}
+}
+
+sxx_button_xueji_4_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_4 }
+	}
+	allow = {
+		owner = { is_sxx_state_4_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_4_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_4
+		}
+	}
+}
+
+sxx_button_xueji_4_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_4
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_4
+		}
+	}
+}
+
+sxx_button_xueji_5_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_5 }
+	}
+	allow = {
+		owner = { is_sxx_state_5_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_5_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_5
+		}
+	}
+}
+
+sxx_button_xueji_5_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_5
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_5
+		}
+	}
+}
+
+sxx_button_xueji_6_effect_0 = {
+	potential = {
+		has_sxx_worldup_level_1 = yes
+		NOT = { has_planet_flag = sxx_xueji_6 }
+	}
+	allow = {
+		owner = { is_sxx_state_6_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_6_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_6
+		}
+	}
+}
+
+sxx_button_xueji_6_effect_1 = {
+	potential = {
+		has_sxx_worldup_level_1 = yes
+		has_planet_flag = sxx_xueji_6
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_6
+		}
+	}
+}
+
+sxx_button_xueji_7_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_7 }
+	}
+	allow = {
+		owner = { is_sxx_state_7_country = yes }
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_7_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_7
+		}
+	}
+}
+
+sxx_button_xueji_7_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_7
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_7
+		}
+	}
+}
+
+sxx_button_xueji_civilian_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_civilian }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_civilian_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_civilian
+		}
+	}
+}
+
+sxx_button_xueji_civilian_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_civilian
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_civilian
+		}
+	}
+}
+
+sxx_button_xueji_worker_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_worker }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_worker_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_worker
+		}
+	}
+}
+
+sxx_button_xueji_worker_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_worker
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_worker
+		}
+	}
+}
+
+sxx_button_xueji_specialist_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_specialist }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_specialist_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_specialist
+		}
+	}
+}
+
+sxx_button_xueji_specialist_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_specialist
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_specialist
+		}
+	}
+}
+
+sxx_button_xueji_ruler_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_ruler }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_ruler_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_ruler
+		}
+	}
+}
+
+sxx_button_xueji_ruler_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_ruler
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_ruler
+		}
+	}
+}
+
+sxx_button_xueji_other_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_other }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_other_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_other
+		}
+	}
+}
+
+sxx_button_xueji_other_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_other
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_other
+		}
+	}
+}
+
+sxx_button_xueji_cs_all_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_cs_all }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_cs_under_limit
+				has_planet_flag = sxx_xueji_cs_under_slave
+				has_planet_flag = sxx_xueji_cs_purge
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_cs_all_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_cs_all
+		}
+	}
+}
+
+sxx_button_xueji_cs_all_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_cs_all
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_cs_all
+		}
+	}
+}
+
+sxx_button_xueji_cs_under_limit_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_cs_under_limit }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_cs_all
+				has_planet_flag = sxx_xueji_cs_under_slave
+				has_planet_flag = sxx_xueji_cs_purge
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_cs_under_limit_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_cs_under_limit
+		}
+	}
+}
+
+sxx_button_xueji_cs_under_limit_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_cs_under_limit
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_cs_under_limit
+		}
+	}
+}
+
+sxx_button_xueji_cs_under_slave_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_cs_under_slave }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_cs_all
+				has_planet_flag = sxx_xueji_cs_under_limit
+				has_planet_flag = sxx_xueji_cs_purge
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_cs_under_slave_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_cs_under_slave
+		}
+	}
+}
+
+sxx_button_xueji_cs_under_slave_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_cs_under_slave
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_cs_under_slave
+			sxx_planet_xueji_ui_update = yes
+		}
+	}
+}
+
+sxx_button_xueji_cs_purge_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_cs_purge }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_cs_all
+				has_planet_flag = sxx_xueji_cs_under_limit
+				has_planet_flag = sxx_xueji_cs_under_slave
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_cs_purge_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_cs_purge
+		}
+	}
+}
+
+sxx_button_xueji_cs_purge_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_cs_purge
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_cs_purge
+			sxx_planet_xueji_ui_update = yes
+		}
+	}
+}
+
+sxx_button_xueji_per10_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_per10 }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_per25
+				has_planet_flag = sxx_xueji_per50
+				has_planet_flag = sxx_xueji_per100
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_pd_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_per10
+		}
+	}
+}
+
+sxx_button_xueji_per10_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_per10
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_per10
+		}
+	}
+}
+
+sxx_button_xueji_per25_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_per25 }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_per10
+				has_planet_flag = sxx_xueji_per50
+				has_planet_flag = sxx_xueji_per100
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_pd_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_per25
+		}
+	}
+}
+
+sxx_button_xueji_per25_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_per25
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_per25
+		}
+	}
+}
+
+sxx_button_xueji_per50_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_per50 }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_per10
+				has_planet_flag = sxx_xueji_per25
+				has_planet_flag = sxx_xueji_per100
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_pd_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_per50
+		}
+	}
+}
+
+sxx_button_xueji_per50_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_per50
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_per50
+		}
+	}
+}
+
+sxx_button_xueji_per100_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_per100 }
+	}
+	allow = {
+		hidden_trigger = {
+			NOR = {
+				has_planet_flag = sxx_xueji_per10
+				has_planet_flag = sxx_xueji_per25
+				has_planet_flag = sxx_xueji_per50
+			}
+		}
+	}
+
+	effect = {
+		#custom_tooltip = sxx_xueji_pd_tooltip
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_per100
+		}
+	}
+}
+
+sxx_button_xueji_per100_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_per100
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_per100
+		}
+	}
+}
+
+sxx_button_xueji_auto_effect_0 = {
+	potential = {
+		NOT = { has_planet_flag = sxx_xueji_auto }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			set_planet_flag = sxx_xueji_auto
+		}
+	}
+}
+
+sxx_button_xueji_auto_effect_1 = {
+	potential = {
+		has_planet_flag = sxx_xueji_auto
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			remove_planet_flag = sxx_xueji_auto
+		}
+	}
+}
+
+sxx_button_xueji_effect = {
+	potential = {
+		always = yes
+	}
+	allow = {
+		is_scope_type = planet
+		owner = {
+			is_ai = no
+			has_active_tradition = tr_sxx_rumo_xueji
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			sxx_planet_xueji_effect = yes
+		}
+	}
+}

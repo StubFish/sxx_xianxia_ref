@@ -1,0 +1,37 @@
+### RESOURCE DEFICITS
+
+sxx_stones_deficit = {
+	sxx_speed_2_mult = -1
+	sxx_pop_speed_2_mult = -1
+	leaders_sxx_pills_produces_mult = -1
+	planet_sxx_pills_makers_produces_mult = -1
+	leaders_sxx_weapon_produces_mult = -1
+	planet_sxx_weapon_makers_produces_mult = -1
+	planet_sxx_cult_farmer_disciples_produces_mult = -1
+	planet_sxx_secular_farmer_disciples_produces_mult = -1
+	sxx_array_strength_mult = -1
+	#custom_tooltip = sxx_stones_deficit_tooltip
+}
+
+sxx_pills_deficit = {
+	sxx_speed_3_mult = -1
+	sxx_pop_speed_3_mult = -1
+	#custom_tooltip = sxx_pills_deficit_tooltip
+}
+
+sxx_weapon_deficit = {
+	sxx_leader_extra_attack_mult = -0.5
+	sxx_speed_mult = -0.5
+	leaders_sxx_pills_produces_mult = -1
+	planet_sxx_pills_makers_produces_mult = -1
+	sxx_array_strength_mult = -1
+	#custom_tooltip = sxx_weapon_deficit_tooltip
+}
+
+sxx_xuesha_deficit = {
+	sxx_speed_1_mult = -1
+	sxx_speed_3_mult = -1
+	leaders_sxx_pills_produces_mult = -1
+	planet_sxx_pills_makers_produces_mult = -1
+	#custom_tooltip = sxx_weapon_deficit_tooltip
+}

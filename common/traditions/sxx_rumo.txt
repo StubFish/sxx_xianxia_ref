@@ -1,0 +1,87 @@
+tr_sxx_rumo_adopt = {
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+		NOR = {
+			has_valid_civic = civic_sxx_fuqiyangxing
+			sxx_has_origin_scion = yes
+			sxx_has_origin_mirror = yes
+		}
+	}
+	on_enabled = {
+		hidden_effect = {
+		}
+	}
+	#unlocks_agenda = agenda_genetic_pursuit
+	custom_tooltip = tr_sxx_rumo_adopt_modifier_desc
+	modifier = {
+	}
+	# Unlocks Clone Vats
+}
+
+tr_sxx_rumo_finish = {
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	on_enabled = {
+	}
+	custom_tooltip = tr_sxx_rumo_finish_desc
+	modifier = {
+		ascension_perks_add = 1
+	}
+}
+
+tr_sxx_rumo_xueji = {
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	custom_tooltip = tr_sxx_rumo_xueji_desc
+}
+
+tr_sxx_rumo_moqi = {
+	possible = {
+		has_tradition = tr_sxx_rumo_xueji
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	custom_tooltip_with_modifiers = tr_sxx_rumo_moqi_desc
+}
+
+tr_sxx_rumo_xuedan = {
+	possible = {
+		has_tradition = tr_sxx_rumo_xueji
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	custom_tooltip_with_modifiers = tr_sxx_rumo_xuedan_desc
+}
+
+tr_sxx_rumo_sharen = {
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	modifier = {
+		sxx_pop_speed_mult = 0.2
+		sxx_pop_die_chance_mult = 0.3
+	}
+}
+
+tr_sxx_rumo_shilian = {
+	possible = {
+		has_tradition = tr_sxx_rumo_sharen
+		sxx_country_can_cultivate = yes
+		is_egalitarian = no
+		is_pacifist = no
+	}
+	# Improved Organic Pop Assembly from Clone Vats
+	custom_tooltip = tr_sxx_rumo_shilian_desc
+}

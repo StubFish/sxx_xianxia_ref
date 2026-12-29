@@ -1,0 +1,1829 @@
+# decision_sxx_leader_to_space_3 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 3
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_4 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 4
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_5 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 5
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_6 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 6
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_7 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 7
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_8 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 8
+# 	}
+# }
+#
+# decision_sxx_leader_to_space_10 = {
+# 	inline_script = {
+# 		script = sxx_decisions/sxx_create_cultivator_ship
+# 		STATE = 10
+# 	}
+# }
+
+# decision_sxx_select_leader = {
+# 	icon = default
+# 	owned_planets_only = yes
+#
+# 	resources = {
+# 		category = decisions
+# 	}
+#
+# 	potential = {
+# 		owner = {
+# 			sxx_country_can_cultivate = yes
+# 		}
+# 		exists = leader
+# 		leader = {
+# 			is_variable_set = sxx_leader_state
+# 		}
+# 	}
+#
+# 	allow = {
+# 		owner = {
+# 			sxx_leader_selecting_trigger = yes
+# 		}
+# 	}
+#
+# 	effect = {
+# 		custom_tooltip = effect_edict_sxx_leader_select
+# 		hidden_effect = {
+# 			owner = {
+# 				country_event = { id = sxx_leaderselector.10 }
+# 			}
+# 			if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_a } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_a }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_b } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_b }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_c } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_c }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_d } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_d }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_e } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_e }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_f } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_f }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_g } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_g }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_h } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_h }
+# 			}
+# 			else_if = {
+# 				limit = { owner = { has_country_flag = sxx_player_leader_selecting_i } }
+# 				leader = { save_global_event_target_as = sxx_leaderselector_Selected_i }
+# 			}
+# 		}
+# 	}
+#
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+# }
+
+decision_sxx_pop_to_space = {
+	icon = decision_sxx_cultivator_ship
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+		cost = {
+		}
+	}
+
+	potential = {
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_pop_to_space_effect
+		hidden_effect = {
+			planet_event = { id = sxx_event.60 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_call_pop = {
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+		cost = {
+			unity = 10
+			mult = owner.trigger:empire_size
+		}
+	}
+
+	potential = {
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		is_occupied_flag = no
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_call_pop_tooltip
+		planet_event = { id = sxx_event.50 }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_xumi = {
+	icon = decision_sxx_xumi
+	owned_planets_only = yes
+
+	enactment_time = 180
+
+	resources = {
+		category = decisions
+	}
+
+	prerequisites = { tech_sxx_xumi_1 }
+
+	potential = {
+		NOT = { is_planet_class = pc_sxx_battlefield }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = decision_sxx_xumi_allow
+			check_variable = { which = sxx_xumi_level value < owner.value:sxx_xumi_tech_level }
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_xumi_effect
+		hidden_effect = {
+			change_variable = { which = sxx_xumi_level value = 1 }
+			while = {
+				count = value:sxx_count_districts|MULT|0.5|DISTRICT|district_sxx_dongfu|CEILING|yes|
+				remove_district = district_sxx_dongfu
+			}
+			while = {
+				count = value:sxx_count_districts|MULT|0.5|DISTRICT|district_sxx_stones|CEILING|yes|
+				remove_district = district_sxx_stones
+			}
+			while = {
+				count = value:sxx_count_districts|MULT|0.5|DISTRICT|district_sxx_lingyao|CEILING|yes|
+				remove_district = district_sxx_lingyao
+			}
+			while = {
+				count = value:sxx_count_districts|MULT|0.5|DISTRICT|district_sxx_pw|CEILING|yes|
+				remove_district = district_sxx_pw
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			free_district_slots >= 1
+		}
+	}
+}
+
+decision_sxx_center_scale_up = {
+	icon = decision_sxx_wake_fairy
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		is_capital = yes
+		owner = {
+			is_sxx_sect = yes
+			OR = {
+				has_technology = tech_sxx_daochang_1
+				has_technology = tech_sxx_liandanfang_1
+				has_technology = tech_sxx_lianqishi_1
+			}
+		}
+	}
+
+	allow = {
+		sxx_planet_lingmai_t1 = yes
+	}
+
+	effect = {
+		carrier_event = { id = sxx_lingmai.10 }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 200
+			NOT = { has_deposit = d_sxx_zhumai }
+		}
+		modifier = {
+			add = 100
+			sxx_planet_has_building = { BUILDING = zongmen_center }
+			sxx_planet_has_building = { BUILDING = pills_center }
+			sxx_planet_has_building = { BUILDING = weapon_center }
+			event_target:sxx_pool_country = {
+				OR = {
+					check_variable = { which = sxx_pool_var_100 value > prev.value:sxx_center_efficiency|TYPE|daochang|MULT|200| }
+					check_variable = { which = sxx_pool_var_100 value > prev.value:sxx_center_efficiency|TYPE|pills|MULT|200| }
+					check_variable = { which = sxx_pool_var_100 value > prev.value:sxx_center_efficiency|TYPE|weapon|MULT|200| }
+				}
+			}
+		}
+	}
+}
+
+decision_sxx_bd_center_scale_up = {
+	icon = decision_sxx_wake_fairy
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		is_capital = yes
+		owner = {
+			is_sxx_buddhism = yes
+		}
+	}
+
+	allow = {
+		sxx_planet_lingmai_t1 = yes
+	}
+
+	effect = {
+		carrier_event = { id = sxx_lingmai.11 }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 200
+			NOT = { has_deposit = d_sxx_zhantan }
+		}
+		modifier = {
+			add = 100
+			OR = {
+				event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_100 value > prev.value:sxx_center_efficiency|TYPE|bd_daochang|MULT|200| } }
+				event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_100 value > prev.value:sxx_center_efficiency|TYPE|bd_law|MULT|200| } }
+			}
+		}
+	}
+}
+
+decision_sxx_set_shitu = {
+	icon = decision_sxx_wake_fairy
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		exists = leader
+		leader = {
+			sxx_bd_leader = yes
+		}
+	}
+
+	effect = {
+		carrier_event = { id = sxx_lingmai.50 }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_time_pass_set_center = {
+	icon = decision_sxx_surreal_visions
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = { sxx_country_can_cultivate = yes }
+		is_capital = yes
+	}
+
+	allow = {
+		OR = {
+			sxx_planet_has_building = { BUILDING = zongmen_center }
+			has_deposit = d_sxx_zhantan
+		}
+	}
+
+	effect = {
+		hidden_effect = { owner = { country_event = { id = sxx_event.70 } } }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_time_pass_set = {
+	icon = decision_sxx_surreal_visions
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		if = {
+			limit = { owner = { is_sxx_buddhism = yes } }
+			always = yes
+		}
+		else = {
+			sxx_planet_has_building = { BUILDING = daochang }
+		}
+	}
+
+	effect = {
+		hidden_effect = { planet_event = { id = sxx_event.75 } }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_xueji = {
+	icon = decision_surreal_visions
+	sound = event_death_cult_01
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_active_tradition = tr_sxx_rumo_xueji
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_xueji_tooltip
+		hidden_effect = {
+			if = {
+				limit = { has_sxx_worldup_level_1 = yes }
+				planet_event = { id = sxx_event.146 }
+			}
+			else = {
+				planet_event = { id = sxx_event.145 }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_xueseshilian_1 = {
+	icon = decision_surreal_visions
+	sound = event_death_cult_01
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_active_tradition = tr_sxx_rumo_shilian
+		}
+	}
+
+	allow = {
+		hidden_trigger = {
+			owner = {
+				is_ai = no # 优化速度
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_1_allow
+			leader = {
+				NOT = { is_variable_set = sxx_fairy_leader_state }
+				check_variable = { which = sxx_leader_state value = 3 }
+				NOT = { has_trait = leader_trait_sxx_xuelian1 }
+			}
+		}
+		custom_tooltip = {
+			text = decision_sxx_xueseshilian_allow_fleet
+			solar_system = {
+				any_fleet_in_system = {
+					owner = { is_same_value = root.owner }
+					count_owned_ship = {
+						limit = {
+							check_variable = { which = sxx_ship_state value = 3 }
+						}
+						count >= 10
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_allow_cooldown
+			owner = {
+				NOT = { has_country_flag = sxx_xueseshilian_1_cooldown }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_xueseshilian_tooltip
+		hidden_effect = {
+			owner = { set_timed_country_flag = { flag = sxx_xueseshilian_1_cooldown days = 3600 } }
+			create_country = {
+				name = "NAME_SXX_Xueseshilian"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			create_country = {
+				name = "NAME_SXX_Xueseshilian_Leader"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_leader_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian_leader
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			solar_system = {
+				random_fleet_in_system = {
+					limit = {
+						owner = { is_same_value = root.owner }
+						count_owned_ship = {
+							limit = {
+								check_variable = { which = sxx_ship_state value = 3 }
+							}
+							count >= 10
+						}
+					}
+					add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+					set_fleet_flag = sxx_xueseshilian
+					set_owner = event_target:sxx_xueseshilian
+					fleet_event = { id = sxx_event.82 days = 10 }
+				}
+			}
+			leader = { sxx_leader_battle_effect = yes }
+			last_created_fleet = {
+				add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+				set_fleet_flag = sxx_xueseshilian_leader
+				set_owner = event_target:sxx_xueseshilian_leader
+				fleet_event = { id = sxx_event.82 days = 10 }
+			}
+			event_target:sxx_xueseshilian = {
+				set_faction_hostility = {
+					target = event_target:sxx_xueseshilian_leader
+					set_hostile = yes
+					set_neutral = no
+					set_friendly = no
+				}
+			}
+			#planet_event = { id = sxx_event.145 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_xueseshilian_2 = {
+	icon = decision_surreal_visions
+	sound = event_death_cult_01
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_active_tradition = tr_sxx_rumo_shilian
+		}
+	}
+
+	allow = {
+		hidden_trigger = {
+			owner = {
+				is_ai = no
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_2_allow
+			leader = {
+				NOT = { is_variable_set = sxx_fairy_leader_state }
+				check_variable = { which = sxx_leader_state value = 4 }
+				has_trait = leader_trait_sxx_xuelian1
+			}
+		}
+		custom_tooltip = {
+			text = decision_sxx_xueseshilian_allow_fleet
+			solar_system = {
+				any_fleet_in_system = {
+					owner = { is_same_value = root.owner }
+					count_owned_ship = {
+						limit = {
+							check_variable = { which = sxx_ship_state value = 4 }
+						}
+						count >= 10
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_allow_cooldown
+			owner = {
+				NOT = { has_country_flag = sxx_xueseshilian_2_cooldown }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_xueseshilian_tooltip
+		hidden_effect = {
+			owner = { set_timed_country_flag = { flag = sxx_xueseshilian_2_cooldown days = 3600 } }
+			create_country = {
+				name = "NAME_SXX_Xueseshilian"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			create_country = {
+				name = "NAME_SXX_Xueseshilian_Leader"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_leader_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian_leader
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			solar_system = {
+				random_fleet_in_system = {
+					limit = {
+						owner = { is_same_value = root.owner }
+						count_owned_ship = {
+							limit = {
+								check_variable = { which = sxx_ship_state value = 4 }
+							}
+							count >= 10
+						}
+					}
+					add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+					set_fleet_flag = sxx_xueseshilian
+					set_owner = event_target:sxx_xueseshilian
+					fleet_event = { id = sxx_event.82 days = 10 }
+				}
+			}
+			leader = { sxx_leader_battle_effect = yes }
+			last_created_fleet = {
+				add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+				set_fleet_flag = sxx_xueseshilian_leader
+				set_owner = event_target:sxx_xueseshilian_leader
+				fleet_event = { id = sxx_event.82 days = 10 }
+			}
+			event_target:sxx_xueseshilian = {
+				set_faction_hostility = {
+					target = event_target:sxx_xueseshilian_leader
+					set_hostile = yes
+					set_neutral = no
+					set_friendly = no
+				}
+			}
+			#planet_event = { id = sxx_event.145 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_xueseshilian_3 = {
+	icon = decision_surreal_visions
+	sound = event_death_cult_01
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_active_tradition = tr_sxx_rumo_shilian
+		}
+	}
+
+	allow = {
+		hidden_trigger = {
+			owner = {
+				is_ai = no
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_3_allow
+			leader = {
+				NOT = { is_variable_set = sxx_fairy_leader_state }
+				check_variable = { which = sxx_leader_state value = 5 }
+				has_trait = leader_trait_sxx_xuelian2
+			}
+		}
+		custom_tooltip = {
+			text = decision_sxx_xueseshilian_allow_fleet
+			solar_system = {
+				any_fleet_in_system = {
+					owner = { is_same_value = root.owner }
+					count_owned_ship = {
+						limit = {
+							check_variable = { which = sxx_ship_state value = 5 }
+						}
+						count >= 10
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = decision_sxx_xueseshilian_allow_cooldown
+			owner = {
+				NOT = { has_country_flag = sxx_xueseshilian_3_cooldown }
+			}
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_xueseshilian_tooltip
+		hidden_effect = {
+			owner = {
+				set_timed_country_flag = { flag = sxx_xueseshilian_3_cooldown days = 3600 }
+			}
+			create_country = {
+				name = "NAME_SXX_Xueseshilian"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			create_country = {
+				name = "NAME_SXX_Xueseshilian_Leader"
+				type = sxx_shilian
+				effect = {
+					set_country_flag = sxx_xueseshilian_leader_of_country@root.owner
+					save_event_target_as = sxx_xueseshilian_leader
+					every_country = {
+						establish_communications_no_message = prev
+					}
+				}
+			}
+			solar_system = {
+				random_fleet_in_system = {
+					limit = {
+						owner = { is_same_value = root.owner }
+						count_owned_ship = {
+							limit = {
+								check_variable = { which = sxx_ship_state value = 5 }
+							}
+							count >= 10
+						}
+					}
+					add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+					set_fleet_flag = sxx_xueseshilian
+					set_owner = event_target:sxx_xueseshilian
+					fleet_event = { id = sxx_event.82 days = 10 }
+				}
+			}
+			leader = { sxx_leader_battle_effect = yes }
+			last_created_fleet = {
+				add_modifier = { modifier = sxx_ship_xueseshilian_modifier days = 1 }
+				set_fleet_flag = sxx_xueseshilian_leader
+				set_owner = event_target:sxx_xueseshilian_leader
+				fleet_event = { id = sxx_event.82 days = 10 }
+			}
+			event_target:sxx_xueseshilian = {
+				set_faction_hostility = {
+					target = event_target:sxx_xueseshilian_leader
+					set_hostile = yes
+					set_neutral = no
+					set_friendly = no
+				}
+			}
+			#planet_event = { id = sxx_event.145 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_array = {
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	#prerequisites = { tech_sxx_array_juling }
+
+	potential = {
+		NOT = { is_planet_class = pc_sxx_battlefield }
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_technology = tech_sxx_daochang_1
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = sxx_planet_array_set_cd_tooltip
+			NOT = { has_carrier_flag = sxx_array_set_cd }
+		}
+		#custom_tooltip = {
+		#	fail_text = sxx_planet_array_event_ongoing_tooltip
+		#	NOT = { has_planet_flag = sxx_planet_array_event_ongoing }
+		#}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_array_tooltip
+		hidden_effect = {
+			set_timed_carrier_flag = { flag = sxx_array_set_cd days = 360 }
+			carrier_event = { id = sxx_event.120 }
+		}
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			OR = {
+				AND = {
+					OR = {
+						has_orbital_bombardment = no
+						owner = { NOT = { has_technology = tech_sxx_array_huzong } }
+					}
+					OR = {
+						is_capital = yes
+						owner = { NOT = { has_technology = tech_sxx_array_yangchun } }
+					}
+					has_modifier = sxx_array_ningshen
+				}
+				AND = {
+					OR = {
+						has_orbital_bombardment = no
+						owner = { NOT = { has_technology = tech_sxx_array_huzong } }
+					}
+					OR = {
+						is_capital = no
+						owner = { NOT = { has_technology = tech_sxx_array_ningshen } }
+					}
+					has_modifier = sxx_array_yangchun
+				}
+				AND = {
+					has_orbital_bombardment = yes
+					has_modifier = sxx_array_huzong
+				}
+				AND = {
+					OR = {
+						has_orbital_bombardment = no
+						owner = { NOT = { has_technology = tech_sxx_array_huzong } }
+					}
+					owner = {
+						NOR = {
+							has_technology = tech_sxx_array_ningshen
+							has_technology = tech_sxx_array_yangchun
+						}
+					}
+					has_modifier = sxx_array_juling
+				}
+			}
+		}
+	}
+}
+
+decision_sxx_array_2 = {
+	icon = decision_sxx_array
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	#prerequisites = { tech_sxx_array_juling }
+
+	potential = {
+		owner = {
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = sxx_planet_array_set_cd_tooltip
+			NOT = { has_carrier_flag = sxx_array_set_cd }
+		}
+		#custom_tooltip = {
+		#	fail_text = sxx_planet_array_event_ongoing_tooltip
+		#	NOT = { has_planet_flag = sxx_planet_array_2_event_ongoing }
+		#}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_array_tooltip
+		hidden_effect = {
+			set_timed_carrier_flag = { flag = sxx_array_set_cd days = 360 }
+			carrier_event = { id = sxx_event.121 }
+		}
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			OR = {
+				AND = {
+					is_capital = yes
+					has_modifier = sxx_array_yangchun_2
+				}
+				AND = {
+					OR = {
+						is_capital = no
+						owner = {
+							NOT = {
+								has_technology = tech_sxx_array_yangchun
+							}
+						}
+					}
+					has_modifier = sxx_array_juling_2
+				}
+			}
+		}
+	}
+}
+
+decision_sxx_set_jinshen_array_disk_add = {
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_array_disk
+			has_country_flag = can_set_sxx_jinshen_array_disk
+		}
+	}
+
+	allow = {
+		NOR = {
+			has_modifier = sxx_jinshen_array_disk_add_modifier
+			has_modifier = sxx_jinshen_array_disk_mult_modifier
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				owner = { has_country_flag = sxx_precursor3_str }
+			}
+			add_modifier = { modifier = sxx_jinshen_array_disk_add_modifier days = 3600 }
+		}
+		else = {
+			add_modifier = { modifier = sxx_jinshen_array_disk_add_modifier days = 1800 }
+		}
+		hidden_effect = {
+			owner = { remove_country_flag = can_set_sxx_jinshen_array_disk }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_set_jinshen_array_disk_mult = {
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_array_disk
+			has_country_flag = can_set_sxx_jinshen_array_disk
+		}
+	}
+
+	allow = {
+		NOR = {
+			has_modifier = sxx_jinshen_array_disk_add_modifier
+			has_modifier = sxx_jinshen_array_disk_mult_modifier
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				owner = { has_country_flag = sxx_precursor3_str }
+			}
+			add_modifier = { modifier = sxx_jinshen_array_disk_mult_modifier days = 3600 }
+		}
+		else = {
+			add_modifier = { modifier = sxx_jinshen_array_disk_mult_modifier days = 1800 }
+		}
+		hidden_effect = {
+			owner = { remove_country_flag = can_set_sxx_jinshen_array_disk }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_time_array = {
+	icon = decision_sxx_surreal_visions
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_country_flag = sxx_get_time_array
+		}
+	}
+
+	allow = {
+		OR = {
+			has_modifier = sxx_time_array_modifier
+			custom_tooltip = {
+				text = decision_sxx_time_array_not_set_tt
+				owner = { NOT = { has_country_flag = sxx_get_time_array_set } }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				has_modifier = sxx_time_array_modifier
+			}
+			remove_modifier = sxx_time_array_modifier
+			owner = { remove_country_flag = sxx_get_time_array_set }
+		}
+		else = {
+			add_modifier = { modifier = sxx_time_array_modifier }
+			owner = { set_country_flag = sxx_get_time_array_set }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_qiyun_lingmai = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			is_variable_set = sxx_qiyun_lingmai
+		}
+	}
+
+	allow = {
+		NOR = {
+			is_planet_class = pc_sxx_battlefield
+			has_deposit = d_sxx_seal
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_qiyun_lingmai_effect_tt
+		hidden_effect = {
+			if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 1 } } }
+				planet_event = { id = sxx_fairy.1021 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 2 } } }
+				planet_event = { id = sxx_fairy.1022 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 3 } } }
+				planet_event = { id = sxx_fairy.1023 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 4 } } }
+				planet_event = { id = sxx_fairy.1024 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 5 } } }
+				planet_event = { id = sxx_fairy.1025 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 6 } } }
+				planet_event = { id = sxx_fairy.1026 }
+			}
+			else_if = {
+				limit = { owner = { check_variable = { which = sxx_qiyun_lingmai value = 7 } } }
+				planet_event = { id = sxx_fairy.1027 }
+			}
+			owner = { clear_variable = sxx_qiyun_lingmai }
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 2
+			sxx_planet_lingmai_t1 = no
+		}
+		modifier = {
+			factor = 0.5
+			sxx_planet_lingmai_t7 = yes
+		}
+	}
+}
+
+decision_sxx_yunmai = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_yunmai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_5
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_5
+		add_deposit = d_sxx_lingmai_6
+		owner = { remove_relic = r_sxx_yunmai }
+	}
+
+	ai_weight = {
+		weight = 200
+		modifier = {
+			factor = 2
+			is_capital = yes
+		}
+	}
+}
+
+decision_sxx_pomai_1 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_1
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_1
+		add_modifier = { modifier = sxx_lingqiyisan days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_pomai_2 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_2
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_2
+		add_modifier = { modifier = sxx_lingqiyisan mult = 2 days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_pomai_3 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_3
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_3
+		add_modifier = { modifier = sxx_lingqiyisan mult = 4 days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 100
+			count_deposits = {
+				type = d_sxx_lingmai_3
+				count >= 2
+			}
+			OR = {
+				has_deposit = d_sxx_lingmai_4
+				has_deposit = d_sxx_lingmai_5
+				has_deposit = d_sxx_lingmai_6
+				has_deposit = d_sxx_lingmai_7
+				has_deposit = d_sxx_lingmai_8
+				has_deposit = d_sxx_lingmai_9
+				has_deposit = d_sxx_lingmai_10
+			}
+		}
+		modifier = {
+			is_capital = no
+			factor = 0
+		}
+	}
+}
+
+decision_sxx_pomai_4 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_4
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_4
+		add_modifier = { modifier = sxx_lingqiyisan mult = 8 days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 200
+			count_deposits = {
+				type = d_sxx_lingmai_4
+				count >= 2
+			}
+			OR = {
+				has_deposit = d_sxx_lingmai_5
+				has_deposit = d_sxx_lingmai_6
+				has_deposit = d_sxx_lingmai_7
+				has_deposit = d_sxx_lingmai_8
+				has_deposit = d_sxx_lingmai_9
+				has_deposit = d_sxx_lingmai_10
+			}
+		}
+		modifier = {
+			is_capital = no
+			factor = 0
+		}
+	}
+}
+
+decision_sxx_pomai_5 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_5
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_5
+		add_modifier = { modifier = sxx_lingqiyisan mult = 16 days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 300
+			count_deposits = {
+				type = d_sxx_lingmai_5
+				count >= 2
+			}
+			OR = {
+				has_deposit = d_sxx_lingmai_6
+				has_deposit = d_sxx_lingmai_7
+				has_deposit = d_sxx_lingmai_8
+				has_deposit = d_sxx_lingmai_9
+				has_deposit = d_sxx_lingmai_10
+			}
+		}
+		modifier = {
+			is_capital = no
+			factor = 0
+		}
+	}
+}
+
+decision_sxx_pomai_6 = {
+	icon = decision_sxx_lingmai
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_pomai
+		}
+	}
+
+	allow = {
+		has_deposit = d_sxx_lingmai_6
+	}
+
+	effect = {
+		remove_deposit = d_sxx_lingmai_6
+		add_modifier = { modifier = sxx_lingqiyisan mult = 32 days = 3600 }
+		owner = { remove_relic = r_sxx_pomai }
+	}
+
+	ai_weight = {
+		weight = 0
+		modifier = {
+			add = 400
+			count_deposits = {
+				type = d_sxx_lingmai_6
+				count >= 2
+			}
+			OR = {
+				has_deposit = d_sxx_lingmai_7
+				has_deposit = d_sxx_lingmai_8
+				has_deposit = d_sxx_lingmai_9
+				has_deposit = d_sxx_lingmai_10
+			}
+		}
+		modifier = {
+			is_capital = no
+			factor = 0
+		}
+	}
+}
+
+decision_sxx_jianya_value_on = {
+	icon = decision_sxx_jianya
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_valid_civic = civic_sxx_sword
+			has_ascension_perk = ap_sxx_sword
+		}
+		exists = leader
+		leader = {
+			is_variable_set = sxx_leader_sword_law_state
+			NOT = { is_variable_set = sxx_jianya_value }
+		}
+	}
+
+	allow = {
+		has_active_building = building_sxx_jianya
+		leader = {
+			NOR = {
+				has_trait = leader_trait_sxx_second_soul_avatar
+				has_trait = leader_trait_sxx_second_soul_avatar_alone
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = {
+				owner = { check_variable = { which = sxx_jianya_value value <= prev.leader.value:sxx_leader_law_state_pow|LAW|sword|MULT|10| } }
+			}
+			custom_tooltip = decision_sxx_jianya_value_on_tt1
+			hidden_effect = {
+				leader = { set_variable = { which = sxx_jianya_value value = owner.sxx_jianya_value } }
+				owner = { set_variable = { which = sxx_jianya_value value = 0 } }
+			}
+		}
+		else = {
+			custom_tooltip = decision_sxx_jianya_value_on_tt2
+			hidden_effect = {
+				leader = { set_variable = { which = sxx_jianya_value value = value:sxx_leader_law_state_pow|LAW|sword|MULT|10| } }
+				owner = { subtract_variable = { which = sxx_jianya_value value = prev.leader.value:sxx_leader_law_state_pow|LAW|sword|MULT|10| } }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+decision_sxx_jianya_value_off = {
+	icon = decision_sxx_jianya
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		owner = {
+			has_valid_civic = civic_sxx_sword
+			has_ascension_perk = ap_sxx_sword
+		}
+		exists = leader
+		leader = {
+			is_variable_set = sxx_leader_sword_law_state
+			is_variable_set = sxx_jianya_value
+		}
+	}
+
+	allow = {
+		has_active_building = building_sxx_jianya
+		leader = {
+			NOR = {
+				has_trait = leader_trait_sxx_second_soul_avatar
+				has_trait = leader_trait_sxx_second_soul_avatar_alone
+			}
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			owner = { change_variable = { which = sxx_jianya_value value = prev.leader.sxx_jianya_value } }
+			leader = { clear_variable = sxx_jianya_value }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_seed = {
+	icon = decision_strip_mining
+
+	owned_planets_only = yes
+
+	resources = {
+		category = decisions
+		cost = {
+			trigger = {
+				owner = { is_ai = no }
+			}
+			food = 10000
+			sxx_stones = 10000
+		}
+	}
+
+	potential = {
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_relic = r_sxx_seed
+		}
+	}
+
+	allow = {
+		is_planet_class = pc_sxx_blessed_spot
+	}
+
+	effect = {
+		add_deposit = d_sxx_cangqiong_tree_0
+		owner = { remove_relic = r_sxx_seed }
+		hidden_effect = {
+			planet_event = { id = sxx_other_event.510 days = 30 }
+		}
+	}
+
+	ai_weight = {
+		weight = 200
+		modifier = {
+			factor = 0
+			is_capital = no
+		}
+	}
+}
+
+decision_sxx_choose_furnace_build_planet = {
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		exists = space_owner
+		exists = from
+		space_owner = { is_same_value = from }
+		NOT = { exists = owner }
+		NOT = { has_planet_flag = sxx_planet_furnace_build_chosen }
+		from = {
+			has_technology = tech_sxx_star_furnace
+			sxx_country_can_cultivate = yes
+			any_owned_megastructure = {
+				OR = {
+					is_megastructure_type = sxx_star_furnace_1
+					is_megastructure_type = sxx_star_furnace_2
+					is_megastructure_type = sxx_star_furnace_3
+					is_megastructure_type = sxx_star_furnace_4
+					is_megastructure_type = sxx_star_furnace_5
+					is_megastructure_type = sxx_star_furnace_6
+					is_megastructure_type = sxx_star_furnace_7
+					is_megastructure_type = sxx_star_furnace_8
+					is_megastructure_type = sxx_star_furnace_9
+				}
+			}
+			NOT = {
+				any_planet_within_border = {
+					has_modifier = sxx_furnace_build_chosen
+				}
+			}
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = sxx_need_regular_planet
+			OR = {
+				uninhabitable_regular_planet = yes
+				habitable_planet = yes
+				is_planet_class = pc_nuked
+				is_planet_class = pc_hive
+				is_planet_class = pc_machine
+			}
+		}
+		planet_size >= 20
+		NOT = { has_moon = yes }
+		NOT = { has_modifier = sxx_furnace_artifice_chosen }
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_choose_furnace_build_planet_effect
+		hidden_effect = {
+			add_modifier = { modifier = sxx_furnace_build_chosen }
+		}
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			OR = {
+				habitable_planet = yes
+				is_planet_class = pc_nuked
+				is_planet_class = pc_hive
+				is_planet_class = pc_machine
+			}
+		}
+	}
+}
+
+decision_sxx_cancel_furnace_build_planet = {
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		exists = space_owner
+		exists = from
+		space_owner = { is_same_value = from }
+		NOT = { exists = owner }
+		has_modifier = sxx_furnace_build_chosen
+		from = {
+			has_technology = tech_sxx_star_furnace
+			sxx_country_can_cultivate = yes
+			any_owned_megastructure = {
+				OR = {
+					is_megastructure_type = sxx_star_furnace_1
+					is_megastructure_type = sxx_star_furnace_2
+					is_megastructure_type = sxx_star_furnace_3
+					is_megastructure_type = sxx_star_furnace_4
+					is_megastructure_type = sxx_star_furnace_5
+					is_megastructure_type = sxx_star_furnace_6
+					is_megastructure_type = sxx_star_furnace_7
+					is_megastructure_type = sxx_star_furnace_8
+					is_megastructure_type = sxx_star_furnace_9
+					is_megastructure_type = sxx_star_furnace_10
+				}
+			}
+		}
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		remove_modifier = sxx_furnace_build_chosen
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+decision_sxx_choose_furnace_artifice_planet = {
+	resources = {
+		category = decisions
+	}
+
+	potential = {
+		always = no
+		exists = space_owner
+		exists = from
+		space_owner = { is_same_value = from }
+		NOT = { exists = owner }
+		NOT = { has_planet_flag = sxx_planet_furnace_build_chosen }
+		from = {
+			sxx_country_can_cultivate = yes
+			any_owned_megastructure = {
+				is_megastructure_type = sxx_star_furnace_10
+			}
+			NOT = {
+				any_planet_within_border = {
+					has_modifier = sxx_furnace_artifice_chosen
+				}
+			}
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = sxx_need_regular_planet
+			OR = {
+				uninhabitable_regular_planet = yes
+				habitable_planet = yes
+				is_planet_class = pc_nuked
+				is_planet_class = pc_hive
+				is_planet_class = pc_machine
+			}
+		}
+		planet_size > 1
+		NOT = { has_modifier = sxx_furnace_build_chosen }
+	}
+
+	effect = {
+		custom_tooltip = decision_sxx_choose_furnace_artifice_planet_effect
+		hidden_effect = {
+			add_modifier = { modifier = sxx_furnace_artifice_chosen }
+			change_pc = pc_molten
+			clear_deposits = yes
+			if = {
+				limit = { has_modifier = holy_planet }
+				planet_event = { id = planet_destruction.605 }
+			}
+			planet_event = { id = sxx_event.250 days = 30 }
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			OR = {
+				habitable_planet = yes
+				is_planet_class = pc_nuked
+				is_planet_class = pc_hive
+				is_planet_class = pc_machine
+			}
+		}
+		modifier = {
+			factor = 0
+			from = {
+				NOR = {
+					has_deficit = minerals
+					has_deficit = sxx_pills
+				}
+			}
+		}
+	}
+}
+
+# decision_sxx_leader_select_country = {
+# 	icon = default
+#
+# 	resources = {
+# 		category = decisions
+# 	}
+#
+# 	potential = {
+# 		NOT = { exists = owner }
+# 		is_colonizable = no
+# 	}
+#
+# 	allow = {
+# 		always = yes
+# 	}
+#
+# 	effect = {
+# 		custom_tooltip = decision_sxx_
+# 		hidden_effect = {
+# 			if = {
+# 				limit = {
+# 					NOT = { exists = event_target:sxx_leader_select_country }
+# 				}
+# 				create_country = {
+# 					name = 领袖选择界面
+# 					type = sxx_memory_pool
+# 					flag = {
+# 						icon= {
+# 							category = "human"
+# 							file = "flag_human_5.dds"
+# 						}
+# 						background= {
+# 							category = "backgrounds"
+# 							file = "00_solid.dds"
+# 						}
+# 						colors={
+# 							"white"
+# 							"white"
+# 							"null"
+# 							"null"
+# 						}
+# 					}
+# 					effect = {
+# 						save_global_event_target_as = sxx_leader_select_country
+# 						set_country_flag = sxx_leader_select_country
+# 					}
+# 				}
+# 			}
+# 			set_owner = event_target:sxx_leader_select_country
+# 		}
+# 	}
+#
+# 	ai_weight = {
+# 		weight = 0
+# 	}
+# }

@@ -1,0 +1,1364 @@
+sxx_country_state_get = {
+	base = 0
+	modifier = {
+		set = 1
+		OR = {
+			has_modifier = sxx_state_1_country
+			has_modifier = sxx_bd_state_1_country
+		}
+	}
+	modifier = {
+		set = 2
+		has_modifier = sxx_state_2_country
+	}
+	modifier = {
+		set = 3
+		OR = {
+			has_modifier = sxx_state_3_country
+			has_modifier = sxx_bd_state_3_country
+		}
+	}
+	modifier = {
+		set = 4
+		OR = {
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+		}
+	}
+	modifier = {
+		set = 5
+		OR = {
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+		}
+	}
+	modifier = {
+		set = 6
+		has_modifier = sxx_state_6_country
+	}
+	modifier = {
+		set = 7
+		has_modifier = sxx_state_7_country
+	}
+	modifier = {
+		set = 8
+		has_modifier = sxx_bd_state_8_country
+	}
+	modifier = {
+		set = 10
+		OR = {
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+	add = $ADD|0$
+}
+
+sxx_country_state_pow = {
+	base = 0
+	modifier = {
+		add = 1
+		OR = {
+			has_modifier = sxx_state_1_country
+			has_modifier = sxx_bd_state_1_country
+		}
+	}
+	modifier = {
+		add = 2
+		has_modifier = sxx_state_2_country
+	}
+	modifier = {
+		add = 4
+		OR = {
+			has_modifier = sxx_state_3_country
+			has_modifier = sxx_bd_state_3_country
+		}
+	}
+	modifier = {
+		add = 8
+		OR = {
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+		}
+	}
+	modifier = {
+		add = 16
+		OR = {
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+		}
+	}
+	modifier = {
+		add = 32
+		has_modifier = sxx_state_6_country
+	}
+	modifier = {
+		add = 64
+		has_modifier = sxx_state_7_country
+	}
+	modifier = {
+		add = 128
+		has_modifier = sxx_bd_state_8_country
+	}
+	modifier = {
+		add = 512
+		OR = {
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+	[[MAX] max = $MAX$ ]
+}
+
+sxx_species_state_get = {
+	base = 0
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_1
+			has_trait = trait_sxx_bd_state_1
+		}
+		set = 1
+	}
+	modifier = {
+		has_trait = trait_sxx_state_2
+		set = 2
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_bd_state_3
+		}
+		set = 3
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_bd_state_4
+		}
+		set = 4
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_bd_state_5
+		}
+		set = 5
+	}
+	modifier = {
+		has_trait = trait_sxx_state_6
+		set = 6
+	}
+	modifier = {
+		has_trait = trait_sxx_state_7
+		set = 7
+	}
+	modifier = {
+		has_trait = trait_sxx_bd_state_8
+		set = 8
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_bd_state_10
+		}
+		set = 10
+	}
+	mult = $MULT|1$
+	add = $ADD|0$
+}
+
+sxx_pop_state_pow = {
+	base = 0
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_1
+			has_trait = trait_sxx_bd_state_1
+		}
+		set = 1
+	}
+	modifier = {
+		has_trait = trait_sxx_state_2
+		set = 2
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_bd_state_3
+		}
+		set = 4
+	}
+	modifier = {
+		has_trait = trait_sxx_state_4
+		set = 8
+	}
+	modifier = {
+		OR = {
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_bd_state_5
+		}
+		set = 16
+	}
+	modifier = {
+		has_trait = trait_sxx_state_6
+		set = 32
+	}
+	mult = $MULT|1$
+	add = $ADD|0$
+}
+
+sxx_cultivator_leader_count = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_owned_leader
+		parameters = {
+			limit = {
+				is_variable_set = sxx_leader_state
+			}
+		}
+		mode = add
+	}
+}
+
+sxx_mortal_pop_amount = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_owned_pop_amount
+		parameters = {
+			limit = {
+				is_sxx_cultivable_mortal = yes
+			}
+		}
+		mode = add
+	}
+}
+
+sxx_daochang_center_scale = {
+	base = 0
+	add = modifier:sxx_zhumai_scale_add
+	modifier = {
+		mult = 1.5
+		owner = {
+			OR = {
+				has_country_flag = sxx_zhumai_proportion211
+				has_country_flag = sxx_zhumai_proportion321
+				has_country_flag = sxx_zhumai_proportion312
+			}
+		}
+	}
+	modifier = {
+		mult = 2
+		owner = { has_country_flag = sxx_zhumai_proportion411 }
+	}
+	min = 0
+	mult = $MULT|1$
+}
+sxx_pills_center_scale = {
+	base = 0
+	add = modifier:sxx_zhumai_scale_add
+	modifier = {
+		mult = 0.75
+		owner = { has_country_flag = sxx_zhumai_proportion211 }
+	}
+	modifier = {
+		mult = 0.5
+		owner = {
+			OR = {
+				has_country_flag = sxx_zhumai_proportion411
+				has_country_flag = sxx_zhumai_proportion312
+			}
+		}
+	}
+	min = 0
+	mult = $MULT|1$
+}
+sxx_weapon_center_scale = {
+	base = 0
+	add = modifier:sxx_zhumai_scale_add
+	modifier = {
+		mult = 0.75
+		owner = { has_country_flag = sxx_zhumai_proportion211 }
+	}
+	modifier = {
+		mult = 0.5
+		owner = {
+			OR = {
+				has_country_flag = sxx_zhumai_proportion411
+				has_country_flag = sxx_zhumai_proportion321
+			}
+		}
+	}
+	min = 0
+	mult = $MULT|1$
+}
+sxx_bd_daochang_center_scale = {
+	base = 0
+	add = modifier:sxx_zhantan_scale_add
+	divide = 3
+	modifier = {
+		mult = 2
+		owner = { has_country_flag = sxx_zhantan_proportion21 }
+	}
+	modifier = {
+		mult = 0.5
+		owner = { has_country_flag = sxx_zhantan_proportion15 }
+	}
+	min = 0
+	mult = $MULT|1$
+}
+sxx_bd_law_center_scale = {
+	base = 0
+	add = modifier:sxx_zhantan_scale_add
+	divide = 3
+	mult = 2
+	modifier = {
+		mult = 0.5
+		owner = { has_country_flag = sxx_zhantan_proportion21 }
+	}
+	modifier = {
+		mult = 1.25
+		owner = { has_country_flag = sxx_zhantan_proportion15 }
+	}
+	min = 0
+	mult = $MULT|1$
+}
+
+sxx_center_efficiency = {
+	base = 0
+	add = value:sxx_$TYPE$_center_scale
+	divide = owner.sxx_center_scale_use_$TYPE$
+	modifier = {
+		owner = { check_variable = { which = sxx_center_scale_use_$TYPE$ value <= 0 } }
+		set = 1
+	}
+	mult = 10000
+	round = yes
+	mult = 0.0001 # 保留四位小数
+	min = 0
+	max = value:sxx_center_efficiency_max
+	mult = $MULT|1$
+	[[POW] pow = $POW$ ]
+}
+sxx_center_efficiency_max = {
+	base = 0.75
+	modifier = {
+		add = modifier:sxx_zhumai_efficiency_max_add
+		owner = { is_sxx_sect = yes }
+	}
+	modifier = {
+		add = modifier:sxx_zhantan_efficiency_max_add
+		owner = { is_sxx_buddhism = yes }
+	}
+	max = 1
+}
+
+sxx_leader_gongfa_produces_mult_value = {
+	base = 0.125
+	mult = value:sxx_leader_state_pow
+	mult = value:sxx_leader_comprehension_value
+	mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_leader_gongfa_base_produces_mult|
+	mult = value:sxx_leader_time_pass_value
+
+	modifier = {
+		mult = 2
+		has_trait = leader_trait_sxx_second_soul
+		NOT = { has_leader_flag = sxx_second_soul_separated }
+	}
+
+	modifier = {
+		mult = 0.5
+		has_leader_flag = sxx_leader_stop_cultivate
+	}
+
+	mult = 0.1
+}
+
+sxx_leader_pills_produces_mult_value = {
+	base = 0
+	modifier = {
+		set = planet.value:sxx_planet_building_state_pow|BUILDING|liandanfang|
+		exists = planet
+		check_variable = { which = sxx_leader_pills_law_state value >= planet.value:sxx_planet_building_state_get|BUILDING|liandanfang| }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|pills|
+		exists = planet
+		check_variable = { which = sxx_leader_pills_law_state value < planet.value:sxx_planet_building_state_get|BUILDING|liandanfang| }
+	}
+	modifier = {
+		set = owner.capital_scope.value:sxx_planet_building_state_pow|BUILDING|pills_center|
+		NOT = { exists = planet }
+		check_variable = { which = sxx_leader_pills_law_state value >= owner.capital_scope.value:sxx_planet_building_state_get|BUILDING|pills_center| }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|pills|
+		NOT = { exists = planet }
+		check_variable = { which = sxx_leader_pills_law_state value < owner.capital_scope.value:sxx_planet_building_state_get|BUILDING|pills_center| }
+	}
+	modifier = {
+		mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|pills|
+		NOT = { exists = planet }
+	}
+	mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_leader_pills_base_produces_mult|
+	mult = value:sxx_leader_time_pass_value
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_pills
+	# }
+}
+
+sxx_leader_weapon_produces_mult_value = {
+	base = 0
+	modifier = {
+		set = planet.value:sxx_planet_building_state_pow|BUILDING|lianqishi|
+		exists = planet
+		check_variable = { which = sxx_leader_weapon_law_state value >= planet.value:sxx_planet_building_state_get|BUILDING|lianqishi| }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|weapon|
+		exists = planet
+		check_variable = { which = sxx_leader_weapon_law_state value < planet.value:sxx_planet_building_state_get|BUILDING|lianqishi| }
+	}
+	modifier = {
+		set = owner.capital_scope.value:sxx_planet_building_state_pow|BUILDING|weapon_center|
+		NOT = { exists = planet }
+		check_variable = { which = sxx_leader_weapon_law_state value >= owner.capital_scope.value:sxx_planet_building_state_get|BUILDING|weapon_center| }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|weapon|
+		NOT = { exists = planet }
+		check_variable = { which = sxx_leader_weapon_law_state value < owner.capital_scope.value:sxx_planet_building_state_get|BUILDING|weapon_center| }
+	}
+	modifier = {
+		mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|weapon|
+		NOT = { exists = planet }
+	}
+	mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_leader_weapon_base_produces_mult|
+	mult = value:sxx_leader_time_pass_value
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_weapon
+	# }
+}
+
+sxx_leader_zongmen_center_speed_value = {
+	base = 0
+	add = owner.capital_scope.value:sxx_planet_building_state_pow|BUILDING|zongmen_center|
+	mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|daochang|
+}
+sxx_leader_zhantan_speed_value = {
+	base = 0
+	add = owner.capital_scope.value:sxx_planet_center_level_pow|CLASS|zhantan|
+	mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|bd_daochang|
+}
+
+sxx_leader_array_produces_mult_value = {
+	base = 0
+	modifier = {
+		set = planet.value:sxx_planet_building_state_pow|BUILDING|daochang|
+		exists = planet
+		check_variable = { which = sxx_leader_array_law_state value >= planet.value:sxx_planet_building_state_get|BUILDING|daochang| }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|array|
+		exists = planet
+		check_variable = { which = sxx_leader_array_law_state value < planet.value:sxx_planet_building_state_get|BUILDING|daochang| }
+	}
+	mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_leader_array_base_produces_mult|
+	#mult = value:sxx_leader_time_pass_value
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_array
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_array
+	# }
+}
+
+sxx_array_leader_center_scale_value = {
+	base = 0.25
+	mult = value:sxx_leader_law_state_pow|LAW|array|
+	mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_leader_array_base_produces_mult|
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_array
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_array
+	# }
+}
+
+leader_sxx_zhanzhen_mult_value = {
+	base = 0
+	modifier = {
+		set = 0.0025
+		check_variable = { which = sxx_leader_state value = 1 }
+	}
+	modifier = {
+		set = 0.025
+		check_variable = { which = sxx_leader_state value = 2 }
+	}
+	modifier = {
+		set = 0.25
+		check_variable = { which = sxx_leader_state value = 3 }
+	}
+	modifier = {
+		set = 2.5
+		check_variable = { which = sxx_leader_state value = 4 }
+	}
+	modifier = {
+		set = 25
+		check_variable = { which = sxx_leader_state value = 5 }
+	}
+	modifier = {
+		set = 250
+		check_variable = { which = sxx_leader_state value = 6 }
+	}
+	modifier = {
+		set = 2500
+		check_variable = { which = sxx_leader_state value = 7 }
+	}
+	modifier = {
+		set = 2500000
+		check_variable = { which = sxx_leader_state value = 10 }
+	}
+
+	mult = value:sxx_leader_law_state_pow_divide_state_pow|LAW|array|
+
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_array
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_array
+	# }
+}
+
+sxx_leader_lingmai_master_produces_mult_value = {
+	base = 0
+	modifier = {
+		set = planet.value:sxx_planet_lingmai_state_pow
+		exists = planet
+		check_variable = { which = sxx_leader_lingmai_law_state value >= planet.value:sxx_planet_lingmai_state_get }
+	}
+	modifier = {
+		set = value:sxx_leader_law_state_pow|LAW|lingmai|
+		exists = planet
+		check_variable = { which = sxx_leader_lingmai_law_state value < planet.value:sxx_planet_lingmai_state_get }
+	}
+	mult = value:sxx_leader_time_pass_value
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_lingmai
+	# }
+}
+
+sxx_leader_lingyun_produces_mult_value = {
+	base = 1
+	mult = value:sxx_leader_law_state_pow|LAW|lingmai|
+	mult = value:sxx_leader_time_pass_value
+
+	modifier = {
+		mult = 1.5
+		owner = { has_policy_flag = sxx_stones_lingyun_use_1 }
+	}
+	modifier = {
+		mult = 2
+		owner = { has_policy_flag = sxx_stones_lingyun_use_2 }
+	}
+	modifier = {
+		mult = 2.5
+		owner = { has_policy_flag = sxx_stones_lingyun_use_3 }
+	}
+	modifier = {
+		mult = 3
+		owner = { has_policy_flag = sxx_stones_lingyun_use_4 }
+	}
+
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_lingmai
+	# }
+}
+
+sxx_leader_lingyun_stones_upkeep_mult_value = {
+	base = 1
+	mult = value:sxx_leader_law_state_pow|LAW|lingmai|
+	mult = value:sxx_leader_time_pass_value
+
+	modifier = {
+		mult = 0
+		owner = { has_policy_flag = sxx_stones_lingyun_use_0 }
+	}
+	modifier = {
+		mult = 1
+		owner = { has_policy_flag = sxx_stones_lingyun_use_1 }
+	}
+	modifier = {
+		mult = 2
+		owner = { has_policy_flag = sxx_stones_lingyun_use_2 }
+	}
+	modifier = {
+		mult = 3
+		owner = { has_policy_flag = sxx_stones_lingyun_use_3 }
+	}
+	modifier = {
+		mult = 4
+		owner = { has_policy_flag = sxx_stones_lingyun_use_4 }
+	}
+
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_lingmai
+	# }
+}
+
+sxx_leader_swordman_weapon_effect_mult_value = {
+	base = 1
+	mult = value:sxx_leader_weapon_value
+	mult = value:sxx_leader_law_state_pow_divide_state_pow|LAW|sword|
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_sword
+	# }
+}
+sxx_leader_swordman_weapon2_effect_mult_value = {
+	base = 1
+	mult = value:sxx_leader_weapon2_value
+	mult = value:sxx_leader_law_state_pow_divide_state_pow|LAW|sword|
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_sword
+	# }
+}
+
+sxx_leader_swordman_effect_2_mult_value = {
+	base = 1
+	mult = value:sxx_leader_law_state_pow_divide_state_pow|LAW|sword|
+	# modifier = {
+	# 	mult = 1.5
+	# 	OR = {
+	# 		has_leader_flag = sxx_leader_main_law_2_sword
+	# 		has_leader_flag = sxx_leader_main_law_3_pills
+	# 		has_leader_flag = sxx_leader_main_law_3_weapon
+	# 		has_leader_flag = sxx_leader_main_law_3_array
+	# 		has_leader_flag = sxx_leader_main_law_3_lingmai
+	# 		has_leader_flag = sxx_leader_main_law_3_body
+	# 	}
+	# }
+	# modifier = {
+	# 	mult = 2
+	# 	has_leader_flag = sxx_leader_main_law_3_sword
+	# }
+}
+
+sxx_leader_swordman_jianya_effect_mult_value = {
+	base = 0
+	add = sxx_jianya_value
+	divide = value:sxx_leader_state_pow
+}
+
+sxx_country_policy_body_pills_use_value = {
+	base = 0
+	modifier = {
+		set = 1
+		has_policy_flag = sxx_body_pills_use_1
+	}
+	modifier = {
+		set = 2
+		has_policy_flag = sxx_body_pills_use_2
+	}
+	modifier = {
+		set = 3
+		has_policy_flag = sxx_body_pills_use_3
+	}
+	modifier = {
+		set = 4
+		has_policy_flag = sxx_body_pills_use_4
+	}
+	modifier = {
+		set = 5
+		has_policy_flag = sxx_body_pills_use_5
+	}
+}
+sxx_leader_bodyman_pills_use_value = {
+	base = 0
+	add = owner.value:sxx_country_policy_body_pills_use_value
+	mult = value:sxx_leader_state_pow
+	mult = value:sxx_leader_time_pass_value
+}
+
+sxx_leader_body_hull_value = {
+	base = 0
+	add = sxx_leader_body_hull
+	mult = value:sxx_leader_law_state_pow_divide_state_pow|LAW|body|
+}
+
+sxx_leader_damage_reduction_value = {
+	base = 0
+	add = value:sxx_leader_damage_reduction_by_hp|BASE|1000|BY|shield|
+	add = value:sxx_leader_damage_reduction_by_hp|BASE|0|BY|armor|
+	add = value:sxx_leader_damage_reduction_by_hp|BASE|1000|BY|hull|
+	add = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_add|
+	mult = $MULT|1$
+}
+sxx_leader_damage_reduction_by_hp = {
+	base = $BASE|0$
+	add = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_$BY$_add|
+	mult = value:sxx_leader_ship_base_scale_value
+	mult = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_$BY$_add|
+}
+
+sxx_leader_attack_value = {
+	base = 1
+	add = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_attack_mult| # 用add能变负数
+	mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_extra_attack_mult| # 用mult不能变负数
+	subtract = 1
+	mult = value:sxx_leader_ship_base_scale_value
+}
+sxx_pop_attack_value = {
+	base = 1
+	add = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_attack_mult| # 用add能变负数
+	mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_extra_attack_mult| # 用mult不能变负数
+	subtract = 1
+	mult = value:sxx_pop_ship_base_scale_value
+}
+sxx_ship_attack_value = {
+	base = 0
+	add = $VALUE$ # 用add能变负数
+	mult = value:sxx_ship_base_scale_value
+}
+
+sxx_ship_base_scale_value = {
+	base = 1
+	modifier = {
+		mult = 0.01
+		check_variable = { which = sxx_ship_state value = 1 }
+	}
+	modifier = {
+		mult = 0.1
+		check_variable = { which = sxx_ship_state value = 2 }
+	}
+	modifier = {
+		mult = 1
+		check_variable = { which = sxx_ship_state value = 3 }
+	}
+	modifier = {
+		mult = 10
+		check_variable = { which = sxx_ship_state value = 4 }
+	}
+	modifier = {
+		mult = 100
+		check_variable = { which = sxx_ship_state value = 5 }
+	}
+	modifier = {
+		mult = 1000
+		check_variable = { which = sxx_ship_state value = 6 }
+	}
+	modifier = {
+		mult = 10000
+		check_variable = { which = sxx_ship_state value = 7 }
+	}
+	modifier = {
+		mult = 100000
+		check_variable = { which = sxx_ship_state value = 8 }
+	}
+	modifier = {
+		mult = 1000000
+		check_variable = { which = sxx_ship_state value = 9 }
+	}
+	modifier = {
+		mult = 10000000
+		check_variable = { which = sxx_ship_state value = 10 }
+	}
+	mult = value:sxx_ship_xp_proportion_value|MULT|2|ADD|1|
+}
+sxx_ship_xp_proportion_value = {
+	base = 0
+	add = var_sxx_leader_xp_proportion_value
+	mult = $MULT|1$
+	add = $ADD|0$
+}
+sxx_leader_ship_base_scale_value = {
+	base = 1
+	modifier = {
+		mult = 0.01
+		check_variable = { which = sxx_leader_state value = 1 }
+	}
+	modifier = {
+		mult = 0.1
+		check_variable = { which = sxx_leader_state value = 2 }
+	}
+	modifier = {
+		mult = 1
+		check_variable = { which = sxx_leader_state value = 3 }
+	}
+	modifier = {
+		mult = 10
+		check_variable = { which = sxx_leader_state value = 4 }
+	}
+	modifier = {
+		mult = 100
+		check_variable = { which = sxx_leader_state value = 5 }
+	}
+	modifier = {
+		mult = 1000
+		check_variable = { which = sxx_leader_state value = 6 }
+	}
+	modifier = {
+		mult = 10000
+		check_variable = { which = sxx_leader_state value = 7 }
+	}
+	modifier = {
+		mult = 100000
+		check_variable = { which = sxx_leader_state value = 8 }
+	}
+	modifier = {
+		mult = 1000000
+		check_variable = { which = sxx_leader_state value = 9 }
+	}
+	modifier = {
+		mult = 10000000
+		check_variable = { which = sxx_leader_state value = 10 }
+	}
+	mult = value:sxx_leader_xp_proportion_value|MULT|2|ADD|1|
+}
+sxx_pop_ship_base_scale_value = {
+	base = 1
+	modifier = {
+		mult = 0.01
+		has_trait = trait_sxx_state_1
+	}
+	modifier = {
+		mult = 0.1
+		has_trait = trait_sxx_state_2
+	}
+	modifier = {
+		mult = 1
+		has_trait = trait_sxx_state_3
+	}
+	modifier = {
+		mult = 10
+		has_trait = trait_sxx_state_4
+	}
+	modifier = {
+		mult = 100
+		has_trait = trait_sxx_state_5
+	}
+	modifier = {
+		mult = 1000
+		has_trait = trait_sxx_state_6
+	}
+	modifier = {
+		mult = 10000
+		has_trait = trait_sxx_state_7
+	}
+	modifier = {
+		mult = 10000000
+		has_trait = trait_sxx_state_10
+	}
+}
+
+sxx_leader_power_value = {
+	base = 0
+	add = value:sxx_leader_power_value_dfs
+	mult = value:sxx_leader_power_value_atk
+
+	modifier = {
+		mult = 1.4142 # 根号2
+		has_trait = leader_trait_sxx_second_soul
+		NOT = { has_leader_flag = sxx_second_soul_separated }
+	}
+
+	mult = $MULT|1$
+	subtract = $SUB|0$
+}
+
+sxx_leader_power_value_atk = {
+	base = 1
+	mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_attack_mult|
+	mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_extra_attack_mult|
+	mult = value:sxx_leader_ship_base_scale_value
+	mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_fire_rate_mult|
+	min = 0.0001
+	pow = 0.5
+}
+
+sxx_leader_power_value_dfs = {
+	base = 0
+	add = value:sxx_leader_power_value_hp|BASE|1|BY|shield|
+	add = value:sxx_leader_power_value_hp|BASE|0|BY|armor|
+	add = value:sxx_leader_power_value_hp|BASE|1|BY|hull|
+	mult = value:sxx_leader_ship_base_scale_value
+	add = value:sxx_leader_damage_reduction_value|MULT|0.05|
+	divide = value:sxx_leader_power_value_damage_reduction
+	min = 0.0001
+	pow = 0.5
+}
+
+sxx_leader_power_value_hp = {
+	base = $BASE|0$
+	add = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_$BY$_add|MULT|0.001|
+	min = 0
+	mult = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_$BY$_regen_add|MULT|10|ADD|1|
+	min = 0
+}
+sxx_leader_power_value_damage_reduction = {
+	base = 1
+	subtract = value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult|
+	min = 0.1
+}
+
+sxx_job_weights_modifier = {
+	base = 1
+
+	modifier = {
+		factor = 3
+		has_trait = trait_sxx_state_2
+	}
+	modifier = {
+		factor = 9
+		has_trait = trait_sxx_state_3
+	}
+	modifier = {
+		factor = 27
+		has_trait = trait_sxx_state_4
+	}
+	modifier = {
+		factor = 81
+		has_trait = trait_sxx_state_5
+	}
+	modifier = {
+		factor = 243
+		has_trait = trait_sxx_state_6
+	}
+
+	min = 0
+}
+
+sxx_resource_stored_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_country_resource
+		trigger_scope = owner
+		parameters = {
+			type = $RESOURCE$
+		}
+		mode = add
+	}
+}
+
+sxx_resource_income_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = resource_income_compare
+		trigger_scope = owner
+		parameters = {
+			resource = $RESOURCE$
+		}
+		mode = add
+	}
+}
+
+sxx_resource_expenses_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = resource_expenses_compare
+		trigger_scope = owner
+		parameters = {
+			resource = $RESOURCE$
+		}
+		mode = add
+	}
+
+	mult = $MULT|1$
+}
+
+sxx_array_stength_value = {
+	base = 0
+	add = colony.modifier:sxx_array_strength_add
+	min = 0
+	mult = colony.value:scripted_modifier_mult|MODIFIER|sxx_array_strength_mult|
+}
+
+sxx_array_stength_value_by_leader = {
+	base = 0
+
+	modifier = {
+		colony = { exists = leader }
+		colony.leader = { is_variable_set = sxx_leader_state }
+		add = value:sxx_array_stength_value
+	}
+	modifier = {
+		colony = { exists = leader }
+		colony.leader = { is_variable_set = sxx_leader_state }
+		divide = colony.leader.value:sxx_leader_state_pow
+	}
+}
+
+sxx_planet_jianya_mult_value = {
+	base = 0
+	add = owner.sxx_jianya_value
+
+	divide = colony.leader.value:sxx_leader_law_state_pow|LAW|sword|
+
+	min = 0
+}
+
+sxx_get_leader_state = {
+	base = 0
+	add = sxx_leader_state
+}
+
+sxx_wuxing_palace_practice_lv = {
+	base = 0
+	add = owner.sxx_practice_$PRACTICE$
+	max = leader.sxx_leader_state
+}
+sxx_wuxing_palace_effect = {
+	base = 2
+	pow = value:sxx_wuxing_palace_practice_lv|PRACTICE|$PRACTICE$|
+	round = yes
+	mult = 0.5
+}
+
+sxx_ship_shield_hp_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_shield_hp
+		mode = add
+	}
+	min = 0
+	mult = $MULT|1$
+}
+
+sxx_ship_shield_hp_percent_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_shield_percentage
+		mode = add
+	}
+	min = 0
+	mult = $MULT|1$
+}
+
+sxx_ship_shield_hp_lost_percent_value = {
+	base = 1
+	complex_trigger_modifier = {
+		trigger = has_shield_percentage
+		mode = subtract
+	}
+	min = 0
+	max = 1
+}
+sxx_ship_shield_hp_max_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_shield_hp
+		mode = add
+	}
+	complex_trigger_modifier = {
+		trigger = has_shield_percentage
+		mode = divide
+		min_value = 0.0001
+	}
+	min = 0
+}
+sxx_ship_shield_hp_lost_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_shield_hp
+		mode = add
+	}
+	complex_trigger_modifier = {
+		trigger = has_shield_percentage
+		mode = divide
+		min_value = 0.0001
+	}
+	min = 0
+	complex_trigger_modifier = {
+		trigger = has_shield_hp
+		mode = subtract
+	}
+	min = 0
+}
+
+sxx_ship_hp_max_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_max_hp
+		mode = add
+	}
+	min = 0
+	mult = $MULT|1$
+}
+
+sxx_ship_armor_hp_max_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_max_armor_hp
+		mode = add
+	}
+	min = 0
+}
+
+sxx_ship_hp_value = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = has_hp
+		mode = add
+	}
+	min = 0
+	add = $ADD|0$
+}
+
+sxx_get_command_limit = {
+	base = 20
+	add = modifier:command_limit_add
+	mult = value:scripted_modifier_mult|MODIFIER|command_limit_mult|
+	floor = yes
+	min = 0
+	max = 500
+}
+
+sxx_law_trait_max = {
+	base = 3
+	add = modifier:sxx_law_trait_max_add
+	add = $ADD|0$
+}
+
+sxx_ship_damage_to_space_once = {
+	base = $BASE$
+	modifier = {
+		mult = 0.8
+		owner = { has_relic = r_sxx_hunyuan_pot }
+	}
+	modifier = {
+		mult = 0.75
+		has_global_flag = sxx_worldup_level_1
+	}
+	modifier = {
+		mult = 0.5
+		has_global_flag = sxx_worldup_level_2
+	}
+	modifier = {
+		mult = 0.25
+		has_global_flag = sxx_worldup_level_3
+	}
+}
+
+sxx_owner_fairy_ship_damage_to_space = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_owned_ship
+		parameters = {
+			limit = {
+				if = {
+					limit = { always = $EX|no$ }
+					fleet = { has_fleet_flag = sxx_daozu_ex }
+				}
+				NOT = { has_ship_flag = sxx_ship_avoid_space_damage }
+				check_variable = { which = sxx_ship_state value = $STATE$ }
+			}
+		}
+		mode = add
+	}
+	mult = 2
+	mult = $MULT|1$
+}
+
+sxx_damage_to_space_mirror_qingxuan_mult = {
+	base = 20
+	subtract = sxx_mirror_level
+	divide = 20
+}
+
+sxx_space_leader_back_exp_get = {
+	base = 1
+	add = modifier:species_leader_exp_gain
+	modifier = {
+		leader_class = commander
+		add = modifier:commander_exp_gain
+	}
+	modifier = {
+		leader_class = scientist
+		add = modifier:scientist_exp_gain
+	}
+	modifier = {
+		leader_class = official
+		add = modifier:official_exp_gain
+	}
+	mult = sxx_leader_temp_exp
+}
+
+sxx_xumi_tech_level = {
+	base = 0
+	modifier = {
+		add = 1
+		has_technology = tech_sxx_xumi_1
+	}
+	modifier = {
+		add = 1
+		has_technology = tech_sxx_xumi_2
+	}
+	modifier = {
+		add = 1
+		has_technology = tech_sxx_xumi_3
+	}
+	modifier = {
+		add = 1
+		has_technology = tech_sxx_xumi_4
+	}
+	modifier = {
+		add = 1
+		has_technology = tech_sxx_xumi_5
+	}
+}
+
+sxx_seen_by_abyss_random = {
+	base = 0
+	add = sxx_seen_by_abyss_value
+	modulo = $MOD1$
+	modulo = $MOD2$
+	add = $ADD|0$
+}
+
+sxx_mirror_value_max = {
+	base = 10
+	modifier = {
+		set = 30
+		check_variable = { which = sxx_mirror_level value = 4 }
+	}
+	modifier = {
+		set = 100
+		check_variable = { which = sxx_mirror_level value = 5 }
+	}
+	modifier = {
+		set = 300
+		check_variable = { which = sxx_mirror_level value = 6 }
+	}
+	modifier = {
+		set = 1000
+		check_variable = { which = sxx_mirror_level value = 7 }
+	}
+	modifier = {
+		set = 3000
+		check_variable = { which = sxx_mirror_level value = 8 }
+	}
+	modifier = {
+		set = 10000
+		check_variable = { which = sxx_mirror_level value = 9 }
+	}
+	modifier = {
+		set = 0
+		check_variable = { which = sxx_mirror_level value = 10 }
+	}
+}
+
+sxx_value_add = {
+	base = $BASE|0$
+	add = $ADD1|0$
+	add = $ADD2|0$
+	subtract = $SUB1|0$
+	subtract = $SUB2|0$
+}

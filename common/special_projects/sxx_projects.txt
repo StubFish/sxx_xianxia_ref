@@ -1,0 +1,165 @@
+special_project = {
+	key = SXX_XINXIPINGBIN_PROJECT_SECT
+	days_to_research = 30
+	tech_department = physics_technology
+	picture = GFX_evt_discovered_hidden_door
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	location = yes
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_science_ship = 1
+		leader = scientist
+	}
+
+	on_success = {
+		ship_event = { id = sxx_other_event.15 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = SXX_XINXIPINGBIN_PROJECT_NOT_SECT
+	days_to_research = 720
+	tech_department = physics_technology
+	picture = GFX_evt_death_from_above
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_military = 1
+	}
+
+	on_success = {
+		ship_event = { id = sxx_other_event.20 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = SXX_ZHUMO_PROJECT_SECT
+	days_to_research = 360
+	tech_department = physics_technology
+	picture = GFX_evt_discovered_hidden_door
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	location = yes
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_science_ship = 1
+		leader = scientist
+	}
+
+	on_success = {
+		ship_event = { id = sxx_other_event.120 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = SXX_ZHUMO_PROJECT_NOT_SECT
+	days_to_research = 720
+	tech_department = physics_technology
+	picture = GFX_evt_death_from_above
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_military = 1
+	}
+
+	on_success = {
+		ship_event = { id = sxx_other_event.125 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "SXX_GET_OBJECT_NEAR_BLACK_HOLE"
+	picture = GFX_evt_black_hole
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	cost = 100000
+	sound = no
+	tech_department = physics_technology
+	days_to_research = 0
+	timelimit = -1
+
+	event_scope = ship_event
+
+	requirements = {
+		shipclass_science_ship = 1
+		leader = scientist
+	}
+
+	abort_trigger = {
+	}
+
+	on_success = {
+		owner = {
+			country_event = { id = sxx_other_event.345 }
+		}
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "SXX_FENGYIN_LIEXI"
+	picture = GFX_evt_astral_rift
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	cost = 10000
+	sound = no
+	tech_department = physics_technology
+	days_to_research = 0
+	timelimit = -1
+
+	event_scope = planet_event
+
+	abort_trigger = {
+	}
+
+	on_success = {
+		planet_event = { id = sxx_other_event.402 }
+	}
+
+	on_fail = {
+	}
+}
+
+special_project = {
+	key = "SXX_LINGQICHOUQUDAZHEN"
+	picture = GFX_evt_astral_rift
+	icon = "gfx/interface/icons/situation_log/situation_log_quest.dds"
+	cost = 20000
+	sound = no
+	tech_department = physics_technology
+	days_to_research = 0
+	timelimit = -1
+
+	event_scope = planet_event
+
+	abort_trigger = {
+	}
+
+	on_success = {
+		planet_event = { id = sxx_other_event.407 }
+	}
+
+	on_fail = {
+	}
+}

@@ -1,0 +1,1 @@
+mult = owner.capital_scope.value:sxx_center_efficiency|TYPE|bd_law|

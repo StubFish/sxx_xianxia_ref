@@ -1,0 +1,1120 @@
+tech_sxx_pill_zhuji = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state1cost3
+	area = physics
+	tier = 1 #1
+	category = { particles }
+	weight = @sxx_state1weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_1 }
+
+	potential = {
+		is_sxx_state_1_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_ZHUJI_TITLE"
+			desc = "leader_trait_sxx_pill_zhuji_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_yuhuan = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { particles }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_2 }
+
+	potential = {
+		is_sxx_state_2_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_YUHUAN_TITLE"
+			desc = "leader_trait_sxx_pill_yuhuan_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_juding = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { particles }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_2 }
+
+	potential = {
+		is_sxx_state_2_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_JUDING_TITLE"
+			desc = "leader_trait_sxx_pill_juding_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_chaoyuan = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { particles }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_2 }
+
+	potential = {
+		is_sxx_state_2_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_CHAOYUAN_TITLE"
+			desc = "leader_trait_sxx_pill_chaoyuan_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_humai = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { particles }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_2 }
+
+	potential = {
+		is_sxx_state_2_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_HUMAI_TITLE"
+			desc = "leader_trait_sxx_pill_humai_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_ningying = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state3cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state3weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_3 }
+
+	potential = {
+		is_sxx_state_3_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_NINGYING_TITLE"
+			desc = "leader_trait_sxx_pill_ningying_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_huaying = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state3cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state3weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_3 }
+
+	potential = {
+		is_sxx_state_3_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_HUAYING_TITLE"
+			desc = "leader_trait_sxx_pill_huaying_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_lingshe = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state3cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state3weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_3 }
+
+	potential = {
+		is_sxx_state_3_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_LINGSHE_TITLE"
+			desc = "leader_trait_sxx_pill_lingshe_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_suhun = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state4weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_4 }
+
+	potential = {
+		is_sxx_state_4_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_SUHUN_TITLE"
+			desc = "leader_trait_sxx_pill_suhun_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_huangquan = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = 0
+	is_rare = yes
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_HUANGQUAN_TITLE"
+			desc = "leader_trait_sxx_pill_huangquan_desc"
+		}
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_xingshen = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state4weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_4 }
+
+	potential = {
+		is_sxx_state_4_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_XINGSHEN_TITLE"
+			desc = "leader_trait_sxx_pill_xingshen_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_huoluo = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { particles }
+	weight = @sxx_state4weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_4 }
+
+	potential = {
+		is_sxx_state_4_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_HUOLUO_TITLE"
+			desc = "leader_trait_sxx_pill_huoluo_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_guiyi = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state5cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state5weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_5 }
+
+	potential = {
+		always = no
+		is_sxx_state_5_country = yes
+		is_sxx_buddhism = no
+		has_ascension_perk = ap_sxx_build_heaven
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_GUIYI_TITLE"
+			desc = "leader_trait_sxx_pill_guiyi_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_shaoyin = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state5cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state5weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_5 }
+
+	potential = {
+		always = no
+		is_sxx_state_5_country = yes
+		is_sxx_buddhism = no
+		has_ascension_perk = ap_sxx_build_heaven
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_SHAOYIN_TITLE"
+			desc = "leader_trait_sxx_pill_shaoyin_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_tianchen = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state5cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state5weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_5 }
+
+	potential = {
+		always = no
+		is_sxx_state_5_country = yes
+		is_sxx_buddhism = no
+		has_ascension_perk = ap_sxx_build_heaven
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_TIANCHEN_TITLE"
+			desc = "leader_trait_sxx_pill_tianchen_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_huajie = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state5cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state5weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_5 }
+
+	potential = {
+		is_sxx_state_5_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_HUAJIE_TITLE"
+			desc = "leader_trait_sxx_pill_huajie_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_zhengdao = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state6cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state6weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_6 }
+
+	potential = {
+		is_sxx_state_6_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_ZHENGDAO_TITLE"
+			desc = "leader_trait_sxx_pill_zhengdao_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+tech_sxx_pill_jiangchen = {
+	icon = tech_sxx_danfang
+	cost = @sxx_state6cost3
+	area = physics
+	tier = 1 #3
+	category = { particles }
+	weight = @sxx_state6weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_liandanfang_6 }
+
+	potential = {
+		is_sxx_state_6_country = yes
+		is_sxx_buddhism = no
+	}
+
+	prereqfor_desc = {
+		custom = {
+			title = "TECH_UNLOCK_PILL_JIANGCHEN_TITLE"
+			desc = "leader_trait_sxx_pill_jiangchen_desc"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_pills_master
+		}
+	}
+}
+
+#tech_sxx_array_juling = {
+#	cost = @sxx_state1cost3
+#	area = physics
+#	tier = 1 #1
+#	category = { field_manipulation }
+#	weight = @tier1weight1
+#	is_rare = yes
+#
+#	prerequisites = { tech_sxx_daochang_1 }
+#
+#	potential = {
+#		sxx_country_can_cultivate = yes
+#	}
+#
+#	modifier = {
+#		custom_tooltip = unlock_sxx_planet_array
+#	}
+#
+#	weight_modifier = {
+#		factor = 0.5
+#		modifier = {
+#			factor = 1.5
+#			has_valid_civic = civic_sxx_zhenfa
+#		}
+#		modifier = {
+#			factor = @ap_technological_ascendancy_rare_tech
+#			has_ascension_perk = ap_technological_ascendancy
+#		}
+#	}
+#
+#	ai_weight = {
+#		factor = 75
+#		modifier = {
+#			factor = 1.5
+#			has_valid_civic = civic_sxx_zhenfa
+#		}
+#	}
+#}
+
+tech_sxx_array_huzong = {
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { field_manipulation }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_daochang_1 }
+
+	potential = {
+		is_sxx_state_1_country = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_HUZONG_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_HUZONG_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_yangchun = {
+	cost = @sxx_state5cost3
+	area = physics
+	tier = 1 #2
+	category = { field_manipulation }
+	weight = @sxx_state5weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_daochang_1 }
+
+	potential = {
+		is_sxx_state_3_country = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_YANGCHUN_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_YANGCHUN_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_ningshen = {
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #2
+	category = { field_manipulation }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_daochang_1 }
+
+	potential = {
+		is_sxx_state_1_country = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_NINGSHEN_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_NINGSHEN_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_dihuo = {
+	cost = @sxx_state2cost3
+	area = physics
+	tier = 1 #1
+	category = { field_manipulation }
+	weight = @sxx_state2weight3
+	is_rare = yes
+
+	prerequisites = { "tech_sxx_daochang_2" "tech_sxx_liandanfang_1" "tech_sxx_lianqishi_1" }
+
+	potential = {
+		is_sxx_state_1_country = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_DIHUO_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_DIHUO_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_xueling = {
+	cost = @sxx_state3cost3
+	area = physics
+	tier = 1 #2
+	category = { field_manipulation }
+	weight = @sxx_state3weight3
+	is_rare = yes
+
+	prerequisites = { tech_sxx_daochang_3 }
+
+	potential = {
+		always = no
+		sxx_country_can_cultivate = yes
+		has_active_tradition = tr_sxx_rumo_adopt
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_XUELING_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_XUELING_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 0.5
+		inline_script = sxx_tech/sxx_cultivation_tech_weight_modifier
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+		modifier = {
+			factor = 1.5
+			has_relic = r_sxx_array_disk
+		}
+		# modifier = {
+		# 	factor = @ap_technological_ascendancy_rare_tech
+		# 	has_ascension_perk = ap_technological_ascendancy
+		# }
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_huasheng = {
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { field_manipulation }
+	weight = 0
+	is_rare = yes
+
+	potential = {
+		always = no
+		sxx_country_can_cultivate = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_HUASHENG_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_HUASHENG_DESC"
+		}
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}
+
+tech_sxx_array_lianxin = {
+	cost = @sxx_state4cost3
+	area = physics
+	tier = 1 #2
+	category = { field_manipulation }
+	weight = 0
+	is_rare = yes
+
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		ship = {
+			title = "TECH_UNLOCK_SXX_ARRAY_LIANXIN_TITLE"
+			desc = "TECH_UNLOCK_SXX_ARRAY_LIANXIN_DESC"
+		}
+	}
+
+	ai_weight = {
+		factor = 75
+		modifier = {
+			factor = 1.5
+			has_valid_civic = civic_sxx_zhenfa
+		}
+	}
+}

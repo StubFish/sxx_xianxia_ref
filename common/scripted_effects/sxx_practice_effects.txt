@@ -1,0 +1,384 @@
+sxx_get_practice_effect = {
+	hidden_effect = {
+		set_variable = { which = sxx_practice_$NUM$ value = $LEVEL$ }
+		if = { # 记录所有功法最大重数
+			limit = {
+				check_variable = { which = sxx_practice_max value < $LEVEL$ }
+			}
+			set_variable = { which = sxx_practice_max value = $LEVEL$ }
+		}
+		#if = {
+		#	limit = {
+		#		check_variable = { which = sxx_main_select value = $NUM$ }
+		#	}
+		#	add_modifier = { modifier = sxx_practice_modifier_$NUM$_$LEVEL$_1 }
+		#}
+	}
+	add_resource = { sxx_gongfa = $GONGFA$ mult = -1 }
+	[[RESOURCE]
+		add_resource = { $RESOURCE$ = $VALUE$ }
+	]
+	add_modifier = { modifier = sxx_practice_modifier_$NUM$_$LEVEL$_0 }
+	tooltip = {
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_$LEVEL$_1 }
+	}
+}
+
+sxx_leader_practice_select_effect = {
+	hidden_effect = {
+		sxx_leader_remove_practice = yes
+	}
+	add_trait = { trait = leader_trait_sxx_practice$NUM$ }
+}
+
+sxx_leader_remove_practice = {
+	remove_trait = leader_trait_sxx_practice1
+	remove_trait = leader_trait_sxx_practice2
+	remove_trait = leader_trait_sxx_practice3
+	remove_trait = leader_trait_sxx_practice5
+	remove_trait = leader_trait_sxx_practice6
+	remove_trait = leader_trait_sxx_practice7
+	remove_trait = leader_trait_sxx_practice8
+	remove_trait = leader_trait_sxx_practice21
+	remove_trait = leader_trait_sxx_practice22
+	remove_trait = leader_trait_sxx_practice23
+	remove_trait = leader_trait_sxx_practice24
+	remove_trait = leader_trait_sxx_practice25
+	remove_trait = leader_trait_sxx_practice26
+	remove_trait = leader_trait_sxx_practice27
+	remove_trait = leader_trait_sxx_practice28
+	remove_trait = leader_trait_sxx_practice51
+	remove_trait = leader_trait_sxx_practice52
+	remove_trait = leader_trait_sxx_practice53
+	remove_trait = leader_trait_sxx_practice54
+	remove_trait = leader_trait_sxx_practice55
+	remove_trait = leader_trait_sxx_practice56
+}
+
+sxx_main_practice_select_effect = {
+	set_update_modifiers_batch = begin
+	sxx_remove_main_practice_modifier = yes
+	set_variable = { which = sxx_main_select value = $NUM$ }
+	sxx_add_main_practice_modifier = { NUM = $NUM$ }
+	set_update_modifiers_batch = end
+}
+
+sxx_remove_main_practice_modifier_effect = {
+	remove_modifier = sxx_practice_modifier_$NUM$_1_1
+	remove_modifier = sxx_practice_modifier_$NUM$_2_1
+	remove_modifier = sxx_practice_modifier_$NUM$_3_1
+	remove_modifier = sxx_practice_modifier_$NUM$_4_1
+	remove_modifier = sxx_practice_modifier_$NUM$_5_1
+	remove_modifier = sxx_practice_modifier_$NUM$_6_1
+	remove_modifier = sxx_practice_modifier_$NUM$_7_1
+	remove_modifier = sxx_practice_modifier_$NUM$_8_1
+	remove_modifier = sxx_practice_modifier_$NUM$_9_1
+}
+
+sxx_remove_main_practice_modifier = {
+	if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 1 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 2 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 3 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 3 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 4 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 4 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 5 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 5 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 6 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 6 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 7 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 7 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 8 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 8 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 9 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 9 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 21 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 21 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 22 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 22 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 23 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 23 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 24 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 24 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 25 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 25 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 26 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 26 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 27 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 27 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 28 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 28 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 30 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 30 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 31 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 31 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 32 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 32 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 51 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 51 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 52 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 52 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 53 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 53 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 54 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 54 }
+	}else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 55 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 55 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_main_select value = 56 }
+		}
+		sxx_remove_main_practice_modifier_effect = { NUM = 56 }
+	}
+}
+
+sxx_add_main_practice_modifier = {
+	if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 1 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 2 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 3 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 4 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 5 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_5_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 6 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_5_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_6_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 7 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_5_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_6_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_7_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 8 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_5_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_6_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_7_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_8_1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { which = sxx_practice_$NUM$ value = 9 }
+		}
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_1_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_2_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_3_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_4_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_5_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_6_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_7_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_8_1 }
+		add_modifier = { modifier = sxx_practice_modifier_$NUM$_9_1 }
+	}
+}
+
+sxx_ai_get_practice_effect = {
+	if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 0 STATE = $STATE|1$ GONGFA = @sxx_practice_cost_t$TIER$_1 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 1 GONGFA = @sxx_practice_cost_t$TIER$_1 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 1 STATE = $STATE|1$ GONGFA = @sxx_practice_cost_t$TIER$_2 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 2 GONGFA = @sxx_practice_cost_t$TIER$_2 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 2 STATE = $STATE|1$ GONGFA = @sxx_practice_cost_t$TIER$_3 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 3 GONGFA = @sxx_practice_cost_t$TIER$_3 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 3 STATE = $STATE|2$ GONGFA = @sxx_practice_cost_t$TIER$_4 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 4 GONGFA = @sxx_practice_cost_t$TIER$_4 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 4 STATE = $STATE|3$ GONGFA = @sxx_practice_cost_t$TIER$_5 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 5 GONGFA = @sxx_practice_cost_t$TIER$_5 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 5 STATE = $STATE|4$ GONGFA = @sxx_practice_cost_t$TIER$_6 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 6 GONGFA = @sxx_practice_cost_t$TIER$_6 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 6 STATE = $STATE|5$ GONGFA = @sxx_practice_cost_t$TIER$_7 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 7 GONGFA = @sxx_practice_cost_t$TIER$_7 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 7 STATE = $STATE|6$ GONGFA = @sxx_practice_cost_t$TIER$_8 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 8 GONGFA = @sxx_practice_cost_t$TIER$_8 }
+	}
+	else_if = {
+		limit = {
+			sxx_get_practice_trigger = { NUM = $NUM$ LEVEL = 8 STATE = $STATE|7$ GONGFA = @sxx_practice_cost_t$TIER$_9 }
+		}
+		sxx_get_practice_effect = { NUM = $NUM$ LEVEL = 9 GONGFA = @sxx_practice_cost_t$TIER$_9 }
+	}
+}

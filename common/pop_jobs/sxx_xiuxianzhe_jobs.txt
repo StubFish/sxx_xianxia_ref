@@ -1,0 +1,2094 @@
+sxx_other_cultivator = {
+	category = sxx_xiuxianzhe_1
+	can_be_automated = no
+	clothes_texture_index = 3
+	is_capped_by_modifier = no
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_residence
+			icon = sxx_other_cultivator
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_other_cultivators
+		produces = {
+			trade = 2
+		}
+	}
+
+	weight = {
+		weight = 10000
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_1
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_lingmai_cultivator = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_residence
+			icon = mortal_initiate
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_lingmai_cultivators
+		produces = {
+			sxx_gongfa = 1
+			unity = 10
+		}
+	}
+
+	planet_modifier = {
+		planet_crime_add = -25
+		planet_amenities_add = 500
+		planet_defense_armies_add = 2
+	}
+
+	weight = {
+		weight = 15000
+		mult = value:sxx_job_weights_modifier
+		modifier = {
+			mult = 0.8
+			owner = { is_ai = yes }
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_cult_stones_miner = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_stones_mine_1
+			icon = sxx_cult_stones_miner
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_cult_stones_miners
+		produces = {
+			sxx_stones = 30
+			minerals = 20
+		}
+	}
+
+	weight = {
+		weight = 20000
+		mult = value:sxx_job_weights_modifier
+		# low income modifier
+		modifier = {
+			factor = 1.2
+			exists = colony
+			colony = {
+				has_available_jobs = "sxx_cult_stones_miner"
+			}
+			exists = owner
+			owner = {
+				is_ai = yes
+				OR = {
+					has_monthly_income = {
+						resource = minerals
+						value < 5
+					}
+					has_monthly_income = {
+						resource = sxx_stones
+						value < 5
+					}
+				}
+			}
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_cult_farmer_disciple = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_lingyao
+			icon = sxx_cult_farmer_disciple
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_cult_farmer_disciples
+		produces = {
+			food = 60
+		}
+		upkeep = {
+			sxx_stones = 5
+		}
+	}
+
+	weight = {
+		weight = 20000
+		mult = value:sxx_job_weights_modifier
+		# low income modifier
+		modifier = {
+			factor = 1.2
+			exists = colony
+			colony = {
+				has_available_jobs = "sxx_cult_farmer_disciple"
+			}
+			exists = owner
+			owner = {
+				is_ai = yes
+				has_monthly_income = {
+					resource = food
+					value < 5
+				}
+			}
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_walker = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_shengxiantai
+			icon = evaluator
+		}
+		swap_type = {
+			trigger = {
+				owner = { is_sxx_buddhism = yes }
+			}
+			name = sxx_bd_walker
+			desc = sxx_bd_walker_desc
+			icon = evaluator
+			building_icon = building_sxx_shengxiantai
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			weight = 10
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_walkers
+	}
+
+	triggered_planet_modifier = {
+		sxx_shengxian_monthly_add = 500
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_state_1_cloner = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_clone_vat
+			icon = overlord_breeder
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		has_trait = trait_sxx_state_1
+	}
+
+	resources = {
+		category = planet_sxx_state_1_cloners
+		upkeep = {
+			sxx_stones = 50
+			food = 50
+		}
+	}
+
+	planet_modifier = {
+		sxx_state_1_pop_monthly_add = 3
+	}
+
+	weight = {
+		weight = 35000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+sxx_state_2_cloner = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_clone_vat
+			icon = overlord_breeder
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		has_trait = trait_sxx_state_2
+	}
+
+	resources = {
+		category = planet_sxx_state_2_cloners
+		upkeep = {
+			sxx_stones = 50
+			food = 50
+		}
+	}
+
+	planet_modifier = {
+		sxx_state_2_pop_monthly_add = 1
+	}
+
+	weight = {
+		weight = 35000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+sxx_state_3_cloner = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_clone_vat
+			icon = overlord_breeder
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		has_trait = trait_sxx_state_3
+	}
+
+	resources = {
+		category = planet_sxx_state_3_cloners
+		upkeep = {
+			sxx_stones = 50
+			food = 50
+		}
+	}
+
+	planet_modifier = {
+		sxx_state_3_pop_monthly_add = 0.3
+	}
+
+	weight = {
+		weight = 35000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+sxx_ss_cloner = {
+	category = sxx_xiuxianzhe_2
+	can_be_automated = no
+	clothes_texture_index = 2
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_clone_vat
+			icon = overlord_breeder
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		has_trait = trait_sxx_state_4
+	}
+
+	resources = {
+		category = planet_sxx_ss_cloners
+		upkeep = {
+			sxx_stones = 50
+			food = 50
+		}
+	}
+
+	country_modifier = {
+		sxx_clone_ss_monthly_add = 0.001
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_2
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+
+sxx_dongfu_cultivator = {
+	category = sxx_xiuxianzhe_3
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_residence
+			icon = technophant
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_dongfu_cultivators
+		produces = {
+			sxx_gongfa = 2
+			unity = 20
+		}
+	}
+
+	planet_modifier = {
+		planet_defense_armies_add = 2
+	}
+
+	weight = {
+		weight = 25000
+		mult = value:sxx_job_weights_modifier
+		modifier = {
+			mult = 0.8
+			owner = { is_ai = yes }
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_pills_maker = {
+	category = sxx_xiuxianzhe_3
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_liandanfang
+			icon = sxx_pills_maker
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_pills_makers
+		produces = {
+			sxx_pills = 2
+			physics_research = 20
+		}
+		produces = {
+			trigger = {
+				owner = { has_edict = sxx_xuedan }
+			}
+			sxx_pills = 2
+			physics_research = 20
+		}
+		produces = {
+			trigger = {
+				owner = { has_edict = sxx_xuedan_xiuluo }
+			}
+			sxx_pills = 2
+			physics_research = 20
+		}
+		upkeep = {
+			food = 20
+			sxx_weapon = 0.5
+			sxx_stones = 5
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_edict = sxx_xuedan }
+			}
+			sxx_xuesha = 5
+		}
+		upkeep = {
+			trigger = {
+				owner = { has_edict = sxx_xuedan_xiuluo }
+			}
+			sxx_xuesha = 5
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			planet = { has_active_building = building_sxx_pills_processing_center }
+		}
+		job_sxx_pills_processor_add = 100
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+		# low income modifier
+		modifier = {
+			factor = 1.2
+			exists = colony
+			colony = {
+				has_available_jobs = "sxx_pills_maker"
+			}
+			exists = owner
+			owner = {
+				is_ai = yes
+				has_monthly_income = {
+					resource = sxx_pills
+					value < 1
+				}
+			}
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_weapon_maker = {
+	category = sxx_xiuxianzhe_3
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_lianqishi
+			icon = artificer
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_weapon_makers
+		produces = {
+			sxx_weapon = 2
+			engineering_research = 20
+		}
+		upkeep = {
+			minerals = 20
+			sxx_stones = 10
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			planet = { has_active_building = building_sxx_weapon_processing_center }
+		}
+		job_sxx_weapon_processor_add = 100
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+		# low income modifier
+		modifier = {
+			factor = 1.2
+			exists = colony
+			colony = {
+				has_available_jobs = "sxx_weapon_maker"
+			}
+			exists = owner
+			owner = {
+				is_ai = yes
+				has_monthly_income = {
+					resource = sxx_weapon
+					value < 1
+				}
+			}
+		}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_array_master = {
+	category = sxx_xiuxianzhe_3
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_daochang
+			icon = sxx_array_master
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_array_masters
+		produces = {
+			physics_research = 20
+		}
+		upkeep = {
+			sxx_weapon = 0.25
+			sxx_stones = 5
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_array_strength_add = 10
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+		# low income modifier
+		#modifier = {
+		#	factor = 1.2
+		#	exists = colony
+		#	colony = {
+		#		has_available_jobs = "sxx_array_master"
+		#	}
+		#	exists = owner
+		#	owner = {
+		#		is_ai = yes
+		#		has_monthly_income = {
+		#			resource = sxx_pills
+		#			value < 1
+		#		}
+		#	}
+		#}
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_preacher = {
+	category = sxx_xiuxianzhe_3
+	can_be_automated = no
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_daoyuan
+			icon = fe_archivist
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_preachers
+		produces = {
+			sxx_gongfa = 5
+			physics_research = 20
+			society_research = 20
+			engineering_research = 20
+		}
+	}
+
+	planet_modifier = {
+		sxx_pop_speed_mult = 0.02
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_tree_disciple = {
+	category = sxx_xiuxianzhe_3
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_sxx_lingyao
+			icon = ranger
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_1 = yes
+	}
+
+	resources = {
+		category = planet_sxx_tree_disciples
+		produces = {
+			trigger = { planet = { has_deposit = d_sxx_cangqiong_tree_4 } }
+			sxx_gongfa = 2
+			sxx_pills = 1
+			food = 10
+			sxx_stones = 10
+		}
+		upkeep = {
+			trigger = { planet = { NOT = { has_deposit = d_sxx_cangqiong_tree_4 } } }
+			sxx_stones = 2
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = { planet = { NOT = { has_deposit = d_sxx_cangqiong_tree_4 } } }
+		sxx_cangqiong_tree_growth_speed = 1
+	}
+
+	weight = {
+		weight = 30000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+sxx_seal_watcher = {
+	category = sxx_xiuxianzhe_3
+	clothes_texture_index = 3
+
+	swappable_data = {
+		default = {
+			condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+			building_icon = building_residence
+			icon = apprentice
+		}
+	}
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible = {
+		sxx_species_is_not_under_state_5 = yes
+	}
+
+	resources = {
+		category = planet_sxx_seal_watchers
+		produces = {
+			trigger = { planet = { has_deposit = d_sxx_cangqiong_tree_4 } }
+			unity = 100
+		}
+		upkeep = {
+			trigger = { planet = { NOT = { has_deposit = d_sxx_cangqiong_tree_4 } } }
+			sxx_stones = 5
+			sxx_pills = 0.5
+		}
+	}
+
+	weight = {
+		weight = 40000
+		mult = value:sxx_job_weights_modifier
+	}
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = sxx_xiuxianzhe_3
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+#sxx_god_position = {
+#	category = sxx_xiuxianzhe_3
+#	building_icon = building_sxx_temple
+#	clothes_texture_index = 3
+#	icon = noble
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		OR = {
+#			sxx_pop_is_above_planet_zongmen = yes
+#			is_sxx_planet_top_1_state = yes
+#		}
+#	}
+#
+#	resources = {
+#		category = planet_sxx_god_positions
+#		upkeep = {
+#			sxx_yuanli = 5
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_amenities_add = 4
+#		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+#	}
+#
+#	country_modifier = {
+#		planet_priests_unity_produces_add = 0.5
+#		planet_sxx_believers_unity_produces_add = 0.5
+#		pop_ethic_spiritualist_attraction_mult = 0.2
+#		planet_sxx_god_positions_sxx_yuanli_upkeep_add = 0.1
+#	}
+#
+#	pop_modifier = {
+#		pop_defense_armies_add = 1
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_3_political_power = 4
+#		pop_happiness = 0.05
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 3
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = 0.5
+#		sxx_break_success_chance_mult = 0.25
+#		sxx_break_die_chance_mult = -0.25
+#		sxx_normal_die_chance_mult = -0.25
+#		sxx_lose_from_break_fail = -0.25
+#	}
+#
+#	weight = {
+#		weight = 10000
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 0.01
+#			has_pop_group_flag = sxx_new_cultivator
+#		}
+#		modifier = {
+#			factor = 0.8
+#			has_trait = trait_sxx_kuilei
+#		}
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_god_position
+#		}
+#		modifier = {
+#			factor = 0.01
+#			is_sxx_potential_depletion = yes
+#		}
+#		modifier = {
+#			factor = 1.2
+#			is_sxx_important_pop = yes
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_supreme_elder = {
+#	category = sxx_xiuxianzhe_3
+#	is_capped_by_modifier = no
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 1
+#	icon = bio_trophy
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		sxx_pop_is_above_planet_zongmen = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_supreme_elders
+#	}
+#
+#	planet_modifier = {
+#		planet_stability_add = 2
+#	}
+#
+#	pop_modifier = {
+#		pop_defense_armies_add = 1
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_3_political_power = 4
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_05
+#		CAT = 3
+#	}
+#
+#	weight = {
+#		weight = 10000000
+#	}
+#}
+#
+#sxx_elder = {
+#	category = sxx_xiuxianzhe_3
+#	is_capped_by_modifier = no
+#	condition_string = SXX_T1_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 1
+#	icon = apprentice
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_1_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_elders
+#		produces = {
+#			unity = 3
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	planet_modifier = {
+#		planet_stability_add = 1
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			planet = { is_sxx_jindan_planet = yes }
+#		}
+#		job_sxx_true_disciple_add = 1
+#	}
+#
+#	pop_modifier = {
+#		pop_defense_armies_add = 1
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 3
+#	}
+#
+#	weight = {
+#		weight = 10000000
+#	}
+#}
+#
+#sxx_cultivation_tutor = {
+#	category = sxx_xiuxianzhe_2
+#	condition_string = SXX_T2_JOB_TRIGGER
+#	building_icon = building_sxx_xuefu
+#	clothes_texture_index = 3
+#	icon = fe_archivist
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_2_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_cultivation_tutors
+#		produces = {
+#			unity = 4
+#			society_research = 1
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			planet = { is_sxx_jindan_planet = yes }
+#		}
+#		job_sxx_inner_disciple_add = 3
+#		job_sxx_external_disciple_add = 6
+#	}
+#
+#	pop_modifier = {
+#		pop_defense_armies_add = 1
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 2
+#	}
+#
+#	weight = {
+#		weight = 300
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_cultivation_tutor
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_deacon = {
+#	category = sxx_xiuxianzhe_2
+#	is_capped_by_modifier = no
+#	condition_string = SXX_T2_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 3
+#	icon = enforcer
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_2_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_deacons
+#		produces = {
+#			unity = 4
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	planet_modifier = {
+#		planet_crime_add = -30
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_amenities_add = 5
+#		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			planet = { is_sxx_jindan_planet = yes }
+#		}
+#		job_sxx_inner_disciple_add = 1
+#		job_sxx_external_disciple_add = 2
+#	}
+#
+#	pop_modifier = {
+#		pop_defense_armies_add = 1
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 2
+#	}
+#
+#	weight = {
+#		weight = 10000000
+#	}
+#}
+#
+#sxx_true_disciple = {
+#	category = sxx_xiuxianzhe_1
+#	condition_string = SXX_T34_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = overlord_academic
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_to_4_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_true_disciples
+#		produces = {
+#			unity = 6
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_1_political_power = 9
+#		pop_happiness = 0.15
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_20
+#		CAT = 1
+#	}
+#
+#	weight = {
+#		weight = 200
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 0.8
+#			has_trait = trait_sxx_kuilei
+#		}
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_true_disciple
+#		}
+#		modifier = {
+#			factor = 0.01
+#			is_sxx_potential_depletion = yes
+#		}
+#		modifier = {
+#			factor = 1.2
+#			is_sxx_important_pop = yes
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_inner_disciple = {
+#	category = sxx_xiuxianzhe_1
+#	condition_string = SXX_T345_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = technophant
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_to_5_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_inner_disciples
+#		produces = {
+#			unity = 3
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_1_political_power = 4
+#		pop_happiness = 0.10
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 1
+#	}
+#
+#	weight = {
+#		weight = 100
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 0.8
+#			has_trait = trait_sxx_kuilei
+#		}
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_inner_disciple
+#		}
+#		modifier = {
+#			factor = 0.01
+#			is_sxx_potential_depletion = yes
+#		}
+#		modifier = {
+#			factor = 1.2
+#			is_sxx_important_pop = yes
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_external_disciple = {
+#	category = sxx_xiuxianzhe_1
+#	condition_string = SXX_T3456_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = mortal_initiate
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_to_6_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_external_disciples
+#		produces = {
+#			unity = 1
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		planet_jobs_specialist_produces_mult = 0.01
+#		planet_jobs_worker_produces_mult = 0.01
+#		mult = sxx_pop_state
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_1_political_power = 1
+#		pop_happiness = 0.05
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_05
+#		CAT = 1
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.1
+#	}
+#
+#	weight = {
+#		weight = 50
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 0.8
+#			has_trait = trait_sxx_kuilei
+#		}
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_external_disciple
+#		}
+#		modifier = {
+#			factor = 0.01
+#			is_sxx_potential_depletion = yes
+#		}
+#		modifier = {
+#			factor = 1.2
+#			is_sxx_important_pop = yes
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_secular_farmer_disciple = {
+#	category = sxx_xiuxianzhe_1
+#	condition_string = SXX_UNDER_T2_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = farmer
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_to_9_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_secular_farmer_disciples
+#		produces = {
+#			food = 20
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		produces = {
+#			trigger = {
+#				owner = { has_relic = r_sxx_zhangtian_bottle }
+#			}
+#			food = 20
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		produces = {
+#			trigger = {
+#				owner = { has_valid_civic = civic_sxx_lingyao }
+#			}
+#			food = 5
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		upkeep = {
+#			sxx_stones = 1
+#			mult = value:sxx_xiuxian_job_base_resource_upkeep_mult
+#		}
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_1_add = 0.5
+#		sxx_break_success_chance_mult = 0.01
+#	}
+#
+#	##################################杂役待遇#########################################
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = { NOT = { has_valid_civic = civic_sxx_lingyao } }
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_2_add = 1.25
+#		sxx_break_success_chance_mult = 0.025
+#		pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 0.25
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				NOT = { has_valid_civic = civic_sxx_lingyao }
+#				has_edict = sxx_stones_overload
+#			}
+#			has_trait = trait_sxx_kuilei
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_2_add = 0.625
+#		sxx_break_success_chance_mult = 0.0125
+#		pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 0.125
+#	}
+#	#################################################################################
+#
+#	##################################外门待遇#########################################
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = { has_valid_civic = civic_sxx_lingyao }
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_2_add = 2.5
+#		sxx_break_success_chance_mult = 0.05
+#		pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 0.5
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_edict = sxx_stones_overload
+#			}
+#			has_trait = trait_sxx_kuilei
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_2_add = 1.25
+#		sxx_break_success_chance_mult = 0.025
+#		pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 0.25
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_03
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 0.75
+#		sxx_break_success_chance_mult = 0.015
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.015
+#		sxx_foundation_add = -7.5
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_05
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 1.25
+#		sxx_break_success_chance_mult = 0.025
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.025
+#		sxx_foundation_add = -12.5
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_10
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 2.5
+#		sxx_break_success_chance_mult = 0.05
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.05
+#		sxx_foundation_add = -25
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_20
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 5
+#		sxx_break_success_chance_mult = 0.1
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.1
+#		sxx_foundation_add = -50
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_30
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 7.5
+#		sxx_break_success_chance_mult = 0.15
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.15
+#		sxx_foundation_add = -75
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_pills_use_40
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		sxx_speed_3_add = 10
+#		sxx_break_success_chance_mult = 0.2
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.2
+#		sxx_foundation_add = -100
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_foundation_pills_use_05
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.025
+#		sxx_foundation_add = 12.5
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_foundation_pills_use_10
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.05
+#		sxx_foundation_add = 25
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_foundation_pills_use_20
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.1
+#		sxx_foundation_add = 50
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_foundation_pills_use_30
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.15
+#		sxx_foundation_add = 75
+#	}
+#	triggered_pop_group_modifier = {
+#		potential = {
+#			owner = {
+#				has_valid_civic = civic_sxx_lingyao
+#				has_policy_flag = sxx_foundation_pills_use_40
+#			}
+#			is_sxx_cultivable = yes
+#		}
+#		pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.2
+#		sxx_foundation_add = 100
+#	}
+#	###############################################################################
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.2
+#	}
+#
+#	weight = {
+#		weight = 25
+#		modifier = {
+#			add = 25
+#			owner = { has_valid_civic = civic_sxx_lingyao }
+#		}
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_factotum_disciple = {
+#	category = sxx_xiuxianzhe_1
+#	is_capped_by_modifier = no
+#	condition_string = SXX_UNDER_T2_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = servant
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_to_9_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_factotum_disciples
+#		produces = {
+#			energy = 5
+#			minerals = 5
+#			food = 5
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_amenities_add = 2
+#		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_025
+#		CAT = 1
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.2
+#	}
+#
+#	weight = {
+#		weight = 10000000
+#	}
+#}
+#
+#sxx_great_kuilei_master = {
+#	category = sxx_xiuxianzhe_3
+#	condition_string = SXX_T1_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 1
+#	icon = roboticist
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_1_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_great_kuilei_masters
+#		produces = {
+#			unity = 3
+#			engineering_research = 1
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		upkeep = {
+#			alloys = 2
+#			sxx_weapon = 0.5
+#			sxx_stones = 1
+#			mult = value:sxx_xiuxian_job_base_resource_upkeep_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			planet = { is_sxx_jindan_planet = yes }
+#		}
+#		job_sxx_kuilei_apprentice_add = 3
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			owner = {
+#				NOR = {
+#					has_deficit = alloys
+#					has_deficit = sxx_weapon
+#					has_deficit = sxx_stones
+#				}
+#			}
+#		}
+#		sxx_planet_kuilei_assembly_add = 2
+#		mult = value:sxx_planet_kuilei_assembly_add_mult_value
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.3
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 3
+#	}
+#
+#	weight = {
+#		weight = 300
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_great_kuilei_master
+#		}
+#		inline_script = sxx_jobs/sxx_job_weight/sxx_xiuxianzhe_4
+#	}
+#}
+#
+#sxx_kuilei_master = {
+#	category = sxx_xiuxianzhe_2
+#	condition_string = SXX_T1_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 3
+#	icon = roboticist
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_2_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_kuilei_masters
+#		produces = {
+#			unity = 4
+#			engineering_research = 1
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		upkeep = {
+#			alloys = 0.5
+#			sxx_weapon = 0.125
+#			sxx_stones = 0.25
+#			mult = value:sxx_xiuxian_job_base_resource_upkeep_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			planet = { is_sxx_jindan_planet = yes }
+#		}
+#		job_sxx_kuilei_apprentice_add = 1
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			owner = {
+#				NOR = {
+#					has_deficit = alloys
+#					has_deficit = sxx_weapon
+#					has_deficit = sxx_stones
+#				}
+#			}
+#		}
+#		sxx_planet_kuilei_assembly_add = 0.5
+#		mult = value:sxx_planet_kuilei_assembly_add_mult_value
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.3
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_10
+#		CAT = 2
+#	}
+#
+#	weight = {
+#		weight = 300
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_kuilei_master
+#		}
+#		inline_script = sxx_jobs/sxx_job_weight/sxx_xiuxianzhe_4
+#	}
+#}
+#
+#sxx_kuilei_apprentice = {
+#	category = sxx_xiuxianzhe_1
+#	condition_string = SXX_T1_JOB_TRIGGER
+#	building_icon = building_sxx_zongmen
+#	clothes_texture_index = 2
+#	icon = roboticist
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#		is_enslaved = no
+#		is_being_purged = no
+#		is_being_assimilated = no
+#		is_sapient = yes
+#	}
+#
+#	possible = {
+#		is_sxx_cultivable_cultivator = yes
+#		is_sxx_planet_top_3_state = yes
+#	}
+#
+#	resources = {
+#		category = planet_sxx_kuilei_apprentices
+#		produces = {
+#			unity = 6
+#			engineering_research = 1
+#			mult = value:sxx_xiuxian_job_base_resource_produces_mult
+#		}
+#		upkeep = {
+#			alloys = 0.1
+#			sxx_weapon = 0.025
+#			sxx_stones = 0.05
+#			mult = value:sxx_xiuxian_job_base_resource_upkeep_mult
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			owner = {
+#				NOR = {
+#					has_deficit = alloys
+#					has_deficit = sxx_weapon
+#					has_deficit = sxx_stones
+#				}
+#			}
+#		}
+#		sxx_planet_kuilei_assembly_add = 0.1
+#		mult = value:sxx_planet_kuilei_assembly_add_mult_value
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -0.2
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		pop_cat_sxx_xiuxianzhe_1_political_power = 9
+#		pop_happiness = 0.15
+#	}
+#
+#	inline_script = {
+#		script = sxx_jobs/sxx_pop_speed_123_modifier/sxx_20
+#		CAT = 1
+#	}
+#
+#	weight = {
+#		weight = 300
+#		mult = value:sxx_job_weights_modifier
+#		modifier = {
+#			factor = 1.5
+#			has_job = sxx_kuilei_apprentice
+#		}
+#		modifier = {
+#			factor = 0.8
+#			has_trait = trait_sxx_kuilei
+#		}
+#		modifier = {
+#			factor = 0.01
+#			is_sxx_potential_depletion = yes
+#		}
+#		modifier = {
+#			factor = 1.2
+#			is_sxx_important_pop = yes
+#		}
+#		modifier = {
+#			add = 10000000
+#			always = yes
+#		}
+#	}
+#}
+#
+#sxx_luding = {
+#	icon = sxx_luding
+#	category = purge
+#	purge = purge_sxx_luding
+#	is_capped_by_modifier = no
+#	clothes_texture_index = 2
+#
+#	possible_pre_triggers = {
+#		has_owner = yes
+#	}
+#
+#	possible = {
+#		hidden_trigger = { exists = owner }
+#		has_purge_type = { type = purge_sxx_luding }
+#		is_variable_set = sxx_pop_state
+#	}
+#
+#	resources = {
+#		category = planet_sxx_ludings
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_amenities_add = 2
+#		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+#	}
+#
+#	triggered_planet_modifier = {
+#		sxx_speed_base_mult = 1
+#		mult = value:sxx_luding_modifier_mult_value
+#	}
+#
+#	triggered_pop_group_modifier = {
+#		sxx_speed_job_mult = -100
+#		sxx_break_success_chance_mult = -100
+#		sxx_normal_die_chance_mult = -100
+#		sxx_break_die_chance_mult = -100
+#		sxx_normal_pd_chance_mult = -100
+#		sxx_break_pd_chance_mult = -100
+#	}
+#
+#	weight = {
+#		weight = 100000000
+#	}
+#}

@@ -1,0 +1,447 @@
+ship_design = {
+    name = "NAME_Sxx_Grand_Dragon"
+    ship_size = sxx_space_dragon_red
+
+    section = {
+        template = "sxx_space_dragon_red_key"
+        slot = "mid"
+
+        component = {
+            slot = "PRIMARY_GUN_01"
+            template = "SXX_DRAGON_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_01"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_02"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_03"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_04"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_05"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_06"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_07"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_08"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_01"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_02"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_03"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_04"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_4"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_5"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_LINE_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+ship_design = {
+    name = "NAME_Sxx_Dragonspawn"
+    ship_size = sxx_space_dragon_baby
+
+    section = {
+        template = sxx_space_dragon_baby_key
+        slot = "mid"
+
+        component = {
+            slot = "PRIMARY_GUN_01"
+            template = "SXX_DRAGON_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_01"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_02"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_03"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_04"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_05"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_06"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_07"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_08"
+            template = "SXX_DRAGON_SECONDARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_01"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_02"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_03"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_04"
+            template = "SXX_DRAGON_TERTIARY_WEAPON"
+        }
+
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+#########################################################
+
+ship_design = {
+    name = "NAME_Sxx_Progenitor"
+    ship_size = sxx_leviathan_01_elder_tiyanki
+    is_event_design = yes
+    hide_size = yes
+
+    section = {
+        template = "sxx_elderly_tiyanki_key"
+        slot = "mid"
+
+        component = {
+            slot = "PRIMARY_GUN_01"
+            template = "SXX_ELDER_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "SECONDARY_GUN_01"
+            template = "SXX_ELDER_SPACE_WHALE_SPIKE"
+        }
+        component = {
+            slot = "SECONDARY_GUN_02"
+            template = "SXX_ELDER_SPACE_WHALE_SPIKE"
+        }
+        component = {
+            slot = "SECONDARY_GUN_03"
+            template = "SXX_ELDER_SPACE_WHALE_SPIKE"
+        }
+        component = {
+            slot = "TERTIARY_GUN_01"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_02"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "TERTIARY_GUN_03"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_4"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_5"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_6"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_7"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_8"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+# Big Space Whale
+ship_design = {
+    name = "NAME_Sxx_Tiyanki_Cow"
+    ship_size = sxx_space_whale_1
+    hide_size = yes
+
+    section = {
+        template = "sxx_space_whale_1_section"
+        slot = "mid"
+
+        component = {
+            slot = "MEDIUM_GUN_01"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_02"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_03"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_04"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_05"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_06"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_4"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_5"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_6"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+# Medium Space Whale
+ship_design = {
+    name = "NAME_Sxx_Tiyanki_Bull"
+    ship_size = sxx_space_whale_2
+    hide_size = yes
+
+    section = {
+        template = "sxx_space_whale_2_section"
+        slot = "mid"
+
+        component = {
+            slot = "MEDIUM_GUN_01"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_02"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_03"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_04"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_05"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_06"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_4"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_5"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+        component = {
+            slot = "LARGE_UTILITY_6"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+# Small Space Whale 1
+ship_design = {
+    name = "NAME_Sxx_Tiyanki_Hatchling"
+    ship_size = sxx_space_whale_3
+    hide_size = yes
+
+    section = {
+        template = "sxx_space_whale_3_section"
+        slot = "mid"
+
+        component = {
+            slot = "MEDIUM_GUN_01"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_02"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}
+
+# Small Space Whale 2
+ship_design = {
+    name = "NAME_Sxx_Tiyanki_Calf"
+    ship_size = sxx_space_whale_4
+    hide_size = yes
+
+    section = {
+        template = "sxx_space_whale_4_section"
+        slot = "mid"
+
+        component = {
+            slot = "MEDIUM_GUN_01"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_02"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "MEDIUM_GUN_03"
+            template = "SXX_SPACE_WHALE_WEAPON"
+        }
+        component = {
+            slot = "LARGE_UTILITY_1"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_2"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_3"
+            template = "LARGE_FAIRY_SXX_SHIELD"
+        }
+        component = {
+            slot = "LARGE_UTILITY_4"
+            template = "LARGE_SXX_YAOSHOU_ARMOR"
+        }
+    }
+
+    required_component="COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component="BIO_SENSORS"
+}

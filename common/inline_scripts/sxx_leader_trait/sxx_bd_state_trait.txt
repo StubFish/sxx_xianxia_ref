@@ -1,0 +1,292 @@
+	#councilor_trait = yes
+	#is_councilor_trait_for_ruler = yes
+	custom_subtitle = sxx_state_leader_trait
+
+	leader_trait_rarity = common
+	sorting_priority = 1000
+
+	hide_age = yes
+
+	triggered_self_modifier = {
+		potential = { leader_class = commander sxx_leader_can_cultivate = yes }
+		leader_commanders_unity_produces_add = 5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = official sxx_leader_can_cultivate = yes }
+		leader_officials_unity_produces_add = 5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = scientist sxx_leader_can_cultivate = yes }
+		leader_scientists_unity_produces_add = 5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	inline_script = { script = sxx_leader_trait/sxx_leader_gongfa_produces AMOUNT = 0.5 }
+
+	triggered_self_modifier = {
+		potential = {
+			NOR = {
+				exists = planet
+				has_leader_flag = sxx_leader_stop_cultivate
+			}
+		}
+		sxx_speed_1_add = 0.5
+		mult = value:sxx_leader_zhantan_speed_value
+	}
+
+	inline_script = sxx_leader_trait/sxx_leader_ration
+
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_shouxidizi }
+		sxx_speed_extra_mult = 0.1
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_chuangongzhanglao }
+		leaders_sxx_gongfa_produces_mult = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_zhifazhanglao }
+		sxx_pd_breaking_chance_mult = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_shengshi }
+		sxx_leader_law_exp_extra_gain = 0.1
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_lingzhibuzhang }
+		sxx_leader_food_ration_add = 1
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_dasiming }
+		leaders_sxx_qiyun_produces_mult = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_yangshengzhu }
+		sxx_foundation_add = 10
+	}
+	triggered_self_modifier = {
+		potential = { is_councilor_type = councilor_sxx_dabaiduren }
+		sxx_ghost_negetive_mult = -0.3
+	}
+
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = kongwu } }
+		sxx_leader_kongwu_exp_extra_gain = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = cibei } }
+		sxx_leader_cibei_exp_extra_gain = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = shanle } }
+		sxx_leader_shanle_exp_extra_gain = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = dayu } }
+		sxx_leader_dayu_exp_extra_gain = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = fennu } }
+		sxx_leader_fennu_exp_extra_gain = 0.2
+	}
+	triggered_self_modifier = {
+		potential = { sxx_leader_is_liangli = { LAW = jielv } }
+		sxx_leader_jielv_exp_extra_gain = 0.2
+	}
+
+	triggered_self_modifier = {
+		potential = {
+			owner = {
+				OR = {
+					has_valid_civic = civic_sxx_dayu
+					has_modifier = country_sxx_dayu
+				}
+			}
+		}
+		sxx_leader_talent_after_add = 3
+		mult = value:sxx_leader_total_ration_value
+	}
+	triggered_self_modifier = {
+		potential = {
+			owner = {
+				OR = {
+					has_valid_civic = civic_sxx_kongwu
+					has_modifier = country_sxx_kongwu
+				}
+			}
+		}
+		sxx_leader_comp_after_add = -3
+		mult = value:sxx_leader_total_ration_value
+	}
+
+	triggered_fleet_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = commander
+		}
+		ship_fire_rate_mult = 0.1
+		ship_emergency_ftl_mult = -0.1
+		ship_disengage_chance_mult = 0.1
+		#ship_speed_mult = 0.1
+		#ship_evasion_mult = 0.1
+		mult = sxx_leader_state
+	}
+	triggered_army_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = commander
+		}
+		army_morale_damage_mult = 0.1
+		army_collateral_damage_mult = -0.05
+		army_disengage_chance_mult = 0.1
+		#ship_speed_mult = 0.1
+		#ship_evasion_mult = 0.1
+		mult = sxx_leader_state
+	}
+	triggered_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = scientist
+		}
+		science_ship_survey_speed = 0.1
+		ship_anomaly_generation_chance_mult = 0.1
+		ship_anomaly_research_speed_mult = 0.1
+		ship_archaeological_site_excavation_speed_mult = 0.1
+		ship_archaeological_site_clues_add = 1
+		ship_astral_rift_clues_add = 1
+		ship_disengage_chance_mult = 0.1
+		ship_speed_mult = 0.1
+		ship_evasion_mult = 0.1
+		mult = sxx_leader_state
+	}
+	triggered_planet_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = official
+		}
+		building_time_mult = -0.05 # planet_building_build_speed_mult = 0.1
+		planet_amenities_add = 1000
+		species_empire_size_mult = -0.05
+		mult = sxx_leader_state
+	}
+	triggered_sector_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = official
+		}
+		building_time_mult = -0.025
+		planet_amenities_add = 500
+		species_empire_size_mult = -0.025
+		mult = sxx_leader_state
+	}
+	triggered_planet_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = scientist
+		}
+		planet_sxx_xiuxian_jobs_physics_research_produces_mult = 0.1
+		planet_sxx_xiuxian_jobs_society_research_produces_mult = 0.1
+		planet_sxx_xiuxian_jobs_engineering_research_produces_mult = 0.1
+		mult = sxx_leader_state
+	}
+	triggered_sector_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = scientist
+		}
+		planet_sxx_xiuxian_jobs_physics_research_produces_mult = 0.05
+		planet_sxx_xiuxian_jobs_society_research_produces_mult = 0.05
+		planet_sxx_xiuxian_jobs_engineering_research_produces_mult = 0.05
+		mult = sxx_leader_state
+	}
+	triggered_planet_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = commander
+		}
+		planet_stability_add = 2
+		planet_crime_add = -100
+		mult = sxx_leader_state
+	}
+	triggered_sector_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = commander
+		}
+		planet_stability_add = 1
+		planet_crime_add = -50
+		mult = sxx_leader_state
+	}
+	triggered_councilor_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = official
+		}
+		planet_amenities_mult = 0.02
+		mult = sxx_leader_state
+	}
+	triggered_councilor_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = scientist
+		}
+		all_technology_research_speed = 0.02
+		mult = sxx_leader_state
+	}
+	triggered_councilor_modifier = {
+		potential = {
+			is_ruler = no
+			leader_class = commander
+		}
+		planet_crime_mult = -0.02
+		mult = sxx_leader_state
+	}
+	triggered_councilor_modifier = {
+		potential = {
+			is_ruler = yes
+		}
+		empire_size_penalty_mult = -0.05
+		fleet_mia_time_mult = -0.1
+		psionic_aura_resistance_mult = 0.2
+		mult = sxx_leader_state
+	}
+
+	triggered_desc = {
+		trigger = {
+			check_variable = { which = sxx_leader_state value <= 6 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_change_value } }
+		}
+		text = leader_trait_sxx_cultivation_show
+	}
+	triggered_desc = {
+		trigger = {
+			check_variable = { which = sxx_leader_state value >= 7 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_change_value } }
+		}
+		text = leader_trait_sxx_cultivation_show_age
+	}
+	triggered_desc = {
+		trigger = {
+			check_variable = { which = sxx_leader_state value <= 6 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_foundation_change_value } }
+		}
+		text = leader_trait_sxx_cultivation_show_f
+	}
+	triggered_desc = {
+		trigger = {
+			check_variable = { which = sxx_leader_state value >= 7 }
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_foundation_change_value } }
+		}
+		text = leader_trait_sxx_cultivation_show_age_f
+	}
+
+	# triggered_desc = {
+	# 	text = leader_trait_sxx_cultivation_show
+	# }
+
+	leader_class = { commander scientist official }
+	initial = no
+	randomized = no
+

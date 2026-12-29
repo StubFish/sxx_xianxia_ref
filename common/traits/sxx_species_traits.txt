@@ -1,0 +1,2270 @@
+trait_sxx_kuilei = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { ROBOT MACHINE }
+
+	custom_tooltip_with_modifiers = trait_sxx_kuilei_tooltip
+
+	modifier = {
+		sxx_speed_mult = -0.20
+		sxx_speed_1_mult = 0.15
+		sxx_speed_2_mult = 0.25
+		sxx_speed_3_mult = -0.25
+		sxx_break_success_chance_mult = -0.30
+		sxx_lose_from_break_fail = -0.1
+		sxx_normal_die_chance_mult = -100
+		planet_pop_assembly_mult = -100
+	}
+}
+
+trait_sxx_ghost = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+	infertile = yes
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_sxx_ghost_tooltip
+
+	modifier = {
+		planet_jobs_produces_mult = -0.2
+		sxx_speed_mult = -0.2
+		sxx_normal_die_chance_mult = 0.2
+		sxx_lose_from_break_fail = 0.2
+		bonus_pop_growth_mult = -100
+		pop_resettlement_cost_mult = 0.2
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				has_active_building = building_sxx_xuemingbei
+				check_variable = { which = sxx_evil_break_count value > 0 }
+			}
+		}
+		sxx_speed_1_add = 0.5
+		sxx_speed_3_add = 2
+		sxx_break_success_chance_mult = 0.05
+		mult = planet.sxx_xueming_level
+	}
+}
+
+trait_sxx_yuhua = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+	improves_leaders = yes
+	infertile = yes
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+		
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip = trait_sxx_yuhua_tooltip
+}
+
+trait_sxx_linggen = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 12
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+#	opposites = { "trait_nerve_stapled" }
+		
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_new_pop_auto_remove_tooltip
+	modifier = {
+		sxx_speed_mult = 0.2
+		sxx_foundation_add = 10
+		leader_lifespan_add = -20
+	}
+}
+
+trait_sxx_abg = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		pop_environment_tolerance = 0.25
+		sxx_leader_initial_talent = 20
+		sxx_leader_initial_comp = 20
+		sxx_pop_speed_mult = 0.20
+		sxx_pd_breaking_chance_mult = 0.5
+		sxx_cultivator_spawn_chance_mult = 0.5
+		leader_starting_age_mult = -0.5
+		sxx_leader_age_max_monthly_change = -1
+		sxx_pop_die_chance_mult = 1
+		logistic_growth_mult = -0.25
+		leader_lifespan_mult = -0.5
+	}
+}
+
+trait_sxx_abg_released = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		pop_environment_tolerance = 0.25
+		sxx_leader_initial_talent = 20
+		sxx_leader_initial_comp = 20
+		sxx_pop_speed_mult = 0.20
+		sxx_pd_breaking_chance_mult = 0.5
+		sxx_cultivator_spawn_chance_mult = 0.5
+		leader_starting_age_mult = -0.5
+	}
+}
+
+trait_sxx_zizhi1 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_mult = -0.5
+		sxx_break_success_chance_mult = -0.5
+		sxx_break_die_chance_mult = 0.1
+		sxx_break_pd_chance_mult = 0.1
+		sxx_normal_die_chance_mult = 0.2
+		sxx_normal_pd_chance_mult = 0.2
+		sxx_pd_breaking_chance_mult = -0.4
+		sxx_lose_from_break_fail = 0.2
+		sxx_cultivator_spawn_chance_mult = -0.5
+		sxx_foundation_add = -50
+	}
+}
+
+trait_sxx_zizhi2 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = -0.25
+		sxx_break_success_chance_mult = -0.25
+		sxx_break_die_chance_mult = 0.05
+		sxx_break_pd_chance_mult = 0.05
+		sxx_normal_die_chance_mult = 0.1
+		sxx_normal_pd_chance_mult = 0.1
+		sxx_pd_breaking_chance_mult = -0.2
+		sxx_lose_from_break_fail = 0.1
+		sxx_cultivator_spawn_chance_mult = -0.25
+		sxx_foundation_add = -25
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -0.25
+		sxx_break_success_chance_mult = -0.25
+		sxx_break_die_chance_mult = 0.05
+		sxx_break_pd_chance_mult = 0.05
+		sxx_normal_die_chance_mult = 0.1
+		sxx_normal_pd_chance_mult = 0.1
+		sxx_pd_breaking_chance_mult = -0.2
+		sxx_lose_from_break_fail = 0.1
+		sxx_cultivator_spawn_chance_mult = -0.25
+		sxx_foundation_add = -25
+	}
+}
+
+trait_sxx_zizhi3 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = 0
+		sxx_break_success_chance_mult = 0
+		sxx_break_die_chance_mult = 0
+		sxx_break_pd_chance_mult = 0
+		sxx_normal_die_chance_mult = 0
+		sxx_normal_pd_chance_mult = 0
+		sxx_pd_breaking_chance_mult = 0
+		sxx_lose_from_break_fail = 0
+		sxx_cultivator_spawn_chance_mult = 0
+		sxx_foundation_add = 0
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -0.5
+		sxx_break_success_chance_mult = -0.5
+		sxx_break_die_chance_mult = 0.1
+		sxx_break_pd_chance_mult = 0.1
+		sxx_normal_die_chance_mult = 0.2
+		sxx_normal_pd_chance_mult = 0.2
+		sxx_pd_breaking_chance_mult = -0.4
+		sxx_lose_from_break_fail = 0.2
+		sxx_cultivator_spawn_chance_mult = -0.5
+		sxx_foundation_add = -50
+	}
+}
+
+trait_sxx_zizhi4 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = 0.25
+		sxx_break_success_chance_mult = 0.25
+		sxx_break_die_chance_mult = -0.05
+		sxx_break_pd_chance_mult = -0.05
+		sxx_normal_die_chance_mult = -0.1
+		sxx_normal_pd_chance_mult = -0.1
+		sxx_pd_breaking_chance_mult = 0.2
+		sxx_lose_from_break_fail = -0.1
+		sxx_cultivator_spawn_chance_mult = 0.25
+		sxx_foundation_add = 25
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -0.75
+		sxx_break_success_chance_mult = -0.75
+		sxx_break_die_chance_mult = 0.15
+		sxx_break_pd_chance_mult = 0.15
+		sxx_normal_die_chance_mult = 0.3
+		sxx_normal_pd_chance_mult = 0.3
+		sxx_pd_breaking_chance_mult = -0.6
+		sxx_lose_from_break_fail = 0.3
+		sxx_cultivator_spawn_chance_mult = -0.75
+		sxx_foundation_add = -75
+	}
+}
+
+trait_sxx_zizhi5 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = 0.5
+		sxx_break_success_chance_mult = 0.5
+		sxx_break_die_chance_mult = -0.1
+		sxx_break_pd_chance_mult = -0.1
+		sxx_normal_die_chance_mult = -0.2
+		sxx_normal_pd_chance_mult = -0.2
+		sxx_pd_breaking_chance_mult = 0.4
+		sxx_lose_from_break_fail = -0.2
+		sxx_cultivator_spawn_chance_mult = 0.5
+		sxx_foundation_add = 50
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -1
+		sxx_break_success_chance_mult = -1
+		sxx_break_die_chance_mult = 0.2
+		sxx_break_pd_chance_mult = 0.2
+		sxx_normal_die_chance_mult = 0.4
+		sxx_normal_pd_chance_mult = 0.4
+		sxx_pd_breaking_chance_mult = -0.8
+		sxx_lose_from_break_fail = 0.4
+		sxx_cultivator_spawn_chance_mult = -1
+		sxx_foundation_add = -100
+	}
+}
+
+trait_sxx_zizhi6 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = 0.75
+		sxx_break_success_chance_mult = 0.75
+		sxx_break_die_chance_mult = -0.15
+		sxx_break_pd_chance_mult = -0.15
+		sxx_normal_die_chance_mult = -0.3
+		sxx_normal_pd_chance_mult = -0.3
+		sxx_pd_breaking_chance_mult = 0.6
+		sxx_lose_from_break_fail = -0.3
+		sxx_cultivator_spawn_chance_mult = 0.75
+		sxx_foundation_add = 75
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -1.25
+		sxx_break_success_chance_mult = -1.25
+		sxx_break_die_chance_mult = 0.25
+		sxx_break_pd_chance_mult = 0.25
+		sxx_normal_die_chance_mult = 0.5
+		sxx_normal_pd_chance_mult = 0.5
+		sxx_pd_breaking_chance_mult = -1
+		sxx_lose_from_break_fail = 0.5
+		sxx_cultivator_spawn_chance_mult = -1.25
+		sxx_foundation_add = -125
+	}
+}
+
+trait_sxx_zizhi7 = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	#species_possible_merge_add = {
+	#	always = no
+	#}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = sxx_origin_system_trait_tooltip
+
+	modifier = {
+		sxx_speed_mult = 1
+		sxx_break_success_chance_mult = 1
+		sxx_break_die_chance_mult = -0.2
+		sxx_break_pd_chance_mult = -0.2
+		sxx_normal_die_chance_mult = -0.4
+		sxx_normal_pd_chance_mult = -0.4
+		sxx_pd_breaking_chance_mult = 0.8
+		sxx_lose_from_break_fail = -0.4
+		sxx_cultivator_spawn_chance_mult = 1
+		sxx_foundation_add = 100
+	}
+
+	triggered_species_modifier = {
+		potential = {
+			exists = from
+			from = {
+				sxx_has_origin_system = no
+			}
+		}
+		sxx_speed_mult = -1.5
+		sxx_break_success_chance_mult = -1.5
+		sxx_break_die_chance_mult = 0.3
+		sxx_break_pd_chance_mult = 0.3
+		sxx_normal_die_chance_mult = 0.6
+		sxx_normal_pd_chance_mult = 0.6
+		sxx_pd_breaking_chance_mult = -1.2
+		sxx_lose_from_break_fail = 0.6
+		sxx_cultivator_spawn_chance_mult = -1.5
+		sxx_foundation_add = -150
+	}
+}
+
+trait_sxx_bloodline = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 20
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_sxx_bloodline_tooltip
+
+	modifier = {
+		sxx_cultivator_spawn_chance_mult = 0.25
+	}
+}
+
+trait_sxx_qingxinguayu = {
+	cost = 3
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_yuwangchanshen" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_mult = 0.1
+		sxx_pop_speed_mult = 0.1
+		leaders_unity_upkeep_mult = -0.1
+		planet_pops_consumer_goods_upkeep_mult = -0.1
+		logistic_growth_mult = -0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_yuwangchanshen = {
+	cost = -3
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_qingxinguayu" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_mult = -0.1
+		sxx_pop_speed_mult = -0.1
+		leaders_unity_upkeep_mult = 0.1
+		planet_pops_consumer_goods_upkeep_mult = 0.1
+		logistic_growth_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_lingqiqinhe = {
+	cost = 1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_lingqijueyuan" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_1_rate = 0.1
+		sxx_pop_speed_1_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_lingqijueyuan = {
+	cost = -1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_lingqiqinhe" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_1_rate = -0.1
+		sxx_pop_speed_1_mult = -0.05
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_changshou = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_boming" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_leader_age_max_mult = 0.1
+		sxx_pop_die_chance_mult = -0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_boming = {
+	cost = -2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_changshou" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_leader_age_max_mult = -0.1
+		sxx_pop_die_chance_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_gengubufan = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_gengupingping" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_cultivator_spawn_chance_mult = 0.1
+		sxx_leader_initial_talent = 4
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_gengupingping = {
+	cost = -2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_gengubufan" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_cultivator_spawn_chance_mult = -0.1
+		sxx_leader_initial_talent = -4
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_wuxinggaochao = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_wuxingdixia" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = pop_sxx_dongfu_cultivator_bonus_workforce_tt1
+
+	modifier = {
+		sxx_leader_initial_comp = 2
+		#leaders_sxx_gongfa_produces_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_dongfu_cultivator_bonus_workforce_mult = 0.05
+		pop_sxx_lingmai_cultivator_bonus_workforce_mult = 0.05
+		pop_sxx_nc_kongwu_1_bonus_workforce_mult = 0.05
+		pop_sxx_nc_kongwu_2_bonus_workforce_mult = 0.05
+		pop_sxx_nc_kongwu_3_bonus_workforce_mult = 0.05
+		pop_sxx_nc_kongwu_4_bonus_workforce_mult = 0.05
+		pop_sxx_center_kongwu_1_bonus_workforce_mult = 0.05
+		pop_sxx_center_kongwu_2_bonus_workforce_mult = 0.05
+		pop_sxx_center_kongwu_3_bonus_workforce_mult = 0.05
+		pop_sxx_center_kongwu_4_bonus_workforce_mult = 0.05
+		pop_sxx_preacher_bonus_workforce_mult = 0.05
+		mult = value:sxx_pop_state_pow
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_wuxingdixia = {
+	cost = -2
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_wuxinggaochao" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = pop_sxx_dongfu_cultivator_bonus_workforce_tt2
+
+	modifier = {
+		sxx_leader_initial_comp = -2
+		#leaders_sxx_gongfa_produces_mult = -0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_dongfu_cultivator_bonus_workforce_mult = -0.05
+		pop_sxx_lingmai_cultivator_bonus_workforce_mult = -0.05
+		pop_sxx_nc_kongwu_1_bonus_workforce_mult = -0.05
+		pop_sxx_nc_kongwu_2_bonus_workforce_mult = -0.05
+		pop_sxx_nc_kongwu_3_bonus_workforce_mult = -0.05
+		pop_sxx_nc_kongwu_4_bonus_workforce_mult = -0.05
+		pop_sxx_center_kongwu_1_bonus_workforce_mult = -0.05
+		pop_sxx_center_kongwu_2_bonus_workforce_mult = -0.05
+		pop_sxx_center_kongwu_3_bonus_workforce_mult = -0.05
+		pop_sxx_center_kongwu_4_bonus_workforce_mult = -0.05
+		pop_sxx_preacher_bonus_workforce_mult = -0.05
+		mult = value:sxx_pop_state_pow
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_jiaotashidi = {
+	cost = 1
+	initial = no #yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		always = no
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_jigongjinli" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_break_die_chance_mult = -0.05
+		sxx_break_success_chance_mult = -0.05
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_jigongjinli = {
+	cost = -1
+	initial = no #yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		always = no
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_jiaotashidi" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_break_success_chance_mult = 0.05
+		sxx_break_die_chance_mult = 0.05
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_zhongshijichu = {
+	cost = 1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	opposites = { "trait_sxx_zhuiqiujingjie" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_mult = -0.05
+		sxx_foundation_add = 10
+		sxx_pop_speed_mult = -0.05
+		sxx_pop_die_chance_mult = -0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_zhuiqiujingjie = {
+	cost = -1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		can_add_sxx_cultivatory_traits = yes
+	}
+
+	opposites = { "trait_sxx_zhongshijichu" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_mult = 0.05
+		sxx_foundation_add = -10
+		sxx_pop_speed_mult = 0.05
+		sxx_pop_die_chance_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+	slave_cost = {
+		energy = -200
+	}
+}
+
+trait_sxx_tianshengliandanshi = {
+	cost = 1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = pop_sxx_pills_maker_bonus_workforce_tt
+
+	modifier = {
+		leaders_sxx_pills_produces_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_pills_maker_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_1_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_2_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_3_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_4_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_1_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_2_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_3_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_4_bonus_workforce_mult = 0.1
+		mult = value:sxx_pop_state_pow
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_tianshenglianqishi = {
+	cost = 1
+	initial = yes
+	randomized = yes
+
+	potential_crossbreeding_chance = 1.0
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = pop_sxx_weapon_maker_bonus_workforce_tt
+
+	modifier = {
+		leaders_sxx_weapon_produces_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_weapon_maker_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_1_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_2_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_3_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_4_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_1_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_2_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_3_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_4_bonus_workforce_mult = 0.1
+		mult = value:sxx_pop_state_pow
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_purity_talent = {
+	cost = 2
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		from = { has_active_tradition = tr_purity_finish }
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_leader_initial_talent = 10
+		sxx_pop_die_chance_mult = -0.1
+		sxx_cultivator_spawn_chance_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+trait_sxx_purity_comp = {
+	cost = 2
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		from = { has_active_tradition = tr_purity_finish }
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_leader_initial_comp = 5
+		sxx_pop_speed_mult = 0.1
+		sxx_cultivator_spawn_chance_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_mutation_dragon = {
+	cost = 2
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		from = { has_country_flag = sxx_harvested_dragon_dna }
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_foundation_add = 20
+		sxx_pop_die_chance_mult = -0.2
+		sxx_cultivator_spawn_chance_mult = 0.2
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+trait_sxx_mutation_tiyanki = {
+	cost = 2
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		from = { has_country_flag = sxx_harvested_tiyanki_dna }
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	modifier = {
+		sxx_speed_1_rate = 0.1
+		sxx_speed_2_rate = 0.05
+		sxx_speed_3_rate = 0.05
+		sxx_normal_pd_chance_mult = -0.1
+		sxx_break_die_chance_mult = -0.1
+		sxx_pop_speed_1_mult = 0.05
+		sxx_pop_speed_2_mult = 0.05
+		sxx_pop_speed_3_mult = 0.05
+		sxx_pop_die_chance_mult = -0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+@sxx_cyborg_leader_stones_upkeep = 0.25
+@sxx_cyborg_pop_stones_upkeep = 0.5
+trait_cyborg_sxx_speed1 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_speed1.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = SXX_CYBORG_TRAITS_STONES_UPKEEP_EFFECT
+
+	modifier = {
+		sxx_speed_1_rate = 0.2
+		sxx_pop_speed_1_mult = 0.1
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_speed2 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_speed2.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = SXX_CYBORG_TRAITS_STONES_UPKEEP_EFFECT
+
+	modifier = {
+		sxx_speed_2_rate = 0.1
+		sxx_pop_speed_2_mult = 0.1
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_speed3 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_speed3.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = SXX_CYBORG_TRAITS_STONES_UPKEEP_EFFECT
+
+	modifier = {
+		sxx_speed_3_rate = 0.1
+		sxx_pop_speed_3_mult = 0.1
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_other1 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_other1.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = SXX_CYBORG_TRAITS_STONES_UPKEEP_EFFECT
+
+	modifier = {
+		# sxx_speed_mult = 0.05
+		# sxx_lose_from_break_fail = -0.05
+		# sxx_break_die_chance_mult = -0.05
+		# sxx_normal_pd_chance_mult = -0.05
+		# sxx_pd_breaking_chance_mult = 0.05
+		sxx_leader_talent_after_add = 10
+		sxx_pop_speed_mult = 0.1
+		sxx_pop_die_chance_mult = -0.05
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_other2 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_other2.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_cyborg_sxx_other2_tt1
+
+	modifier = {
+		# leaders_sxx_gongfa_produces_mult = 0.1
+		# sxx_leader_law_exp_extra_gain = 0.2
+		sxx_leader_comp_after_add = 5
+		sxx_pop_speed_mult = 0.05
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_dongfu_cultivator_bonus_workforce_mult = 0.1
+		pop_sxx_lingmai_cultivator_bonus_workforce_mult = 0.1
+		pop_sxx_preacher_bonus_workforce_mult = 0.1
+		mult = value:sxx_pop_state_pow
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_produces1 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_produces1.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_cyborg_sxx_produces1_tt
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_cult_farmer_disciple_bonus_workforce_mult = 0.2
+		mult = value:sxx_pop_state_pow
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_produces2 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_produces2.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_cyborg_sxx_produces2_tt
+
+	modifier = {
+		leaders_sxx_stones_produces_mult = 0.2
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_cult_stones_miner_bonus_workforce_mult = 0.2
+		mult = value:sxx_pop_state_pow
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_cyborg_sxx_produces3 = {
+	icon = gfx/interface/icons/traits/trait_robot_sxx_produces3.dds
+	cost = 1
+	initial = no
+	randomized = no
+	#category = cyborg
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		can_add_cybernetic_traits = yes
+	}
+	species_possible_remove = {
+		can_remove_cybernetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_robot_and_machine
+
+	custom_tooltip_with_modifiers = trait_cyborg_sxx_produces3_tt
+
+	modifier = {
+		leaders_sxx_pills_produces_mult = 0.1
+		leaders_sxx_weapon_produces_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_pills_maker_bonus_workforce_mult = 0.1
+		pop_sxx_weapon_maker_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_1_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_2_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_3_bonus_workforce_mult = 0.1
+		pop_sxx_nc_dayu_4_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_1_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_2_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_3_bonus_workforce_mult = 0.1
+		pop_sxx_center_dayu_4_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_1_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_2_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_3_bonus_workforce_mult = 0.1
+		pop_sxx_nc_fennu_4_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_1_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_2_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_3_bonus_workforce_mult = 0.1
+		pop_sxx_center_fennu_4_bonus_workforce_mult = 0.1
+		mult = value:sxx_pop_state_pow
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_commanders_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		leader_scientists_sxx_stones_upkeep_add = @sxx_cyborg_leader_stones_upkeep
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_stones = @sxx_cyborg_pop_stones_upkeep
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_robot_sxx_speed1 = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	allowed_archetypes = {
+		ROBOT
+		MACHINE
+	}
+
+	modifier = {
+		sxx_speed_1_rate = 0.2
+		sxx_pop_speed_1_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_robot_sxx_speed2 = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	allowed_archetypes = {
+		ROBOT
+		MACHINE
+	}
+
+	modifier = {
+		sxx_speed_2_rate = 0.1
+		sxx_pop_speed_2_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_robot_sxx_speed3 = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	allowed_archetypes = {
+		ROBOT
+		MACHINE
+	}
+
+	modifier = {
+		sxx_speed_3_rate = 0.1
+		sxx_pop_speed_3_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_robot_sxx_produces3 = {
+	cost = 2
+	initial = yes
+	randomized = yes
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	allowed_archetypes = {
+		ROBOT
+		MACHINE
+	}
+
+	custom_tooltip_with_modifiers = trait_robot_sxx_produces3_tt
+
+	modifier = {
+		leaders_sxx_pills_produces_mult = 0.1
+		leaders_sxx_weapon_produces_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		pop_sxx_pills_maker_bonus_workforce_mult = 0.1
+		pop_sxx_weapon_maker_bonus_workforce_mult = 0.1
+		mult = value:sxx_pop_state_pow
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_robot_sxx_cultivation_core = {
+	cost = 2
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		can_add_sxx_cultivatory_traits = yes
+		from = {
+			has_tradition = tr_modularity_5
+		}
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+
+	allowed_archetypes = {
+		ROBOT
+		MACHINE
+	}
+
+	custom_tooltip_with_modifiers = SXX_ROBOT_CULTIVATION_CORE_EFFECT
+
+	modifier = {
+		sxx_speed_mult = 0.2
+		sxx_pop_speed_mult = 0.2
+	}
+
+	triggered_leader_modifier = {
+		leader_officials_sxx_weapon_upkeep_add = 0.1
+		leader_commanders_sxx_weapon_upkeep_add = 0.1
+		leader_scientists_sxx_weapon_upkeep_add = 0.1
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sxx_weapon = 0.2
+			mult = value:sxx_pop_state_pow
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			from = { sxx_country_can_cultivate = no }
+		}
+	}
+
+	slave_cost = {
+		energy = 1000
+	}
+}
+
+trait_sxx_douluo = {
+	icon = "gfx/interface/icons/traits/trait_weak.dds"
+	cost = 0
+	potential_crossbreeding_chance = 0.5
+	sorting_priority = 5
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_strong" "trait_very_strong" }
+	allowed_archetypes = { BIOLOGICAL }
+	modifier = {
+		planet_jobs_produces_mult = -0.99
+		army_damage_mult = -0.99
+        army_health = -0.99
+		#army_collateral_damage_mult = -0.99
+		leader_lifespan_add = 100
+		pop_environment_tolerance = -0.99
+		planet_pops_upkeep_mult = -0.99
+		planet_jobs_upkeep_mult = -0.99
+	}
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				has_modifier = sxx_douluo_planet_modifier
+			}
+		}
+		pop_environment_tolerance = 1
+	}
+	slave_cost = {
+		energy = -1000
+	}
+}
+
+trait_sxx_douluo_god = {
+	icon = "gfx/interface/icons/traits/trait_weak.dds"
+	cost = 0
+	potential_crossbreeding_chance = 0
+	sorting_priority = 5
+	initial = no
+	randomized = no
+
+	infertile = yes
+	immortal_leaders = yes
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_strong" "trait_very_strong" }
+	allowed_archetypes = { BIOLOGICAL }
+	modifier = {
+		planet_jobs_produces_mult = -0.9
+		army_damage_mult = -0.9
+        army_health = -0.9
+		#army_collateral_damage_mult = -0.9
+		pop_environment_tolerance = -0.9
+		planet_pops_upkeep_mult = -0.99
+		planet_jobs_upkeep_mult = -0.9
+		bonus_pop_growth_mult = -100
+	}
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				has_modifier = sxx_douluo_planet_modifier
+			}
+		}
+		pop_environment_tolerance = 1
+	}
+	slave_cost = {
+		energy = -500
+	}
+}
+
+trait_sxx_template = {
+	cost = 0
+	potential_crossbreeding_chance = 0
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+		hidden_trigger = { exists = from }
+		from = {
+			has_technology = tech_sxx_gene_template
+		}
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_add = {
+		always = yes
+	}
+
+#	opposites = { "trait_sxx_state_1" "trait_sxx_state_2" "trait_sxx_state_3" "trait_sxx_state_4" "trait_sxx_state_5" "trait_sxx_state_6" "trait_sxx_state_7" "trait_sxx_state_10" "trait_sxx_state_13" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all
+
+	custom_tooltip_with_modifiers = trait_sxx_template_tooltip
+	modifier = {
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+
+trait_pc_sxx_blessed_spot_preference = {
+	icon = "gfx/interface/icons/traits/trait_pc_gaia_preference.dds"
+	species_potential_add = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL PRESAPIENT LITHOID }
+	sorting_priority = 30
+	modifier = {
+		pc_sxx_blessed_spot_habitability = 0.80
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+trait_pc_sxx_heaven_preference = {
+	icon = "gfx/interface/icons/traits/trait_pc_gaia_preference.dds"
+	species_potential_add = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL PRESAPIENT LITHOID }
+	sorting_priority = 30
+	modifier = {
+		pc_sxx_heaven_habitability = 0.80
+	}
+	ai_weight = {
+		weight = 0
+	}
+}

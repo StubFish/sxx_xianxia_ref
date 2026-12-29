@@ -1,0 +1,671 @@
+greetings = {
+	SXX_FE1_HOSTILE_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_angry_to = FROM
+		}
+	}
+
+	SXX_FE1_HOSTILE_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_angry_to = FROM
+		}
+	}
+
+	SXX_FE1_NEUTRAL_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_dismissive_to = FROM
+			FROM = {
+				is_sxx_state_1_country = no
+			}
+		}
+	}
+
+	SXX_FE1_NEUTRAL_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_dismissive_to = FROM
+			FROM = {
+				is_sxx_state_1_country = yes
+			}
+		}
+	}
+
+	SXX_FE1_NEUTRAL_GREETING_03 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_dismissive_to = FROM
+		}
+	}
+
+	SXX_FE1_FRIENDLY_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_patronizing_to = FROM
+			FROM = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+	SXX_FE1_FRIENDLY_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			is_patronizing_to = FROM
+			FROM = {
+				sxx_country_can_cultivate = yes
+			}
+		}
+	}
+
+	SXX_FE1_WAR_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_fallen_guardian
+			is_at_war_with = FROM
+		}
+	}
+
+	SXX_AFE1_HOSTILE_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			OR = {
+				is_angry_to = FROM
+				is_belligerent_to = FROM
+			}
+			has_global_flag = sxx_outer_demon_invasion_happened
+			NOT = { has_global_flag = sxx_outer_demon_invasion_ended }
+		}
+	}
+
+	SXX_AFE1_HOSTILE_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			OR = {
+				is_angry_to = FROM
+				is_belligerent_to = FROM
+			}
+			OR = {
+				NOT = { has_global_flag = sxx_outer_demon_invasion_happened }
+				has_global_flag = sxx_outer_demon_invasion_ended
+			}
+		}
+	}
+
+	SXX_AFE1_NEUTRAL_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			NOR = {
+				is_angry_to = FROM
+				is_belligerent_to = FROM
+			}
+			OR = {
+				NOT = { has_global_flag = sxx_outer_demon_invasion_happened }
+				has_global_flag = sxx_outer_demon_invasion_ended
+			}
+		}
+	}
+
+	SXX_AFE1_NEUTRAL_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			NOR = {
+				is_angry_to = FROM
+				is_belligerent_to = FROM
+			}
+			OR = {
+				NOT = { has_global_flag = sxx_outer_demon_invasion_happened }
+				has_global_flag = sxx_outer_demon_invasion_ended
+			}
+		}
+	}
+
+	SXX_AFE1_CUSTODIAL_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			OR = {
+				is_arrogant_to = FROM
+				is_imperious_to = FROM
+				is_custodial_to = FROM
+			}
+			has_global_flag = sxx_outer_demon_invasion_happened
+			NOT = { has_global_flag = sxx_outer_demon_invasion_ended }
+		}
+	}
+
+	SXX_AFE1_CUSTODIAL_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			NOT = { is_at_war_with = FROM }
+			OR = {
+				is_arrogant_to = FROM
+				is_imperious_to = FROM
+				is_custodial_to = FROM
+			}
+			has_global_flag = sxx_outer_demon_invasion_happened
+			NOT = { has_global_flag = sxx_outer_demon_invasion_ended }
+		}
+	}
+
+	SXX_AFE1_WAR_GREETING_01 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			is_at_war_with = FROM
+			has_global_flag = sxx_outer_demon_invasion_happened
+			NOT = { has_global_flag = sxx_outer_demon_invasion_ended }
+		}
+	}
+
+	SXX_AFE1_WAR_GREETING_02 = {
+		weight = {
+			weight = 3000
+		}
+		trigger = {
+			is_country_type = sxx_awakened_fallen_guardian
+			is_at_war_with = FROM
+			OR = {
+				NOT = { has_global_flag = sxx_outer_demon_invasion_happened }
+				has_global_flag = sxx_outer_demon_invasion_ended
+			}
+		}
+	}
+
+
+	########## 魔道中人 ##########
+	SXX_EWW_HOSTILE_GREETING_01 = {
+		weight = {
+			weight = 3
+		}
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			NOT = { is_at_war_with = FROM }
+			OR = {
+				is_hostile_to = FROM
+				is_unfriendly_to = FROM
+			}
+		}
+	}
+	SXX_EWW_OVERLORD_GREETING_01 = {
+		weight = { weight = 100 }
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			is_overlord_to = FROM
+		}
+	}
+	SXX_EWW_VASSAL_GREETING_01 = {
+		weight = {
+			weight = 3
+		}
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			exists = overlord
+			overlord = { is_same_value = FROM }
+			NOT = { is_at_war_with = FROM }
+			NOT = { is_disloyal_to = FROM }
+		}
+	}
+	SXX_EWW_VASSAL_GREETING_02 = {
+		weight = {
+			weight = 10
+		}
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			exists = overlord
+			overlord = { is_same_value = FROM }
+			NOT = { is_at_war_with = FROM }
+			NOT = { is_disloyal_to = FROM }
+			FROM = {
+				sxx_country_can_cultivate = yes
+				NOT = { has_active_tradition = tr_sxx_rumo_adopt }
+			}
+		}
+	}
+	SXX_EWW_VASSAL_GREETING_03 = {
+		weight = {
+			weight = 10
+		}
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			exists = overlord
+			overlord = { is_same_value = FROM }
+			NOT = { is_at_war_with = FROM }
+			NOT = { is_disloyal_to = FROM }
+			FROM = {
+				sxx_country_can_cultivate = yes
+				has_active_tradition = tr_sxx_rumo_adopt
+			}
+		}
+	}
+	SXX_EWW_VASSAL_GREETING_DISLOYAL_01 = {
+		weight = {
+			weight = 3
+		}
+		trigger = {
+			has_ai_personality = sxx_evil_way_walker
+			exists = overlord
+			overlord = { is_same_value = FROM }
+			NOT = { is_at_war_with = FROM }
+			is_disloyal_to = FROM
+		}
+	}
+
+	### Scion Origin Greetings
+
+	# FE to Scion
+	SXX_FE_TO_SCION_GREETING_01 = { # we knew you were special
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_02 = { # additional instructions?
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_03 = { # perhaps someday you'll be great
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_04 = { # you are fortunate...
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_05 = { # I never expected you to get this far
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_06 = { # seeing you here now...
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_07 = { # simpler times
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+		}
+	}
+	SXX_FE_TO_SCION_GREETING_08 = { # we're busy right now
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			is_sxx_fallen_1 = yes
+			is_overlord_to = FROM
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			is_at_war = yes
+		}
+	}
+
+	# Scion to Scion
+	SXX_SCION_TO_SCION_GREETING_01 = { # we're the favorites
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+	SXX_SCION_TO_SCION_GREETING_02 = { # inheritance
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+	SXX_SCION_TO_SCION_GREETING_03 = { # they like us more than you
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+	SXX_SCION_TO_SCION_GREETING_04 = { # did the masters mention us?
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+	SXX_SCION_TO_SCION_GREETING_05 = { # we've accepted our role
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+	SXX_SCION_TO_SCION_GREETING_06 = { # greetings, fellow Scions
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				is_overlord_to = FROM
+				is_overlord_to = ROOT
+			}
+			FROM = {
+				sxx_has_origin_scion = yes
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+		}
+	}
+
+	# Scion to Other Empire
+	SXX_SCION_TO_EMPIRE_GREETING_01 = { # they know what's best
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+	SXX_SCION_TO_EMPIRE_GREETING_02 = { # our masters have a plan
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+	SXX_SCION_TO_EMPIRE_GREETING_03 = { # great honor to serve
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+	SXX_SCION_TO_EMPIRE_GREETING_04 = { # perhaps one day you'll join
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+	SXX_SCION_TO_EMPIRE_GREETING_05 = { # do you not feel lost?
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+	SXX_SCION_TO_EMPIRE_GREETING_06 = { # perhaps you'll benefit from wisdom
+		weight = {
+			weight = 100000
+		}
+		trigger = {
+			any_country = {
+				is_sxx_fallen_1 = yes
+				NOT = { is_overlord_to = FROM }
+				is_overlord_to = ROOT
+			}
+			sxx_has_origin_scion = yes
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { is_at_war_with = FROM }
+		}
+	}
+}

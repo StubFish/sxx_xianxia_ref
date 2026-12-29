@@ -1,0 +1,1333 @@
+@high = 16
+@med = 8
+@low = 4
+
+@high_rare = 0.5
+@mid_rare = 0.25
+@low_rare = 0.1
+
+@sxx_high = 4
+@sxx_med = 2
+@sxx_low = 1
+
+@sxx_high_rare = 0.4
+@sxx_med_rare = 0.2
+@sxx_low_rare = 0.1
+
+@planet_type_bonus = 1.5
+@blessed_factor = 0
+@gaia_factor = 2
+@nuked_factor = 0.5
+
+#@sxx_lingmai_weight1 = 16
+#@sxx_lingmai_weight2 = 8
+#@sxx_lingmai_weight3 = 4
+#@sxx_lingmai_weight4 = 2
+#@sxx_lingmai_weight5 = 1
+#@sxx_lingmai_weight6 = 0.5
+#@sxx_lingmai_weight7 = 0.25
+
+@sxx_lingmai_weight1 = 100
+@sxx_lingmai_weight2 = 30
+@sxx_lingmai_weight3 = 10
+@sxx_lingmai_weight4 = 3
+@sxx_lingmai_weight5 = 1
+@sxx_lingmai_weight6 = 0.3
+@sxx_lingmai_weight7 = 0.1
+
+d_sxx_lingmai_1 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 1 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight1
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_2 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 2 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight2
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_3 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 4 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight3
+        mult = 1
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_4 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 8 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight4
+        mult = 0.75
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_5 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 16 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight5
+        mult = 0.5
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_6 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 32 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight6
+        mult = 0.25
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_7 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+    use_weights_for_terraforming_swap_types = no
+    should_swap_deposit_on_terraforming = no
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 64 }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight7
+        mult = 0
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+}
+
+d_sxx_lingmai_8 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+
+    potential = { always = no }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 128 }
+}
+
+d_sxx_lingmai_9 = {
+    icon = d_sxx_lingmai
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+
+    potential = { always = no }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 256 }
+}
+
+d_sxx_lingmai_10 = {
+    icon = d_sxx_lingmai_10
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+
+    potential = { always = no }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 512 }
+}
+
+d_sxx_lingmai_11 = {
+    icon = d_sxx_lingmai_10
+    is_for_colonizable = yes
+
+    category = deposit_cat_rare
+
+    potential = { always = no }
+
+    inline_script = { script = sxx_deposits/sxx_lingmai MULT = 1024 }
+}
+
+d_sxx_zhumai = {
+    icon = d_sxx_zhumai
+    is_for_colonizable = yes
+    category = deposit_cat_rare
+    potential = { always = no }
+
+    resources = {
+        category = planet_deposits
+        produces = {
+            trigger = { owner = { has_active_tradition = tr_sxx_bishi_lingmai } }
+            sxx_lingyun = 0.2
+            sxx_qiyun = 0.01
+            mult = $MULT$
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            is_capital = yes
+        }
+        sxx_zhumai_scale_add = 1
+        mult = sxx_planet_zhumai_scale
+    }
+}
+d_sxx_zhantan = {
+    icon = d_sxx_zhantan
+    is_for_colonizable = yes
+    category = deposit_cat_rare
+    potential = { always = no }
+
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = kongwu }
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = cibei }
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = shanle }
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = dayu }
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = fennu }
+    inline_script = { script = sxx_deposits/sxx_zhantan LAW = jielv }
+
+    triggered_planet_modifier = {
+        potential = {
+            is_capital = yes
+        }
+        sxx_zhantan_scale_add = 3
+        mult = sxx_planet_zhantan_scale
+    }
+}
+
+#d_sxx_blocker_lingmai_3 = {
+#	time = 360
+#	icon = d_sxx_lingmai
+#
+#	is_for_colonizable = yes
+#	category = deposit_cat_rare_blocker
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	planet_modifier = {
+#		planet_max_districts_add = -1
+#	}
+#
+#	on_cleared = {
+#		custom_tooltip = sxx_blocker_lingmai_cleared_tt
+#		hidden_effect = {
+#			planet_event = { id = sxx_lingmai.13 }
+#		}
+#	}
+#
+#	resources = {
+#		category = deposit_blockers
+#		cost = {
+#			energy = 250
+#		}
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_lingmai_weight3
+#		mult = 0.25
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#
+#	ai_weight = {
+#		weight = 5
+#
+#		modifier = {
+#			factor = 0
+#			owner = { is_sxx_state_3_country = no }
+#		}
+#	}
+#}
+
+d_sxx_blocker_lingmai_4 = {
+    time = 360
+    icon = d_sxx_lingmai
+
+    is_for_colonizable = yes
+    category = deposit_cat_rare_blocker
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = -1
+    }
+
+    on_cleared = {
+        custom_tooltip = sxx_blocker_lingmai_cleared_tt
+        hidden_effect = {
+            planet_event = { id = sxx_lingmai.13 }
+        }
+    }
+
+    resources = {
+        category = deposit_blockers
+        cost = {
+            energy = 500
+        }
+    }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight4
+        mult = 0.25
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+
+    ai_weight = {
+        weight = 5
+
+        modifier = {
+            factor = 0
+            owner = { is_sxx_state_4_country = no }
+        }
+    }
+}
+
+d_sxx_blocker_lingmai_5 = {
+    time = 360
+    icon = d_sxx_lingmai
+
+    is_for_colonizable = yes
+    category = deposit_cat_rare_blocker
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = -1
+    }
+
+    on_cleared = {
+        custom_tooltip = sxx_blocker_lingmai_cleared_tt
+        hidden_effect = {
+            planet_event = { id = sxx_lingmai.14 }
+        }
+    }
+
+    resources = {
+        category = deposit_blockers
+        cost = {
+            energy = 1000
+        }
+    }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight5
+        mult = 0.5
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+
+    ai_weight = {
+        weight = 5
+
+        modifier = {
+            factor = 0
+            owner = { is_sxx_state_5_country = no }
+        }
+    }
+}
+
+d_sxx_blocker_lingmai_6 = {
+    time = 360
+    icon = d_sxx_lingmai
+
+    is_for_colonizable = yes
+    category = deposit_cat_rare_blocker
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = -1
+    }
+
+    on_cleared = {
+        custom_tooltip = sxx_blocker_lingmai_cleared_tt
+        hidden_effect = {
+            planet_event = { id = sxx_lingmai.15 }
+        }
+    }
+
+    resources = {
+        category = deposit_blockers
+        cost = {
+            energy = 2000
+        }
+    }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight6
+        mult = 0.75
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+
+    ai_weight = {
+        weight = 5
+
+        modifier = {
+            factor = 0
+            owner = { is_sxx_state_6_country = no }
+        }
+    }
+}
+
+d_sxx_blocker_lingmai_7 = {
+    time = 360
+    icon = d_sxx_lingmai
+
+    is_for_colonizable = yes
+    category = deposit_cat_rare_blocker
+
+    potential = {
+        can_generate_lingmai = yes
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = -1
+    }
+
+    on_cleared = {
+        custom_tooltip = sxx_blocker_lingmai_cleared_tt
+        hidden_effect = {
+            planet_event = { id = sxx_lingmai.16 }
+        }
+    }
+
+    resources = {
+        category = deposit_blockers
+        cost = {
+            energy = 4000
+        }
+    }
+
+    drop_weight = {
+        weight = @sxx_lingmai_weight7
+        mult = 1
+        modifier = {
+            factor = @gaia_factor
+            is_planet_class = pc_gaia
+        }
+        modifier = {
+            factor = @nuked_factor
+            is_planet_class = pc_nuked
+        }
+        modifier = {
+            factor = @blessed_factor
+            is_planet_class = pc_sxx_blessed_spot
+        }
+    }
+
+    ai_weight = {
+        weight = 5
+
+        modifier = {
+            factor = 0
+            owner = { is_sxx_state_7_country = no }
+        }
+    }
+}
+
+d_sxx_blocker_lingmai_8 = {
+    time = 360
+    icon = d_sxx_lingmai
+
+    is_for_colonizable = yes
+    category = deposit_cat_rare_blocker
+
+    potential = {
+        always = no
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = -1
+    }
+
+    on_cleared = {
+        custom_tooltip = sxx_blocker_lingmai_cleared_tt
+        hidden_effect = {
+            planet_event = { id = sxx_lingmai.17 }
+        }
+    }
+
+    resources = {
+        category = deposit_blockers
+        cost = {
+            energy = 8000
+        }
+    }
+
+    drop_weight = {
+        weight = 0
+    }
+
+    ai_weight = {
+        weight = 0
+    }
+}
+
+######################################################################## 释土 ####################################################################
+d_sxx_kongwu_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_kongwu_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_kongwu_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_kongwu_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = kongwu MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}
+
+d_sxx_cibei_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_cibei_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_cibei_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_cibei_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = cibei MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}
+
+d_sxx_shanle_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_shanle_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_shanle_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_shanle_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = shanle MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}
+
+d_sxx_dayu_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_dayu_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_dayu_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_dayu_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = dayu MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}
+
+d_sxx_fennu_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_fennu_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_fennu_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_fennu_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = fennu MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}
+
+d_sxx_jielv_1 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 1
+        AMOUNT1 = 5
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_2 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 2
+        AMOUNT1 = 10
+        AMOUNT2 = 0
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_3 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 4
+        AMOUNT1 = 20
+        AMOUNT2 = 10
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_4 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 8
+        AMOUNT1 = 40
+        AMOUNT2 = 20
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_5 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 16
+        AMOUNT1 = 80
+        AMOUNT2 = 40
+        AMOUNT3 = 0
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_6 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 32
+        AMOUNT1 = 160
+        AMOUNT2 = 80
+        AMOUNT3 = 20
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_7 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 64
+        AMOUNT1 = 320
+        AMOUNT2 = 160
+        AMOUNT3 = 40
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_8 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 128
+        AMOUNT1 = 640
+        AMOUNT2 = 320
+        AMOUNT3 = 80
+        AMOUNT4 = 0
+    }
+}
+d_sxx_jielv_9 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 256
+        AMOUNT1 = 1280
+        AMOUNT2 = 640
+        AMOUNT3 = 160
+        AMOUNT4 = 40
+    }
+}
+d_sxx_jielv_10 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 512
+        AMOUNT1 = 2560
+        AMOUNT2 = 1280
+        AMOUNT3 = 320
+        AMOUNT4 = 80
+    }
+}
+d_sxx_jielv_11 = {
+    inline_script = {
+        script = sxx_deposits/sxx_shitu
+        LAW = jielv MULT = 1024
+        AMOUNT1 = 5120
+        AMOUNT2 = 2560
+        AMOUNT3 = 640
+        AMOUNT4 = 160
+    }
+}

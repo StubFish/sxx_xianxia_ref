@@ -1,0 +1,356 @@
+################### 修仙者 #######################
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_3"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component="EMPTY_DRIVE"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    #required_component = "SHIP_AURA_SXX_CULTIVATOR_3"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_4"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "BIO_DRIVE_3"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_4"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_5"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_NEUTRON_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_5"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_6"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_6"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_7"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_7"
+
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_8"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_8"
+
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_10"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_daozu_low }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_10_EX"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10_EX"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_10_AOE_EX"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_cultivator BEAM = BEAM_AOE }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10_EX"
+}
+
+################### 修仙者·体修 #######################
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_3"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component="EMPTY_DRIVE"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    #required_component = "SHIP_AURA_SXX_CULTIVATOR_3"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_4"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "BIO_DRIVE_3"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_4"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_5"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_NEUTRON_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_5"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_6"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_6"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_7"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_7"
+
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_8"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_SWARM_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_8"
+
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_10"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_daozu_low }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_10_EX"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10_EX"
+}
+
+ship_design = {
+    name = "NAME_SXX_Cultivator_2_10_AOE_EX"
+    ship_size = sxx_cultivator
+
+    section = {
+        template = "SHIP_SXX_FAIRY_SECTION"
+        slot = "mid"
+
+        component = {
+            slot = "PLANET_KILLER_GUN_01"
+            template = "PLANET_KILLER_STAR_CRACKER_SXX_DAOZU"
+        }
+        inline_script = { script = sxx_ship_design/section_sxx_body_cultivator BEAM = BEAM_AOE }
+    }
+    required_component = "PSI_JUMP_DRIVE_1"
+    required_component = "COMBAT_COMPUTER_ARTILLERY_DEFAULT"
+    required_component = "BIO_SENSORS"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10"
+    required_component = "SHIP_AURA_SXX_CULTIVATOR_10_EX"
+}

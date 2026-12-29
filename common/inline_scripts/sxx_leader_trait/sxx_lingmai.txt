@@ -1,0 +1,93 @@
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+    }
+    leader_commanders_sxx_lingyun_produces_add = 1
+    mult = value:sxx_leader_lingyun_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+    }
+    leader_officials_sxx_lingyun_produces_add = 1
+    mult = value:sxx_leader_lingyun_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+    }
+    leader_scientists_sxx_lingyun_produces_add = 1
+    mult = value:sxx_leader_lingyun_produces_mult_value
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+    }
+    leader_commanders_sxx_stones_upkeep_add = 5
+    mult = value:sxx_leader_lingyun_stones_upkeep_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+    }
+    leader_officials_sxx_stones_upkeep_add = 5
+    mult = value:sxx_leader_lingyun_stones_upkeep_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+    }
+    leader_scientists_sxx_stones_upkeep_add = 5
+    mult = value:sxx_leader_lingyun_stones_upkeep_mult_value
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        exists = planet
+    }
+    leader_commanders_sxx_stones_produces_add = $STONES$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        exists = planet
+    }
+    leader_officials_sxx_stones_produces_add = $STONES$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        exists = planet
+    }
+    leader_scientists_sxx_stones_produces_add = $STONES$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        exists = planet
+    }
+    leader_commanders_society_research_produces_add = $SOCIETY$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        exists = planet
+    }
+    leader_officials_society_research_produces_add = $SOCIETY$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        exists = planet
+    }
+    leader_scientists_society_research_produces_add = $SOCIETY$
+    mult = value:sxx_leader_lingmai_master_produces_mult_value
+}

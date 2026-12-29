@@ -1,0 +1,151 @@
+namespace = sxx_situation
+
+situation_event = {
+    id = sxx_situation.10
+    hide_window = yes
+    is_triggered_only = yes
+    situation = this
+
+    immediate = {
+        destroy_situation = this
+    }
+}
+
+situation_event = {
+    id = sxx_situation.11
+    title = sxx_situation.11.name
+    desc = sxx_situation.11.desc
+    picture = GFX_evt_astral_rift_vortex
+    is_triggered_only = yes
+    location = target
+    situation = this
+    show_sound = event_super_explosion
+
+    immediate = {
+        owner = {
+            add_modifier = { modifier = sxx_xukongposui_modifier days = 3600 }
+        }
+    }
+
+    option = {
+        name = sxx_situation.11.a
+        tooltip = {
+            owner = {
+                add_modifier = { modifier = sxx_xukongposui_modifier days = 3600 }
+            }
+        }
+        #custom_tooltip = sxx_situation.11.a.tt
+    }
+
+    # after = {
+    #    destroy_situation = this
+    # }
+}
+
+situation_event = {
+    id = sxx_situation.12
+    title = sxx_situation.12.name
+    desc = sxx_situation.12.desc
+    picture = GFX_evt_astral_rift_vortex
+    is_triggered_only = yes
+    location = target
+    situation = this
+    show_sound = event_super_explosion
+
+    immediate = {
+        set_update_modifiers_batch = begin
+        every_system = { destroy_star_system = yes }
+        set_update_modifiers_batch = end
+        every_country = {
+            destroy_country = yes
+        }
+    }
+
+    option = {
+        name = sxx_situation.12.a
+    }
+
+    after = {
+        destroy_situation = this
+    }
+}
+
+situation_event = {
+    id = sxx_situation.20
+    title = sxx_situation.20.name
+    desc = sxx_situation.20.desc
+    picture = GFX_evt_chosen_leader
+    is_triggered_only = yes
+    location = target
+    situation = this
+
+    immediate = {
+        owner = {
+            random_owned_leader = {
+                limit = { has_leader_flag = sxx_time_lord_injury }
+                remove_leader_flag = sxx_time_lord_injury
+            }
+        }
+    }
+
+    after = {
+        custom_tooltip = sxx_situation.20.tt
+        destroy_situation = this
+    }
+
+    option = {
+        name = sxx_situation.20.a
+    }
+    option = {
+        name = sxx_situation.20.b
+    }
+}
+
+situation_event = {
+    id = sxx_situation.21
+    title = sxx_situation.21.name
+    desc = sxx_situation.21.desc
+    picture = GFX_evt_zro_4
+    is_triggered_only = yes
+    location = target
+    situation = this
+
+    immediate = {
+        owner = {
+            random_owned_leader = {
+                limit = { has_leader_flag = sxx_time_lord }
+                sxx_kill_leader_before_effect = yes
+                kill_leader = { show_notification = no }
+            }
+            random_country = {
+                limit = {
+                    has_country_flag = sxx_space_leader_pool_of_country@prev
+                }
+                random_owned_leader = {
+                    limit = { has_leader_flag = sxx_time_lord }
+                    sxx_kill_leader_before_effect = yes
+                    kill_leader = { show_notification = no }
+                }
+            }
+            random_owned_ship = {
+                limit = { has_ship_flag = sxx_ship_main_law_3_time }
+                delete_ship = this
+            }
+        }
+    }
+
+    option = {
+        name = sxx_situation.21.a
+    }
+    option = {
+        name = sxx_situation.21.b
+    }
+
+    after = {
+        owner = {
+            custom_tooltip = sxx_get_fragment_time_tt
+            set_country_flag = sxx_fragment_time
+        }
+        destroy_situation = this
+    }
+}

@@ -1,0 +1,63 @@
+# Base AI economic plans
+
+basic_economy_plan = {
+	subplan = {
+		scaling = yes
+		set_name = "sxx stones scaling"
+		potential = {
+			sxx_country_can_cultivate = yes
+		}
+
+		income = {
+			sxx_stones = 200
+		}
+	}
+
+	subplan = {
+		scaling = yes
+		set_name = "sxx food scaling"
+		potential = {
+			sxx_country_can_cultivate = yes
+		}
+
+		income = {
+			food = 200
+		}
+	}
+
+	subplan = {
+		scaling = yes
+		set_name = "sxx pills scaling"
+		potential = {
+			sxx_country_can_cultivate = yes
+		}
+
+		income = {
+			sxx_pills = 20
+		}
+	}
+
+	subplan = {
+		scaling = yes
+		set_name = "sxx weapon scaling"
+		potential = {
+			sxx_country_can_cultivate = yes
+		}
+
+		income = {
+			sxx_weapon = 20
+		}
+	}
+
+	subplan = {
+		scaling = yes
+		set_name = "sxx gongfa scaling"
+		potential = {
+			sxx_country_can_cultivate = yes
+		}
+
+		income = {
+			sxx_gongfa = 5
+		}
+	}
+}

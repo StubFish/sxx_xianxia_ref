@@ -1,0 +1,454 @@
+############################################### 一次性突破 ###########################################
+
+leader_trait_sxx_pill_zhuji = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_zhuji.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.3
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.45
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_yuhuan = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_yuhuan.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_juding = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_juding.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.1
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.15
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_chaoyuan = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_chaoyuan.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.1
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.15
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_humai = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_humai.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_lose_from_break_fail = -0.4
+        sxx_break_die_chance_add = -0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_lose_from_break_fail = -0.6
+        sxx_break_die_chance_add = -0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_ningying = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_ningying.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_huaying = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_huaying.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_lingshe = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_lingshe.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_lose_from_break_fail = -0.2
+        sxx_break_die_chance_add = -0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_lose_from_break_fail = -0.3
+        sxx_break_die_chance_add = -0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_suhun = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_suhun.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_xingshen = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_xingshen.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.05
+        sxx_break_die_chance_add = -0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.075
+        sxx_break_die_chance_add = -0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_huoluo = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_huoluo.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.05
+        sxx_lose_from_break_fail = -0.4
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.075
+        sxx_lose_from_break_fail = -0.6
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_huangquan = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_huangquan.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_die_chance_add = -0.3
+        sxx_lose_from_break_fail = -0.6
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_die_chance_add = -0.45
+        sxx_lose_from_break_fail = -0.9
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_guiyi = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_guiyi.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.1
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.15
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_shaoyin = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_shaoyin.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.05
+        sxx_lose_from_break_fail = -0.2
+        sxx_break_die_chance_add = -0.1
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.075
+        sxx_lose_from_break_fail = -0.3
+        sxx_break_die_chance_add = -0.15
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_tianchen = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_tianchen.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_die_chance_add = -0.3
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_die_chance_add = -0.45
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_huajie = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_huajie.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_lose_from_break_fail = -0.4
+        sxx_break_die_chance_add = -0.2
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_lose_from_break_fail = -0.6
+        sxx_break_die_chance_add = -0.3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_zhengdao = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_zhengdao.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_success_chance_add = 0.1
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_success_chance_add = 0.15
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_pill_jiangchen = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_pill_jiangchen.dds"
+    custom_subtitle = sxx_pills_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 900
+
+    triggered_self_modifier = {
+        potential = { owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+        sxx_break_die_chance_add = -0.3
+    }
+    triggered_self_modifier = {
+        potential = { owner = { has_valid_civic = civic_sxx_pills_master } }
+        sxx_break_die_chance_add = -0.45
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+############################################ 神器 ############################################
+
+leader_trait_sxx_cube = {
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_cube.dds"
+    custom_subtitle = sxx_pills_leader_trait
+
+    leader_trait_rarity = common
+
+    self_modifier = {
+        sxx_speed_1_add = 20
+        sxx_speed_1_extra_mult = 0.2
+        sxx_leader_weapon_exp_extra_gain = 0.2
+        sxx_leader_sword_exp_extra_gain = 0.2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_crystal = {
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_crystal.dds"
+    custom_subtitle = sxx_pills_leader_trait
+
+    leader_trait_rarity = common
+
+    self_modifier = {
+        sxx_speed_2_add = 20
+        sxx_speed_2_extra_mult = 0.2
+        sxx_leader_array_exp_extra_gain = 0.2
+        sxx_leader_lingmai_exp_extra_gain = 0.2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_sphere = {
+    icon = "gfx/interface/icons/traits/sxx_pills_traits/leader_trait_sxx_sphere.dds"
+    custom_subtitle = sxx_pills_leader_trait
+
+    leader_trait_rarity = common
+
+    self_modifier = {
+        sxx_speed_3_add = 20
+        sxx_speed_3_extra_mult = 0.2
+        sxx_leader_pills_exp_extra_gain = 0.2
+        sxx_leader_body_exp_extra_gain = 0.2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}

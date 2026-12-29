@@ -1,0 +1,979 @@
+living_standard_sxx_cultivators_1 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = { has_deficit = sxx_stones }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = 0.3
+        pop_cat_sxx_xiuxianzhe_2_happiness = 0.2
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.1
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2
+        pop_cat_sxx_xiuxianzhe_3_political_power = 19
+        pop_cat_sxx_xiuxianzhe_2_political_power = 9
+        pop_cat_sxx_xiuxianzhe_1_political_power = 3
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -1
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = -2.5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = -1
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2
+        mult = value:sxx_pop_state_pow
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 2
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = -2.5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = -1
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 2
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 1000
+        modifier = {
+            factor = 10
+            from = { is_ai = yes }
+            years_passed < 5
+        }
+    }
+}
+
+living_standard_sxx_cultivators_2 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = {
+                    OR = {
+                        has_deficit = sxx_stones
+                        has_deficit = sxx_pills
+                    }
+                }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = 0.5
+        pop_cat_sxx_xiuxianzhe_2_happiness = 0.4
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.3
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 0.5
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.2
+        pop_cat_sxx_xiuxianzhe_3_political_power = 19
+        pop_cat_sxx_xiuxianzhe_2_political_power = 9
+        pop_cat_sxx_xiuxianzhe_1_political_power = 3
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 0.5
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.2
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -1
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = -10
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = -2
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = -0.25
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = -0.1
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 0.5
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.2
+        mult = value:sxx_pop_state_pow
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 4
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = -10
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = -2
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 4
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 1
+        modifier = {
+            factor = 2000
+            OR = {
+                AND = {
+                    has_living_standard = { type = living_standard_sxx_cultivators_1 country = from }
+                    from = {
+                        has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones| }
+                        has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills| }
+                    }
+                }
+                AND = {
+                    has_living_standard = { type = living_standard_sxx_cultivators_2 country = from }
+                    from = {
+                        has_monthly_income = { resource = sxx_stones value >= 0 }
+                        has_monthly_income = { resource = sxx_pills value >= 0 }
+                    }
+                }
+                AND = {
+                    has_living_standard = { type = living_standard_sxx_cultivators_3 country = from }
+                    from = {
+                        OR = {
+                            has_monthly_income = { resource = sxx_stones value < 0 }
+                            has_monthly_income = { resource = sxx_pills value < 0 }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+living_standard_sxx_cultivators_3 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = {
+                    OR = {
+                        has_deficit = sxx_stones
+                        has_deficit = sxx_pills
+                    }
+                }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = 0.7
+        pop_cat_sxx_xiuxianzhe_2_happiness = 0.6
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.5
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.5
+        pop_cat_sxx_xiuxianzhe_3_political_power = 19
+        pop_cat_sxx_xiuxianzhe_2_political_power = 9
+        pop_cat_sxx_xiuxianzhe_1_political_power = 3
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.5
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -1
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = -10
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = -2
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = -1
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = -0.25
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.4
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 4
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 2
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.5
+        mult = value:sxx_pop_state_pow
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 4
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = -10
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = -2
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 20
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 4
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 1
+        modifier = {
+            factor = 4000
+            OR = {
+                AND = {
+                    has_living_standard = { type = living_standard_sxx_cultivators_2 country = from }
+                    from = {
+                        has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones| }
+                        has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills| }
+                    }
+                }
+                AND = {
+                    has_living_standard = { type = living_standard_sxx_cultivators_3 country = from }
+                    from = {
+                        has_monthly_income = { resource = sxx_stones value >= 0 }
+                        has_monthly_income = { resource = sxx_pills value >= 0 }
+                    }
+                }
+            }
+        }
+    }
+}
+
+living_standard_sxx_cultivators_4 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = {
+                    OR = {
+                        has_deficit = sxx_stones
+                        has_deficit = sxx_pills
+                    }
+                }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = 0.75
+        pop_cat_sxx_xiuxianzhe_2_happiness = 0.5
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.25
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2.4
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.8
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 30
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2.5
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 3
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.25
+        pop_cat_sxx_xiuxianzhe_3_political_power = 23
+        pop_cat_sxx_xiuxianzhe_2_political_power = 7
+        pop_cat_sxx_xiuxianzhe_1_political_power = 1
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2.4
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.8
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 30
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2.5
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 3
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.25
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -1.2
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.4
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.1
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = -15
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = -1.25
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = -1.5
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = -0.5
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = -0.125
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 2.4
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.8
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 30
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 2.5
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 3
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 0.25
+        mult = value:sxx_pop_state_pow
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 30
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 2.5
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = -15
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = -5
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = -1.25
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 30
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 10
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 2.5
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+            is_authoritarian = yes
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+living_standard_sxx_cultivators_5 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = {
+                    OR = {
+                        has_deficit = sxx_stones
+                        has_deficit = sxx_pills
+                    }
+                }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = 0.65
+        pop_cat_sxx_xiuxianzhe_2_happiness = 0.6
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.55
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 1.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 16
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 14
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 12
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 1.2
+        pop_cat_sxx_xiuxianzhe_3_political_power = 15
+        pop_cat_sxx_xiuxianzhe_2_political_power = 13
+        pop_cat_sxx_xiuxianzhe_1_political_power = 11
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 1.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 16
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 14
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 12
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 1.2
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -0.8
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.7
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.6
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = -8
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = -7
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = -6
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = -0.8
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = -0.7
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = -0.6
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 1.2
+        pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 16
+        pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 14
+        pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 12
+        pop_category_sxx_xiuxianzhe_3_sxx_pills_upkeep_add = 1.6
+        pop_category_sxx_xiuxianzhe_2_sxx_pills_upkeep_add = 1.4
+        pop_category_sxx_xiuxianzhe_1_sxx_pills_upkeep_add = 1.2
+        mult = value:sxx_pop_state_pow
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 16
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 14
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 12
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = -8
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = -7
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = -6
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+            exists = owner
+            owner = { has_valid_civic = civic_sxx_lingyao }
+        }
+        pop_category_sxx_xiuxianzhe_3_food_upkeep_add = 16
+        pop_category_sxx_xiuxianzhe_2_food_upkeep_add = 14
+        pop_category_sxx_xiuxianzhe_1_food_upkeep_add = 12
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+            is_egalitarian = yes
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 0
+    }
+}
+
+living_standard_sxx_cultivators_6 = {
+    triggered_pop_group_modifier = {
+        potential = {
+            NAND = {
+                exists = owner
+                owner = {
+                    OR = {
+                        has_deficit = sxx_stones
+                        has_deficit = sxx_pills
+                    }
+                }
+            }
+        }
+        pop_cat_sxx_xiuxianzhe_3_happiness = -0.1
+        pop_cat_sxx_xiuxianzhe_2_happiness = -0.1
+        pop_cat_sxx_xiuxianzhe_1_happiness = -0.1
+    }
+
+    pop_group_modifier = {
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 0.3
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.1
+        pop_cat_sxx_xiuxianzhe_3_political_power = 2
+        pop_cat_sxx_xiuxianzhe_2_political_power = 1
+        pop_bonus_workforce_mult = 0.2
+    }
+
+    triggered_pop_group_modifier = {
+        potential = {
+            always = yes
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 0.3
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.1
+        pop_bonus_workforce_mult = 0.2
+        mult = value:sxx_pop_state_pow|ADD|-1|
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_1
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = -0.15
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = -0.1
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = -0.05
+        mult = value:sxx_pop_state_pow
+    }
+    triggered_pop_group_modifier = {
+        potential = {
+            has_global_flag = sxx_resource_level_3
+        }
+        pop_category_sxx_xiuxianzhe_3_consumer_goods_upkeep_add = 0.3
+        pop_category_sxx_xiuxianzhe_2_consumer_goods_upkeep_add = 0.2
+        pop_category_sxx_xiuxianzhe_1_consumer_goods_upkeep_add = 0.1
+        mult = value:sxx_pop_state_pow
+    }
+
+    potential = {
+        from = {
+            sxx_country_can_cultivate = yes
+            OR = {
+                is_authoritarian = yes
+                AND = {
+                    is_xenophobe = yes
+                    owner_main_species = { NOT = { is_same_species = prevprev } }
+                }
+            }
+        }
+        sxx_species_has_sect_trait = yes
+    }
+
+    allow = {
+        hidden_trigger = { exists = from }
+        custom_tooltip = {
+            fail_text = is_slaves_chattel_or_domestic
+            if = {
+                limit = {
+                    has_citizenship_type = { country = from type = citizenship_slavery }
+                }
+                NOT = {
+                    has_slavery_type = { country = from type = slavery_normal }
+                    has_slavery_type = { country = from type = slavery_domestic }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = is_purged_not_neutered
+            if = {
+                limit = {
+                    OR = {
+                        has_citizenship_type = { country = from type = citizenship_purge_machine }
+                        has_citizenship_type = { country = from type = citizenship_purge }
+                    }
+                }
+                OR = {
+                    has_purge_type = { country = from type = purge_neutering }
+                    has_purge_type = { country = from type = purge_cosmogenesis_lathe_resettle }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = SPECIES_MUST_NOT_BE_ASSIMILATING
+            NOT = {
+                has_citizenship_type = {
+                    type = citizenship_assimilation
+                    country = from
+                }
+            }
+        }
+    }
+
+    ai_will_do = {
+        factor = 1
+        modifier = {
+            factor = 100000
+            OR = {
+                has_trait = trait_sxx_state_5
+                has_trait = trait_sxx_state_6
+                NOT = { is_same_species = from.owner_main_species }
+            }
+        }
+    }
+}

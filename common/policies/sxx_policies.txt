@@ -1,0 +1,1077 @@
+sxx_talent_test = {
+	potential = {
+		always = no
+		sxx_country_can_cultivate = yes
+	}
+
+	option = {
+		name = "sxx_test_all"
+
+		policy_flags = {
+			sxx_test_all
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5 #This should make sure AIs stick to this policy
+		}
+	}
+
+	option = {
+		name = "sxx_test_not_slave"
+
+		policy_flags = {
+			sxx_test_not_slave
+		}
+
+		modifier = {
+		}
+	}
+
+	option = {
+		name = "sxx_test_full"
+
+		policy_flags = {
+			sxx_test_full
+		}
+
+		modifier = {
+		}
+	}
+}
+
+sxx_tech_prefer = {
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	option = {
+		name = "sxx_tech_none_prefer"
+
+		policy_flags = {
+			sxx_tech_none_prefer
+		}
+
+		modifier = {
+			num_tech_alternatives_add = 1
+		}
+
+		AI_weight = {
+			factor = 5 #This should make sure AIs stick to this policy
+		}
+	}
+
+	option = {
+		name = "sxx_tech_mortal_prefer"
+
+		policy_flags = {
+			sxx_tech_mortal_prefer
+		}
+
+		modifier = {
+			planet_jobs_physics_research_produces_mult = 0.25
+			planet_jobs_society_research_produces_mult = 0.25
+			planet_jobs_engineering_research_produces_mult = 0.25
+			planet_sxx_xiuxian_jobs_physics_research_produces_mult = -0.5
+			planet_sxx_xiuxian_jobs_society_research_produces_mult = -0.5
+			planet_sxx_xiuxian_jobs_engineering_research_produces_mult = -0.5
+		}
+
+		AI_weight = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = "sxx_tech_cultivation_prefer"
+
+		policy_flags = {
+			sxx_tech_cultivation_prefer
+		}
+
+		modifier = {
+			planet_jobs_physics_research_produces_mult = -0.25
+			planet_jobs_society_research_produces_mult = -0.25
+			planet_jobs_engineering_research_produces_mult = -0.25
+			planet_sxx_xiuxian_jobs_physics_research_produces_mult = 0.5
+			planet_sxx_xiuxian_jobs_society_research_produces_mult = 0.5
+			planet_sxx_xiuxian_jobs_engineering_research_produces_mult = 0.5
+		}
+
+		AI_weight = {
+			factor = 0
+		}
+	}
+}
+
+sxx_stones_using = {
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	option = {
+		name = "sxx_stones_use_0"
+
+		policy_flags = {
+			sxx_stones_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_1"
+
+		policy_flags = {
+			sxx_stones_use_1
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 1
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 1000
+				years_passed <= 1
+			}
+			modifier = {
+				factor = 10
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_0
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_1
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_2
+						has_monthly_income = { resource = sxx_stones value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_2"
+
+		policy_flags = {
+			sxx_stones_use_2
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 2
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 20
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_1
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_2
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_3
+						has_monthly_income = { resource = sxx_stones value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_3"
+
+		policy_flags = {
+			sxx_stones_use_3
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 3
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 40
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_2
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones|MULT|0.5| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_3
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_4
+						has_monthly_income = { resource = sxx_stones value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_4"
+
+		policy_flags = {
+			sxx_stones_use_4
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 4
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 80
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_3
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones|MULT|0.33| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_4
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_5
+						has_monthly_income = { resource = sxx_stones value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_5"
+
+		policy_flags = {
+			sxx_stones_use_5
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 5
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 160
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_4
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones|MULT|0.25| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_5
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_6
+						has_monthly_income = { resource = sxx_stones value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_stones_use_6"
+
+		policy_flags = {
+			sxx_stones_use_6
+		}
+
+		modifier = {
+			sxx_leader_stones_ration_add = 6
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 320
+				OR = {
+					AND = {
+						has_policy_flag = sxx_stones_use_5
+						has_monthly_income = { resource = sxx_stones value > value:sxx_resource_expenses_value|RESOURCE|sxx_stones|MULT|0.2| }
+					}
+					AND = {
+						has_policy_flag = sxx_stones_use_6
+						has_monthly_income = { resource = sxx_stones value >= 0 }
+					}
+				}
+			}
+		}
+	}
+}
+
+sxx_pills_using = {
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	option = {
+		name = "sxx_pills_use_0"
+
+		policy_flags = {
+			sxx_pills_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+			modifier = {
+				factor = 1000
+				years_passed <= 1
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_pills_use_1"
+
+		policy_flags = {
+			sxx_pills_use_1
+		}
+
+		modifier = {
+			sxx_leader_pills_ration_add = 1
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 10
+				OR = {
+					AND = {
+						has_policy_flag = sxx_pills_use_0
+						has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills| }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_1
+						has_monthly_income = { resource = sxx_pills value >= 0 }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_2
+						OR = {
+							has_monthly_income = { resource = sxx_pills value < 0 }
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_pills_use_2"
+
+		policy_flags = {
+			sxx_pills_use_2
+		}
+
+		modifier = {
+			sxx_leader_pills_ration_add = 2
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 20
+				OR = {
+					AND = {
+						has_policy_flag = sxx_pills_use_1
+						has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills| }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_2
+						has_monthly_income = { resource = sxx_pills value >= 0 }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_3
+						OR = {
+							has_monthly_income = { resource = sxx_pills value < 0 }
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_pills_use_3"
+
+		policy_flags = {
+			sxx_pills_use_3
+		}
+
+		modifier = {
+			sxx_leader_pills_ration_add = 3
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 40
+				OR = {
+					AND = {
+						has_policy_flag = sxx_pills_use_2
+						has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills|MULT|0.5| }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_3
+						has_monthly_income = { resource = sxx_pills value >= 0 }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_4
+						OR = {
+							has_monthly_income = { resource = sxx_pills value < 0 }
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_pills_use_4"
+
+		policy_flags = {
+			sxx_pills_use_4
+		}
+
+		modifier = {
+			sxx_leader_pills_ration_add = 4
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 80
+				OR = {
+					AND = {
+						has_policy_flag = sxx_pills_use_3
+						has_monthly_income = { resource = sxx_pills value > value:sxx_resource_expenses_value|RESOURCE|sxx_pills|MULT|0.33| }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+					AND = {
+						has_policy_flag = sxx_pills_use_4
+						has_monthly_income = { resource = sxx_pills value >= 0 }
+						NOT = {
+							any_owned_leader = {
+								is_variable_set = sxx_leader_state
+								check_variable = { which = sxx_leader_foundation value <= 9000 }
+								event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_foundation_change_value } }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+sxx_lingyao_using = {
+	potential = {
+		has_valid_civic = civic_sxx_lingyao
+	}
+
+	option = {
+		name = "sxx_lingyao_use_0"
+
+		policy_flags = {
+			sxx_lingyao_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+			modifier = {
+				factor = 1000
+				years_passed <= 1
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_lingyao_use_1"
+
+		policy_flags = {
+			sxx_lingyao_use_1
+		}
+
+		modifier = {
+			sxx_leader_food_ration_add = 1
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 10
+				OR = {
+					AND = {
+						has_policy_flag = sxx_lingyao_use_0
+						has_monthly_income = { resource = food value > value:sxx_resource_expenses_value|RESOURCE|food| }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_1
+						has_monthly_income = { resource = food value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_2
+						has_monthly_income = { resource = food value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_lingyao_use_2"
+
+		policy_flags = {
+			sxx_lingyao_use_2
+		}
+
+		modifier = {
+			sxx_leader_food_ration_add = 2
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 20
+				OR = {
+					AND = {
+						has_policy_flag = sxx_lingyao_use_1
+						has_monthly_income = { resource = food value > value:sxx_resource_expenses_value|RESOURCE|food| }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_2
+						has_monthly_income = { resource = food value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_3
+						has_monthly_income = { resource = food value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_lingyao_use_3"
+
+		policy_flags = {
+			sxx_lingyao_use_3
+		}
+
+		modifier = {
+			sxx_leader_food_ration_add = 3
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 40
+				OR = {
+					AND = {
+						has_policy_flag = sxx_lingyao_use_2
+						has_monthly_income = { resource = food value > value:sxx_resource_expenses_value|RESOURCE|food|MULT|0.5| }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_3
+						has_monthly_income = { resource = food value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_4
+						has_monthly_income = { resource = food value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_lingyao_use_4"
+
+		policy_flags = {
+			sxx_lingyao_use_4
+		}
+
+		modifier = {
+			sxx_leader_food_ration_add = 4
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 80
+				OR = {
+					AND = {
+						has_policy_flag = sxx_lingyao_use_3
+						has_monthly_income = { resource = food value > value:sxx_resource_expenses_value|RESOURCE|food|MULT|0.33| }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_4
+						has_monthly_income = { resource = food value >= 0 }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_5
+						has_monthly_income = { resource = food value < 0 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_lingyao_use_5"
+
+		policy_flags = {
+			sxx_lingyao_use_5
+		}
+
+		modifier = {
+			sxx_leader_food_ration_add = 5
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 160
+				OR = {
+					AND = {
+						has_policy_flag = sxx_lingyao_use_4
+						has_monthly_income = { resource = food value > value:sxx_resource_expenses_value|RESOURCE|food|MULT|0.25| }
+					}
+					AND = {
+						has_policy_flag = sxx_lingyao_use_5
+						has_monthly_income = { resource = food value >= 0 }
+					}
+				}
+			}
+		}
+	}
+}
+
+sxx_xuesha_using = {
+	potential = {
+		sxx_country_can_cultivate = yes
+		has_active_tradition = tr_sxx_rumo_xueji
+	}
+
+	option = {
+		name = "sxx_xuesha_use_0"
+
+		policy_flags = {
+			sxx_xuesha_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+			modifier = {
+				factor = 1000
+				years_passed <= 1
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_xuesha_use_1"
+
+		policy_flags = {
+			sxx_xuesha_use_1
+		}
+
+		modifier = {
+			sxx_leader_xuesha_ration_add = 1
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 10
+				resource_stockpile_compare = { resource = sxx_xuesha value >= 100 }
+				resource_stockpile_compare = { resource = sxx_xuesha value >= value:sxx_resource_expenses_value|RESOURCE|sxx_xuesha|MULT|120| }
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_xuesha_use_2"
+
+		policy_flags = {
+			sxx_xuesha_use_2
+		}
+
+		modifier = {
+			sxx_leader_xuesha_ration_add = 2
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_xuesha_use_3"
+
+		policy_flags = {
+			sxx_xuesha_use_3
+		}
+
+		modifier = {
+			sxx_leader_xuesha_ration_add = 3
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_xuesha_use_4"
+
+		policy_flags = {
+			sxx_xuesha_use_4
+		}
+
+		modifier = {
+			sxx_leader_xuesha_ration_add = 4
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+}
+
+sxx_body_pills_using = {
+	potential = {
+		has_valid_civic = civic_sxx_body
+		has_ascension_perk = ap_sxx_body
+	}
+
+	option = {
+		name = "sxx_body_pills_use_0"
+
+		policy_flags = {
+			sxx_body_pills_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "sxx_body_pills_use_1"
+
+		policy_flags = {
+			sxx_body_pills_use_1
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_body_pills_use_2"
+
+		policy_flags = {
+			sxx_body_pills_use_2
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_body_pills_use_3"
+
+		policy_flags = {
+			sxx_body_pills_use_3
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_body_pills_use_4"
+
+		policy_flags = {
+			sxx_body_pills_use_4
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_body_pills_use_5"
+
+		policy_flags = {
+			sxx_body_pills_use_5
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+}
+
+sxx_mortal_lingyao_using = {
+	potential = {
+		has_valid_civic = civic_sxx_lingyao
+	}
+
+	option = {
+		name = "sxx_mortal_lingyao_use_0"
+
+		policy_flags = {
+			sxx_mortal_lingyao_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 10
+			modifier = {
+				factor = 0
+				years_passed > 5
+			}
+		}
+	}
+
+	option = {
+		name = "sxx_mortal_lingyao_use_1"
+
+		# valid = {
+		# 	is_authoritarian = no
+		# }
+
+		policy_flags = {
+			sxx_mortal_lingyao_use_1
+		}
+
+		modifier = {
+			sxx_leader_initial_talent = 5
+			sxx_cultivator_spawn_chance_mult = 0.25
+			pop_category_rulers_food_upkeep_add = 1
+			pop_category_specialists_food_upkeep_add = 1
+			pop_category_workers_food_upkeep_add = 1
+			pop_category_civilians_food_upkeep_add = 1
+			pop_category_slave_food_upkeep_add = 1
+		}
+
+		AI_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "sxx_mortal_lingyao_use_2"
+
+		# valid = {
+		# 	is_authoritarian = no
+		# }
+
+		policy_flags = {
+			sxx_mortal_lingyao_use_2
+		}
+
+		modifier = {
+			sxx_leader_initial_talent = 8
+			sxx_cultivator_spawn_chance_mult = 0.4
+			pop_category_rulers_food_upkeep_add = 2
+			pop_category_specialists_food_upkeep_add = 2
+			pop_category_workers_food_upkeep_add = 2
+			pop_category_civilians_food_upkeep_add = 2
+			pop_category_slave_food_upkeep_add = 2
+		}
+
+		AI_weight = {
+			modifier = {
+				factor = 10
+				is_sxx_state_4_country = yes
+			}
+		}
+	}
+}
+
+sxx_stones_lingyun_using = {
+	potential = {
+		sxx_country_can_cultivate = yes
+		is_sxx_buddhism = no
+	}
+
+	option = {
+		name = "sxx_stones_lingyun_use_0"
+
+		policy_flags = {
+			sxx_stones_lingyun_use_0
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+			factor = 5
+		}
+	}
+
+	option = {
+		name = "sxx_stones_lingyun_use_1"
+
+		policy_flags = {
+			sxx_stones_lingyun_use_1
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_stones_lingyun_use_2"
+
+		policy_flags = {
+			sxx_stones_lingyun_use_2
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_stones_lingyun_use_3"
+
+		policy_flags = {
+			sxx_stones_lingyun_use_3
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+
+	option = {
+		name = "sxx_stones_lingyun_use_4"
+
+		policy_flags = {
+			sxx_stones_lingyun_use_4
+		}
+
+		modifier = {
+		}
+
+		AI_weight = {
+		}
+	}
+}

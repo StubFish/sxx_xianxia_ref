@@ -1,0 +1,183 @@
+sxx_taoyuan_modifier = {
+	sxx_speed_extra_mult = 0.2
+	sxx_pop_speed_mult = 0.2
+	sxx_cultivator_spawn_chance_mult = 0.2
+	planet_jobs_produces_mult = 0.2
+	logistic_growth_mult = 0.2
+	pop_happiness = 0.1
+	icon = "gfx/interface/icons/planet_modifiers/pm_resort_planet.dds"
+	icon_frame = 2
+}
+
+sxx_lingmai_upgrading_modifier = {
+	custom_tooltip = sxx_lingmai_upgrading_modifier_tooltip
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_lingmai_upgrading.dds"
+	icon_frame = 1
+}
+
+sxx_kuilei_upgrading_modifier = {
+	custom_tooltip = sxx_kuilei_upgrading_modifier_tooltip
+	icon = "gfx/interface/icons/planet_modifiers/pm_cybernetics.dds"
+	icon_frame = 2
+}
+
+sxx_tiangong = {
+	sxx_speed_1_add = 0.5
+	sxx_break_success_chance_mult = 0.01
+	sxx_speed_extra_mult = 0.2
+	sxx_cultivator_spawn_chance_mult = 0.5
+	pop_environment_tolerance = 2
+	planet_jobs_produces_mult = 0.20
+	planet_sxx_xiuxian_jobs_upkeep_mult = -0.20
+	pop_happiness = 0.20
+	logistic_growth_mult = 0.5
+	planet_resettlement_unemployed_destination_mult = 1
+	custom_tooltip = sxx_tiangong_tooltip
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_tiangong.dds"
+	icon_frame = 2
+}
+
+sxx_lingqiyisan = {
+	sxx_lingqi_add = 1
+	icon = "gfx/interface/icons/planet_modifiers/pm_unknown.dds"
+	icon_frame = 1
+}
+
+sxx_jinshen_array_disk_add_modifier = {
+	sxx_array_strength_add = 20
+	icon = "gfx/interface/icons/planet_modifiers/pm_strategic_resources.dds"
+	icon_frame = 1
+}
+
+sxx_jinshen_array_disk_mult_modifier = {
+	sxx_array_strength_mult = 1
+	icon = "gfx/interface/icons/planet_modifiers/pm_strategic_resources.dds"
+	icon_frame = 1
+}
+
+sxx_time_array_modifier = {
+	sxx_time_pass_mult = 0.25
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_time.dds"
+	icon_frame = 1
+}
+
+sxx_precursor1_homeworld = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_factory.dds"
+}
+
+sxx_precursor2_homeworld = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_factory.dds"
+}
+
+sxx_precursor3_homeworld = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_black_hole.dds"
+}
+
+sxx_precursor4_homeworld = {
+	planet_jobs_engineering_research_produces_mult = 0.5
+	planet_jobs_physics_research_produces_mult = 0.5
+	planet_jobs_society_research_produces_mult = 0.5
+	icon = "gfx/interface/icons/planet_modifiers/pm_factory.dds"
+}
+
+sxx_precursor4_colony = {
+	planet_jobs_engineering_research_produces_mult = 0.25
+	planet_jobs_physics_research_produces_mult = 0.25
+	planet_jobs_society_research_produces_mult = 0.25
+	icon = "gfx/interface/icons/planet_modifiers/pm_factory.dds"
+}
+
+sxx_douluo_planet_modifier = {
+	planet_building_build_speed_mult = -0.2
+	planet_buildings_cost_mult = -0.2
+	planet_districts_cost_mult = -0.2
+	planet_clear_blocker_speed_mult = 0.5
+	deposit_blockers_cost_mult = -0.5
+	pop_environment_tolerance = -0.2
+	planet_orbital_bombardment_damage = 10
+	icon = "gfx/interface/icons/planet_modifiers/pm_low_gravity.dds"
+	icon_frame = 2
+}
+
+sxx_furnace_build_chosen = {
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+	icon_frame = 3
+}
+
+sxx_furnace_artifice_chosen = {
+	custom_tooltip = sxx_furnace_artifice_chosen_add_pills
+	icon = "gfx/interface/icons/planet_modifiers/pm_consecrated_worlds.dds"
+	icon_frame = 3
+}
+
+########################################### 随机 ######################################
+
+sxx_gaopinlingshi = {
+	planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.5
+	icon = "gfx/interface/icons/planet_modifiers/pm_ultra_rich.dds"
+	icon_frame = 2
+}
+
+sxx_jueling = {
+	sxx_lingqi_add = -0.5
+	icon = "gfx/interface/icons/planet_modifiers/pm_bleak.dds"
+	icon_frame = 3
+}
+
+sxx_yaochong = {
+	sxx_break_success_chance_mult = -0.1
+	sxx_break_die_chance_mult = 0.1
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_yaochong.dds"
+	icon_frame = 3
+}
+
+sxx_liexi = {
+	pop_environment_tolerance = -2
+	planet_buildings_cost_mult = 1
+	planet_districts_cost_mult = 1
+	planet_buildings_upkeep_mult = 1
+	planet_districts_upkeep_mult = 1
+	planet_building_build_speed_mult = -0.5
+	sxx_lingqi_add = 0.5
+	sxx_break_success_chance_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_astralnomical_interest.dds"
+	icon_frame = 2
+}
+
+sxx_liexi_2 = {
+	pop_environment_tolerance = -4
+	planet_buildings_cost_mult = 2
+	planet_districts_cost_mult = 2
+	planet_buildings_upkeep_mult = 2
+	planet_districts_upkeep_mult = 2
+	planet_building_build_speed_mult = -1
+	logistic_growth_mult = -1
+	sxx_lingqi_add = 1
+	sxx_break_success_chance_mult = 0.02
+	icon = "gfx/interface/icons/planet_modifiers/pm_astralnomical_interest.dds"
+	icon_frame = 3
+}
+
+sxx_liexi_3 = {
+	planet_max_districts_add = -1
+	sxx_lingqi_add = 0.5
+	sxx_break_success_chance_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_astralnomical_interest.dds"
+	icon_frame = 1
+}
+
+sxx_liexi_4 = {
+	planet_max_districts_add = -1
+	sxx_lingqi_add = 1
+	sxx_break_success_chance_mult = 0.02
+	icon = "gfx/interface/icons/planet_modifiers/pm_astralnomical_interest.dds"
+	icon_frame = 1
+}
+
+sxx_sanling = {
+	planet_jobs_sxx_stones_produces_mult = -0.5
+	sxx_lingqi_add = 0.5
+	sxx_break_success_chance_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_weak_magnetic_field.dds"
+	icon_frame = 2
+}

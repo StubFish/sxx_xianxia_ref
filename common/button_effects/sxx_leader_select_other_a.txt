@@ -1,0 +1,759 @@
+# sxx_leaderselector_ui_a
+# sxx_leaderselector_Selected_a
+# sxx_leaderselector_a
+
+sxx_leaderselector_ui_a_BTN_Name_effect = {
+    potential = { always = yes }
+    allow = { always = yes }
+    effect = {
+        if = {
+            limit = {
+                exists = event_target:sxx_leaderselector_Selected_a
+            }
+            event_target:sxx_leaderselector_Selected_a = { leader_trait_sxx_cultivation_show_effect = yes }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_UP_effect = {
+    potential = {
+        always = yes
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                check_variable = { which = sxx_ls_leader_id_country value > 15 }
+            }
+        }
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                if = {
+                    limit = { check_variable = { which = sxx_ls_leader_id_country value > 30 }}
+                    change_variable = { which = sxx_ls_leader_id_country value = -30 }
+                    change_variable = { which = sxx_ls_leader_id_country value = sxx_ls_reminder }
+                }
+                else = {
+                    set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                }
+                country_event = { id = sxx_leaderselector_a.5 }
+                # change_variable = { which = sxx_leaderselector_ui_a_Page value = -1 } #感觉在和空气斗智斗勇，于是保留作为耻辱柱
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_DOWN_effect = {
+    potential = {
+        always = yes
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                check_variable = { which = sxx_ls_leader_id_country value < sxx_ls_selectable_leader_num_country }
+            }
+        }
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                country_event = { id = sxx_leaderselector_a.5 }
+                # change_variable = { which = sxx_leaderselector_ui_a_Page value = 1 } #感觉在和空气斗智斗勇，于是保留作为耻辱柱
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_PRACTICE_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.40 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_pills_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.20 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_weapon_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.30 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_battle_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        from = {
+            hidden_trigger = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+            event_target:sxx_leaderselector_Selected_a = {
+                is_sxx_state_3_leader = yes
+                sxx_leader_not_in_tianjie_or_highbreak = yes
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            custom_tooltip = sxx_leader_to_space_effect_tt
+            hidden_effect = {
+                sxx_leader_battle_effect = yes
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_stop_cultivate_effect = {
+    potential = {
+        NOT = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+                event_target:sxx_leaderselector_Selected_a = { has_leader_flag = sxx_leader_stop_cultivate }
+                NOT = { is_country_type = sxx_memory_pool }
+            }
+        }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+        event_target:sxx_leaderselector_Selected_a = {
+            sxx_leader_not_in_tianjie_or_highbreak = yes
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            custom_tooltip = sxx_leader_stop_cultivate_tt
+            hidden_effect = {
+                set_leader_flag = sxx_leader_stop_cultivate
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_begin_cultivate_effect = {
+    potential = {
+        from = {
+            exists = event_target:sxx_leaderselector_Selected_a
+            is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            event_target:sxx_leaderselector_Selected_a = { has_leader_flag = sxx_leader_stop_cultivate }
+            NOT = { is_country_type = sxx_memory_pool }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                remove_leader_flag = sxx_leader_stop_cultivate
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_law_cultivate_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.50 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_mijing_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.60 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_other_effect = {
+    potential = {
+        from = { NOT = { is_country_type = sxx_memory_pool } }
+    }
+    allow = {
+        hidden_trigger = {
+            from = {
+                exists = event_target:sxx_leaderselector_Selected_a
+                is_same_value = event_target:sxx_leaderselector_Selected_a.owner
+            }
+        }
+    }
+    effect = {
+        event_target:sxx_leaderselector_Selected_a = {
+            hidden_effect = {
+                leader_event = { id = sxx_leaderselector.100 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_all_effect = {
+    potential = {
+        always = yes
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_fairy_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                is_variable_set = sxx_fairy_leader_state
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        is_variable_set = sxx_fairy_leader_state
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+
+sxx_leaderselector_ui_a_BTN_grey_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_white_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_green_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_blue_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_purple_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_yellow_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_orange_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+                check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+                        check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}
+sxx_leaderselector_ui_a_BTN_red_effect = {
+    potential = {
+        from = {
+            any_owned_leader = {
+                is_variable_set = sxx_leader_state
+                check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+            }
+        }
+    }
+    allow = {
+        always = yes
+    }
+    effect = {
+        from = {
+            hidden_effect = {
+                set_variable = { which = sxx_ls_leader_id_country value = 0 } # ？
+                every_owned_leader = {
+                    set_variable = { which = sxx_ls_leader_id_leader value = 0 } # ？
+                }
+                sxx_leaderselector_Clear_GET_Effect = yes
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_Test
+                }
+                if = {
+                    limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+                    remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+                }
+                every_owned_leader = {
+                    remove_leader_flag = sxx_ls_can_be_selected
+                }
+
+                set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+                every_owned_leader = { #赋予领袖ID变量
+                    limit = {
+                        is_variable_set = sxx_leader_state
+                        check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+                    }
+                    set_leader_flag = sxx_ls_can_be_selected
+                    prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+                    set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+                }
+                set_variable = { which = sxx_ls_leader_id_country value = 0 }
+                country_event = { id = sxx_leaderselector_a.1 }
+            }
+        }
+    }
+}

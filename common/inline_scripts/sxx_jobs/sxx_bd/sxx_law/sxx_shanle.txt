@@ -1,0 +1,7 @@
+resources = {
+    category = planet_sxx_$CENTER$_shanle_$LEVEL$s
+    produces = {
+        sxx_lingyun = 50 # 2.5倍仙修基础
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+}

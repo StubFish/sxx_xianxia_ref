@@ -1,0 +1,529 @@
+sxx_scripted_modifier_mult = {
+    base = 1
+    add = modifier:$MODIFIER$
+    mult = $MULT|1$
+    min = 0
+}
+
+sxx_scripted_modifier_add = {
+    base = 0
+    add = modifier:$MODIFIER$
+    mult = $MULT|1$
+    add = $ADD|0$
+}
+
+scripted_sxx_leader_modifier_mult = {
+    base = 1
+    add = modifier:$MODIFIER$
+    modifier = {
+        subtract = owner_main_species.modifier:$MODIFIER$ # all owner_main_species的修正影响国家修正 species.modifier:$MODIFIER$
+        OR = {
+            is_scope_type = leader
+            is_scope_type = pop_group
+        }
+    }
+    modifier = {
+        add = planet.modifier:$MODIFIER$
+        is_scope_type = leader
+        exists = planet
+    }
+    modifier = {
+        subtract = owner.modifier:$MODIFIER$
+        is_scope_type = leader
+        exists = planet
+    }
+    min = 0
+    [[MAX]
+        max = $MAX$
+    ]
+}
+
+scripted_sxx_leader_modifier_add = {
+    base = 0
+    add = modifier:$MODIFIER$
+    modifier = {
+        subtract = owner_main_species.modifier:$MODIFIER$
+        OR = {
+            is_scope_type = leader
+            is_scope_type = pop_group
+        }
+    }
+    modifier = {
+        add = planet.modifier:$MODIFIER$
+        is_scope_type = leader
+        exists = planet
+    }
+    modifier = {
+        subtract = owner.modifier:$MODIFIER$
+        is_scope_type = leader
+        exists = planet
+    }
+    mult = $MULT|1$
+    #min = 0
+}
+
+sxx_leader_state_pow = {
+    base = 0
+    add = 2
+    pow = sxx_leader_state
+    floor = yes # 达到11round会变成1025
+    divide = 2
+    mult = $MULT|1$
+    add = $ADD|0$
+}
+
+sxx_leader_state_pow_time_factor = {
+    base = 0
+    add = 2
+    pow = sxx_leader_state
+    floor = yes # 达到11round会变成1025
+    divide = 2
+    mult = $MULT|1$
+    add = $ADD|0$
+    mult = value:sxx_leader_time_pass_value
+}
+
+sxx_leader_law_state_pow = {
+    base = 0
+    add = 2
+    pow = sxx_leader_$LAW$_law_state
+    floor = yes # 达到11round会变成1025
+    divide = 2
+    mult = $MULT|1$
+    add = $ADD|0$
+}
+
+sxx_leader_law_state_pow_time_factor = {
+    base = 0
+    add = 2
+    pow = sxx_leader_$LAW$_law_state
+    floor = yes # 达到11round会变成1025
+    divide = 2
+    mult = $MULT|1$
+    add = $ADD|0$
+    mult = value:sxx_leader_time_pass_value
+}
+
+sxx_leader_law_state_pow_divide_state_pow = {
+    base = 0
+    add = value:sxx_leader_law_state_pow|LAW|$LAW$|
+    divide = value:sxx_leader_state_pow
+}
+
+sxx_leader_law_state_pow_divide_state_pow_main_factor = {
+    base = 0
+    add = value:sxx_leader_law_state_pow|LAW|$LAW$|
+    divide = value:sxx_leader_state_pow
+    mult = value:sxx_leader_main_law_value|LAW|$LAW$|
+}
+
+sxx_leader_main_law_value = {
+    base = 1
+    modifier = {
+        has_leader_flag = sxx_leader_main_law_2_$LAW$
+        set = 1.5
+    }
+    modifier = {
+        has_leader_flag = sxx_leader_main_law_3_$LAW$
+        set = 2
+    }
+}
+
+
+
+# 领袖功法速度=小于等于当前境界的功法重数速度+（功法重数-当前境界）×下一重功法重数速度×悟性×0.01
+sxx_leader_speed_gongfa_mult_value_base = {
+    base = 1
+
+    modifier = {
+        mult = value:sxx_practice_level_pow|NUM|$NUM$|
+        check_variable = { which = sxx_leader_state value >= owner.sxx_practice_$NUM$ }
+    }
+
+    modifier = {
+        mult = value:sxx_leader_state_pow
+        check_variable = { which = sxx_leader_state value < owner.sxx_practice_$NUM$ }
+    }
+
+    mult = 2 # ×2再-1算出速度和
+    subtract = 1
+    min = 0
+}
+
+sxx_leader_speed_gongfa_mult_value_comprehension = {
+    base = 1
+
+    modifier = {
+        mult = value:sxx_leader_state_pow
+        check_variable = { which = sxx_leader_state value < owner.sxx_practice_$NUM$ }
+    }
+    mult = 0.02
+    mult = value:sxx_leader_practice_subtract_state|NUM|$NUM$|
+    mult = value:sxx_leader_comprehension_value|MAX|100|
+}
+
+sxx_practice_level_pow = {
+    base = 0
+    add = 2
+    pow = owner.sxx_practice_$NUM$
+    round = yes
+    divide = 2
+    modifier = {
+        set = 0
+        owner = { check_variable = { which = sxx_practice_$NUM$ value = 0 } }
+    }
+}
+
+sxx_leader_practice_subtract_state = {
+    base = 0
+    add = owner.sxx_practice_$NUM$
+    subtract = sxx_leader_state
+}
+
+value_sxx_break_chance = {
+    base = 0
+    add = value:sxx_leader_xp_add_total|MULT|20|
+    divide = value:sxx_leader_time_pass_value
+    modifier = {
+        mult = 0.1
+        has_leader_flag = sxx_leader_in_tianjie
+    }
+    divide = value:sxx_leader_xp_max
+    add = value:sxx_leader_comprehension_value|MULT|0.005|
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_break_success_chance_mult|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_break_success_chance_add|
+    mult = 100
+    min = 0
+    max = 100
+}
+
+value_sxx_break_die_chance = {
+    base = 10
+    mult = sxx_leader_state
+    add = 50
+    subtract = value:sxx_leader_talent_value|MULT|0.5|
+    min = 0
+    mult = 0.01
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_break_die_chance_mult|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_break_die_chance_add|
+    mult = 100
+    min = 0
+    max = 100
+}
+
+value_sxx_normal_pd_chance = {
+    base = 0
+    add = sxx_leader_state
+    mult = 0.2
+    add = 1.8
+    subtract = value:sxx_leader_talent_value|MULT|0.01|
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_normal_pd_chance_mult|
+    mult = value:sxx_leader_time_pass_value
+    modifier = {
+        mult = 10
+        has_leader_flag = sxx_leader_in_tianjie
+    }
+    min = 0
+    max = 100
+}
+
+value_sxx_pd_breaking_chance = {
+    base = 0
+    add = value:sxx_leader_comprehension_value|MULT|0.05|
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_pd_breaking_chance_mult|
+    mult = value:sxx_leader_time_pass_value
+    modifier = {
+        mult = 10
+        has_leader_flag = sxx_leader_in_tianjie
+    }
+    min = 0
+    max = 100
+}
+
+#sxx_value_divide_leader_state_pow = {
+#    base = 0
+#    add = $VALUE$
+#    divide = value:sxx_leader_state_pow
+#}
+
+sxx_leader_rarity_value_true = {
+    base = 0
+    add = sxx_leader_comprehension
+    mult = 2
+    add = sxx_leader_talent
+    add = $ADD|0$
+    [[MIN]
+        min = $MIN$
+    ]
+}
+
+# 领袖综合稀有度判断
+# 悟性×2+资质<=X 资质<=X-悟性×2
+sxx_leader_rarity_value = {
+    base = 0
+    subtract = sxx_leader_comprehension
+    mult = 2
+    add = $RARITY$
+}
+
+sxx_leader_get_ration_mult = {
+    base = 0
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_$RESOURCE$_ration_add|
+    mult = value:sxx_leader_state_pow
+}
+
+sxx_leader_get_ration_mult_upkeep = {
+    base = 0
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_$RESOURCE$_ration_add|
+    mult = value:sxx_leader_state_pow
+    mult = value:sxx_leader_time_pass_value
+    modifier = {
+        mult = 2
+        has_trait = leader_trait_sxx_second_soul
+        NOT = { has_leader_flag = sxx_second_soul_separated }
+    }
+    modifier = {
+        mult = 0.5
+        has_global_flag = sxx_resource_level_1
+    }
+    modifier = {
+        mult = 2
+        has_global_flag = sxx_resource_level_3
+    }
+}
+
+sxx_leader_foundation_change_value = {
+    base = 50
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_foundation_add|
+    mult = value:sxx_leader_time_pass_value
+}
+
+sxx_leader_age_max_change_value_normal = {
+    base = 0
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_age_max_monthly_change|
+    [[MULT]
+        mult = $MULT|1$
+    ]
+    [[!MULT]
+        mult = value:sxx_leader_time_pass_value
+    ]
+}
+
+sxx_leader_total_age_max = {
+    base = 0
+    add = sxx_leader_age_max
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_leader_age_max_mult|
+    mult = $MULT|1$
+    modifier = {
+        is_ruler = no
+        mult = 2
+    }
+}
+
+sxx_leader_age_max_change_value_space = {
+    base = 0
+    add = modifier:sxx_leader_age_max_monthly_change
+    add = root.modifier:sxx_leader_age_max_monthly_change
+    modifier = {
+        sxx_bd_leader = no
+        check_variable = { which = sxx_leader_state value = 5 }
+        subtract = 6
+    }
+    mult = $MULT|1$
+    # modifier = {
+    #     OR = {
+    #         is_variable_set = sxx_fairy_leader_state
+    #         check_variable = { which = sxx_leader_state value >= 7 }
+    #     }
+    #     set = 0
+    # }
+}
+
+value_sxx_month_to_year = {
+    base = 0
+    add = $VALUE$
+    divide = 12
+    floor = yes
+}
+
+sxx_old_leader_die_qiyun_amount = {
+    base = 0.1
+    mult = value:sxx_leader_state_pow
+    mult = sxx_leader_age
+    mult = value:sxx_leader_xp_proportion_value|MULT|0.5|ADD|1|
+    min = 0
+}
+
+sxx_leader_weapon_value = {
+    base = 1
+    mult = sxx_leader_weapon_level
+    divide = value:sxx_leader_state_pow
+}
+sxx_leader_weapon2_value = {
+    base = 1
+    mult = sxx_leader_weapon2_level
+    divide = value:sxx_leader_state_pow
+}
+
+sxx_leader_weapon_value_10 = {
+    base = 1
+    mult = sxx_leader_weapon_level
+
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_2_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_3_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_4_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_5_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_6_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_7_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_8_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_9_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon_level value >= @sxx_leader_weapon_level_10_1 }
+    }
+}
+sxx_leader_weapon2_value_10 = {
+    base = 1
+    mult = sxx_leader_weapon2_level
+
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_2_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_3_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_4_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_5_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_6_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_7_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_8_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_9_1 }
+    }
+    modifier = {
+        mult = 5
+        check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_10_1 }
+    }
+}
+
+sxx_leader_foundation_value = {
+    base = 0
+    add = sxx_leader_foundation
+    [[MAX]
+        max = $MAX$
+    ]
+    mult = $MULT|1$
+}
+
+sxx_leader_talent_value = {
+    base = 0
+    add = sxx_leader_talent
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_talent_after_add|
+    mult = $MULT|1$
+}
+sxx_leader_comprehension_value = {
+    base = 0
+    add = sxx_leader_comprehension
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_comp_after_add|
+    [[MAX]
+        max = $MAX$
+    ]
+    mult = $MULT|1$
+}
+
+sxx_leader_talent_max = {
+    base = 200
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_talent_before_max_add|
+}
+sxx_leader_comprehension_max = {
+    base = 100
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_comp_before_max_add|
+}
+
+sxx_leader_foundation_after_pills = {
+    add = $ADD$
+    divide = value:sxx_leader_state_pow
+    add = sxx_leader_foundation
+}
+
+sxx_leader_xp_proportion_value = {
+    base = 0
+    add = sxx_leader_xp
+    divide = value:sxx_leader_xp_max
+    mult = 100
+    round = yes
+    divide = 100 # 保留2位小数
+
+    # modifier = {
+    #     mult = $DAOZU_MULT|0$
+    #     check_variable = { which = sxx_leader_state value = 10 }
+    # }
+
+    mult = $MULT|1$
+    add = $ADD|0$
+}
+
+sxx_leader_break_fail_lose_xp_value = {
+    base = 0
+    add = value:sxx_leader_xp_max
+    mult = $PER$
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_lose_from_break_fail|
+}
+
+sxx_leader_break_fail_lose_foundation_value = {
+    base = 0
+    add = $FOUNDATION$
+    mult = value:scripted_sxx_leader_modifier_mult|MODIFIER|sxx_lose_from_break_fail|
+}
+
+sxx_leader_total_ration_value = {
+    base = 0
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_stones_ration_add|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_pills_ration_add|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_xuesha_ration_add|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_food_ration_add|
+    add = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_qiyun_ration_add|
+    min = 0
+}

@@ -1,0 +1,26 @@
+name = sxx_practice_$PRACTICE$_name
+trigger = {
+    owner = { check_variable = { which = sxx_practice_$PRACTICE$ value >= 1 } }
+}
+allow = {
+    NOR = {
+        has_trait = leader_trait_sxx_practice$PRACTICE$
+        has_trait = leader_trait_sxx_practice_changing
+    }
+    hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+}
+if = {
+    limit = {
+        sxx_leader_has_practice = no
+    }
+    custom_tooltip = sxx_main_select_first_tooltip
+    sxx_leader_practice_select_effect = { NUM = $PRACTICE$ }
+}
+else = {
+    custom_tooltip = sxx_leader_change_practice_tooltip
+    hidden_effect = { leader_event = { id = sxx_practice.$PRACTICE$ } }
+    custom_tooltip = sxx_leader_after_change_practice_tooltip
+    tooltip = {
+        add_trait = { trait = leader_trait_sxx_practice$PRACTICE$ }
+    }
+}

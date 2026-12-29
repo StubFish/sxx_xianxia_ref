@@ -1,0 +1,147 @@
+sxx_cultivation_data_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_psionics
+	situation_log_category = developments
+}
+
+sxx_mirror_poi_chain = {
+	picture = GFX_evt_sxx_mirror
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = urgent_matters
+}
+
+sxx_ascend_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_vortex
+}
+
+sxx_outer_demon_invasion_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_sxx_demon_seal
+	counter = {
+		sxx_kills_crisis_demon_us = {}
+		sxx_kills_crisis_demon_others = {}
+		sxx_kills_crisis_large_demon_us = {}
+		sxx_kills_crisis_large_demon_others = {}
+		sxx_kills_crisis_demon_king_us = {}
+		sxx_kills_crisis_demon_king_others = {}
+		sxx_kills_crisis_horror_us = {}
+		sxx_kills_crisis_horror_others = {}
+		sxx_kills_crisis_demon_emperor_us = {}
+		sxx_kills_crisis_demon_emperor_others = {}
+		sxx_crisis_destroyed_planets = {}
+	}
+	situation_log_category = crises
+}
+
+sxx_worldup_holy_vessel_poi_chain = {
+	picture = GFX_evt_analyzing_artifacts
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = ambitions
+}
+sxx_outer_demon_crystal_poi_chain = {
+	picture = GFX_evt_unspeakable_horror
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	situation_log_category = anomalies
+}
+
+sxx_taixuan_descended_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_main_quest.dds"
+	picture = GFX_evt_astral_rift
+	counter = {
+		sxx_kills_taixuan_fairy1_us = {}
+		sxx_kills_taixuan_fairy1_others = {}
+		sxx_kills_taixuan_fairy2_us = {}
+		sxx_kills_taixuan_fairy2_others = {}
+		sxx_kills_taixuan_fairy3_us = {}
+		sxx_kills_taixuan_fairy3_others = {}
+		sxx_taixuan_destroyed_planets = {}
+	}
+	situation_log_category = crises
+}
+
+
+sxx_precursor1_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		sxx_precursor1_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+sxx_precursor1_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+sxx_precursor2_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		sxx_precursor2_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+sxx_precursor2_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+sxx_precursor3_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		sxx_precursor3_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+sxx_precursor3_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+sxx_precursor4_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		sxx_precursor4_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+sxx_precursor4_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}
+
+sxx_precursor5_chain = {
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	picture = GFX_evt_archaeological_dig
+	counter = {
+		sxx_precursor5_artifacts = {
+			max = 6
+		}
+	}
+	situation_log_category = precursors
+}
+
+sxx_precursor5_homeworld_chain = {
+	picture = GFX_evt_archaeological_dig
+	icon = "gfx/interface/icons/situation_log/situation_log_precursor.dds"
+	situation_log_category = precursors
+}

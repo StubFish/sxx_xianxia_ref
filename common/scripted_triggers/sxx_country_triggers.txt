@@ -1,0 +1,436 @@
+sxx_country_can_cultivate = {
+	custom_tooltip = {
+		fail_text = sxx_country_can_cultivate_tooltip
+		OR = {
+			has_authority = auth_sxx_sect
+			has_valid_civic = civic_sxx_sect
+			has_authority = auth_sxx_buddhism
+			has_valid_civic = civic_sxx_buddhism
+		}
+	}
+}
+
+is_sxx_sect = {
+	OR = {
+		has_authority = auth_sxx_sect
+		has_valid_civic = civic_sxx_sect
+	}
+}
+is_sxx_buddhism = {
+	OR = {
+		has_authority = auth_sxx_buddhism
+		has_valid_civic = civic_sxx_buddhism
+	}
+}
+
+is_sxx_state_1_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_1_country
+		OR = {
+			has_modifier = sxx_state_1_country
+			has_modifier = sxx_bd_state_1_country
+			has_modifier = sxx_state_2_country
+			has_modifier = sxx_state_3_country
+			has_modifier = sxx_bd_state_3_country
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_2_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_2_country
+		OR = {
+			has_modifier = sxx_state_2_country
+			has_modifier = sxx_state_3_country
+			has_modifier = sxx_bd_state_3_country
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_3_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_3_country
+		OR = {
+			has_modifier = sxx_state_3_country
+			has_modifier = sxx_bd_state_3_country
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_4_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_4_country
+		OR = {
+			has_modifier = sxx_state_4_country
+			has_modifier = sxx_bd_state_4_country
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_5_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_5_country
+		OR = {
+			has_modifier = sxx_state_5_country
+			has_modifier = sxx_bd_state_5_country
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_6_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_6_country
+		OR = {
+			has_modifier = sxx_state_6_country
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_7_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_7_country
+		OR = {
+			has_modifier = sxx_state_7_country
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_8_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_8_country
+		OR = {
+			has_modifier = sxx_bd_state_8_country
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_9_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_9_country
+		OR = {
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_10_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_10_country
+		OR = {
+			has_modifier = sxx_state_10_country
+			has_modifier = sxx_bd_state_10_country
+		}
+	}
+}
+
+is_sxx_state_13_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_13_country
+		OR = {
+			has_modifier = sxx_state_13_country
+			is_sxx_state_final_country = yes
+		}
+	}
+}
+
+is_sxx_state_fairy_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_fairy_country
+		has_modifier = sxx_state_fairy_country
+	}
+}
+
+sxx_can_use_heaven_planet = {
+	OR = {
+		is_sxx_heaven_country = yes
+		has_country_flag = sxx_country_get_old_zhenxian
+	}
+}
+
+is_sxx_state_final_country = {
+	custom_tooltip = {
+		fail_text = fail_text_is_sxx_state_final_country
+		OR = {
+			is_sxx_state_fairy_country = yes
+			is_sxx_state_6_country = yes
+		}
+	}
+}
+
+##############################
+
+sxx_leader_selecting_trigger = {
+	custom_tooltip = {
+		fail_text = sxx_player_leader_is_selecting_tt
+		NOR = {
+			has_country_flag = sxx_player_leader_selecting_a
+			has_country_flag = sxx_player_leader_selecting_b
+			has_country_flag = sxx_player_leader_selecting_c
+			has_country_flag = sxx_player_leader_selecting_d
+			has_country_flag = sxx_player_leader_selecting_e
+			has_country_flag = sxx_player_leader_selecting_f
+			has_country_flag = sxx_player_leader_selecting_g
+			has_country_flag = sxx_player_leader_selecting_h
+			has_country_flag = sxx_player_leader_selecting_i
+		}
+	}
+}
+
+sxx_can_use_qiyun = {
+	sxx_country_can_cultivate = yes
+	#OR = {
+	#	is_sxx_state_fairy_country = yes
+	#	has_valid_civic = civic_sxx_fate
+	#	resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	#}
+}
+
+sxx_can_use_qiyun_limit = {
+	has_valid_civic = civic_sxx_fate
+	NOR = {
+		is_sxx_state_final_country = yes
+		has_country_flag = sxx_country_can_use_qiyun
+		AND = {
+			has_relic = r_sxx_sphere
+			has_relic = r_sxx_crystal
+			has_relic = r_sxx_cube
+		}
+	}
+}
+
+sxx_pop_not_set_recently_spawned_cultivator = {
+	has_active_tradition = tr_virtuality_1
+}
+
+sxx_country_can_use_kuilei = {
+	OR = {
+		has_valid_civic = civic_sxx_kuilei
+		has_country_flag = synthetic_empire
+		#is_individual_machine = yes#
+		AND = {
+			founder_species = {
+				is_archetype = MACHINE
+			}
+			NOT = { has_ethic = ethic_gestalt_consciousness }
+		}
+	}
+}
+
+
+is_sxx_fallen_1 = {
+	OR = {
+		is_country_type = sxx_fallen_guardian
+		is_country_type = sxx_awakened_fallen_guardian
+	}
+}
+
+is_sxx_taixuan_country = {
+	is_country_type = sxx_taixuan
+}
+
+
+has_active_sxx_enclave_trade = {
+	OR = {
+		has_active_sxx_enclave_pills_trade = yes
+		has_active_sxx_enclave_weapon_trade = yes
+	}
+}
+
+has_active_sxx_enclave_pills_trade = {
+	OR = {
+		has_modifier = sxx_enclave_pills_trade_1
+		has_modifier = sxx_enclave_pills_trade_2
+		has_modifier = sxx_enclave_pills_trade_3
+		has_modifier = sxx_enclave_pills_trade_4
+		has_modifier = sxx_enclave_pills_trade_5
+	}
+}
+
+has_active_sxx_enclave_weapon_trade = {
+	OR = {
+		has_modifier = sxx_enclave_weapon_trade_1
+		has_modifier = sxx_enclave_weapon_trade_2
+		has_modifier = sxx_enclave_weapon_trade_3
+		has_modifier = sxx_enclave_weapon_trade_4
+		has_modifier = sxx_enclave_weapon_trade_5
+	}
+}
+
+has_sxx_precursor_intro = {
+	OR = {
+		has_country_flag = sxx_precursor1_intro
+		has_country_flag = sxx_precursor2_intro
+		has_country_flag = sxx_precursor3_intro
+		has_country_flag = sxx_precursor4_intro
+		has_country_flag = sxx_precursor5_intro
+	}
+}
+
+has_sxx_special_practice = {
+	OR = {
+		has_country_flag = sxx_get_practice_21
+		has_country_flag = sxx_get_practice_22
+		has_country_flag = sxx_get_practice_23
+		has_country_flag = sxx_get_practice_25
+		has_country_flag = sxx_get_practice_26
+		has_country_flag = sxx_get_practice_27
+		has_country_flag = sxx_get_practice_28
+		is_variable_set = sxx_origin_system_practice_24_level
+	}
+}
+
+has_sxx_all_wuxing_practice = {
+	has_country_flag = sxx_get_practice_51
+	has_country_flag = sxx_get_practice_52
+	has_country_flag = sxx_get_practice_53
+	has_country_flag = sxx_get_practice_54
+	has_country_flag = sxx_get_practice_55
+}
+
+sxx_scion_has_techs = {
+	OR = {
+		has_technology = tech_sxx_pill_zhuji
+		NOT = { can_research_technology = tech_sxx_pill_zhuji }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_yuhuan
+		NOT = { can_research_technology = tech_sxx_pill_yuhuan }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_juding
+		NOT = { can_research_technology = tech_sxx_pill_juding }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_chaoyuan
+		NOT = { can_research_technology = tech_sxx_pill_chaoyuan }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_humai
+		NOT = { can_research_technology = tech_sxx_pill_humai }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_ningying
+		NOT = { can_research_technology = tech_sxx_pill_ningying }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_huaying
+		NOT = { can_research_technology = tech_sxx_pill_huaying }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_lingshe
+		NOT = { can_research_technology = tech_sxx_pill_lingshe }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_suhun
+		NOT = { can_research_technology = tech_sxx_pill_suhun }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_xingshen
+		NOT = { can_research_technology = tech_sxx_pill_xingshen }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_huoluo
+		NOT = { can_research_technology = tech_sxx_pill_huoluo }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_guiyi
+		NOT = { can_research_technology = tech_sxx_pill_guiyi }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_shaoyin
+		NOT = { can_research_technology = tech_sxx_pill_shaoyin }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_tianchen
+		NOT = { can_research_technology = tech_sxx_pill_tianchen }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_huajie
+		NOT = { can_research_technology = tech_sxx_pill_huajie }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_zhengdao
+		NOT = { can_research_technology = tech_sxx_pill_zhengdao }
+	}
+	OR = {
+		has_technology = tech_sxx_pill_jiangchen
+		NOT = { can_research_technology = tech_sxx_pill_jiangchen }
+	}
+	OR = {
+		has_technology = tech_sxx_xumi_1
+		NOT = { can_research_technology = tech_sxx_xumi_1 }
+	}
+	OR = {
+		has_technology = tech_sxx_xumi_2
+		NOT = { can_research_technology = tech_sxx_xumi_2 }
+	}
+	OR = {
+		has_technology = tech_sxx_xumi_3
+		NOT = { can_research_technology = tech_sxx_xumi_3 }
+	}
+	OR = {
+		has_technology = tech_sxx_xumi_4
+		NOT = { can_research_technology = tech_sxx_xumi_4 }
+	}
+	OR = {
+		has_technology = tech_sxx_xumi_5
+		NOT = { can_research_technology = tech_sxx_xumi_5 }
+	}
+	OR = {
+		has_technology = tech_sxx_blessed_spot
+		NOT = { can_research_technology = tech_sxx_blessed_spot }
+	}
+	OR = {
+		has_technology = tech_sxx_star_furnace
+		NOT = { can_research_technology = tech_sxx_star_furnace }
+	}
+}

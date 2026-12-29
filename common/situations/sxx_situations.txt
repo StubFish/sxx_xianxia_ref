@@ -1,0 +1,477 @@
+situation_sxx_true_fairy = {
+    picture = GFX_evt_astral_rift_vortex
+    start_value = 0
+    progress_direction = monodirectional
+    complete_icon_frame = GFX_situation_outcome_frame_red
+    complete_icon = GFX_situation_outcome_unknown
+    fail_icon_frame = GFX_situation_outcome_frame_blue
+    fail_icon = GFX_situation_outcome_unknown
+    on_start = {
+        #set_situation_locked = yes
+    }
+    monthly_progress = {
+        modifier = {
+            desc = string_sxx_cultivator_ship_6
+            owner = {
+                any_owned_ship = {
+                    NOT = { has_ship_flag = sxx_ship_avoid_space_damage }
+                    check_variable = { which = sxx_ship_state value = 6 }
+                }
+            }
+            add = owner.value:sxx_owner_fairy_ship_damage_to_space|STATE|6|MULT|1|
+        }
+        modifier = {
+            desc = string_sxx_cultivator_ship_7
+            owner = {
+                any_owned_ship = {
+                    NOT = { has_ship_flag = sxx_ship_avoid_space_damage }
+                    check_variable = { which = sxx_ship_state value = 7 }
+                }
+            }
+            add = owner.value:sxx_owner_fairy_ship_damage_to_space|STATE|7|MULT|3|
+        }
+        modifier = {
+            desc = string_sxx_cultivator_ship_8
+            owner = {
+                any_owned_ship = {
+                    NOT = { has_ship_flag = sxx_ship_avoid_space_damage }
+                    check_variable = { which = sxx_ship_state value = 8 }
+                }
+            }
+            add = owner.value:sxx_owner_fairy_ship_damage_to_space|STATE|8|MULT|10|
+        }
+        modifier = {
+            desc = string_sxx_cultivator_ship_10
+            owner = {
+                any_owned_ship = {
+                    NOT = { has_ship_flag = sxx_ship_avoid_space_damage }
+                    check_variable = { which = sxx_ship_state value = 10 }
+                }
+            }
+            add = owner.value:sxx_owner_fairy_ship_damage_to_space|STATE|10|MULT|30|
+        }
+        modifier = {
+            desc = string_sxx_cultivator_ship_10_ex
+            owner = {
+                any_owned_fleet = {
+                    has_fleet_flag = sxx_daozu_ex
+                }
+            }
+            add = owner.value:sxx_owner_fairy_ship_damage_to_space|STATE|10|EX|yes|MULT|100|
+        }
+        modifier = {
+            desc = r_sxx_hunyuan_pot
+            mult = 0.8
+            owner = { has_relic = r_sxx_hunyuan_pot }
+        }
+        modifier = {
+            desc = r_sxx_mirror
+            mult = owner.value:sxx_damage_to_space_mirror_qingxuan_mult
+            owner = { has_country_flag = sxx_mirror_qingxuan }
+        }
+        modifier = {
+            desc = menp_sxx_cultivation_easier_1
+            mult = 0.75
+            has_global_flag = sxx_worldup_level_1
+        }
+        modifier = {
+            desc = menp_sxx_cultivation_easier_2
+            mult = 0.5
+            has_global_flag = sxx_worldup_level_2
+        }
+        modifier = {
+            desc = menp_sxx_cultivation_easier_3
+            mult = 0.25
+            has_global_flag = sxx_worldup_level_3
+        }
+        modifier = {
+            desc = string_sxx_repair
+            subtract = 1
+        }
+        modifier = {
+            desc = r_sxx_heaven_repairing_stone
+            subtract = 1
+            owner = { has_relic = r_sxx_heaven_repairing_stone }
+        }
+        modifier = {
+            subtract = 2
+            desc = string_current_approach
+            current_situation_approach = approach_sxx_world_power_1
+        }
+        modifier = {
+            subtract = 10
+            desc = string_current_approach
+            current_situation_approach = approach_sxx_world_power_2
+        }
+    }
+
+    stages = {
+        sxx_situation_sxx_true_fairy_stage_1 = {
+            icon = GFX_situation_stage_1
+            icon_background = GFX_situation_stage_frame_red
+            end = 2500
+        }
+        sxx_situation_sxx_true_fairy_stage_2 = {
+            icon = GFX_situation_stage_2
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.1
+                sxx_break_die_chance_mult = 0.1
+                sxx_speed_extra_mult = -0.1
+                sxx_leader_law_exp_extra_gain = -0.1
+                sxx_pop_die_chance_mult = 0.1
+                sxx_pop_speed_mult = -0.1
+                country_produces_mult = -0.1
+            }
+            end = 5000
+        }
+        sxx_situation_sxx_true_fairy_stage_3 = {
+            icon = GFX_situation_stage_3
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.2
+                sxx_break_die_chance_mult = 0.2
+                sxx_speed_extra_mult = -0.2
+                sxx_leader_law_exp_extra_gain = -0.2
+                sxx_pop_die_chance_mult = 0.2
+                sxx_pop_speed_mult = -0.2
+                country_produces_mult = -0.2
+            }
+            end = 7500
+        }
+        sxx_situation_sxx_true_fairy_stage_4 = {
+            icon = GFX_situation_stage_4
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.3
+                sxx_break_die_chance_mult = 0.3
+                sxx_speed_extra_mult = -0.3
+                sxx_leader_law_exp_extra_gain = -0.3
+                sxx_pop_die_chance_mult = 0.3
+                sxx_pop_speed_mult = -0.3
+                country_produces_mult = -0.3
+            }
+            end = 10000
+        }
+        sxx_situation_sxx_true_fairy_stage_5 = {
+            icon = GFX_situation_stage_5
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.4
+                sxx_break_die_chance_mult = 0.4
+                sxx_speed_extra_mult = -0.4
+                sxx_leader_law_exp_extra_gain = -0.4
+                sxx_pop_die_chance_mult = 0.4
+                sxx_pop_speed_mult = -0.4
+                country_produces_mult = -0.4
+            }
+            end = 12500
+        }
+        sxx_situation_sxx_true_fairy_stage_6 = {
+            icon = GFX_situation_stage_6
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.5
+                sxx_break_die_chance_mult = 0.5
+                sxx_speed_extra_mult = -0.5
+                sxx_leader_law_exp_extra_gain = -0.5
+                sxx_pop_die_chance_mult = 0.5
+                sxx_pop_speed_mult = -0.5
+                country_produces_mult = -0.5
+            }
+            end = 15000
+        }
+        sxx_situation_sxx_true_fairy_stage_7 = {
+            icon = GFX_situation_stage_7
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.6
+                sxx_break_die_chance_mult = 0.6
+                sxx_speed_extra_mult = -0.6
+                sxx_leader_law_exp_extra_gain = -0.6
+                sxx_pop_die_chance_mult = 0.6
+                sxx_pop_speed_mult = -0.6
+                country_produces_mult = -0.1
+            }
+            end = 17500
+        }
+        sxx_situation_sxx_true_fairy_stage_8 = {
+            icon = GFX_situation_stage_8
+            icon_background = GFX_situation_stage_frame_red
+            modifier = {
+                sxx_break_success_chance_mult = -0.7
+                sxx_break_die_chance_mult = 0.7
+                sxx_speed_extra_mult = -0.7
+                sxx_leader_law_exp_extra_gain = -0.7
+                sxx_pop_die_chance_mult = 0.7
+                sxx_pop_speed_mult = -0.7
+                country_produces_mult = -0.7
+            }
+            end = 20000
+        }
+    }
+
+    approach = {
+        name = approach_sxx_do_nothing
+        icon = GFX_situation_approach_this_is_fine
+        icon_background = GFX_situation_approach_bg_green
+        default = yes
+        on_select = {
+            custom_tooltip = deficit_approach_do_nothing_tooltip
+        }
+        ai_weight = {
+            base = 1
+        }
+    }
+    approach = { # Get Away
+        name = approach_sxx_world_power_1
+        icon = GFX_situation_approach_sxx_world_power
+        icon_background = GFX_situation_approach_bg_yellow
+        potential = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+        }
+        allow = {
+            owner = {
+                if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_5
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 1000100 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_4
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 300100 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_3
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 100100 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_2
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 100 }
+                }
+            }
+        }
+        on_select = {
+            custom_tooltip = approach_outcome_tooltip
+        }
+        resources = {
+            category = situations
+            upkeep = {
+                sxx_world_power = 100
+            }
+        }
+    }
+    approach = { # Get Away
+        name = approach_sxx_world_power_2
+        icon = GFX_situation_approach_sxx_world_power
+        icon_background = GFX_situation_approach_bg_red
+        potential = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+        }
+        allow = {
+            owner = {
+                if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_5
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 3001000 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_4
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 1001000 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_3
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 301000 }
+                }
+                else_if = {
+                    limit = {
+                        has_crisis_level = crisis_sxx_worldupgrade_level_2
+                    }
+                    resource_stockpile_compare = { resource = sxx_world_power value >= 1000 }
+                }
+            }
+        }
+        on_select = {
+            custom_tooltip = approach_outcome_tooltip
+        }
+        resources = {
+            category = situations
+            upkeep = {
+                sxx_world_power = 1000
+            }
+        }
+    }
+
+    on_fail = {
+        custom_tooltip = situation_sxx_true_fairy_fail_tooltip
+        hidden_effect = {
+            situation_event = { id = sxx_situation.10 }
+        }
+    }
+    on_progress_complete = {
+        custom_tooltip = situation_sxx_true_fairy_finish_tooltip
+        hidden_effect = {
+            situation_event = { id = sxx_situation.11 }
+        }
+    }
+
+    abort_trigger = {
+        OR = {
+            NOT = { exists = target.owner }
+            target.owner = { NOT = { is_same_value = root.owner } }
+            root.owner = { is_sxx_fallen_1 = yes }
+        }
+    }
+}
+
+situation_sxx_time_lord = {
+    picture = GFX_evt_chosen_leader
+    initial_progress = 12500 # 0-25000
+    progress_direction = bidirectional
+    complete_category = negative
+    fail_category = positive
+    complete_icon_frame = GFX_situation_outcome_frame_red
+    complete_icon = GFX_situation_outcome_unknown
+    fail_icon_frame = GFX_situation_outcome_frame_green
+    fail_icon = GFX_situation_outcome_unknown
+    on_start = {
+        #set_situation_locked = yes
+    }
+    monthly_progress = {
+        modifier = {
+            desc = string_sxx_time_lord_battle
+            owner = {
+                any_owned_fleet = {
+                    has_fleet_flag = sxx_time_lord_ship
+                }
+            }
+            add = 100
+        }
+        modifier = {
+            desc = string_sxx_time_lord_battle_ex
+            owner = {
+                any_owned_fleet = {
+                    has_fleet_flag = sxx_time_lord_ship
+                    has_fleet_flag = sxx_daozu_ex
+                }
+            }
+            add = 1000
+        }
+        modifier = {
+            desc = string_sxx_time_lord_common
+            add = 20
+        }
+        modifier = {
+            desc = string_sxx_time_lord_time_law
+            owner = {
+                any_owned_leader = {
+                    has_leader_flag = sxx_time_lord
+                    is_councilor = no
+                }
+            }
+            subtract = 10
+        }
+        modifier = {
+            desc = string_sxx_time_lord_qiyun
+            current_situation_approach = approach_sxx_time_lord_qiyun
+            subtract = 5
+        }
+    }
+
+    stages = {
+        sxx_situation_sxx_time_lord_stage_1 = {
+            icon = GFX_situation_stage_1
+            icon_background = GFX_situation_stage_frame_red
+            custom_tooltip = sxx_situation_sxx_time_lord_stage_1_tt
+            end = 5000
+        }
+        sxx_situation_sxx_time_lord_stage_2 = {
+            icon = GFX_situation_stage_2
+            icon_background = GFX_situation_stage_frame_red
+            custom_tooltip = sxx_situation_sxx_time_lord_stage_2_tt
+            end = 10000
+        }
+        sxx_situation_sxx_time_lord_stage_3 = {
+            icon = GFX_situation_stage_3
+            icon_background = GFX_situation_stage_frame_red
+            custom_tooltip = sxx_situation_sxx_time_lord_stage_3_tt
+            end = 15000
+        }
+        sxx_situation_sxx_time_lord_stage_4 = {
+            icon = GFX_situation_stage_4
+            icon_background = GFX_situation_stage_frame_red
+            custom_tooltip = sxx_situation_sxx_time_lord_stage_4_tt
+            end = 20000
+        }
+        sxx_situation_sxx_time_lord_stage_5 = {
+            icon = GFX_situation_stage_5
+            icon_background = GFX_situation_stage_frame_red
+            custom_tooltip = sxx_situation_sxx_time_lord_stage_5_tt
+            end = 25000
+        }
+    }
+
+    approach = {
+        name = approach_sxx_do_nothing
+        icon = GFX_situation_approach_this_is_fine
+        icon_background = GFX_situation_approach_bg_red
+        default = yes
+        on_select = {
+            custom_tooltip = deficit_approach_do_nothing_tooltip
+        }
+        ai_weight = {
+            base = 1
+        }
+    }
+    approach = { # Get Away
+        name = approach_sxx_time_lord_qiyun
+        icon = GFX_situation_approach_sxx_qiyun
+        icon_background = GFX_situation_approach_bg_yellow
+        potential = {
+            always = yes
+        }
+        allow = {
+            owner = {
+                resource_stockpile_compare = { resource = sxx_qiyun value >= 50 }
+            }
+        }
+        on_select = {
+            custom_tooltip = approach_outcome_tooltip
+        }
+        resources = {
+            category = situations
+            upkeep = {
+                sxx_qiyun = 50
+            }
+        }
+    }
+
+    on_fail = {
+        custom_tooltip = situation_sxx_time_lord_fail_tooltip
+        hidden_effect = {
+            situation_event = { id = sxx_situation.20 }
+        }
+    }
+    on_progress_complete = {
+        custom_tooltip = situation_sxx_time_lord_finish_tooltip
+        hidden_effect = {
+            situation_event = { id = sxx_situation.21 }
+        }
+    }
+
+    abort_trigger = {
+        always = no
+    }
+}

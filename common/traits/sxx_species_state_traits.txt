@@ -1,0 +1,738 @@
+trait_sxx_state_1 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		#pop_bonus_workforce_mult = 0
+		army_damage_mult = 0.3
+		army_health = 0.3
+		army_morale = 0.3
+		pop_environment_tolerance = 0.1
+		pop_resettlement_cost_mult = 0.1
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 2000
+	}
+}
+
+trait_sxx_state_2 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 1
+		pop_bonus_workforce_mult = 1
+		army_damage_mult = 3
+		army_health = 3
+		army_morale = 3
+		#army_collateral_damage_mult = 0.3
+		pop_environment_tolerance = 0.2
+		pop_resettlement_cost_mult = 0.2
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 3000
+	}
+}
+
+trait_sxx_state_3 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 3
+		pop_bonus_workforce_mult = 3
+		army_damage_mult = 30
+		army_health = 30
+		army_morale = 30
+		#army_collateral_damage_mult = 1
+		pop_environment_tolerance = 0.4
+		pop_resettlement_cost_mult = 0.3
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 4000
+	}
+}
+
+trait_sxx_state_4 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 7
+		pop_bonus_workforce_mult = 7
+		army_damage_mult = 300
+		army_health = 300
+		army_morale = 300
+		#army_collateral_damage_mult = 3
+		pop_environment_tolerance = 0.8
+		pop_resettlement_cost_mult = 0.4
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 5000
+	}
+}
+
+trait_sxx_state_5 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 15
+		pop_bonus_workforce_mult = 15
+		army_damage_mult = 3000
+		army_health = 3000
+		army_morale = 3000
+		#army_collateral_damage_mult = 10
+		pop_environment_tolerance = 1.6
+		pop_resettlement_cost_mult = 0.5
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 6000
+	}
+}
+
+trait_sxx_state_6 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 31
+		pop_bonus_workforce_mult = 31
+		army_damage_mult = 30000
+		army_health = 30000
+		army_morale = 30000
+		#army_collateral_damage_mult = 30
+		pop_environment_tolerance = 3.2
+		pop_resettlement_cost_mult = 0.6
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 7000
+	}
+}
+
+trait_sxx_state_7 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 63
+		pop_bonus_workforce_mult = 63
+		army_damage_mult = 300000
+		army_health = 300000
+		army_morale = 300000
+		#army_collateral_damage_mult = 100
+		pop_environment_tolerance = 6.4
+		pop_resettlement_cost_mult = 0.7
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 8000
+	}
+}
+
+trait_sxx_state_10 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 511
+		pop_bonus_workforce_mult = 511
+		army_damage_mult = 300000000
+		army_health = 300000000
+		army_morale = 300000000
+		#army_collateral_damage_mult = 300
+		pop_environment_tolerance = 51.2
+		pop_resettlement_cost_mult = 1
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 11000
+	}
+}
+
+trait_sxx_state_13 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 1023
+		pop_bonus_workforce_mult = 1023
+		army_damage_mult = 300000000000
+		army_health = 300000000000
+		army_morale = 300000000000
+		#army_collateral_damage_mult = 1000
+		pop_environment_tolerance = 409.6
+		pop_resettlement_cost_mult = 1.3
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 14000
+	}
+}
+
+trait_sxx_bd_state_1 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		#pop_bonus_workforce_mult = 0
+		army_damage_mult = 0.3
+		army_health = 0.3
+		army_morale = 0.3
+		pop_environment_tolerance = 0.1
+		pop_resettlement_cost_mult = 0.1
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	triggered_species_modifier = {
+		potential = {
+			from = {
+				OR = {
+					has_valid_civic = civic_sxx_jielv
+					has_modifier = country_sxx_jielv
+				}
+			}
+		}
+		pop_workforce_mult = 1
+	}
+	slave_cost = {
+		energy = 2000
+	}
+}
+
+trait_sxx_bd_state_3 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 1
+		pop_bonus_workforce_mult = 3
+		army_damage_mult = 30
+		army_health = 30
+		army_morale = 30
+		#army_collateral_damage_mult = 1
+		pop_environment_tolerance = 0.4
+		pop_resettlement_cost_mult = 0.3
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	triggered_species_modifier = {
+		potential = {
+			from = {
+				OR = {
+					has_valid_civic = civic_sxx_jielv
+					has_modifier = country_sxx_jielv
+				}
+			}
+		}
+		pop_workforce_mult = 2
+	}
+	slave_cost = {
+		energy = 4000
+	}
+}
+
+trait_sxx_bd_state_4 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 3
+		pop_bonus_workforce_mult = 7
+		army_damage_mult = 300
+		army_health = 300
+		army_morale = 300
+		#army_collateral_damage_mult = 3
+		pop_environment_tolerance = 0.8
+		pop_resettlement_cost_mult = 0.4
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	triggered_species_modifier = {
+		potential = {
+			from = {
+				OR = {
+					has_valid_civic = civic_sxx_jielv
+					has_modifier = country_sxx_jielv
+				}
+			}
+		}
+		pop_workforce_mult = 4
+	}
+	slave_cost = {
+		energy = 5000
+	}
+}
+
+trait_sxx_bd_state_5 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 7
+		pop_bonus_workforce_mult = 15
+		army_damage_mult = 3000
+		army_health = 3000
+		army_morale = 3000
+		#army_collateral_damage_mult = 10
+		pop_environment_tolerance = 1.6
+		pop_resettlement_cost_mult = 0.5
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+		leaders_upkeep_mult = 1
+	}
+	triggered_species_modifier = {
+		potential = {
+			from = {
+				OR = {
+					has_valid_civic = civic_sxx_jielv
+					has_modifier = country_sxx_jielv
+				}
+			}
+		}
+		pop_workforce_mult = 8
+	}
+	slave_cost = {
+		energy = 6000
+	}
+}
+
+trait_sxx_bd_state_8 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 127
+		pop_bonus_workforce_mult = 127
+		army_damage_mult = 1000000
+		army_health = 1000000
+		army_morale = 1000000
+		#army_collateral_damage_mult = 100
+		pop_environment_tolerance = 12.8
+		pop_resettlement_cost_mult = 0.8
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 9000
+	}
+}
+
+trait_sxx_bd_state_10 = {
+	cost = 999
+	potential_crossbreeding_chance = 0
+	sorting_priority = 15
+	initial = no
+	randomized = no
+	infertile = yes
+	improves_leaders = yes
+	assembly_score = { subtract = 10000 }
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	opposites = { "trait_nerve_stapled" }
+
+	inline_script = sxx_traits/sxx_allowed_archetypes/sxx_all_except_machine
+
+	custom_tooltip_with_modifiers = sxx_trait_no_pop_grow_tooltip
+	modifier = {
+		pop_workforce_mult = 511
+		pop_bonus_workforce_mult = 511
+		army_damage_mult = 300000000
+		army_health = 300000000
+		army_morale = 300000000
+		#army_collateral_damage_mult = 300
+		pop_environment_tolerance = 51.2
+		pop_resettlement_cost_mult = 1
+		planet_pops_upkeep_mult = 1
+		logistic_growth_mult = -100
+		#bonus_pop_growth_mult = -100
+		planet_pop_assembly_mult = -100
+		leader_trait_selection_options_add = 5
+
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 11000
+	}
+}

@@ -1,0 +1,696 @@
+leader_trait_sxx_practice_changing = {
+    cost = 0
+    inline_script = {
+        script = trait/icon_negative_no_tiers
+        ICON = GFX_leader_trait_sxx_gongfa_produce
+        COUNCIL = triggered
+    }
+
+    triggered_self_modifier = {
+        potential = {
+            always = yes
+        }
+        sxx_speed_extra_mult = -0.25
+        sxx_break_success_chance_mult = -0.25
+        mult = value:scripted_modifier_mult|MODIFIER|sxx_change_practice_effect_reduce|
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_practice1 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 1
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_1 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|1|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_1 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|1|
+    }
+}
+
+leader_trait_sxx_practice2 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_2 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|2|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_2 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|2|
+    }
+}
+
+leader_trait_sxx_practice3 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 3
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_3 value >= 1 } }
+        }
+        sxx_speed_3_gongfa_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|3|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_3 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|3|
+    }
+}
+
+leader_trait_sxx_practice5 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_5 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.1
+        sxx_speed_2_gongfa_mult = 0.1
+        sxx_speed_3_gongfa_mult = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|5|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_5 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|5|
+    }
+}
+
+leader_trait_sxx_practice6 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 6
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_6 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|6|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_6 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|6|
+    }
+}
+
+leader_trait_sxx_practice7 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 7
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_7 value >= 1 } }
+        }
+        sxx_speed_2_gongfa_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|7|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_7 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|7|
+    }
+}
+
+leader_trait_sxx_practice8 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 8
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_8 value >= 1 } }
+        }
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|8|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_8 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|8|
+    }
+}
+
+leader_trait_sxx_practice21 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 21
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_21 value >= 1 } }
+        }
+        sxx_speed_3_gongfa_mult = 0.3
+        sxx_speed_gongfa_mult = 1
+        sxx_break_die_chance_mult = -0.2
+        sxx_lose_from_break_fail = -0.3
+        sxx_leader_hull_practice_age_add = 5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|21|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_21 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|21|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_hull_add = 1
+        mult = sxx_leader_practice21_hull
+    }
+}
+
+leader_trait_sxx_practice22 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 22
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_22 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.3
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_break_success_chance_mult = 0.1
+        sxx_break_die_chance_mult = -0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|22|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_22 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|22|
+    }
+}
+
+leader_trait_sxx_practice23 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 23
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_23 value >= 1 } }
+        }
+        sxx_normal_pd_chance_mult = 2
+        sxx_pd_breaking_chance_mult = -0.5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 8 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|23|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_23 }
+        }
+        sxx_speed_gongfa_mult = 8 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|23|
+    }
+}
+
+leader_trait_sxx_practice24 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 24
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_24 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.25
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_normal_pd_chance_mult = -0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|24|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_24 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|24|
+    }
+}
+
+leader_trait_sxx_practice25 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 25
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_25 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.25
+        sxx_speed_2_gongfa_mult = 0.25
+        sxx_speed_3_gongfa_mult = 0.25
+        leaders_upkeep_mult = 0.25
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|25|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_25 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|25|
+    }
+}
+
+leader_trait_sxx_practice26 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 26
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_26 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.25
+        sxx_break_die_chance_mult = 0.1
+        sxx_pd_breaking_chance_mult = 0.3
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|26|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_26 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|26|
+    }
+}
+
+leader_trait_sxx_practice27 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 27
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_27 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.25
+        sxx_speed_2_gongfa_mult = 0.25
+        sxx_speed_3_gongfa_mult = 0.25
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1.25 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|27|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_27 }
+        }
+        sxx_speed_gongfa_mult = 1.25 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|27|
+    }
+}
+
+leader_trait_sxx_practice28 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 28
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_28 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.1
+        sxx_speed_2_gongfa_mult = 0.1
+        sxx_speed_3_gongfa_mult = 0.1
+        sxx_foundation_add = 20
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|28|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_28 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|28|
+    }
+}
+
+leader_trait_sxx_practice51 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 51
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_51 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_break_success_chance_mult = 0.2
+        sxx_pd_breaking_chance_mult = 0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|51|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_51 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|51|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}
+
+leader_trait_sxx_practice52 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 52
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_52 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_break_die_chance_mult = -0.2
+        sxx_leader_age_max_monthly_change = 0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|52|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_52 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|52|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}
+
+leader_trait_sxx_practice53 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 53
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_53 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_speed_mult = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|53|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_53 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|53|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}
+
+leader_trait_sxx_practice54 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 54
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_54 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_speed_2_rate = 0.02
+        sxx_speed_3_rate = 0.04
+        sxx_normal_pd_chance_mult = -0.2
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|54|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_54 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|54|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}
+
+leader_trait_sxx_practice55 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 55
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_55 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_lose_from_break_fail = -0.2
+        sxx_foundation_add = 20
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|55|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_55 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|55|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}
+
+leader_trait_sxx_practice56 = {
+    inline_script = {
+        script = sxx_leader_trait/sxx_practice_trait NUM = 56
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+        }
+        sxx_speed_1_gongfa_mult = 0.2
+        sxx_speed_2_gongfa_mult = 0.2
+        sxx_speed_3_gongfa_mult = 0.2
+        sxx_break_success_chance_mult = 0.1
+        sxx_pd_breaking_chance_mult = 0.1
+        sxx_break_die_chance_mult = -0.1
+        sxx_leader_age_max_monthly_change = 0.1
+        sxx_speed_mult = 0.05
+        sxx_speed_2_rate = 0.01
+        sxx_speed_3_rate = 0.02
+        sxx_normal_pd_chance_mult = -0.1
+        sxx_lose_from_break_fail = -0.1
+        sxx_foundation_add = 10
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_base|NUM|56|
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            check_variable = { which = sxx_leader_state value < owner.sxx_practice_56 }
+        }
+        sxx_speed_gongfa_mult = 1 # 这里填第一重数值
+        mult = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|56|
+    }
+    triggered_desc = {
+        text = leader_trait_sxx_wuxing_practice_tt
+    }
+}

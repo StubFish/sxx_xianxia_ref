@@ -1,0 +1,7 @@
+excluded_building_sets = {
+    urban_automation
+    urban_automation_arcology
+    generator_automation
+    mining_automation
+    farming_automation
+}

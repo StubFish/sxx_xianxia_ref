@@ -1,0 +1,354 @@
+namespace = sxx_astral_rift
+
+astral_rift_event = {
+	id = sxx_astral_rift.100
+	title = sxx_astral_rift.100.name
+	desc = sxx_astral_rift.100.desc
+	picture = GFX_evt_animal_wildlife
+	show_sound = ap_rift_event_9_cosmic_whirlwind
+	difficulty = 6
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.100.a
+		explorer = {
+			astral_thread_small_reward = yes
+		}
+		set_next_astral_rift_event = { id = sxx_astral_rift.105 }
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.105
+	title = sxx_astral_rift.105.name
+	desc = sxx_astral_rift.105.desc
+	picture = GFX_evt_shroudwalker_enclave
+	show_sound = event_conversation
+	difficulty = 4
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.105.a
+		set_next_astral_rift_event = { id = sxx_astral_rift.110 }
+
+		ai_chance = {
+			modifier = {
+				factor = 100
+				any_country = {
+					is_country_type = default
+					is_sxx_state_final_country = yes
+				}
+			}
+		}
+	}
+	option = {
+		trigger = { explorer = { is_gestalt = no } }
+		name = sxx_astral_rift.105.b
+		set_next_astral_rift_event = { id = sxx_astral_rift.115 }
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.110
+	title = sxx_astral_rift.110.name
+	desc = sxx_astral_rift.110.desc
+	picture = GFX_evt_shroudwalker_enclave
+	show_sound = event_conversation
+	difficulty = 4
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.110.a
+		allow = {
+			explorer = {
+				resource_stockpile_compare = { resource = food value >= 10 }
+			}
+		}
+		explorer = {
+			add_resource = {
+				food = -10
+				sxx_stones = 50000
+			}
+		}
+		set_next_astral_rift_event = { id = sxx_astral_rift.120 }
+
+		ai_chance = {
+			modifier = {
+				factor = 100
+				any_country = {
+					is_country_type = default
+					is_sxx_state_final_country = yes
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_astral_rift.110.b
+		set_next_astral_rift_event = { id = sxx_astral_rift.115 }
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.115
+	title = sxx_astral_rift.115.name
+	desc = sxx_astral_rift.115.desc
+	picture = GFX_evt_hand_shake
+	show_sound = event_conversation
+	difficulty = 8
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	after = {
+		hidden_effect = { set_global_flag = astral_rift_sxx_other_world_finished }
+	}
+
+	option = {
+		name = sxx_astral_rift.115.a
+		explorer = {
+			add_modifier = { modifier = sxx_tafa }
+			astral_thread_medium_reward = yes
+		}
+		finish_astral_rift = yes
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.120
+	title = sxx_astral_rift.120.name
+	desc = sxx_astral_rift.120.desc
+	picture = GFX_evt_shroudwalker_enclave
+	show_sound = event_conversation
+	difficulty = 4
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.120.a
+		allow = {
+			explorer = {
+				resource_stockpile_compare = { resource = food value >= 30 }
+			}
+		}
+		explorer = {
+			add_resource = {
+				food = -30
+				sxx_stones = 250000
+			}
+		}
+		set_next_astral_rift_event = { id = sxx_astral_rift.125 }
+
+		ai_chance = {
+			modifier = {
+				factor = 100
+				any_country = {
+					is_country_type = default
+					is_sxx_state_6_country = yes
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_astral_rift.120.b
+		set_next_astral_rift_event = { id = sxx_astral_rift.130 }
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.125
+	title = sxx_astral_rift.125.name
+	desc = {
+		text = sxx_astral_rift.125.desc1
+		trigger = { leader = { check_variable = { which = sxx_leader_state value <= 5 } } }
+	}
+	desc = {
+		text = sxx_astral_rift.125.desc2
+		trigger = { leader = { check_variable = { which = sxx_leader_state value = 6 } } }
+	}
+	desc = {
+		text = sxx_astral_rift.125.desc3
+		trigger = { leader = { check_variable = { which = sxx_leader_state value >= 7 } } }
+	}
+	picture = GFX_evt_archaeologists_escaping
+	show_sound = ap_rift_event_30_military_alien_march
+	difficulty = @astral_rift_initial_difficulty
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				leader = { check_variable = { which = sxx_leader_state value <= 5 } }
+			}
+			leader = { save_event_target_as = sxx_die_leader }
+		}
+	}
+
+	after = {
+		if = {
+			limit = { exists = event_target:sxx_die_leader }
+			event_target:sxx_die_leader = {
+				sxx_kill_leader_before_effect = yes
+				kill_leader = { show_notification = yes }
+			}
+		}
+		hidden_effect = {
+			set_global_flag = astral_rift_sxx_other_world_finished
+			save_global_event_target_as = sxx_other_world_intruder_astral_rift
+			create_country = {
+				name = "NAME_SXX_Other_World_Intruder"
+				type = sxx_other_world_intruder
+				flag = {
+					icon = {
+						category = "pirate"
+						file = "flag_pirate_2.dds"
+					}
+					background= {
+						category = "backgrounds"
+						file = "triangle_split.dds"
+					}
+					colors={
+						"red"
+						"yellow"
+						"null"
+						"null"
+					}
+				}
+				effect = {
+					save_global_event_target_as = sxx_other_world_intruder_country
+					every_playable_country = {
+						establish_communications_no_message = event_target:sxx_other_world_intruder_country
+					}
+					country_event = { id = sxx_other_world_intruder.1 days = 5 random = 25 }
+					set_country_flag = protected_from_queen_storm
+				}
+			}
+			sxx_create_other_world_intruder_fleet_1 = yes
+			explorer = {
+				save_event_target_as = sxx_explorer
+			}
+			every_country = {
+				limit = {
+					is_ai = no
+					NOT = { is_same_value = event_target:sxx_explorer }
+				}
+				country_event = { id = sxx_other_world_intruder.5 days = 1 }
+			}
+			event_target:sxx_pool_country = { country_event = { id = sxx_other_world_intruder.2 days = 360 random = 720 } }
+		}
+	}
+
+	option = {
+		name = sxx_astral_rift.125.a
+		finish_astral_rift = yes
+	}
+	option = {
+		name = sxx_astral_rift.125.b
+		trigger = {
+			explorer = {
+				is_sxx_state_6_country = yes
+			}
+		}
+		finish_astral_rift = yes
+	}
+}
+
+astral_rift_event = {
+	id = sxx_astral_rift.130
+	title = sxx_astral_rift.130.name
+	desc = sxx_astral_rift.130.desc
+	picture = GFX_evt_shroudwalker_enclave
+	show_sound = ap_rift_event_9_cosmic_whirlwind
+	difficulty = 8
+	astral_rift = yes
+
+	is_triggered_only = yes
+
+	after = {
+		hidden_effect = { set_global_flag = astral_rift_sxx_other_world_finished }
+	}
+
+	option = {
+		name = sxx_astral_rift.130.a
+		explorer = {
+			astral_thread_medium_reward = yes
+		}
+		finish_astral_rift = yes
+	}
+}
+
+country_event = {
+	id = sxx_astral_rift.135
+	title = sxx_astral_rift.135.name
+	desc = {
+		trigger = { NOT = { has_global_flag = no_sxx_sphere } }
+		text = sxx_astral_rift.135.desc
+	}
+	desc = {
+		trigger = { has_global_flag = no_sxx_sphere }
+		text = sxx_astral_rift.135.desc.no_sphere
+	}
+	picture = GFX_evt_astral_rift_riftworld
+	show_sound = event_super_explosion
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.135.a
+		if = {
+			limit = {
+				NOT = { has_global_flag = no_sxx_sphere }
+			}
+			add_relic = r_sxx_sphere
+		}
+	}
+}
+
+country_event = {
+	id = sxx_astral_rift.140
+	title = sxx_astral_rift.140.name
+	desc = {
+		trigger = { NOT = { has_global_flag = no_sxx_sphere } }
+		text = sxx_astral_rift.140.desc
+	}
+	desc = {
+		trigger = { has_global_flag = no_sxx_sphere }
+		text = sxx_astral_rift.140.desc.no_sphere
+	}
+	picture = GFX_evt_astral_rift_vortex
+	show_sound = ap_rift_event_9_cosmic_calm
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_astral_rift.140.a
+		if = {
+			limit = {
+				NOT = { has_global_flag = no_sxx_sphere }
+			}
+			add_relic = r_sxx_sphere
+		}
+	}
+}

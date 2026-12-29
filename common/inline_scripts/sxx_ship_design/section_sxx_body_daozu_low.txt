@@ -1,0 +1,29 @@
+
+component = {
+    slot = "MEDIUM_GUN_01"
+    template = "SXX_FAIRY_WEAPON_M_2"
+}
+component = {
+    slot = "SMALL_GUN_01"
+    template = "SXX_FAIRY_WEAPON_S_2"
+}
+component = {
+    slot = "SMALL_GUN_02"
+    template = "SXX_FAIRY_WEAPON_S_2"
+}
+component = {
+    slot = "PD_01"
+    template = "SXX_FAIRY_PD_2"
+}
+component = {
+    slot = "PD_02"
+    template = "SXX_FAIRY_PD_2"
+}
+component = {
+    slot = "LARGE_UTILITY_1"
+    template = "LARGE_FAIRY_SXX_SHIELD"
+}
+#component = {
+#    slot = "AUX_UTILITY_1"
+#    template = "SXX_CLOAKING"
+#}

@@ -1,0 +1,2733 @@
+defined_text = {
+    name = GetSxxLeaderLittleState
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state1
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_1_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state1
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_1_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state1
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_1_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state1
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_1_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state1
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_1_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state2
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_2_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state2
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_2_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state2
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_2_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state2
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_2_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state2
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_2_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state3
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_3_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_3_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_3_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_3_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state3
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_3_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state4
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_4_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state4
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_4_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state4
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_4_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state4
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_4_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state4
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_4_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state5
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_5_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_5_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_5_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_5_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state5
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_5_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state6
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_6_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state6
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_6_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state6
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_6_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state6
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_6_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state6
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_6_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state7
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_7_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state7
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_state_show_7_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state7
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|2| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|4| }
+        }
+        localization_key = sxx_pop_state_show_7_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_state7
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|4| }
+        }
+        localization_key = sxx_pop_state_show_7_4
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_10_1
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_10_2
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_10_3
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_10_4
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_state_show_10_5
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_main_law_3_time }
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_state_show_10_6
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_10_1_daluo
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_10_2_daluo
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_10_3_daluo
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_10_4_daluo
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_state_show_10_5_daluo
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_time
+            has_trait = leader_trait_sxx_state10
+            check_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_state_show_10_6_daluo
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state1
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.5| }
+        }
+        localization_key = sxx_pop_bd_state_show_1_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state1
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.5| }
+        }
+        localization_key = sxx_pop_bd_state_show_1_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state3
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_bd_state_show_3_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_bd_state_show_3_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_bd_state_show_3_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state3
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_bd_state_show_3_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state4
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.5| }
+        }
+        localization_key = sxx_pop_bd_state_show_4_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state4
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.5| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_4_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state4
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_4_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|2| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|3| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|4| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|4| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|5| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|5| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|6| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_6
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|7| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_7
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|7| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|8| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_8
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state5
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|8| }
+        }
+        localization_key = sxx_pop_bd_state_show_5_9
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state8
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.5| }
+        }
+        localization_key = sxx_pop_bd_state_show_8_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state8
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.5| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_8_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state8
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_8_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_1
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_2
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_3
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_4
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|1| }
+            check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_5
+    }
+    text = {
+        trigger = {
+            has_trait = leader_trait_sxx_bd_state10
+            check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|2| }
+        }
+        localization_key = sxx_pop_bd_state_show_10_6
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderXpBK
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value <= 5 }
+        }
+        localization_key = sxx_leader_xp_show_b
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 5 }
+            check_variable = { which = sxx_leader_state value <= 9 }
+        }
+        localization_key = sxx_leader_xp_show_k
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp_show_m
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderXp
+    value = value:sxx_leader_xp_value
+}
+
+# defined_text = {
+#     name = GetSxxLeaderXpAddTotal
+#     value = value:sxx_leader_xp_add_total|MULT|
+# }
+
+defined_text = {
+   name = GetSxxLeaderXpAddTotalBK
+   text = {
+       trigger = {
+           check_variable = { which = sxx_leader_state value <= 5 }
+       }
+       localization_key = sxx_leader_xp_add_show_b
+   }
+   text = {
+       trigger = {
+           check_variable = { which = sxx_leader_state value > 5 }
+           check_variable = { which = sxx_leader_state value <= 9 }
+       }
+       localization_key = sxx_leader_xp_add_show_k
+   }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp_add_show_m
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderXp1AddTotalBK
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value <= 5 }
+        }
+        localization_key = sxx_leader_xp1_add_show_b
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 5 }
+            check_variable = { which = sxx_leader_state value <= 9 }
+        }
+        localization_key = sxx_leader_xp1_add_show_k
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp1_add_show_m
+    }
+}
+defined_text = {
+    name = GetSxxLeaderXp2AddTotalBK
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value <= 5 }
+        }
+        localization_key = sxx_leader_xp2_add_show_b
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 5 }
+            check_variable = { which = sxx_leader_state value <= 9 }
+        }
+        localization_key = sxx_leader_xp2_add_show_k
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp2_add_show_m
+    }
+}
+defined_text = {
+    name = GetSxxLeaderXp3AddTotalBK
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value <= 5 }
+        }
+        localization_key = sxx_leader_xp3_add_show_b
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 5 }
+            check_variable = { which = sxx_leader_state value <= 9 }
+        }
+        localization_key = sxx_leader_xp3_add_show_k
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp3_add_show_m
+    }
+}
+
+defined_text = {
+   name = GetSxxLeaderXpAddTotal
+   value = value:sxx_leader_xp_add_total
+}
+
+defined_text = {
+    name = GetSxxLeaderXp1Add
+    value = value:sxx_leader_xp1_add_base
+}
+defined_text = {
+    name = GetSxxLeaderXp2Add
+    value = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_speed_2_add|
+}
+defined_text = {
+    name = GetSxxLeaderXp3Add
+    value = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_speed_3_add|
+}
+defined_text = {
+    name = GetSxxLeaderXp1AddByRate
+    value = value:sxx_leader_xp1_add_base_by_rate
+}
+defined_text = {
+    name = GetSxxLeaderXp2AddByRate
+    value = value:sxx_leader_xp2_add_base_by_rate
+}
+defined_text = {
+    name = GetSxxLeaderXp3AddByRate
+    value = value:sxx_leader_xp3_add_base_by_rate
+}
+defined_text = {
+    name = GetSxxLeaderXp1AddTotal
+    value = value:sxx_leader_xp_add_total_single|SPEED|1|
+}
+defined_text = {
+    name = GetSxxLeaderXp2AddTotal
+    value = value:sxx_leader_xp_add_total_single|SPEED|2|
+}
+defined_text = {
+    name = GetSxxLeaderXp3AddTotal
+    value = value:sxx_leader_xp_add_total_single|SPEED|3|
+}
+
+# defined_text = {
+#    name = GetSxxLeaderXpAddTotalM
+#    value = value:sxx_leader_xp_add_total|MULT|0.0001|
+# }
+
+# defined_text = {
+#     name = GetSxxLeaderXpMax
+#     value = value:sxx_leader_xp_max
+# }
+
+defined_text = {
+   name = GetSxxLeaderXpMaxBK
+   text = {
+       trigger = {
+           check_variable = { which = sxx_leader_state value <= 5 }
+       }
+       localization_key = sxx_leader_xp_max_show_b
+   }
+   text = {
+       trigger = {
+           check_variable = { which = sxx_leader_state value > 5 }
+           check_variable = { which = sxx_leader_state value <= 9 }
+       }
+       localization_key = sxx_leader_xp_max_show_k
+   }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_state value > 9 }
+        }
+        localization_key = sxx_leader_xp_max_show_m
+    }
+}
+
+defined_text = {
+   name = GetSxxLeaderXpMax
+   value = value:sxx_leader_xp_max
+}
+
+defined_text = {
+    name = GetSxxLeaderFoundationAdd
+    value = value:sxx_leader_foundation_change_value
+}
+
+defined_text = {
+    name = GetSxxLeaderFoundationAddShow
+    text = {
+        trigger = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_change_value } }
+        }
+        localization_key = sxx_foundation_add_show_1
+    }
+    text = {
+        trigger = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_foundation_change_value } }
+        }
+        localization_key = sxx_foundation_add_show_2
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderFoundationState
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_foundation value >= 15000 }
+        }
+        localization_key = sxx_foundation_t1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_foundation value >= 10000 }
+            check_variable = { which = sxx_leader_foundation value < 15000 }
+        }
+        localization_key = sxx_foundation_t2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_foundation value >= 5000 }
+            check_variable = { which = sxx_leader_foundation value < 10000 }
+        }
+        localization_key = sxx_foundation_t3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_foundation value >= 2500 }
+            check_variable = { which = sxx_leader_foundation value < 5000 }
+        }
+        localization_key = sxx_foundation_t4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_foundation value < 2500 }
+        }
+        localization_key = sxx_foundation_t5
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderBreakChance
+    value = value:value_sxx_break_chance
+}
+
+defined_text = {
+    name = GetSxxLeaderBreakDieChance
+    value = value:value_sxx_break_die_chance
+}
+
+defined_text = {
+    name = GetSxxLeaderPdBreakingChance
+    value = value:value_sxx_pd_breaking_chance
+}
+
+defined_text = {
+    name = GetSxxLeaderNormalPdChance
+    value = value:value_sxx_normal_pd_chance
+}
+
+defined_text = {
+    name = GetSxxLeaderPD
+    text = {
+        trigger = {
+            sxx_leader_is_potential_depletion = yes
+        }
+        localization_key = sxx_leader_pd_show
+    }
+    text = {
+        trigger = {
+            sxx_leader_is_potential_depletion = no
+        }
+        localization_key = sxx_null
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderStopCultivate
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_stop_cultivate
+        }
+        localization_key = sxx_leader_stop_cultivate_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_stop_cultivate }
+        }
+        localization_key = sxx_null
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderPillsLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = pills }
+}
+
+defined_text = {
+    name = GetSxxLeaderWeaponLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = weapon }
+}
+
+defined_text = {
+    name = GetSxxLeaderArrayLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = array }
+}
+
+defined_text = {
+    name = GetSxxLeaderLingmaiLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = lingmai }
+}
+
+defined_text = {
+    name = GetSxxLeaderSwordLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = sword }
+}
+
+defined_text = {
+    name = GetSxxLeaderBodyLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = body }
+}
+
+defined_text = {
+    name = GetSxxLeaderKongwuLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = kongwu }
+}
+defined_text = {
+    name = GetSxxLeaderCibeiLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = cibei }
+}
+defined_text = {
+    name = GetSxxLeaderShanleLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = shanle }
+}
+defined_text = {
+    name = GetSxxLeaderDayuLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = dayu }
+}
+defined_text = {
+    name = GetSxxLeaderFennuLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = fennu }
+}
+defined_text = {
+    name = GetSxxLeaderJielvLawState
+    inline_script = { script = sxx_scripted_loc/sxx_law_state_show LAW = jielv }
+}
+
+defined_text = {
+    name = GetSxxLeaderPillsLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|pills|
+}
+defined_text = {
+    name = GetSxxLeaderWeaponLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|weapon|
+}
+defined_text = {
+    name = GetSxxLeaderArrayLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|array|
+}
+defined_text = {
+    name = GetSxxLeaderLingmaiLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|lingmai|
+}
+defined_text = {
+    name = GetSxxLeaderSwordLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|sword|
+}
+defined_text = {
+    name = GetSxxLeaderBodyLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|body|
+}
+defined_text = {
+    name = GetSxxLeaderKongwuLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|kongwu|
+}
+defined_text = {
+    name = GetSxxLeaderCibeiLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|cibei|
+}
+defined_text = {
+    name = GetSxxLeaderShanleLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|shanle|
+}
+defined_text = {
+    name = GetSxxLeaderDayuLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|dayu|
+}
+defined_text = {
+    name = GetSxxLeaderFennuLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|fennu|
+}
+defined_text = {
+    name = GetSxxLeaderJielvLawExpAdd
+    value = value:sxx_leader_law_exp_add|LAW|jielv|
+}
+
+defined_text = {
+    name = GetSxxLeaderPillsLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|pills|
+}
+defined_text = {
+    name = GetSxxLeaderWeaponLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|weapon|
+}
+defined_text = {
+    name = GetSxxLeaderArrayLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|array|
+}
+defined_text = {
+    name = GetSxxLeaderLingmaiLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|lingmai|
+}
+defined_text = {
+    name = GetSxxLeaderSwordLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|sword|
+}
+defined_text = {
+    name = GetSxxLeaderBodyLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|body|
+}
+defined_text = {
+    name = GetSxxLeaderKongwuLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|kongwu|
+}
+defined_text = {
+    name = GetSxxLeaderCibeiLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|cibei|
+}
+defined_text = {
+    name = GetSxxLeaderShanleLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|shanle|
+}
+defined_text = {
+    name = GetSxxLeaderDayuLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|dayu|
+}
+defined_text = {
+    name = GetSxxLeaderFennuLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|fennu|
+}
+defined_text = {
+    name = GetSxxLeaderJielvLawExpMax
+    value = value:sxx_leader_law_exp_max|LAW|jielv|
+}
+
+defined_text = {
+    name = GetSxxLeaderStopPillsLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_pills_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_pills_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopWeaponLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_weapon_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_weapon_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopArrayLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_array_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_array_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopLingmaiLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_lingmai_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_lingmai_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopSwordLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_sword_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_sword_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopBodyLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_body_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_body_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopKongwuLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_kongwu_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_kongwu_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopCibeiLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_cibei_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_cibei_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopShanleLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_shanle_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_shanle_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopDayuLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_dayu_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_dayu_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopFennuLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_fennu_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_fennu_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+defined_text = {
+    name = GetSxxLeaderStopJielvLaw
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_jielv_law_stop
+        }
+        localization_key = sxx_leader_stop_law_show
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_leader_jielv_law_stop }
+        }
+        localization_key = sxx_null
+    }
+}
+
+#defined_text = {
+#    name = GetSxxLeaderCompSpeedMult
+#    value = value:sxx_leader_speed_gongfa_mult_value_comprehension|NUM|1|
+#}
+
+defined_text = {
+    name = GetSxxLeaderAgeYear
+    value = value:value_sxx_month_to_year|VALUE|sxx_leader_age|
+}
+
+defined_text = {
+    name = GetSxxLeaderTotalAgeMax
+    value = value:sxx_leader_total_age_max
+}
+
+defined_text = {
+    name = GetSxxLeaderAgeMax
+    text = {
+        trigger = {
+            NOR = {
+                is_variable_set = sxx_fairy_leader_state
+                check_variable = { which = sxx_leader_state value >= 7 }
+            }
+        }
+        localization_key = sxx_leader_age_max_show
+    }
+    text = {
+        trigger = {
+            OR = {
+                is_variable_set = sxx_fairy_leader_state
+                check_variable = { which = sxx_leader_state value >= 7 }
+            }
+        }
+        localization_key = sxx_infinity
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderAgeMaxYear
+    text = {
+        trigger = {
+            NOR = {
+                is_variable_set = sxx_fairy_leader_state
+                check_variable = { which = sxx_leader_state value >= 7 }
+            }
+        }
+        localization_key = sxx_leader_age_max_year_show
+    }
+    text = {
+        trigger = {
+            OR = {
+                is_variable_set = sxx_fairy_leader_state
+                check_variable = { which = sxx_leader_state value >= 7 }
+            }
+        }
+        localization_key = sxx_infinity
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderAgeMaxYearValue
+    value = value:value_sxx_month_to_year|VALUE|value:sxx_leader_total_age_max|
+}
+
+defined_text = {
+    name = GetSxxLeaderAgeState
+    text = {
+        trigger = {
+            sxx_leader_age_t1_trigger = yes
+        }
+        localization_key = sxx_age_t1
+    }
+    text = {
+        trigger = {
+            sxx_leader_age_t2_trigger = yes
+        }
+        localization_key = sxx_age_t2
+    }
+    text = {
+        trigger = {
+            sxx_leader_age_t3_trigger = yes
+        }
+        localization_key = sxx_age_t3
+    }
+    text = {
+        trigger = {
+            sxx_leader_age_t4_trigger = yes
+        }
+        localization_key = sxx_age_t4
+    }
+    text = {
+        trigger = {
+            sxx_leader_age_t5_trigger = yes
+        }
+        localization_key = sxx_age_t5
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderPrefer1
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law1_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value < 0 }
+            check_variable = { which = sxx_leader_law1_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value > 0 }
+            check_variable = { which = sxx_leader_law1_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law1_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law1_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderPrefer2
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law2_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value < 0 }
+            check_variable = { which = sxx_leader_law2_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value > 0 }
+            check_variable = { which = sxx_leader_law2_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law2_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law2_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderPrefer3
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law3_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value < 0 }
+            check_variable = { which = sxx_leader_law3_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value > 0 }
+            check_variable = { which = sxx_leader_law3_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law3_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law3_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderPrefer4
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law4_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value < 0 }
+            check_variable = { which = sxx_leader_law4_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value > 0 }
+            check_variable = { which = sxx_leader_law4_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law4_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law4_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderPrefer5
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law5_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value < 0 }
+            check_variable = { which = sxx_leader_law5_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value > 0 }
+            check_variable = { which = sxx_leader_law5_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law5_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law5_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderPrefer6
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value <= -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value <= -3 }
+            check_variable = { which = sxx_leader_law6_prefer value > -5 }
+        }
+        localization_key = sxx_leader_prefer_show_m2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value < 0 }
+            check_variable = { which = sxx_leader_law6_prefer value > -3 }
+        }
+        localization_key = sxx_leader_prefer_show_m1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value = 0 }
+        }
+        localization_key = sxx_leader_prefer_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value > 0 }
+            check_variable = { which = sxx_leader_law6_prefer value < 3 }
+        }
+        localization_key = sxx_leader_prefer_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value >= 3 }
+            check_variable = { which = sxx_leader_law6_prefer value < 5 }
+        }
+        localization_key = sxx_leader_prefer_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_law6_prefer value >= 5 }
+        }
+        localization_key = sxx_leader_prefer_show_3
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderLaw
+    text = {
+        trigger = {
+            NOR = {
+                sxx_leader_has_main_law = { LEVEL = 1 }
+                sxx_leader_has_main_law = { LEVEL = 2 }
+                sxx_leader_has_main_law = { LEVEL = 3 }
+            }
+        }
+        localization_key = sxx_law_none
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_pills
+        }
+        localization_key = sxx_law_pills_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_weapon
+        }
+        localization_key = sxx_law_weapon_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_array
+        }
+        localization_key = sxx_law_array_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_lingmai
+        }
+        localization_key = sxx_law_lingmai_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_sword
+        }
+        localization_key = sxx_law_sword_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_body
+        }
+        localization_key = sxx_law_body_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_kongwu
+        }
+        localization_key = sxx_law_kongwu_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_cibei
+        }
+        localization_key = sxx_law_cibei_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_shanle
+        }
+        localization_key = sxx_law_shanle_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_dayu
+        }
+        localization_key = sxx_law_dayu_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_fennu
+        }
+        localization_key = sxx_law_fennu_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_1_jielv
+        }
+        localization_key = sxx_law_jielv_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_pills
+        }
+        localization_key = sxx_law_pills_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_weapon
+        }
+        localization_key = sxx_law_weapon_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_array
+        }
+        localization_key = sxx_law_array_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_lingmai
+        }
+        localization_key = sxx_law_lingmai_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_sword
+        }
+        localization_key = sxx_law_sword_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_body
+        }
+        localization_key = sxx_law_body_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_kongwu
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_kongwu_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_cibei
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_cibei_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_shanle
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_shanle_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_dayu
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_dayu_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_fennu
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_fennu_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_jielv
+            check_variable = { which = sxx_leader_random_law value = 0 }
+        }
+        localization_key = sxx_law_jielv_2_1
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_kongwu
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_kongwu_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_cibei
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_cibei_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_shanle
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_shanle_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_dayu
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_dayu_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_fennu
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_fennu_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_2_jielv
+            check_variable = { which = sxx_leader_random_law value = 1 }
+        }
+        localization_key = sxx_law_jielv_2_2
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_pills
+        }
+        localization_key = sxx_law_pills_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_weapon
+        }
+        localization_key = sxx_law_weapon_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_array
+        }
+        localization_key = sxx_law_array_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_lingmai
+        }
+        localization_key = sxx_law_lingmai_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_sword
+        }
+        localization_key = sxx_law_sword_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_body
+        }
+        localization_key = sxx_law_body_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_kongwu
+        }
+        localization_key = sxx_law_kongwu_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_cibei
+        }
+        localization_key = sxx_law_cibei_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_shanle
+        }
+        localization_key = sxx_law_shanle_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_dayu
+        }
+        localization_key = sxx_law_dayu_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_fennu
+        }
+        localization_key = sxx_law_fennu_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_leader_main_law_3_jielv
+        }
+        localization_key = sxx_law_jielv_3
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_time_lord_injury
+            has_leader_flag = sxx_leader_main_law_3_time
+        }
+        localization_key = sxx_law_time_3_alt
+    }
+    text = {
+        trigger = {
+            NOT = { has_leader_flag = sxx_time_lord_injury }
+            has_leader_flag = sxx_leader_main_law_3_time
+        }
+        localization_key = sxx_law_time_3
+    }
+}
+
+defined_text = {
+    name = GetSxxRulerTraitBonus
+    value = sxx_ruler_trait_bonus
+}
+defined_text = {
+    name = GetSxxLeaderTalentAfter
+    value = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_talent_after_add|
+}
+defined_text = {
+    name = GetSxxLeaderCompAfter
+    value = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_comp_after_add|
+}
+
+defined_text = {
+    name = GetSxxLeaderWeaponLevel
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = 0 }
+        }
+        localization_key = sxx_leader_weapon_level_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_2_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_3_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_4_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_5_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_6_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_7_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_8_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_3
+    }
+}
+defined_text = {
+    name = GetSxxLeaderWeapon2Level
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = 0 }
+        }
+        localization_key = sxx_leader_weapon_level_show_0
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_2_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_3_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_4_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_5_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_6_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_7_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_8_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10_3
+    }
+}
+
+defined_text = {
+    name = GetSxxMirrorLevel
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 1 }
+        }
+        localization_key = sxx_leader_weapon_level_show_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 2 }
+        }
+        localization_key = sxx_leader_weapon_level_show_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 3 }
+        }
+        localization_key = sxx_leader_weapon_level_show_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 4 }
+        }
+        localization_key = sxx_leader_weapon_level_show_4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 5 }
+        }
+        localization_key = sxx_leader_weapon_level_show_5
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 6 }
+        }
+        localization_key = sxx_leader_weapon_level_show_6
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 7 }
+        }
+        localization_key = sxx_leader_weapon_level_show_7
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 8 }
+        }
+        localization_key = sxx_leader_weapon_level_show_8
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 9 }
+        }
+        localization_key = sxx_leader_weapon_level_show_9
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_mirror_level value = 10 }
+        }
+        localization_key = sxx_leader_weapon_level_show_10
+    }
+}
+
+
+defined_text = {
+    name = GetSxxLeaderWeaponFragment
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon_water
+        }
+        localization_key = sxx_hundun_weapon_water_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon_illiusion
+        }
+        localization_key = sxx_hundun_weapon_illiusion_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon_time
+        }
+        localization_key = sxx_hundun_weapon_time_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon_yang
+        }
+        localization_key = sxx_hundun_weapon_yang_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon_yin
+        }
+        localization_key = sxx_hundun_weapon_yin_show
+    }
+}
+
+defined_text = {
+    name = GetSxxLeaderWeapon2Fragment
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon2_water
+        }
+        localization_key = sxx_hundun_weapon_water_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon2_illiusion
+        }
+        localization_key = sxx_hundun_weapon_illiusion_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon2_time
+        }
+        localization_key = sxx_hundun_weapon_time_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon2_yang
+        }
+        localization_key = sxx_hundun_weapon_yang_show
+    }
+    text = {
+        trigger = {
+            has_leader_flag = sxx_hundun_weapon2_yin
+        }
+        localization_key = sxx_hundun_weapon_yin_show
+    }
+}
+
+defined_text = {
+    name = GetSxxFairyLeaderLittleState
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 6 }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.3| }
+        }
+        localization_key = sxx_pop_state_show_6_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 6 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.3| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.6| }
+        }
+        localization_key = sxx_pop_state_show_6_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 6 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.6| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.9| }
+        }
+        localization_key = sxx_pop_state_show_6_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 6 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.9| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|1| }
+        }
+        localization_key = sxx_pop_state_show_6_4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 6 }
+            check_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_max }
+        }
+        localization_key = sxx_pop_state_show_6_5
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 7 }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.1| }
+        }
+        localization_key = sxx_pop_state_show_7_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 7 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.1| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.2| }
+        }
+        localization_key = sxx_pop_state_show_7_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 7 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.2| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.4| }
+        }
+        localization_key = sxx_pop_state_show_7_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 7 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.4| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.8| }
+        }
+        localization_key = sxx_pop_state_show_7_4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 7 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.8| }
+        }
+        localization_key = sxx_pop_state_show_7_5
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 8 }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.1| }
+        }
+        localization_key = sxx_pop_state_show_10_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 8 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.1| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.2| }
+        }
+        localization_key = sxx_pop_state_show_10_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 8 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.2| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.4| }
+        }
+        localization_key = sxx_pop_state_show_10_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 8 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.4| }
+            check_variable = { which = sxx_fairy_leader_xp value < value:sxx_fairy_leader_xp_max|MULT|0.8| }
+        }
+        localization_key = sxx_pop_state_show_10_4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_fairy_leader_state value = 8 }
+            check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max|MULT|0.8| }
+        }
+        localization_key = sxx_pop_state_show_10_5
+    }
+}
+
+define_text = {
+    name = GetSxxFairyInfo
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10001 } }
+        localization_key = sxx_fairy_info_0_1_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10002 } }
+        localization_key = sxx_fairy_info_0_2_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10003 } }
+        localization_key = sxx_fairy_info_0_3_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10004 } }
+        localization_key = sxx_fairy_info_0_4_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10601 } }
+        localization_key = sxx_fairy_info_6_1_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10701 } }
+        localization_key = sxx_fairy_info_7_1_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10801 } }
+        localization_key = sxx_fairy_info_8_1_tt
+    }
+    text = {
+        trigger = { check_variable = { which = sxx_fairy_info value = 10802 } }
+        localization_key = sxx_fairy_info_8_2_tt
+    }
+}
+
+defined_text = {
+    name = GetSxxFairyLeaderXpMax
+    value = value:sxx_fairy_leader_xp_max
+}
+
+defined_text = {
+    name = GetSxxCultivationData
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_1_1 value > 0 }
+            NOR = {
+                check_variable = { which = sxx_cultivation_data_2_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_3_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_4_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_5_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_1
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_2_1 value > 0 }
+            NOR = {
+                check_variable = { which = sxx_cultivation_data_3_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_4_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_5_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_2
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_3_1 value > 0 }
+            NOR = {
+                check_variable = { which = sxx_cultivation_data_4_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_5_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_3
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_4_1 value > 0 }
+            NOR = {
+                check_variable = { which = sxx_cultivation_data_5_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_4
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_5_1 value > 0 }
+            NOR = {
+                check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+                check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_5
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_6_1 value > 0 }
+            NOT = {
+                check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+            }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_6
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_7_1 value > 0 }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_7
+    }
+    text = {
+        trigger = {
+            check_variable = { which = sxx_cultivation_data_fairy_1 value > 0 }
+        }
+        localization_key = sxx_cultivation_data_chain_desc_fairy
+    }
+}
+
+defined_text = {
+    name = GetSxxFairyCount
+    text = {
+        trigger = {
+            OR = {
+                check_variable = { which = sxx_fairy_6_count value > 0 }
+                check_variable = { which = sxx_fairy_6_summon_count value > 0 }
+            }
+            NOR = {
+                check_variable = { which = sxx_fairy_7_count value > 0 }
+                check_variable = { which = sxx_fairy_7_summon_count value > 0 }
+                check_variable = { which = sxx_fairy_8_count value > 0 }
+                check_variable = { which = sxx_fairy_8_summon_count value > 0 }
+                check_variable = { which = sxx_fairy_9_count value > 0 }
+                check_variable = { which = sxx_fairy_9_summon_count value > 0 }
+            }
+        }
+        localization_key = sxx_ascend_chain_desc_6
+    }
+    text = {
+        trigger = {
+            OR = {
+                check_variable = { which = sxx_fairy_7_count value > 0 }
+                check_variable = { which = sxx_fairy_7_summon_count value > 0 }
+            }
+            NOR = {
+                check_variable = { which = sxx_fairy_8_count value > 0 }
+                check_variable = { which = sxx_fairy_8_summon_count value > 0 }
+                check_variable = { which = sxx_fairy_9_count value > 0 }
+                check_variable = { which = sxx_fairy_9_summon_count value > 0 }
+            }
+        }
+        localization_key = sxx_ascend_chain_desc_7
+    }
+    text = {
+        trigger = {
+            OR = {
+                check_variable = { which = sxx_fairy_8_count value > 0 }
+                check_variable = { which = sxx_fairy_8_summon_count value > 0 }
+            }
+            NOR = {
+                check_variable = { which = sxx_fairy_9_count value > 0 }
+                check_variable = { which = sxx_fairy_9_summon_count value > 0 }
+            }
+        }
+        localization_key = sxx_ascend_chain_desc_8
+    }
+    text = {
+        trigger = {
+            OR = {
+                check_variable = { which = sxx_fairy_9_count value > 0 }
+                check_variable = { which = sxx_fairy_9_summon_count value > 0 }
+            }
+        }
+        localization_key = sxx_ascend_chain_desc_9
+    }
+}

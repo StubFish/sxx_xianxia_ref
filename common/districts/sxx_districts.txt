@@ -1,0 +1,569 @@
+@base_cost = 300
+@city_cost = 500
+
+district_sxx_city = {
+	expansion_planner = yes
+	base_buildtime = 480
+
+	default_starting_district = yes
+
+	custom_gui = sxx_planet_district_sxx_city_ui
+
+	zone_slots = {
+		slot_sxx_city_government
+		slot_city_01
+		slot_city_02
+	}
+
+	show_on_uncolonized = {
+		#NOT = { uses_district_set = standard } #
+		OR = {
+			uses_district_set = sxx_heaven
+			uses_district_set = sxx_blessed_spot
+		}
+		from = { sxx_country_can_cultivate = yes }
+	}
+
+	potential = {
+		#NOT = { uses_district_set = standard } #
+		OR = {
+			uses_district_set = sxx_heaven
+			uses_district_set = sxx_blessed_spot
+		}
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		always = yes
+	}
+
+	#destroy_trigger = {
+	#	exists = owner
+	#	owner = { sxx_country_can_cultivate = no }
+	#}
+
+	conversion_ratio = 1
+	convert_to = {
+		district_crashed_slaver_ship
+		district_arcology_housing
+		district_rw_city
+		district_nexus
+		district_hive
+		district_prison
+		district_craglands
+		district_mindlink
+		district_crashed_slaver_ship
+		district_resort
+		district_slave
+		district_ark_basic
+		##################
+		district_city
+		district_sxx_battlefieldpass
+		##################
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = @city_cost
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 1000
+	}
+
+	inline_script = {
+		script = districts/ai_urban_district_extra_weighting
+	}
+}
+
+district_sxx_dongfu = {
+	expansion_planner = yes
+	base_buildtime = 240
+	is_uncapped = {
+		always = no
+	}
+	#default_starting_district = yes
+
+	custom_gui = sxx_planet_district_sxx_dongfu_ui
+
+	prerequisites = { tech_sxx_daochang_1 }
+
+	zone_slots = {
+		slot_sxx_dongfu
+	}
+
+	show_on_uncolonized = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		from = { sxx_country_can_cultivate = yes }
+	}
+
+	potential = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		NOT = { has_modifier = resort_colony }
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = no }
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 300
+			mult = value:sxx_planet_xumi_level_pow
+		}
+		upkeep = {
+			energy = 1
+			mult = value:sxx_planet_xumi_level_pow
+		}
+	}
+
+	triggered_planet_modifier = {
+		planet_housing_add = 400
+		job_sxx_dongfu_cultivator_add = 20
+		job_sxx_lingmai_cultivator_add = 40
+		sxx_lingqi_add = -0.1
+		mult = value:sxx_planet_xumi_level_pow
+	}
+	planet_modifier = {
+		district_sxx_stones_max_add = -1
+		district_sxx_lingyao_max_add = -1
+		district_sxx_pw_max_add = -1
+	}
+
+	ai_resource_production = {
+		unity = 40
+		sxx_gongfa = 2
+		trigger = {
+			always = yes
+		}
+	}
+	ai_resource_production = {
+		energy = 60
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_dongfu
+			}
+		}
+	}
+	ai_resource_production = {
+		physics_research = 40
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_dongfu_physics
+			}
+		}
+	}
+}
+
+district_sxx_stones = {
+	expansion_planner = yes
+	base_buildtime = 240
+	is_uncapped = {
+		always = no
+	}
+
+	custom_gui = sxx_planet_district_sxx_stones_ui
+
+	zone_slots = {
+		slot_sxx_stones
+	}
+
+	show_on_uncolonized = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		from = { sxx_country_can_cultivate = yes }
+	}
+
+	potential = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	allow = {
+		NOT = { has_modifier = resort_colony }
+	}
+
+	#destroy_trigger = {
+	#	exists = owner
+	#	owner = { sxx_country_can_cultivate = no }
+	#}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 300
+			mult = value:sxx_planet_xumi_level_pow
+		}
+		upkeep = {
+			energy = 1
+			mult = value:sxx_planet_xumi_level_pow
+		}
+	}
+
+	triggered_planet_modifier = {
+		planet_housing_add = 200
+		job_sxx_secular_stones_miner_add = 100
+		job_sxx_cult_stones_miner_add = 20
+		sxx_lingqi_add = -0.1
+		mult = value:sxx_planet_xumi_level_pow
+	}
+	planet_modifier = {
+		district_sxx_dongfu_max_add = -1
+		district_sxx_lingyao_max_add = -1
+		district_sxx_pw_max_add = -1
+	}
+
+	ai_resource_production = {
+		sxx_stones = 60
+		minerals = 40
+		trigger = {
+			always = yes
+		}
+	}
+	ai_resource_production = {
+		engineering_research = 20
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_stones_engineering
+			}
+		}
+	}
+}
+
+district_sxx_lingyao = {
+	expansion_planner = yes
+	base_buildtime = 240
+	is_uncapped = {
+		always = no
+	}
+
+	custom_gui = sxx_planet_district_sxx_lingyao_ui
+
+	zone_slots = {
+		slot_sxx_lingyao
+	}
+
+	show_on_uncolonized = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		from = { sxx_country_can_cultivate = yes }
+	}
+
+	potential = {
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = nomad
+			uses_district_set = sxx_blessed_spot
+		}
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	#allow = {
+	#	NOT = { has_modifier = resort_colony }
+	#}
+
+	destroy_trigger = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = no }
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 300
+			mult = value:sxx_planet_xumi_level_pow
+		}
+		upkeep = {
+			energy = 1
+			mult = value:sxx_planet_xumi_level_pow
+		}
+	}
+
+	triggered_planet_modifier = {
+		planet_housing_add = 200
+		job_sxx_secular_farmer_disciple_add = 100
+		job_sxx_cult_farmer_disciple_add = 20
+		sxx_lingqi_add = -0.1
+		mult = value:sxx_planet_xumi_level_pow
+	}
+	planet_modifier = {
+		district_sxx_dongfu_max_add = -1
+		district_sxx_stones_max_add = -1
+		district_sxx_pw_max_add = -1
+	}
+
+	ai_resource_production = {
+		food = 120
+		trigger = {
+			always = yes
+		}
+	}
+	ai_resource_production = {
+		society_research = 20
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_lingyao_society
+			}
+		}
+	}
+	# ai_resource_production = {
+	# 	sxx_pills = 0.2
+	# 	trigger = {
+	# 		has_zone = {
+	# 			zone = zone_sxx_lingyao_pills
+	# 		}
+	# 	}
+	# }
+}
+
+district_sxx_pw = {
+	expansion_planner = yes
+	base_buildtime = 240
+	is_uncapped = {
+		always = no
+	}
+
+	custom_gui = sxx_planet_district_sxx_pw_ui
+
+	zone_slots = {
+		slot_sxx_pw
+	}
+
+	prerequisites = { tech_sxx_liandanfang_1 tech_sxx_lianqishi_1 }
+
+	show_on_uncolonized = {
+		uses_district_set = sxx_blessed_spot
+		from = { sxx_country_can_cultivate = yes }
+	}
+
+	potential = {
+		uses_district_set = sxx_blessed_spot
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	#allow = {
+	#	NOT = { has_modifier = resort_colony }
+	#}
+
+	destroy_trigger = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = no }
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			minerals = 300
+			mult = value:sxx_planet_xumi_level_pow
+		}
+		upkeep = {
+			energy = 1
+			mult = value:sxx_planet_xumi_level_pow
+		}
+	}
+
+	triggered_planet_modifier = {
+		planet_housing_add = 200
+		job_sxx_pills_maker_add = 5
+		job_sxx_weapon_maker_add = 5
+		job_foundry_add = 50
+		job_artisan_add = 50
+		sxx_lingqi_add = -0.1
+		mult = value:sxx_planet_xumi_level_pow
+	}
+	planet_modifier = {
+		district_sxx_dongfu_max_add = -1
+		district_sxx_stones_max_add = -1
+		district_sxx_lingyao_max_add = -1
+	}
+
+	ai_resource_production = {
+		sxx_pills = 2
+		sxx_weapon = 2
+		trigger = {
+			NOR = {
+				has_zone = { zone = zone_sxx_pw }
+				has_zone = { zone = zone_sxx_pills }
+				has_zone = { zone = zone_sxx_weapon }
+			}
+		}
+	}
+	ai_resource_production = {
+		sxx_pills = 2
+		sxx_weapon = 2
+		alloys = 2
+		consumer_goods = 4
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_pw
+			}
+		}
+	}
+	ai_resource_production = {
+		sxx_pills = 4
+		physics_research = 80
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_pills
+			}
+		}
+	}
+	ai_resource_production = {
+		sxx_weapon = 4
+		engineering_research = 80
+		trigger = {
+			has_zone = {
+				zone = zone_sxx_weapon
+			}
+		}
+	}
+}
+
+district_sxx_battlefieldpass = {
+	expansion_planner = yes
+	base_buildtime = 720
+	default_starting_district = yes
+
+	custom_gui = sxx_planet_district_sxx_battlefieldpass_ui
+
+	is_uncapped = {
+		always = yes
+	}
+
+	zone_slots = {
+		slot_sxx_battlefield
+	}
+
+	show_on_uncolonized = {
+		uses_district_set = sxx_battlefield
+		is_planet_class = pc_sxx_battlefield
+		from = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+	}
+
+	potential = {
+		uses_district_set = sxx_battlefield
+		is_planet_class = pc_sxx_battlefield
+		exists = owner
+		owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+	}
+
+	allow = {
+		NOT = { has_modifier = resort_colony }
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = { NOT = { has_crisis_level = crisis_sxx_worldupgrade_level_2 } }
+	}
+
+	resources = {
+		category = planet_districts
+		cost = {
+			sxx_stones = 10000
+			sxx_weapon = 100
+		}
+		upkeep = {
+			sxx_stones = 10
+		}
+	}
+
+	planet_modifier = {
+		job_sxx_battlefield_soldier_add = 400
+		job_sxx_battlefield_warrior_add = 80
+		job_sxx_battlefield_commander_add = 16
+	}
+
+	triggered_planet_modifier = {
+		potential = { has_sxx_worldup_level_1 = yes }
+		job_sxx_battlefield_guardian_add = 2
+	}
+
+	conversion_ratio = 1
+	convert_to = {
+		district_crashed_slaver_ship
+		district_arcology_housing
+		district_rw_city
+		district_nexus
+		district_hive
+		district_prison
+		district_craglands
+		district_mindlink
+		district_crashed_slaver_ship
+		district_resort
+		district_slave
+		##################
+		district_city
+		district_sxx_city
+		##################
+	}
+}

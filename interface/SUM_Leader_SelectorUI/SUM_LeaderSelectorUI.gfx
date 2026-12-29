@@ -1,0 +1,120 @@
+spriteTypes = {
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+	# sxx_leaderselector_ui
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BG"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BG.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_TBG"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/TBG.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BG_SMALL"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BG_SMALL.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_TBG_SMALL"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/TBG_SMALL.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_Title"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/Title.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_Close"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/Close.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_GREY.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_WHITE.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_GREEN.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_BLUE.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_PURPLE.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_YELLOW.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_ORANGE.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN_RED.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_FAIRY_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_fairy_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_GREY_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_grey_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_WHITE_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_white_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_GREEN_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_green_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_BLUE_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_blue_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_purple_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_yellow_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_orange_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN_RED_SELECT"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/btn_sxx_red_select.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN2"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN2.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN3"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN3.dds"
+	}
+	spriteType = {
+		name = "GFX_button_sxx_leaderselector_ui_BTN4"
+		texturefile = "gfx/interface/sxx_leaderselector_ui/BTN4.dds"
+	}
+	portraitType = {
+		name = "GFX_portrait_mask_SUM"
+		masking_texture = "gfx/interface/diplomacy/SUM_diplomacy_portrait_mask.dds"
+		effectFile = "gfx/FX/buttonstate_rendertarget.shader"
+		type = room
+		character = yes
+	}
+}

@@ -1,0 +1,299 @@
+sxx_daolv_modifier_mult_value = {
+    base = 2
+    pow = prev.sxx_pop_state
+    round = yes # pow会莫名多出小数点
+    divide = 2
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_daolv_effect_mult|
+
+    modifier = {
+        prev = { is_sxx_fairy_leader = yes }
+        mult = 2
+    }
+}
+
+sxx_blood_level_fairy_count_factor = {
+    base = 0.1
+    mult = owner.sxx_blood_lv$LEVEL$_fairy_count
+    add = 1
+}
+
+sxx_bloodline_lv1_awaken_chance_show = {
+    base = 320
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|1|
+    divide = value:sxx_bloodline_lv1_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv1_awaken_chance_divide = {
+    base = 320
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|1|
+    add = 680
+}
+
+sxx_bloodline_lv2_awaken_chance_show = {
+    base = 160
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|2|
+    divide = value:sxx_bloodline_lv2_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv2_awaken_chance_divide = {
+    base = 160
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|2|
+    add = 840
+}
+
+sxx_bloodline_lv3_awaken_chance_show = {
+    base = 80
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|3|
+    divide = value:sxx_bloodline_lv3_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv3_awaken_chance_divide = {
+    base = 80
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|3|
+    add = 920
+}
+
+sxx_bloodline_lv4_awaken_chance_show = {
+    base = 40
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|4|
+    divide = value:sxx_bloodline_lv4_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv4_awaken_chance_divide = {
+    base = 40
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|4|
+    add = 960
+}
+
+sxx_bloodline_lv5_awaken_chance_show = {
+    base = 20
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|5|
+    divide = value:sxx_bloodline_lv5_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv5_awaken_chance_divide = {
+    base = 20
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|5|
+    add = 980
+}
+
+sxx_bloodline_lv6_awaken_chance_show = {
+    base = 10
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|6|
+    divide = value:sxx_bloodline_lv6_awaken_chance_divide
+    mult = 100
+}
+
+sxx_bloodline_lv6_awaken_chance_divide = {
+    base = 10
+    mult = value:sxx_blood_level_fairy_count_factor|LEVEL|6|
+    add = 990
+}
+
+sxx_coins_change_value = {
+    base = $COINS$
+    [[BY_LEVEL]
+        modifier = {
+            factor = 2
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_2_country
+        }
+        modifier = {
+            factor = 3
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_3_country
+        }
+        modifier = {
+            factor = 4
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_4_country
+        }
+        modifier = {
+            factor = 5
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_5_country
+        }
+        modifier = {
+            factor = 6
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_6_country
+        }
+        modifier = {
+            factor = 7
+            always = $BY_LEVEL|no$
+            has_modifier = sxx_state_7_country
+        }
+    ]
+}
+
+sxx_task_weight_modifier = {
+    base = 1
+
+    [[MIN_STATE]
+        modifier = {
+            factor = 0
+            is_sxx_$MIN_STATE$_country = no
+        }
+    ]
+    [[MAX_STATE]
+        modifier = {
+            factor = 0
+            is_sxx_$MAX_STATE$_country = yes
+        }
+    ]
+    [[SERIES]
+        modifier = {
+            factor = 0
+            NOT = { check_variable = { which = sxx_task_$SERIES$_finished value = $SERIES_NUM|0$ } }
+        }
+    ]
+}
+
+######################################### 飞升 ################################################
+
+sxx_fairy_leader_xp_get = {
+    base = 0
+    add = sxx_fairy_leader_talent
+    divide = 100
+    mult = $MULT$
+    min = 0
+}
+
+sxx_fairy_leader_good_get_factor = {
+    base = 0
+    add = sxx_fairy_leader_comprehension
+    divide = 50
+    min = 0
+}
+
+sxx_fairy_factor = {
+    base = 1
+
+    divide = $VARIABLE$
+
+    min = 0.0001
+}
+
+sxx_fairy_factor_next = {
+    base = 0
+    add = $ADD$
+    mult = $VARIABLE$
+    add = 1
+}
+
+sxx_fairy_environment_factor_break = {
+    base = 1
+
+    modifier = {
+        add = 0.1
+        has_global_flag = sxx_fairy_environment_1_0
+        has_country_flag = sxx_fairy_environment_1_0_known
+    }
+    modifier = {
+        add = 0.25
+        has_global_flag = sxx_fairy_environment_1_1
+        has_country_flag = sxx_fairy_environment_1_1_known
+    }
+
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_0
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_0
+        has_country_flag = sxx_fairy_environment_2_0_known
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_3_1
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_3_1
+        has_country_flag = sxx_fairy_environment_2_3_1_known
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_3_2
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_2_3_2
+        has_country_flag = sxx_fairy_environment_2_3_2_known
+    }
+
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_3_0
+    }
+    modifier = {
+        add = 0.05
+        has_global_flag = sxx_fairy_environment_3_0
+        has_country_flag = sxx_fairy_environment_3_0_known
+    }
+
+    min = 0
+}
+
+sxx_fairy_environment_factor_die = {
+    base = 1
+
+    modifier = {
+        add = 0.1
+        has_global_flag = sxx_fairy_environment_1_0
+    }
+    modifier = {
+        subtract = 0.05
+        has_global_flag = sxx_fairy_environment_1_0
+        has_country_flag = sxx_fairy_environment_1_0_known
+    }
+    modifier = {
+        add = 0.25
+        has_global_flag = sxx_fairy_environment_1_1
+    }
+    modifier = {
+        subtract = 0.1
+        has_global_flag = sxx_fairy_environment_1_1
+        has_country_flag = sxx_fairy_environment_1_1_known
+    }
+
+    modifier = {
+        add = 0.02
+        has_global_flag = sxx_fairy_environment_2_1
+    }
+    modifier = {
+        subtract = 0.01
+        has_global_flag = sxx_fairy_environment_2_1
+        has_country_flag = sxx_fairy_environment_2_1_known
+    }
+    modifier = {
+        add = 0.1
+        has_global_flag = sxx_fairy_environment_2_2
+    }
+    modifier = {
+        subtract = 0.05
+        has_global_flag = sxx_fairy_environment_2_2
+        has_country_flag = sxx_fairy_environment_2_2_known
+    }
+
+    min = 0
+}
+
+sxx_fairy_qiyun_mult_value = {
+    base = 0
+    add = sxx_fairy_9_summon_count
+    mult = 8
+    add = sxx_fairy_8_summon_count
+    add = sxx_fairy_8_summon_count
+    add = sxx_fairy_8_summon_count
+    add = sxx_fairy_8_summon_count
+    add = sxx_fairy_7_summon_count
+    add = sxx_fairy_7_summon_count
+    add = sxx_fairy_6_summon_count
+}

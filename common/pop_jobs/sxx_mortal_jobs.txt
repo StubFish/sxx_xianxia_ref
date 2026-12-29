@@ -1,0 +1,312 @@
+sxx_secular_stones_miner = {
+    category = worker
+    clothes_texture_index = 2
+
+    swappable_data = {
+        default = {
+            condition_string = WORKER_JOB_TRIGGER
+            building_icon = building_sxx_stones_mine_1
+            icon = sxx_cult_stones_miner
+        }
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    possible_precalc = can_fill_worker_job
+
+    #possible = { has_pop_group_flag = sxx_pop_state_1 }
+
+    resources = {
+        category = planet_sxx_secular_stones_miners
+        produces = {
+            sxx_stones = 6
+            minerals = 4
+        }
+    }
+
+    weight = {
+        weight = 50
+        # low income modifier
+        modifier = {
+            factor = 1.2
+            exists = planet
+            planet = {
+                has_available_jobs = "sxx_secular_stones_miner"
+            }
+            exists = owner
+            owner = {
+                is_ai = yes
+                has_monthly_income = {
+                    resource = sxx_stones
+                    value < 5
+                }
+            }
+        }
+    }
+
+    promotion = {
+        time = @standard_promotion_time
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = worker
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}
+
+sxx_secular_farmer_disciple = {
+    category = worker
+    clothes_texture_index = 2
+
+    swappable_data = {
+        default = {
+            condition_string = WORKER_JOB_TRIGGER
+            building_icon = building_sxx_lingyao
+            icon = sxx_cult_farmer_disciple
+        }
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    possible_precalc = can_fill_worker_job
+
+    resources = {
+        category = planet_sxx_secular_farmer_disciples
+        produces = {
+            food = 12
+        }
+        upkeep = {
+            sxx_stones = 1
+        }
+    }
+
+    weight = {
+        weight = 50
+        # low income modifier
+        modifier = {
+            factor = 1.2
+            exists = planet
+            planet = {
+                has_available_jobs = "sxx_secular_farmer_disciple"
+            }
+            exists = owner
+            owner = {
+                is_ai = yes
+                has_monthly_income = {
+                    resource = food
+                    value < 5
+                }
+            }
+        }
+    }
+
+    promotion = {
+        time = @standard_promotion_time
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = worker
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}
+
+sxx_pills_processor = {
+    category = specialist
+    clothes_texture_index = 2
+
+    swappable_data = {
+        default = {
+            condition_string = SPECIALIST_JOB_TRIGGER
+            building_icon = building_sxx_pills_processing_center
+            icon = bath_attendant_machine
+        }
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    possible_precalc = can_fill_specialist_job
+
+    resources = {
+        category = planet_sxx_pills_processors
+        produces = {
+            volatile_motes = 2
+            exotic_gases = 2
+            rare_crystals = 2
+            sr_dark_matter = 1
+        }
+    }
+
+    weight = {
+        weight = 75
+    }
+
+    promotion = {
+        time = @standard_promotion_time
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = specialist
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}
+
+sxx_weapon_processor = {
+    category = specialist
+    clothes_texture_index = 2
+
+    swappable_data = {
+        default = {
+            condition_string = SPECIALIST_JOB_TRIGGER
+            building_icon = building_sxx_weapon_processing_center
+            icon = bath_attendant_hive
+        }
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    possible_precalc = can_fill_specialist_job
+
+    resources = {
+        category = planet_sxx_weapon_processors
+        produces = {
+            consumer_goods = 10
+            alloys = 5
+            sr_living_metal = 1
+            nanites = 1
+        }
+    }
+
+    weight = {
+        weight = 75
+    }
+
+    promotion = {
+        time = @standard_promotion_time
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = specialist
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}
+
+sxx_battlefield_purge = {
+    category = sxx_purge
+    purge = purge_sxx_heaven
+    first_come_first_served = yes
+    is_capped_by_modifier = no
+    ignores_sapience = yes
+
+    swappable_data = {
+        default = {
+            icon = purge
+        }
+    }
+
+    tags = { }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        has_planet = yes
+    }
+    possible = {
+        planet = { is_planet_class = pc_sxx_battlefield }
+        sxx_species_has_xiuxian_trait = no
+    }
+
+    resources = {
+        category = planet_jobs
+    }
+
+    weight = {
+        weight = 100000
+    }
+
+    demotion = {
+        time = 0
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = sxx_purge
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}
+
+sxx_guiyi_purge = {
+    category = sxx_purge
+    purge = purge_sxx_heaven
+    first_come_first_served = yes
+    is_capped_by_modifier = no
+    ignores_sapience = yes
+
+    swappable_data = {
+        default = {
+            icon = purge
+        }
+    }
+
+    tags = { }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        has_planet = yes
+    }
+    possible = {
+        owner = {
+            is_country_type = sxx_taixuan
+        }
+    }
+
+    resources = {
+        category = planet_jobs
+    }
+
+    weight = {
+        weight = 20000000
+    }
+
+    promotion = {
+        time = 0
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = sxx_purge
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+
+    demotion = {
+        time = 0
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = sxx_purge
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+}

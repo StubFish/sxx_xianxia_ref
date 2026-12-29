@@ -1,0 +1,16 @@
+namespace = sxx_observer
+
+# War in Heaven - One Side Wins
+observer_event = {
+    id = sxx_observer.200
+    title = sxx_enclave.500.name
+    desc = sxx_enclave.503.desc
+    picture = GFX_evt_analyzing_artifacts
+    show_sound = event_alien_signal
+
+    is_triggered_only = yes
+
+    option = {
+        name = OK
+    }
+}

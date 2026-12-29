@@ -1,0 +1,92 @@
+cb_sxx_evil = {
+	show_in_diplomacy = no
+	show_notification = no
+	potential = {
+	#	is_country_type = default
+		has_active_tradition = tr_sxx_rumo_adopt
+		has_policy_flag = unrestricted_wars
+		NOT = { is_in_federation_with = from }
+	}
+	is_valid = {
+		NOT = { is_overlord_to = FROM }
+		OR = {
+			is_subject = no
+			overlord = { NOT = { is_same_value = from } }
+		}
+		has_total_war_cb = no
+	}
+}
+
+cb_sxx_anti_evil = {
+	show_in_diplomacy = no
+	show_notification = no
+	potential = {
+		is_country_type = default
+		NOT = { is_in_federation_with = from }
+	}
+	is_valid = {
+		from = {
+			has_active_tradition = tr_sxx_rumo_adopt
+		}
+		NOT = { is_overlord_to = FROM }
+		OR = {
+			is_subject = no
+			overlord = { NOT = { is_same_value = from } }
+		}
+		has_total_war_cb = no
+	}
+}
+
+cb_sxx_rob_holy_vessel = {
+	#show_in_diplomacy = no
+	show_notification = yes
+	potential = {
+		has_crisis_level = crisis_sxx_worldupgrade_level_1
+		from = {
+			OR = {
+				has_relic = r_sxx_sphere
+				has_relic = r_sxx_crystal
+				has_relic = r_sxx_cube
+			}
+		}
+		NOT = { is_in_federation_with = from }
+	}
+	is_valid = {
+		NOT = { is_overlord_to = FROM }
+		OR = {
+			is_subject = no
+			overlord = { NOT = { is_same_value = from } }
+		}
+	}
+}
+
+cb_sxx_wuxing = {
+	#show_in_diplomacy = no
+	show_notification = yes
+	potential = {
+		sxx_has_origin_wuxing = yes
+		from = {
+			has_country_flag = sxx_changsheng_country
+			has_country_flag = sxx_get_practice_52
+		}
+		NOT = { is_in_federation_with = from }
+	}
+	is_valid = {
+		NOT = { is_overlord_to = FROM }
+		OR = {
+			is_subject = no
+			overlord = { NOT = { is_same_value = from } }
+		}
+	}
+}
+
+
+cb_sxx_fe1_punishment = {
+	show_notification = yes
+	potential = {
+		is_sxx_fallen_1 = yes
+	}
+	is_valid = {
+		always = yes
+	}
+}

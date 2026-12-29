@@ -1,0 +1,1928 @@
+building_sxx_shengxiantai = {
+    base_buildtime = @b1_time
+    category = government
+    position_priority = 60
+    planet_limit = 1
+
+    building_sets = {
+        government
+        urban
+    }
+
+    potential = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        if = {
+            limit = {
+                exists = orbital_defence
+            }
+            orbital_defence = {
+                exists = starbase
+                starbase = {
+                    NOR = {
+                        has_starbase_building = ring_sxx_shengxiantai
+                        is_starbase_building_building = ring_sxx_shengxiantai
+                    }
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = no }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b1_minerals
+        }
+        upkeep = {
+            energy = @b1_upkeep
+            sxx_stones = 1
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            NOT = { owner = { has_active_tradition = tr_sxx_bishi_yuanzhe } }
+        }
+        sxx_shengxian_monthly_add = 50
+        job_sxx_walker_add = 100
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { has_active_tradition = tr_sxx_bishi_yuanzhe }
+        }
+        sxx_shengxian_monthly_add = 100
+        job_sxx_walker_add = 80
+    }
+
+    triggered_desc = {
+        text = building_sxx_shengxiantai_effect_desc
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+
+building_sxx_stones_energy_plant = {
+    base_buildtime = @b1_time
+    category = manufacturing
+    position_priority = 105
+    planet_limit = 1
+
+    building_sets = {
+        #mining
+        generator
+        fallen_empire_generator
+        sxx_stones
+    }
+
+    potential = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        always = yes
+    }
+
+    destroy_trigger = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = no }
+    }
+
+    prerequisites = { tech_sxx_stones_energy_plant }
+
+    planet_modifier = {
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b1_minerals
+        }
+        produces = {
+            trigger = {
+                owner = { NOT = { has_deficit = sxx_stones } }
+            }
+            energy = 250
+        }
+        upkeep = {
+            trigger = {
+                owner = { NOT = { has_deficit = sxx_stones } }
+            }
+            sxx_stones = 50
+        }
+    }
+
+    ai_resource_production = {
+        trigger = {
+            owner = { resource_income_compare = { resource = sxx_stones value > 50 } }
+        }
+        energy = 250
+    }
+}
+
+building_sxx_pills_processing_center = {
+    base_buildtime = @b1_time
+    category = manufacturing
+    position_priority = 106
+    planet_limit = 1
+
+    building_sets = {
+        industrial
+        foundry
+        factory
+        sxx_pills
+    }
+
+    potential = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        always = yes
+    }
+
+    destroy_trigger = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = no }
+    }
+
+    prerequisites = { tech_sxx_pills_processing_center }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b1_minerals
+        }
+        upkeep = {
+            energy = @b1_upkeep
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                is_variable_set = sxx_leader_pills_law_state
+            }
+        }
+        job_sxx_pills_processor_add = 100
+        mult = value:sxx_leader_pills_produces_mult_value
+    }
+
+    triggered_desc = {
+        text = building_sxx_pills_processing_center_effect_desc
+    }
+
+    ai_resource_production = {
+        trigger = {
+            always = yes
+        }
+        rare_crystals = 10
+        exotic_gases = 10
+        volatile_motes = 10
+        sr_dark_matter = 5
+    }
+}
+
+building_sxx_weapon_processing_center = {
+    base_buildtime = @b1_time
+    category = manufacturing
+    position_priority = 106
+    planet_limit = 1
+
+    building_sets = {
+        industrial
+        foundry
+        factory
+        sxx_weapon
+    }
+
+    potential = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        always = yes
+    }
+
+    destroy_trigger = {
+        exists = owner
+        owner = { sxx_country_can_cultivate = no }
+    }
+
+    prerequisites = { tech_sxx_weapon_processing_center }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b1_minerals
+        }
+        upkeep = {
+            energy = @b1_upkeep
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                is_variable_set = sxx_leader_weapon_law_state
+            }
+        }
+        job_sxx_weapon_processor_add = 100
+        mult = value:sxx_leader_weapon_produces_mult_value
+    }
+
+    triggered_desc = {
+        text = building_sxx_weapon_processing_center_effect_desc
+    }
+    triggered_desc = {
+        text = job_sxx_weapon_processor_effect_desc
+    }
+
+    ai_resource_production = {
+        trigger = {
+            always = yes
+        }
+        consumer_goods = 50
+        alloys = 25
+        sr_living_metal = 5
+        nanites = 5
+    }
+}
+
+building_sxx_xiaoqian_1 = {
+    icon = building_sxx_xiaoqian
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = government
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_xiaoqian_2
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        planet_housing_add = 5000
+        planet_amenities_add = 10000
+        logistic_growth_mult = 0.1
+        planet_max_districts_add = 5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 5000
+            sxx_weapon = 250
+        }
+        upkeep = {
+            sxx_stones = 125
+        }
+    }
+
+    prerequisites = {
+        tech_sxx_xiaoqian_1
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+
+building_sxx_xiaoqian_2 = {
+    icon = building_sxx_xiaoqian
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = government
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_xiaoqian_3
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        planet_housing_add = 10000
+        planet_amenities_add = 20000
+        logistic_growth_mult = 0.2
+        planet_max_districts_add = 10
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 10000
+            sxx_weapon = 500
+        }
+        upkeep = {
+            sxx_stones = 250
+        }
+    }
+
+    prerequisites = {
+        tech_sxx_xiaoqian_2
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 2 }
+}
+
+building_sxx_xiaoqian_3 = {
+    icon = building_sxx_xiaoqian
+    base_buildtime = @b3_time
+    planet_limit = 1
+    can_build = no
+    category = government
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_xiaoqian_4
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        planet_housing_add = 15000
+        planet_amenities_add = 30000
+        logistic_growth_mult = 0.3
+        planet_max_districts_add = 15
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 20000
+            sxx_weapon = 1000
+        }
+        upkeep = {
+            sxx_stones = 500
+        }
+    }
+
+    prerequisites = {
+        tech_sxx_xiaoqian_3
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 3 }
+}
+
+building_sxx_xiaoqian_4 = {
+    icon = building_sxx_xiaoqian
+    base_buildtime = @b4_time
+    planet_limit = 1
+    can_build = no
+    category = government
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_xiaoqian_5
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        planet_housing_add = 20000
+        planet_amenities_add = 40000
+        logistic_growth_mult = 0.4
+        planet_max_districts_add = 20
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 40000
+            sxx_weapon = 2000
+        }
+        upkeep = {
+            sxx_stones = 1000
+        }
+    }
+
+    prerequisites = {
+        tech_sxx_xiaoqian_4
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 4 }
+}
+
+building_sxx_xiaoqian_5 = {
+    icon = building_sxx_xiaoqian
+    base_buildtime = @b5_time
+    planet_limit = 1
+    can_build = no
+    category = government
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        planet_housing_add = 25000
+        planet_amenities_add = 50000
+        logistic_growth_mult = 0.5
+        planet_max_districts_add = 25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 80000
+            sxx_weapon = 4000
+        }
+        upkeep = {
+            sxx_stones = 2000
+        }
+    }
+
+    prerequisites = {
+        tech_sxx_xiaoqian_5
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 5 }
+}
+
+building_sxx_clone_vat_state1 = {
+    icon = building_sxx_clone_vat
+    base_buildtime = @b2_time
+    empire_limit = 1
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        government
+        urban
+        sxx_city
+        sxx_dongfu
+    }
+
+    upgrades = { building_sxx_clone_vat_state2 }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+            mult = 1
+        }
+    }
+
+    planet_modifier = {
+        job_sxx_state_1_cloner_add = 80
+    }
+
+    prerequisites = {
+        tech_sxx_clone_state_1
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+building_sxx_clone_vat_state2 = {
+    icon = building_sxx_clone_vat
+    base_buildtime = @b3_time
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        government
+        urban
+        sxx_city
+        sxx_dongfu
+    }
+
+    upgrades = { building_sxx_clone_vat_state3 }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+            mult = 2
+        }
+    }
+
+    planet_modifier = {
+        job_sxx_state_2_cloner_add = 80
+    }
+
+    prerequisites = {
+        tech_sxx_clone_state_2
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 2 }
+}
+building_sxx_clone_vat_state3 = {
+    icon = building_sxx_clone_vat
+    base_buildtime = @b4_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        government
+        urban
+        sxx_city
+        sxx_dongfu
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+            mult = 4
+        }
+    }
+
+    planet_modifier = {
+        job_sxx_state_3_cloner_add = 80
+    }
+
+    prerequisites = {
+        tech_sxx_clone_state_3
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 3 }
+}
+
+building_sxx_clone_vat_ss = {
+    icon = building_sxx_clone_vat
+    base_buildtime = @b5_time
+    empire_limit = 1
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        government
+        urban
+        sxx_city
+        sxx_dongfu
+    }
+
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+            mult = 8
+        }
+    }
+
+    planet_modifier = {
+        job_sxx_ss_cloner_add = 80
+    }
+
+    prerequisites = {
+        tech_sxx_clone_ss
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+
+building_sxx_jianya = {
+    base_buildtime = @b2_time
+    empire_limit = 1
+    planet_limit = 1
+    category = government
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        owner = { has_valid_civic = civic_sxx_sword }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_jianya_fake
+            has_building_construction = building_sxx_jianya_fake
+        }
+        hidden_trigger = {
+            OR = {
+                is_capital = yes
+                owner = { is_ai = no }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        OR = {
+            owner = { NOT = { has_valid_civic = civic_sxx_sword } }
+            AND = {
+                owner = { is_ai = yes }
+                is_capital = no
+            }
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        produces = {
+            sxx_gongfa = 0.1
+            mult = owner.sxx_jianya_value
+        }
+        cost = {
+            minerals = 250
+            sxx_weapon = 5
+        }
+        upkeep = {
+            sxx_stones = 1
+        }
+    }
+
+    planet_modifier = {
+        sxx_pop_speed_mult = 0.2
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_swordsman_lv1
+                    has_trait = leader_trait_sxx_swordsman_lv2
+                }
+            }
+        }
+        sxx_leader_sword_exp_extra_gain = 0.1
+        mult = value:sxx_planet_jianya_mult_value
+    }
+
+    triggered_desc = {
+        text = building_sxx_jianya_tt
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+building_sxx_jianya_fake = {
+    icon = building_sxx_jianya
+    base_buildtime = @b2_time
+    planet_limit = 1
+    category = government
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        owner = { has_valid_civic = civic_sxx_sword }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_jianya
+            has_building_construction = building_sxx_jianya
+        }
+        hidden_trigger = {
+            OR = {
+                is_capital = no
+                owner = { is_ai = no }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        OR = {
+            owner = { NOT = { has_valid_civic = civic_sxx_sword } }
+            AND = {
+                owner = { is_ai = yes }
+                is_capital = yes
+            }
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        # produces = {
+        #     sxx_gongfa = 0.05
+        #     mult = owner.sxx_jianya_value
+        # }
+        cost = {
+            minerals = 250
+            sxx_weapon = 5
+        }
+        upkeep = {
+            sxx_stones = 1
+        }
+    }
+
+    planet_modifier = {
+        sxx_pop_speed_mult = 0.1
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_swordsman_lv1
+                    has_trait = leader_trait_sxx_swordsman_lv2
+                }
+            }
+        }
+        sxx_leader_sword_exp_extra_gain = 0.05
+        mult = value:sxx_planet_jianya_mult_value
+    }
+
+    triggered_desc = {
+        text = building_sxx_jianya_fake_tt
+    }
+
+    inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = 1 }
+}
+
+building_sxx_wuxing_palace_metal = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            has_country_flag = sxx_get_practice_51
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_wood
+            has_building = building_sxx_wuxing_palace_water
+            has_building = building_sxx_wuxing_palace_fire
+            has_building = building_sxx_wuxing_palace_soil
+            has_building = building_sxx_wuxing_palace_hunyuan
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice51
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_metal
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_53 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice51
+            }
+        }
+        sxx_speed_gongfa_mult = -0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|51|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_53 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice51
+            }
+        }
+        sxx_wuxing_practice_effect_water = 2
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|51|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice51
+            }
+        }
+        sxx_wuxing_practice_effect_hunyuan = 0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|51|
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_metal_effect_desc
+    }
+}
+
+building_sxx_wuxing_palace_wood = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            has_country_flag = sxx_get_practice_52
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_metal
+            has_building = building_sxx_wuxing_palace_water
+            has_building = building_sxx_wuxing_palace_fire
+            has_building = building_sxx_wuxing_palace_soil
+            has_building = building_sxx_wuxing_palace_hunyuan
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice52
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_wood
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_54 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice52
+            }
+        }
+        sxx_speed_gongfa_mult = -0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|52|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_54 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice52
+            }
+        }
+        sxx_wuxing_practice_effect_fire = 2
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|52|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice52
+            }
+        }
+        sxx_wuxing_practice_effect_hunyuan = 0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|52|
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_wood_effect_desc
+    }
+}
+
+building_sxx_wuxing_palace_water = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            has_country_flag = sxx_get_practice_53
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_metal
+            has_building = building_sxx_wuxing_palace_wood
+            has_building = building_sxx_wuxing_palace_fire
+            has_building = building_sxx_wuxing_palace_soil
+            has_building = building_sxx_wuxing_palace_hunyuan
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice53
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_water
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_52 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice53
+            }
+        }
+        sxx_speed_gongfa_mult = -0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|53|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_52 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice53
+            }
+        }
+        sxx_wuxing_practice_effect_wood = 2
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|53|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice53
+            }
+        }
+        sxx_wuxing_practice_effect_hunyuan = 0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|53|
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_water_effect_desc
+    }
+}
+
+building_sxx_wuxing_palace_fire = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            has_country_flag = sxx_get_practice_54
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_metal
+            has_building = building_sxx_wuxing_palace_wood
+            has_building = building_sxx_wuxing_palace_water
+            has_building = building_sxx_wuxing_palace_soil
+            has_building = building_sxx_wuxing_palace_hunyuan
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice54
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_fire
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_55 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice54
+            }
+        }
+        sxx_speed_gongfa_mult = -0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|54|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_55 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice54
+            }
+        }
+        sxx_wuxing_practice_effect_soil = 2
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|54|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice54
+            }
+        }
+        sxx_wuxing_practice_effect_hunyuan = 0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|54|
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_fire_effect_desc
+    }
+}
+
+building_sxx_wuxing_palace_soil = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            has_country_flag = sxx_get_practice_55
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_metal
+            has_building = building_sxx_wuxing_palace_wood
+            has_building = building_sxx_wuxing_palace_water
+            has_building = building_sxx_wuxing_palace_fire
+            has_building = building_sxx_wuxing_palace_hunyuan
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice55
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_soil
+    }
+    triggered_planet_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_51 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice55
+            }
+        }
+        sxx_speed_gongfa_mult = -0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|55|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_51 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice55
+            }
+        }
+        sxx_wuxing_practice_effect_metal = 2
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|55|
+    }
+    triggered_country_modifier = {
+        potential = {
+            owner = { check_variable = { which = sxx_practice_56 value >= 1 } }
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice55
+            }
+        }
+        sxx_wuxing_practice_effect_hunyuan = 0.5
+        mult = value:sxx_wuxing_palace_effect|PRACTICE|55|
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_soil_effect_desc
+    }
+}
+
+building_sxx_wuxing_palace_hunyuan = {
+    base_buildtime = @b2_time
+    category = government
+    empire_limit = 1
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            sxx_has_origin_wuxing = yes
+            check_variable = { which = sxx_practice_56 value >= 1 }
+        }
+    }
+
+    allow = {
+        NOR = {
+            has_building = building_sxx_wuxing_palace_metal
+            has_building = building_sxx_wuxing_palace_wood
+            has_building = building_sxx_wuxing_palace_water
+            has_building = building_sxx_wuxing_palace_fire
+            has_building = building_sxx_wuxing_palace_soil
+        }
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 500
+            sxx_weapon = 10
+        }
+        upkeep = {
+            sxx_stones = 2
+        }
+    }
+
+    triggered_planet_modifier = {
+        potential = {
+            exists = leader
+            leader = {
+                is_variable_set = sxx_leader_state
+                has_trait = leader_trait_sxx_practice56
+            }
+        }
+        sxx_speed_gongfa_mult = 1
+        mult = modifier:sxx_wuxing_practice_effect_hunyuan
+    }
+
+    triggered_desc = {
+        text = building_sxx_wuxing_palace_hunyuan_effect_desc
+    }
+}
+
+building_sxx_daoyuan = {
+    icon = building_sxx_daoyuan
+    base_buildtime = @b1_time
+    category = research
+    planet_limit = 1
+
+    building_sets = {
+        government
+        sxx_dongfu
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+            has_valid_civic = civic_sxx_education
+        }
+    }
+
+    allow = {
+        always = yes
+    }
+
+    planet_modifier = {
+        pop_cat_sxx_xiuxianzhe_1_happiness = 0.05
+        job_sxx_preacher_add = 20
+    }
+    triggered_planet_modifier = {
+        job_sxx_preacher_add = 20
+        mult = owner.sxx_practice_max
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b1_minerals
+        }
+        upkeep = {
+            energy = @b1_upkeep
+        }
+    }
+
+    triggered_desc = {
+        trigger = {
+            always = yes
+        }
+        text = building_sxx_daoyuan_effect_desc
+    }
+
+    ai_resource_production = {
+        trigger = {
+            always = yes
+        }
+        physics_research = 2000
+        society_research = 2000
+        engineering_research = 2000
+        sxx_gongfa = 100
+    }
+}
+
+building_sxx_battlefield_pub = {
+    icon = building_sxx_battlefield_pub
+    base_buildtime = @b3_time
+    can_build = yes
+    category = government
+    planet_limit = 1
+
+    building_sets = {
+        sxx_battlefield
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_2
+        }
+        planet = {
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        NAND = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    planet_modifier = {
+        planet_sxx_other_cultivators_sxx_world_power_produces_add = 2
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1000
+            sxx_weapon = 20
+        }
+        upkeep = {
+            sxx_stones = 4
+        }
+    }
+}
+
+building_sxx_battlefield_stability = {
+    icon = building_sxx_battlefield_stability
+    base_buildtime = @b3_time
+    can_build = yes
+    category = government
+    planet_limit = 3
+
+    building_sets = {
+        sxx_battlefield
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_2
+        }
+        planet = {
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        NAND = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    planet_modifier = {
+        planet_max_districts_add = 10
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            sxx_weapon = 10000
+        }
+        upkeep = {
+            sxx_stones = 1000
+        }
+    }
+}
+
+building_sxx_battlefield_support = {
+    icon = building_sxx_battlefield_support
+    base_buildtime = @b3_time
+    can_build = yes
+    category = government
+    planet_limit = 2
+
+    building_sets = {
+        sxx_battlefield
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_2
+        }
+        planet = {
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        NAND = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    planet_modifier = {
+        sxx_pop_speed_mult = 0.2
+        sxx_pop_die_chance_mult = -20
+        planet_sxx_other_cultivators_sxx_stones_upkeep_add = 10
+        planet_sxx_other_cultivators_sxx_pills_upkeep_add = 1
+        planet_sxx_other_cultivators_sxx_weapon_upkeep_add = 1
+        planet_sxx_battlefield_soldiers_sxx_stones_upkeep_add = 10
+        planet_sxx_battlefield_soldiers_sxx_pills_upkeep_add = 1
+        planet_sxx_battlefield_soldiers_sxx_weapon_upkeep_add = 1
+        planet_sxx_battlefield_warriors_sxx_stones_upkeep_add = 10
+        planet_sxx_battlefield_warriors_sxx_pills_upkeep_add = 1
+        planet_sxx_battlefield_warriors_sxx_weapon_upkeep_add = 1
+        planet_sxx_battlefield_commanders_sxx_stones_upkeep_add = 10
+        planet_sxx_battlefield_commanders_sxx_pills_upkeep_add = 1
+        planet_sxx_battlefield_commanders_sxx_weapon_upkeep_add = 1
+    }
+
+    triggered_planet_modifier = {
+        potential = { has_sxx_worldup_level_1 = yes }
+        planet_sxx_battlefield_guardians_sxx_stones_upkeep_add = 10
+        planet_sxx_battlefield_guardians_sxx_pills_upkeep_add = 1
+        planet_sxx_battlefield_guardians_sxx_weapon_upkeep_add = 1
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = 1000
+            sxx_weapon = 20
+        }
+        upkeep = {
+            sxx_stones = 4
+        }
+    }
+}
+
+building_sxx_battlefield_control = {
+    icon = building_sxx_battlefield_control
+    base_buildtime = @b3_time
+    can_build = yes
+    category = government
+    planet_limit = 1
+
+    building_sets = {
+        sxx_battlefield
+    }
+
+    potential = {
+        exists = owner
+        owner = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_2
+        }
+        planet = {
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    destroy_trigger = {
+        exists = owner
+        NAND = {
+            owner = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+            is_planet_class = pc_sxx_battlefield
+        }
+    }
+
+    planet_modifier = {
+        planet_jobs_sxx_world_power_produces_mult = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            sxx_weapon = 5000
+        }
+        upkeep = {
+            sxx_stones = 500
+        }
+    }
+}
+
+#building_sxx_xuefu_1 = {
+#	icon = building_sxx_xuefu
+#	base_buildtime = @b1_time
+#	category = government
+#	position_priority = 20
+#	planet_limit = 1
+#
+#	potential = {
+#		exists = owner
+#		owner = { is_sxx_state_3_country = yes }
+#		planet = {
+#			NOT = { is_planet_class = pc_sxx_heaven }
+#		}
+#	}
+#
+#	allow = {
+#		planet = { is_sxx_state_3_planet = yes }
+#	}
+#
+#	destroy_trigger = {
+#		exists = owner
+#		planet = {
+#			OR = {
+#				is_sxx_state_3_planet = no
+#				is_planet_class = pc_sxx_heaven
+#			}
+#		}
+#	}
+#
+#	upgrades = {
+#		"building_sxx_xuefu_2"
+#	}
+#
+#	planet_modifier = {
+#		job_sxx_cultivation_tutor_add = 2
+#	}
+#
+#	resources = {
+#		category = planet_buildings
+#		cost = {
+#			minerals = 500
+#		}
+#		upkeep = {
+#			energy = 5
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = job_sxx_cultivation_tutor_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_inner_disciple_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_external_disciple_effect_desc
+#	}
+#}
+#
+#building_sxx_xuefu_2 = {
+#	icon = building_sxx_xuefu
+#	base_buildtime = @b2_time
+#	can_build = no
+#	category = government
+#	position_priority = 20
+#
+#	potential = {
+#		exists = owner
+#		owner = { is_sxx_state_6_country = yes }
+#		planet = {
+#			NOT = { is_planet_class = pc_sxx_heaven }
+#		}
+#	}
+#
+#	allow = {
+#		planet = { is_sxx_state_6_planet = yes }
+#	}
+#
+#	destroy_trigger = {
+#		exists = owner
+#		planet = {
+#			OR = {
+#				is_sxx_state_6_planet = no
+#				is_planet_class = pc_sxx_heaven
+#			}
+#		}
+#	}
+#
+#	upgrades = {
+#		"building_sxx_xuefu_3"
+#	}
+#
+#	planet_modifier = {
+#		job_sxx_cultivation_tutor_add = 4
+#	}
+#
+#	resources = {
+#		category = planet_buildings
+#		cost = {
+#			minerals = 750
+#		}
+#		upkeep = {
+#			energy = 7.5
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = job_sxx_cultivation_tutor_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_inner_disciple_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_external_disciple_effect_desc
+#	}
+#}
+#
+#building_sxx_xuefu_3 = {
+#	icon = building_sxx_xuefu
+#	base_buildtime = @b3_time
+#	can_build = no
+#	category = government
+#	position_priority = 20
+#
+#	potential = {
+#		exists = owner
+#		owner = { is_sxx_state_13_country = yes }
+#		planet = {
+#			NOT = { is_planet_class = pc_sxx_heaven }
+#		}
+#	}
+#
+#	allow = {
+#		planet = { is_sxx_state_9_planet = yes }
+#	}
+#
+#	destroy_trigger = {
+#		exists = owner
+#		planet = {
+#			OR = {
+#				is_sxx_state_9_planet = no
+#				is_planet_class = pc_sxx_heaven
+#			}
+#		}
+#	}
+#
+#	planet_modifier = {
+#		job_sxx_cultivation_tutor_add = 6
+#	}
+#
+#	resources = {
+#		category = planet_buildings
+#		cost = {
+#			minerals = 1000
+#		}
+#		upkeep = {
+#			energy = 10
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = job_sxx_cultivation_tutor_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_inner_disciple_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_external_disciple_effect_desc
+#	}
+#}
+#
+#building_sxx_temple = {
+#	base_buildtime = @b1_time
+#	category = government
+#	position_priority = 15
+#	empire_limit = 1
+#	planet_limit = 1
+#
+#	potential = {
+#		exists = owner
+#		owner = {
+#			sxx_country_can_cultivate = yes
+#			has_valid_civic = civic_sxx_faith
+#		}
+#		NOT = { is_planet_class = pc_sxx_heaven }
+#	}
+#
+#	destroy_trigger = {
+#		exists = owner
+#		OR = {
+#			owner = { NOT = { has_valid_civic = civic_sxx_faith } }
+#			is_planet_class = pc_sxx_heaven
+#			is_capital = no
+#			is_sxx_state_1_planet = no
+#		}
+#	}
+#
+#	allow = {
+#		is_capital = yes
+#		is_sxx_state_1_planet = yes
+#	}
+#
+#	country_modifier = {
+#		job_sxx_believer_per_pop = 0.05
+#		planet_priests_sxx_yuanli_produces_add = 1
+#		planet_sxx_believers_sxx_yuanli_produces_add = 0.5
+#	}
+#
+#	planet_modifier = {
+#		job_high_priest_add = 1
+#		job_priest_add = 2
+#		job_sxx_believer_add = 4
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			owner = {
+#				is_variable_set = sxx_yuanli_count
+#				check_variable = { which = sxx_yuanli_count value > 0 }
+#			}
+#		}
+#		job_sxx_god_position_add = 1
+#		mult = owner.job_sxx_god_position_value
+#	}
+#
+#	resources = {
+#		category = planet_buildings
+#		cost = {
+#			minerals = @b1_minerals
+#		}
+#		upkeep = {
+#			energy = @b1_upkeep
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = building_sxx_shenmiao_yuanli_value
+#	}
+#
+#	triggered_desc = {
+#		text = job_high_priest_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_priest_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_believer_effect_desc
+#	}
+#	triggered_desc = {
+#		text = job_sxx_god_position_effect_desc
+#	}
+#}
+#
+#building_sxx_xuemingbei = {
+#	base_buildtime = @b1_time
+#	category = government
+#	position_priority = 50
+#	planet_limit = 1
+#
+#	potential = {
+#		exists = owner
+#		owner = {
+#			has_active_tradition = tr_sxx_rumo_adopt
+#		}
+#		planet = {
+#			NOT = { is_planet_class = pc_sxx_heaven }
+#		}
+#	}
+#
+#	allow = {
+#		is_sxx_state_1_planet = yes
+#		hidden_trigger = {
+#			owner = { is_ai = no }
+#		}
+#	}
+#
+#	destroy_trigger = {
+#		exists = owner
+#		OR = {
+#			owner = { NOT = { has_active_tradition = tr_sxx_rumo_adopt } }
+#			is_sxx_state_1_planet = no
+#			is_planet_class = pc_sxx_heaven
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			owner = { has_technology = tech_secrets_sxx_precursor4 }
+#		}
+#		job_sxx_xiuluo_pills_maker_add = 1
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			check_variable = { which = sxx_evil_break_count value > 0 }
+#		}
+#		sxx_speed_1_add = 0.5
+#		sxx_speed_3_add = 2
+#		sxx_break_success_chance_mult = 0.05
+#		sxx_normal_die_chance_mult = 0.2
+#		sxx_break_die_chance_mult = 0.02
+#		pop_category_sxx_xiuxianzhe_1_sxx_xuesha_upkeep_add = 0.01
+#		pop_category_sxx_xiuxianzhe_2_sxx_xuesha_upkeep_add = 0.01
+#		pop_category_sxx_xiuxianzhe_3_sxx_xuesha_upkeep_add = 0.01
+#		pop_category_sxx_xiuxianzhe_4_sxx_xuesha_upkeep_add = 0.01
+#		mult = sxx_xueming_level
+#	}
+#
+#	resources = {
+#		category = planet_buildings
+#		cost = {
+#			minerals = 300
+#		}
+#		upkeep = {
+#			energy = 1
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = building_sxx_xuemingbei_value
+#	}
+#	triggered_desc = {
+#		trigger = {
+#			exists = owner
+#			owner = { has_technology = tech_secrets_sxx_precursor4 }
+#		}
+#		text = job_sxx_xiuluo_pills_maker_effect_desc
+#	}
+#
+#	on_built = {
+#		planet = { set_variable = { which = sxx_evil_break_count value = 0 } }
+#	}
+#}

@@ -1,0 +1,536 @@
+
+sxx_law2_pills = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_pills
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_pills
+    }
+
+    on_completed = on_sxx_ship_law_pills_activated
+    tooltip = sxx_leader_ship_law_pills_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_pills
+    activity_key = sxx_leader_ship_law_pills_activity_key
+    context_menu_name = sxx_leader_ship_law_pills_menu_title
+    on_click_sound = "relic_activation_intact_zro_soulstone"
+
+    cost = { sxx_pills = 10000 }
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+1"
+}
+sxx_law2_weapon = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_weapon
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_weapon
+    }
+
+    on_completed = on_sxx_ship_law_weapon_activated
+    tooltip = sxx_leader_ship_law_weapon_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_weapon
+    activity_key = sxx_leader_ship_law_weapon_activity_key
+    context_menu_name = sxx_leader_ship_law_weapon_menu_title
+    on_click_sound = "relic_activation_cybrex_war_forge"
+
+    cost = { sxx_weapon = 10000 }
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+2"
+}
+sxx_law2_array = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_array
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_array
+    }
+
+    on_completed = on_sxx_ship_law_array_activated
+    tooltip = sxx_leader_ship_law_array_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_array
+    activity_key = sxx_leader_ship_law_array_activity_key
+    context_menu_name = sxx_leader_ship_law_array_menu_title
+    on_click_sound = "relic_activation_extradimensional_warlock"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+3"
+}
+sxx_law2_lingmai = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_lingmai
+        if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 5 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 6 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_6 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 7 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_7 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 8 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_8 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 9 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_9 }
+        }
+    }
+
+    button_clickable = {
+        if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 5 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 6 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_6 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 7 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_7 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 8 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_8 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 9 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_9 }
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_lingmai
+    }
+
+    on_completed = on_sxx_ship_law_lingmai_activated
+    tooltip = sxx_leader_ship_law_lingmai_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_lingmai
+    activity_key = sxx_leader_ship_law_lingmai_activity_key
+    context_menu_name = sxx_leader_ship_law_lingmai_menu_title
+    on_click_sound = "event_super_explosion"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+4"
+}
+sxx_law2_sword = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_sword
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_sword
+    }
+
+    on_completed = on_sxx_ship_law_sword_activated
+    tooltip = sxx_leader_ship_law_sword_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_sword
+    activity_key = sxx_leader_ship_law_sword_activity_key
+    context_menu_name = sxx_leader_ship_law_sword_menu_title
+    on_click_sound = "relic_activation_blade_of_the_huntress"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+5"
+}
+sxx_law2_body = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_2_body
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_2_body
+    }
+
+    on_completed = on_sxx_ship_law_body_activated
+    tooltip = sxx_leader_ship_law_body_button
+    icon = GFX_scripted_action_sxx_leader_ship_law_body
+    activity_key = sxx_leader_ship_law_body_activity_key
+    context_menu_name = sxx_leader_ship_law_body_menu_title
+    on_click_sound = "relic_activation_scales_of_the_worm"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+6"
+}
+
+sxx_daozu_ex = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        always = yes
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        always = yes
+    }
+
+    on_completed = on_sxx_ship_daozu_ex_activated
+    tooltip = sxx_leader_ship_daozu_ex_button
+    icon = GFX_scripted_action_sxx_leader_ship_daozu_ex
+    activity_key = sxx_leader_ship_daozu_ex_activity_key
+    context_menu_name = sxx_leader_ship_daozu_ex_menu_title
+    on_click_sound = "relic_activation_blade_of_the_huntress"
+    wait = no
+    cooldown = 30
+
+    shortcut = "SHIFT+1"
+}
+
+sxx_daozu_planet = {
+    user_scope = fleet
+    scope = planet
+
+    possible = { # 放下面button_clickable貌似有问题
+        if = {
+            limit = {
+                from = { has_fleet_flag = sxx_time_lord_ship }
+            }
+            from.owner = {
+                NOT = { country_has_situation = { SITUATION = situation_sxx_time_lord } }
+            }
+        }
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        always = yes
+    }
+
+    on_completed = on_sxx_ship_daozu_planet_activated
+    tooltip = sxx_leader_ship_daozu_planet_button
+    icon = GFX_scripted_action_sxx_leader_ship_daozu_planet
+    activity_key = sxx_leader_ship_daozu_planet_activity_key
+    context_menu_name = sxx_leader_ship_daozu_planet_menu_title
+    on_click_sound = "relic_activation_blade_of_the_huntress"
+    wait = no
+    cooldown = 30
+
+    slot = 6
+
+    shortcut = "SHIFT+2"
+}
+
+sxx_law3_pills = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_pills
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_pills
+    }
+
+    on_completed = on_sxx_ship_law_pills_activated
+    tooltip = sxx_leader_ship_law_pills_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_pills
+    activity_key = sxx_leader_ship_law_pills_activity_key
+    context_menu_name = sxx_leader_ship_law_pills_menu_title
+    on_click_sound = "relic_activation_intact_zro_soulstone"
+
+    cost = { sxx_pills = 10000 }
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+1"
+}
+sxx_law3_weapon = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_weapon
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_weapon
+    }
+
+    on_completed = on_sxx_ship_law_weapon_activated
+    tooltip = sxx_leader_ship_law_weapon_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_weapon
+    activity_key = sxx_leader_ship_law_weapon_activity_key
+    context_menu_name = sxx_leader_ship_law_weapon_menu_title
+    on_click_sound = "relic_activation_cybrex_war_forge"
+
+    cost = { sxx_weapon = 10000 }
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+2"
+}
+sxx_law3_array = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_array
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_array
+    }
+
+    on_completed = on_sxx_ship_law_array_activated
+    tooltip = sxx_leader_ship_law_array_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_array
+    activity_key = sxx_leader_ship_law_array_activity_key
+    context_menu_name = sxx_leader_ship_law_array_menu_title
+    on_click_sound = "relic_activation_extradimensional_warlock"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+3"
+}
+sxx_law3_lingmai = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_lingmai
+        if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 5 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 6 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_6 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 7 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_7 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 8 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_8 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 9 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_9 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 10 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_10 }
+        }
+    }
+
+    button_clickable = {
+        if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 5 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_5 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 6 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_6 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 7 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_7 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 8 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_8 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 9 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_9 }
+        }
+        else_if = {
+            limit = { check_variable = { which = sxx_ship_lingmai_law_state value = 10 } }
+            owner.capital_scope = { has_deposit = d_sxx_lingmai_10 }
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_lingmai
+    }
+
+    on_completed = on_sxx_ship_law_lingmai_activated
+    tooltip = sxx_leader_ship_law_lingmai_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_lingmai
+    activity_key = sxx_leader_ship_law_lingmai_activity_key
+    context_menu_name = sxx_leader_ship_law_lingmai_menu_title
+    on_click_sound = "event_super_explosion"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+4"
+}
+sxx_law3_sword = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_sword
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_sword
+    }
+
+    on_completed = on_sxx_ship_law_sword_activated
+    tooltip = sxx_leader_ship_law_sword_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_sword
+    activity_key = sxx_leader_ship_law_sword_activity_key
+    context_menu_name = sxx_leader_ship_law_sword_menu_title
+    on_click_sound = "relic_activation_blade_of_the_huntress"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+5"
+}
+sxx_law3_body = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_body
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_body
+    }
+
+    on_completed = on_sxx_ship_law_body_activated
+    tooltip = sxx_leader_ship_law_body_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_body
+    activity_key = sxx_leader_ship_law_body_activity_key
+    context_menu_name = sxx_leader_ship_law_body_menu_title
+    on_click_sound = "relic_activation_scales_of_the_worm"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+6"
+}
+sxx_law3_time = {
+    user_scope = fleet
+    scope = self
+
+    possible = {
+        has_fleet_flag = sxx_ship_main_law_3_time
+    }
+
+    button_clickable = {
+        custom_tooltip = {
+            fail_text = BLANK_STRING
+            always = yes
+        }
+    }
+    button_visible = {
+        has_fleet_flag = sxx_ship_main_law_3_time
+    }
+
+    on_completed = on_sxx_ship_law_time_activated
+    tooltip = sxx_leader_ship_law_time_button_daozu
+    icon = GFX_scripted_action_sxx_leader_ship_law_time
+    activity_key = sxx_leader_ship_law_time_activity_key
+    context_menu_name = sxx_leader_ship_law_time_menu_title
+    on_click_sound = "relic_activation_scales_of_the_worm"
+    wait = no
+    cooldown = 360
+
+    shortcut = "SHIFT+7"
+}

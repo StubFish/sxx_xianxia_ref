@@ -1,0 +1,7 @@
+﻿l_english:
+
+# Keys actively referenced by scripted triggers but absent from every Chinese file.
+ text_sxx_species_is_not_under_state_7:0"Cultivation at least $sxx_state_7$"
+ text_sxx_species_is_not_under_state_10:0"Cultivation at least $sxx_state_10$"
+ text_sxx_species_is_not_under_state_13:0"Cultivation at least $sxx_state_13$"
+ text_sxx_pop_is_fairy:0"Is an immortal"

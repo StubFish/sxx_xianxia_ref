@@ -1,0 +1,208 @@
+sxx_pop_speed_value = {
+    base = 0
+    add = value:sxx_pop_speed_1_value
+    add = value:sxx_pop_speed_2_value
+    add = value:sxx_pop_speed_3_value
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_pop_speed_mult|
+}
+
+sxx_pop_speed_1_value = {
+    base = 0
+    add = modifier:sxx_pop_speed_1_add
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_pop_speed_1_mult|
+    min = 0
+}
+
+sxx_pop_speed_2_value = {
+    base = 0
+    add = modifier:sxx_pop_speed_2_add
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_pop_speed_2_mult|
+    min = 0
+}
+
+sxx_pop_speed_3_value = {
+    base = 0
+    add = modifier:sxx_pop_speed_3_add
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_pop_speed_3_mult|
+    min = 0
+}
+
+sxx_planet_break_pop_amount = {
+    base = 0
+    add = sxx_pop_xp_$STATE$
+    divide = value:sxx_pop_xp_max_$STATE$
+    floor = yes
+}
+
+sxx_pop_die_value = {
+    base = 1
+    mult = value:scripted_modifier_mult|MODIFIER|sxx_pop_die_chance_mult|
+    mult = $MULT|1$
+}
+
+sxx_pop_die_progress_max_1 = {
+    base = 10
+}
+sxx_pop_die_progress_max_2 = {
+    base = 0
+    add = value:sxx_pop_die_progress_max_1
+    mult = 2
+}
+sxx_pop_die_progress_max_3 = {
+    base = 0
+    add = value:sxx_pop_die_progress_max_1
+    mult = 4
+}
+sxx_pop_die_progress_max_4 = {
+    base = 0
+    add = value:sxx_pop_die_progress_max_1
+    mult = 8
+}
+sxx_pop_die_progress_max_5 = {
+    base = 0
+    add = value:sxx_pop_die_progress_max_1
+    mult = 16
+}
+sxx_pop_die_progress_max_6 = {
+    base = 0
+    add = value:sxx_pop_die_progress_max_1
+    mult = 32
+}
+
+sxx_pop_xp_max_1 = {
+    base = 100
+
+    modifier = {
+        mult = 0.5
+        has_global_flag = sxx_break_level_1
+    }
+    modifier = {
+        mult = 1.5
+        has_global_flag = sxx_break_level_3
+    }
+    modifier = {
+        mult = 2
+        has_global_flag = sxx_break_level_4
+    }
+
+    modifier = {
+        mult = 0.9
+        has_global_flag = sxx_worldup_level_1
+    }
+    modifier = {
+        mult = 0.75
+        has_global_flag = sxx_worldup_level_2
+    }
+    modifier = {
+        mult = 0.5
+        has_global_flag = sxx_worldup_level_3
+    }
+}
+
+sxx_pop_xp_max_2 = {
+    base = 0
+
+    add = value:sxx_pop_xp_max_1
+    mult = 2
+}
+
+sxx_pop_xp_max_3 = {
+    base = 0
+
+    add = value:sxx_pop_xp_max_1
+    mult = 4
+}
+
+sxx_pop_xp_max_4 = {
+    base = 0
+
+    add = value:sxx_pop_xp_max_1
+    mult = 8
+}
+
+sxx_pop_xp_max_5 = {
+    base = 0
+
+    add = value:sxx_pop_xp_max_1
+    mult = 16
+}
+
+sxx_pop_xp_max_6 = {
+    base = 0
+
+    add = value:sxx_pop_xp_max_1
+    mult = 32
+}
+
+sxx_lingqi_allocate_value = {
+    base = 0
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_1
+            }
+        }
+        mode = add
+        mult = 1
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_2
+            }
+        }
+        mode = add
+        mult = 2
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_3
+            }
+        }
+        mode = add
+        mult = 4
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_4
+            }
+        }
+        mode = add
+        mult = 8
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_5
+            }
+        }
+        mode = add
+        mult = 16
+    }
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = trait_sxx_state_6
+            }
+        }
+        mode = add
+        mult = 32
+    }
+
+    mult = 0.01
+}
+
+sxx_pop_lingqi_get = {
+    base = 0
+    add = planet.sxx_lingqi_average
+    mult = value:sxx_pop_state_pow
+    mult = $MULT|1$
+}

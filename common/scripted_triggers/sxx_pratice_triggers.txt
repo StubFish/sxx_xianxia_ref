@@ -1,0 +1,57 @@
+sxx_get_practice_trigger = {
+	hidden_trigger = {
+		check_variable = { which = sxx_practice_$NUM$ value = $LEVEL$ }
+	}
+	is_sxx_state_$STATE$_country = yes
+	resource_stockpile_compare = { resource = sxx_gongfa value >= $GONGFA$ }
+	[[RESOURCE]
+		resource_stockpile_compare = { resource = $RESOURCE$ value >= $VALUE$ }
+	]
+}
+
+sxx_leader_has_practice = {
+	OR = {
+		has_trait = leader_trait_sxx_practice1
+		has_trait = leader_trait_sxx_practice2
+		has_trait = leader_trait_sxx_practice3
+		has_trait = leader_trait_sxx_practice5
+		has_trait = leader_trait_sxx_practice6
+		has_trait = leader_trait_sxx_practice7
+		has_trait = leader_trait_sxx_practice8
+		has_trait = leader_trait_sxx_practice21
+		has_trait = leader_trait_sxx_practice22
+		has_trait = leader_trait_sxx_practice23
+		has_trait = leader_trait_sxx_practice24
+		has_trait = leader_trait_sxx_practice25
+		has_trait = leader_trait_sxx_practice26
+		has_trait = leader_trait_sxx_practice27
+		has_trait = leader_trait_sxx_practice28
+		has_trait = leader_trait_sxx_practice51
+		has_trait = leader_trait_sxx_practice52
+		has_trait = leader_trait_sxx_practice53
+		has_trait = leader_trait_sxx_practice54
+		has_trait = leader_trait_sxx_practice55
+		has_trait = leader_trait_sxx_practice56
+	}
+}
+
+sxx_ai_finished_main_practice_at_present_state = {
+	switch = {
+		trigger = has_modifier
+		sxx_state_1_country = { check_variable = { which = sxx_practice_8 value >= 3 } }
+		sxx_bd_state_1_country = { check_variable = { which = sxx_practice_8 value >= 3 } }
+		sxx_state_2_country = { check_variable = { which = sxx_practice_8 value >= 4 } }
+		sxx_state_3_country = { check_variable = { which = sxx_practice_8 value >= 5 } }
+		sxx_bd_state_3_country = { check_variable = { which = sxx_practice_8 value >= 5 } }
+		sxx_state_4_country = { check_variable = { which = sxx_practice_8 value >= 6 } }
+		sxx_bd_state_4_country = { check_variable = { which = sxx_practice_8 value >= 6 } }
+		sxx_state_5_country = { check_variable = { which = sxx_practice_8 value >= 7 } }
+		sxx_bd_state_5_country = { check_variable = { which = sxx_practice_8 value >= 7 } }
+		sxx_state_6_country = { check_variable = { which = sxx_practice_8 value >= 8 } }
+		sxx_state_7_country = { check_variable = { which = sxx_practice_8 value >= 9 } }
+		sxx_bd_state_8_country = { check_variable = { which = sxx_practice_8 value >= 9 } }
+		sxx_state_10_country = { check_variable = { which = sxx_practice_8 value >= 9 } }
+		sxx_bd_state_10_country = { check_variable = { which = sxx_practice_8 value >= 9 } }
+		default = { always = no }
+	}
+}

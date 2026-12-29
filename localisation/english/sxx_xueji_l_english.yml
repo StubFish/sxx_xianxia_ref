@@ -1,0 +1,28 @@
+﻿l_english:
+
+ sxx_xueji_ui_header:0"Blood Sacrifice"
+
+ sxx_xueji_state_name:0"Cultivator Realm"
+
+ sxx_cannot_xueji_elder:0"§RCannot sacrifice an elder-level cultivator holding power§!"
+
+ sxx_xueji_mortal_name:0"Mortal Strata"
+ sxx_xueji_civilian_name:0"Civilian"
+ sxx_xueji_worker_name:0"Worker"
+ sxx_xueji_specialist_name:0"Specialist"
+ sxx_xueji_ruler_name:0"Ruler"
+ sxx_xueji_other_name:0"Other"
+
+ sxx_xueji_cs_name:0"Species Rights"
+ sxx_xueji_cs_all_name:0"All"
+ sxx_xueji_cs_under_limit_name:0"Residence or Below"
+ sxx_xueji_cs_under_slave_name:0"Slaves or Below"
+ sxx_xueji_cs_purge_name:0"Undesirables"
+
+ sxx_xueji_percent_name:0"Share"
+ sxx_xueji_per10_name:0"10%"
+ sxx_xueji_per25_name:0"25%"
+ sxx_xueji_per50_name:0"50%"
+ sxx_xueji_per100_name:0"100%"
+
+ sxx_xueji_auto_name:0"Automatically Each Year"

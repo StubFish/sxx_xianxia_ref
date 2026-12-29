@@ -1,0 +1,6 @@
+possible = {
+    OR = {
+        has_trait = trait_sxx_state_1
+        has_trait = trait_sxx_bd_state_1
+    }
+}

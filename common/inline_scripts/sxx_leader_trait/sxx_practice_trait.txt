@@ -1,0 +1,26 @@
+inline_script = {
+    script = trait/icon
+    CLASS = leader
+    ICON = GFX_leader_trait_sxx_practice
+    RARITY = paragon
+    COUNCIL = no
+    TIER = none
+}
+custom_subtitle = sxx_practice_leader_trait
+sorting_priority = 540
+triggered_desc = {
+    trigger = {
+        is_variable_set = sxx_leader_state
+        check_variable = { which = sxx_leader_state value < owner.sxx_practice_$NUM$ }
+    }
+    text = leader_trait_sxx_practice_comp_part_show
+}
+leader_potential_add = {
+    is_variable_set = sxx_leader_state
+}
+leader_class = { official scientist commander }
+selectable_weight = {
+    weight = 0
+}
+ai_weight = 0
+background_icon = "GFX_leader_background_destiny_1"

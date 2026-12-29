@@ -1,0 +1,1740 @@
+namespace = sxx_cultivation
+
+country_event = {
+    id = sxx_cultivation.1
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        is_sxx_fallen_1 = no
+    }
+
+    immediate = {
+        country_event = { id = sxx_cultivation.2 days = 30 }
+        country_event = { id = sxx_cultivation.2 days = 60 }
+        country_event = { id = sxx_cultivation.2 days = 90 }
+        country_event = { id = sxx_cultivation.2 days = 120 }
+        country_event = { id = sxx_cultivation.2 days = 150 }
+        country_event = { id = sxx_cultivation.2 days = 180 }
+        country_event = { id = sxx_cultivation.2 days = 210 }
+        country_event = { id = sxx_cultivation.2 days = 240 }
+        country_event = { id = sxx_cultivation.2 days = 270 }
+        country_event = { id = sxx_cultivation.2 days = 300 }
+        country_event = { id = sxx_cultivation.2 days = 330 }
+        country_event = { id = sxx_cultivation.2 days = 360 }
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.2
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        is_sxx_fallen_1 = no
+    }
+
+    immediate = {
+        if = {
+            limit = { is_sxx_sect = yes }
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_state
+                    sxx_leader_can_cultivate = yes
+                }
+                if = {
+                    limit = {
+                        has_leader_flag = sxx_leader_in_tianjie
+                    }
+                    sxx_leader_random_change_foundation = yes
+                    sxx_leader_random_get_xp_over_max = yes # 先结算经验，无视上限，认为同时发生
+                    random_list = { # 陷入瓶颈
+                        0 = {
+                            sxx_leader_set_potential_depletion = yes
+                            modifier = { add = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 冲破瓶颈
+                        0 = {
+                            sxx_leader_remove_pd = yes
+                            modifier = { add = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 突破
+                        0 = {
+                            sxx_set_leader_xp_max_if_over_max = yes
+                            sxx_leader_update_tianjie = yes
+                            modifier = { add = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            sxx_leader_break_fail_in_tianjie_effect = yes
+                            modifier = { subtract = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                }
+                else_if = {
+                    limit = { has_leader_flag = sxx_leader_highbreak }
+                    sxx_set_leader_xp_max_if_over_max = yes
+                    random_list = { # 陷入瓶颈
+                        0 = {
+                            sxx_leader_set_potential_depletion = yes
+                            modifier = { add = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 冲破瓶颈
+                        0 = {
+                            sxx_leader_remove_pd = yes
+                            modifier = { add = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 突破
+                        0 = {
+                            sxx_leader_update_highbreak = yes
+                            modifier = { add = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            sxx_leader_highbreak_fail_effect = yes
+                            modifier = { subtract = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                }
+                else = {
+                    sxx_set_leader_xp_max_if_over_max = yes
+                    sxx_leader_random_change_foundation = yes
+                    if = {
+                        limit = {
+                            OR = {
+                                AND = {
+                                    NOR = {
+                                        check_variable = { which = sxx_leader_state value = 7 }
+                                        check_variable = { which = sxx_leader_state value = 10 }
+                                    }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max }
+                                }
+                                AND = {
+                                    check_variable = { which = sxx_leader_state value = 7 }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|4| }
+                                }
+                                AND = {
+                                    check_variable = { which = sxx_leader_state value = 10 }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|2| }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { sxx_leader_can_break = yes }
+                            if = {
+                                limit = {
+                                    check_variable = { which = sxx_leader_state value = 5 }
+                                }
+                                owner = {
+                                    if = {
+                                        limit = {
+                                            NOT = { has_country_flag = sxx_tianjie_stage_has_played }
+                                        }
+                                        play_sound = sxx_tianjie_stage
+                                        set_country_flag = sxx_tianjie_stage_has_played
+                                    }
+                                }
+                                set_leader_flag = sxx_leader_in_tianjie
+                                sxx_leader_update_tianjie = yes
+                            }
+                            else_if = {
+                                limit = {
+                                    check_variable = { which = sxx_leader_state value >= 6 }
+                                }
+                                set_leader_flag = sxx_leader_highbreak
+                                sxx_leader_update_highbreak = yes
+                            }
+                            else = {
+                                random_list = { # 陷入瓶颈
+                                    0 = {
+                                        sxx_leader_set_potential_depletion = yes
+                                        modifier = { add = value:value_sxx_normal_pd_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        modifier = { subtract = value:value_sxx_normal_pd_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                                random_list = { # 冲破瓶颈
+                                    0 = {
+                                        sxx_leader_remove_pd = yes
+                                        modifier = { add = value:value_sxx_pd_breaking_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                                random_list = { # 突破
+                                    0 = {
+                                        sxx_leader_may_break_from_cultivation_by_state = yes
+                                        modifier = { add = value:value_sxx_break_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        sxx_leader_break_fail_effect = yes
+                                        modifier = { subtract = value:value_sxx_break_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else = {
+                        random_list = { # 陷入瓶颈
+                            0 = {
+                                sxx_leader_set_potential_depletion = yes
+                                modifier = { add = value:value_sxx_normal_pd_chance }
+                                modifier = { mult = 100 }
+                            }
+                            100 = {
+                                modifier = { subtract = value:value_sxx_normal_pd_chance }
+                                modifier = { mult = 100 }
+                            }
+                        }
+                        random_list = { # 冲破瓶颈
+                            0 = {
+                                sxx_leader_remove_pd = yes
+                                modifier = { add = value:value_sxx_pd_breaking_chance }
+                                modifier = { mult = 100 }
+                            }
+                            100 = {
+                                modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                                modifier = { mult = 100 }
+                            }
+                        }
+
+                        sxx_leader_random_get_xp = yes
+
+                        if = {
+                            limit = {
+                                OR = {
+                                    AND = {
+                                        NOT = { check_variable = { which = sxx_leader_state value = 7 } }
+                                        check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max }
+                                    }
+                                    AND = {
+                                        check_variable = { which = sxx_leader_state value = 7 }
+                                        check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|4| }
+                                    }
+                                }
+                                NOT = { check_variable = { which = sxx_leader_state value >= 10 } }
+                            }
+                            create_message = {
+                                type = MESSAGE_TYPE_SXX_XP_FULL
+                                localization = MESSAGE_SXX_XP_FULL_DESC
+                                days = 30
+                                target = this
+                            }
+                            if = {
+                                limit = {
+                                    owner = {
+                                        OR = {
+                                            has_country_flag = sxx_pills_auto
+                                            is_ai = yes
+                                        }
+                                    }
+                                }
+                                if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 1 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = zhuji STATE = 1 RANK = 2 FOUNDATION = -2000 }
+                                }
+                                else_if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 2 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = yuhuan STATE = 2 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = juding STATE = 2 RANK = 1 FOUNDATION = -1000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = chaoyuan STATE = 2 RANK = 1 FOUNDATION = -1000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = humai STATE = 2 RANK = 1 FOUNDATION = -1000 }
+                                }
+                                else_if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 3 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = ningying STATE = 3 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = huaying STATE = 3 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = lingshe STATE = 3 RANK = 1 FOUNDATION = -1000 }
+                                }
+                                else_if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 4 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = suhun STATE = 4 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = xingshen STATE = 4 RANK = 1 FOUNDATION = -1000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = huoluo STATE = 4 RANK = 1 FOUNDATION = -1000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = huangquan STATE = 4 RANK = 2 FOUNDATION = -2000 }
+                                }
+                                else_if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 5 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = guiyi STATE = 5 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = shaoyin STATE = 5 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = tianchen STATE = 5 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = huajie STATE = 5 RANK = 3 FOUNDATION = -3000 }
+                                }
+                                else_if = {
+                                    limit = { check_variable = { which = sxx_leader_state value = 6 } }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = zhengdao STATE = 6 RANK = 2 FOUNDATION = -2000 }
+                                    inline_script = { script = sxx_special_pills/sxx_break_pills_auto PILLS = jiangchen STATE = 6 RANK = 2 FOUNDATION = -2000 }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        else_if = {
+            limit = { is_sxx_buddhism = yes }
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_state
+                    sxx_leader_can_cultivate = yes
+                }
+                if = {
+                    limit = {
+                        has_leader_flag = sxx_leader_in_tianjie
+                    }
+                    sxx_leader_random_change_foundation = yes
+                    sxx_leader_random_get_xp_over_max = yes # 先结算经验，无视上限，认为同时发生
+                    random_list = { # 陷入瓶颈
+                        0 = {
+                            sxx_leader_set_potential_depletion = yes
+                            modifier = { add = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_normal_pd_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 冲破瓶颈
+                        0 = {
+                            sxx_leader_remove_pd = yes
+                            modifier = { add = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                    random_list = { # 突破
+                        0 = {
+                            sxx_set_leader_xp_max_if_over_max = yes
+                            sxx_leader_update_tianjie = yes
+                            modifier = { add = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                        100 = {
+                            sxx_leader_break_fail_in_tianjie_effect = yes
+                            modifier = { subtract = value:value_sxx_break_chance }
+                            modifier = { mult = 100 }
+                        }
+                    }
+                }
+                else = {
+                    sxx_set_leader_xp_max_if_over_max = yes
+                    sxx_leader_random_change_foundation = yes
+                    if = {
+                        limit = {
+                            OR = {
+                                AND = {
+                                    NOR = {
+                                        check_variable = { which = sxx_leader_state value = 5 }
+                                        check_variable = { which = sxx_leader_state value = 10 }
+                                    }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max }
+                                }
+                                AND = {
+                                    check_variable = { which = sxx_leader_state value = 5 }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|9| }
+                                }
+                                AND = {
+                                    check_variable = { which = sxx_leader_state value = 10 }
+                                    check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|2| }
+                                }
+                            }
+                        }
+                        if = {
+                            limit = { sxx_leader_can_break = yes }
+                            if = {
+                                limit = {
+                                    check_variable = { which = sxx_leader_state value = 8 }
+                                }
+                                owner = {
+                                    if = {
+                                        limit = {
+                                            NOT = { has_country_flag = sxx_tianjie_stage_has_played }
+                                        }
+                                        play_sound = sxx_tianjie_stage
+                                        set_country_flag = sxx_tianjie_stage_has_played
+                                    }
+                                }
+                                set_leader_flag = sxx_leader_in_tianjie
+                                sxx_leader_update_tianjie = yes
+                            }
+                            else = {
+                                random_list = { # 陷入瓶颈
+                                    0 = {
+                                        sxx_leader_set_potential_depletion = yes
+                                        modifier = { add = value:value_sxx_normal_pd_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        modifier = { subtract = value:value_sxx_normal_pd_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                                random_list = { # 冲破瓶颈
+                                    0 = {
+                                        sxx_leader_remove_pd = yes
+                                        modifier = { add = value:value_sxx_pd_breaking_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                                random_list = { # 突破
+                                    0 = {
+                                        sxx_leader_may_break_from_cultivation_by_state = yes
+                                        modifier = { add = value:value_sxx_break_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                    100 = {
+                                        sxx_leader_break_fail_effect = yes
+                                        modifier = { subtract = value:value_sxx_break_chance }
+                                        modifier = { mult = 100 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else = {
+                        random_list = { # 陷入瓶颈
+                            0 = {
+                                sxx_leader_set_potential_depletion = yes
+                                modifier = { add = value:value_sxx_normal_pd_chance }
+                                modifier = { mult = 100 }
+                            }
+                            100 = {
+                                modifier = { subtract = value:value_sxx_normal_pd_chance }
+                                modifier = { mult = 100 }
+                            }
+                        }
+                        random_list = { # 冲破瓶颈
+                            0 = {
+                                sxx_leader_remove_pd = yes
+                                modifier = { add = value:value_sxx_pd_breaking_chance }
+                                modifier = { mult = 100 }
+                            }
+                            100 = {
+                                modifier = { subtract = value:value_sxx_pd_breaking_chance }
+                                modifier = { mult = 100 }
+                            }
+                        }
+
+                        sxx_leader_random_get_xp = yes
+
+                        if = {
+                            limit = {
+                                OR = {
+                                    AND = {
+                                        NOT = { check_variable = { which = sxx_leader_state value = 5 } }
+                                        check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max }
+                                    }
+                                    AND = {
+                                        check_variable = { which = sxx_leader_state value = 5 }
+                                        check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|9| }
+                                    }
+                                }
+                                NOT = { check_variable = { which = sxx_leader_state value >= 10 } }
+                            }
+                            create_message = {
+                                type = MESSAGE_TYPE_SXX_XP_FULL
+                                localization = MESSAGE_SXX_XP_FULL_DESC
+                                days = 30
+                                target = this
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        #################################### 寿命流逝 & 悟道 & 获得技能经验 #################################
+        every_owned_leader = {
+            limit = {
+                is_variable_set = sxx_leader_state
+            }
+            sxx_leader_law_cultivate_effect = yes
+
+            add_experience = value:sxx_leader_comprehension_value|MULT|0.25|
+
+            change_variable = { which = sxx_leader_age value = value:sxx_leader_time_pass_value }
+            if = {
+                limit = {
+                    NOR = {
+                        is_variable_set = sxx_fairy_leader_state
+                        check_variable = { which = sxx_leader_state value >= 7 }
+                    }
+                }
+                change_variable = { which = sxx_leader_age_max value = value:sxx_leader_age_max_change_value_normal }
+                if = {
+                    limit = {
+                        check_variable = { which = sxx_leader_age value > value:sxx_leader_total_age_max }
+                    }
+                    leader_event = { id = sxx_leader.5 }
+                    sxx_leader_die_and_become_yuhuaxian_if_possible = yes
+                }
+            }
+        }
+
+        #################################### 变船寿命流逝 ####################################
+        if = {
+            limit = {
+                any_country = { has_country_flag = sxx_space_leader_pool_of_country@root }
+            }
+            random_country = {
+                limit = { has_country_flag = sxx_space_leader_pool_of_country@root }
+                #save_event_target_as = sxx_pool_country
+                every_owned_leader = {
+                    limit = { is_variable_set = sxx_leader_state }
+                    change_variable = { which = sxx_leader_age value = value:sxx_leader_time_pass_value }
+                    if = {
+                        limit = {
+                            NOR = {
+                                is_variable_set = sxx_fairy_leader_state
+                                check_variable = { which = sxx_leader_state value >= 7 }
+                            }
+                        }
+                        change_variable = { which = sxx_leader_age_max value = value:sxx_leader_age_max_change_value_space }
+                        if = {
+                            limit = {
+                                check_variable = { which = sxx_leader_age value > value:sxx_leader_total_age_max }
+                            }
+                            root = {
+                                every_owned_ship = {
+                                    limit = {
+                                        has_ship_flag = sxx_ship_of_leader@prevprev
+                                    }
+                                    sxx_ship_unassign_one_ship_fleet_leader = yes
+                                    destroy_ship = this
+                                }
+                            }
+                            set_owner = root
+                            sxx_leader_die_and_become_yuhuaxian_if_possible = yes
+                        }
+                    }
+                }
+            }
+        }
+
+        ############################################ 第二元神 #######################################
+        every_owned_leader = {
+            if = {
+                limit = {
+                    has_trait = leader_trait_sxx_second_soul
+                    has_leader_flag = sxx_second_soul_separated
+                }
+                if = {
+                    limit = { exists = event_target:sxx_ss_avatar_of@this }
+                }
+                else = {
+                    remove_trait = leader_trait_sxx_second_soul
+                    add_trait = leader_trait_sxx_second_soul_died
+                }
+            }
+            if = {
+                limit = { has_trait = leader_trait_sxx_second_soul_avatar }
+                if = {
+                    limit = { exists = event_target:sxx_ss_main_of@this }
+                }
+                else = {
+                    remove_trait = leader_trait_sxx_second_soul_avatar
+                    add_trait = leader_trait_sxx_second_soul_avatar_alone
+                }
+            }
+        }
+        if = {
+            limit = {
+                any_country = { has_country_flag = sxx_space_leader_pool_of_country@root }
+            }
+            random_country = {
+                limit = { has_country_flag = sxx_space_leader_pool_of_country@root }
+                #save_event_target_as = sxx_pool_country
+                every_owned_leader = {
+                    if = {
+                        limit = {
+                            has_trait = leader_trait_sxx_second_soul
+                            has_leader_flag = sxx_second_soul_separated
+                        }
+                        if = {
+                            limit = { exists = event_target:sxx_ss_avatar_of@this }
+                        }
+                        else = {
+                            remove_trait = leader_trait_sxx_second_soul
+                            add_trait = leader_trait_sxx_second_soul_died
+                        }
+                    }
+                    if = {
+                        limit = { has_trait = leader_trait_sxx_second_soul_avatar }
+                        if = {
+                            limit = { exists = event_target:sxx_ss_main_of@this }
+                        }
+                        else = {
+                            remove_trait = leader_trait_sxx_second_soul_avatar
+                            add_trait = leader_trait_sxx_second_soul_avatar_alone
+                        }
+                    }
+                }
+            }
+        }
+
+        ####################################### 宗门等级突破 ####################################
+        country_event = { id = sxx_cultivation.1000 }
+
+        ############################################ 人口修炼 #######################################
+
+        every_owned_planet = {
+            sxx_planet_pop_cultivate_effect = { FROM = 1 TO = 2 }
+
+            sxx_planet_pop_cultivate_effect = { FROM = 2 TO = 3 }
+
+            sxx_planet_pop_cultivate_effect = { FROM = 3 TO = 4 }
+
+            sxx_planet_pop_cultivate_effect = { FROM = 4 TO = 5 }
+
+            if = {
+                limit = { has_sxx_worldup_level_1 = yes }
+                sxx_planet_pop_cultivate_effect = { FROM = 5 TO = 6 }
+            }
+            else = { change_variable = { which = sxx_pop_xp_5 value = modifier:sxx_other_5_speed_add } }
+        }
+
+        ############################################ 人口死亡 #######################################
+
+        every_owned_planet = {
+            #limit = {
+            #    always = no
+            #}
+            change_variable = { which = sxx_pop_die_progress_1 value = modifier:sxx_other_1_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_1 value >= value:sxx_pop_die_progress_max_1 } }
+                subtract_variable = { which = sxx_pop_die_progress_1 value = value:sxx_pop_die_progress_max_1 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_1
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+
+            change_variable = { which = sxx_pop_die_progress_2 value = modifier:sxx_other_2_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_2 value >= value:sxx_pop_die_progress_max_2 } }
+                subtract_variable = { which = sxx_pop_die_progress_2 value = value:sxx_pop_die_progress_max_2 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_2
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+
+            change_variable = { which = sxx_pop_die_progress_3 value = modifier:sxx_other_3_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_3 value >= value:sxx_pop_die_progress_max_3 } }
+                subtract_variable = { which = sxx_pop_die_progress_3 value = value:sxx_pop_die_progress_max_3 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_3
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+
+            change_variable = { which = sxx_pop_die_progress_4 value = modifier:sxx_other_4_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_4 value >= value:sxx_pop_die_progress_max_4 } }
+                subtract_variable = { which = sxx_pop_die_progress_4 value = value:sxx_pop_die_progress_max_4 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_4
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+
+            change_variable = { which = sxx_pop_die_progress_5 value = modifier:sxx_other_5_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_5 value >= value:sxx_pop_die_progress_max_5 } }
+                subtract_variable = { which = sxx_pop_die_progress_5 value = value:sxx_pop_die_progress_max_5 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_5
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+
+            change_variable = { which = sxx_pop_die_progress_6 value = modifier:sxx_other_6_die_add }
+            while = {
+                limit = { check_variable = { which = sxx_pop_die_progress_6 value >= value:sxx_pop_die_progress_max_6 } }
+                subtract_variable = { which = sxx_pop_die_progress_6 value = value:sxx_pop_die_progress_max_6 }
+                weighted_random_owned_pop_group = {
+                    limit = {
+                        is_sxx_cultivable = yes
+                        has_trait = trait_sxx_state_6
+                    }
+                    if = {
+                        limit = { owner = { has_active_tradition = tr_sxx_rumo_xueji } }
+                        sxx_pop_xueji_effect_1 = yes
+                    }
+                    else = {
+                        kill_pop_group = { pop_group = this amount = 1 }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_cultivation.10
+    title = sxx_cultivation.10.name
+    desc = sxx_cultivation.10.desc
+    is_triggered_only = yes
+    picture = GFX_evt_astral_rift_microverse
+    location = root
+    fire_only_once = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                is_ai = no
+                NOT = { is_same_value = root.owner }
+            }
+            country_event = { id = sxx_cultivation.11 }
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.10.a
+    }
+    option = {
+        name = sxx_cultivation.10.b
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.11
+    title = sxx_cultivation.11.name
+    desc = {
+        text = sxx_cultivation.11.desc.state_5
+        trigger = { is_sxx_state_5_country = yes }
+    }
+    desc = {
+        text = sxx_cultivation.11.desc.normal
+        trigger = { is_sxx_state_5_country = no }
+    }
+    is_triggered_only = yes
+    picture = GFX_evt_astral_rift_microverse
+    location = from
+
+    option = {
+        name = sxx_cultivation.11.a
+        trigger = {
+            sxx_country_can_cultivate = yes
+            has_modifier = sxx_state_5_country
+            has_ascension_perk = ap_sxx_ascend_to_fairyland
+        }
+    }
+    option = {
+        name = sxx_cultivation.11.b
+        trigger = {
+            sxx_country_can_cultivate = yes
+            is_sxx_state_5_country = no
+        }
+    }
+    option = {
+        name = sxx_cultivation.11.c
+        trigger = {
+            sxx_country_can_cultivate = yes
+            is_sxx_state_5_country = yes
+            NOT = { has_ascension_perk = ap_sxx_ascend_to_fairyland }
+        }
+    }
+    option = {
+        name = sxx_cultivation.11.d
+        trigger = {
+            sxx_country_can_cultivate = no
+        }
+    }
+}
+
+# 星球天劫
+planet_event = {
+    id = sxx_cultivation.15
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        solar_system = {
+            NOT = { has_modifier = sxx_jieyun }
+        }
+    }
+
+    immediate = {
+        solar_system = {
+            sxx_jieyun_start = yes
+        }
+        planet_event = { id = sxx_cultivation.16 days = 30 }
+    }
+}
+
+# 星球天劫消散判定
+planet_event = {
+    id = sxx_cultivation.16
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                exists = leader
+                leader = {
+                    is_variable_set = sxx_leader_state
+                    has_leader_flag = sxx_leader_in_tianjie
+                }
+            }
+            planet_event = { id = sxx_cultivation.16 days = 30 }
+        }
+        else = {
+            solar_system = {
+                sxx_jieyun_end = yes
+            }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.100
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        is_sxx_fallen_1 = no
+    }
+
+    immediate = {
+        country_event = { id = sxx_cultivation.101 days = 359 }
+        country_event = { id = sxx_cultivation.101 days = 719 }
+        country_event = { id = sxx_cultivation.101 days = 1079 }
+        country_event = { id = sxx_cultivation.101 days = 1439 }
+        country_event = { id = sxx_cultivation.101 days = 1799 }
+        country_event = { id = sxx_cultivation.110 days = 1801 }
+    }
+}
+
+# 每年升仙
+country_event = {
+    id = sxx_cultivation.101
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        is_sxx_fallen_1 = no
+    }
+
+    immediate = {
+        if = {
+            limit = {
+                NOT = { any_country = { has_country_flag = sxx_reserve_leader_pool_of_country@root } }
+            }
+            create_country = {
+                type = sxx_memory_pool
+                effect = {
+                    set_country_flag = sxx_reserve_leader_pool_of_country@root
+                }
+            }
+        }
+        random_country = {
+            limit = {
+                has_country_flag = sxx_reserve_leader_pool_of_country@root
+            }
+            save_event_target_as = sxx_reserve_leader_pool
+        }
+
+        every_owned_planet = {
+            limit = {
+                OR = {
+                    has_active_building = building_sxx_shengxiantai
+                    AND = {
+                        exists = orbital_defence
+                        orbital_defence = {
+                            exists = starbase
+                            starbase = { has_starbase_building = ring_sxx_shengxiantai }
+                        }
+                    }
+                }
+            }
+
+            divide_variable = { which = sxx_shengxian_value value = value:sxx_mortal_pop_amount }
+            set_variable = { which = sxx_shengxian_precent value = sxx_shengxian_value }
+            if = {
+                limit = { check_variable = { which = sxx_shengxian_precent value > 1 } }
+                set_variable = { which = sxx_shengxian_precent value = 1 }
+            }
+            set_variable = { which = sxx_shengxian_value value = 0 }
+
+            every_owned_species = {
+                limit = {
+                    is_sxx_cultivable_species = yes
+                    sxx_species_is_not_under_state_1 = no
+                }
+                save_event_target_as = sxx_species
+                sxx_create_state_species_effect = { STATE = 1 }
+                #event_target:sxx_state_1_species_of@species = {
+                #	save_event_target_as = sxx_cult_species
+                #}
+                prev = {
+                    create_pop_group = {
+                        size = value:sxx_cultivator_spawn_count
+                        species = event_target:sxx_target_species
+                    }
+                    while = {
+                        count = value:sxx_cultivator_spawn_count|MULT|0.5|
+                        reroll_random = yes
+                        random_list = {
+                            5 = {
+                                root = { sxx_create_cultivator_leader = { SPECIES = event_target:sxx_species PLANET = prev STATE = 1 OWNER = event_target:sxx_reserve_leader_pool } }
+                            }
+                            95 = {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# 每5年招募领袖
+country_event = {
+    id = sxx_cultivation.110
+    title = sxx_cultivation.110.name
+    desc = sxx_cultivation.110.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_grand_speech
+    show_sound = event_factions
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+    }
+
+    immediate = {
+        random_country = {
+            limit = {
+                has_country_flag = sxx_reserve_leader_pool_of_country@root
+            }
+            save_event_target_as = sxx_reserve_leader_pool
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.110.a
+        allow = {
+            sxx_leader_selecting_trigger = yes
+        }
+        hidden_effect = {
+            country_event = { id = sxx_leaderselector.15 }
+        }
+    }
+    option = {
+        name = sxx_cultivation.110.b
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_ai = yes
+                }
+                event_target:sxx_reserve_leader_pool = {
+                    every_owned_leader = {
+                        limit = {
+                            is_variable_set = sxx_leader_state
+                            check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| } # 橙必招
+                        }
+                        set_owner = root
+                        sxx_pool_leader_recruit_effect = yes
+                        root = {
+                            change_variable = { which = sxx_cultivation_data_1_1 value = 1 }
+                            country_event = { id = sxx_cultivation.1001 }
+                            random_owned_leader = {
+                                limit = {
+                                    NOR = {
+                                        is_variable_set = sxx_leader_state
+                                        has_leader_flag = legendary_leader
+                                    }
+                                }
+                                kill_leader = { show_notification = no }
+                            }
+                        }
+                    }
+                }
+                while = {
+                    count = 2
+                    if = {
+                        limit = {
+                            any_owned_leader = {
+                                NOR = {
+                                    is_variable_set = sxx_leader_state
+                                    has_leader_flag = legendary_leader
+                                }
+                            }
+                        }
+                        random_owned_leader = {
+                            limit = {
+                                NOR = {
+                                    is_variable_set = sxx_leader_state
+                                    has_leader_flag = legendary_leader
+                                }
+                            }
+                            save_event_target_as = sxx_target_leader
+                        }
+                        event_target:sxx_reserve_leader_pool = {
+                            random_owned_leader = {
+                                limit = {
+                                    is_variable_set = sxx_leader_state
+                                    check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| } # >=绿
+                                }
+                                weights = {
+                                    base = 0
+                                    modifier = { add = value:sxx_leader_rarity_value_true|ADD|-250|MIN|0| }
+                                    modifier = { mult = 10 }
+                                    modifier = { add = value:sxx_leader_rarity_value_true|ADD|-150|MIN|0| }
+                                    modifier = { mult = 0.1 }
+                                    modifier = { min = 1 }
+                                    modifier = { pow = 3 }
+                                }
+                                event_target:sxx_target_leader = {
+                                    switch = {
+                                        trigger = leader_class
+                                        official = { prev = { change_leader_class = commander } }
+                                        scientist = { prev = { change_leader_class = scientist } }
+                                        commander = { prev = { change_leader_class = commander } }
+                                    }
+                                    kill_leader = { show_notification = no }
+                                }
+                                set_owner = root
+                                switch = {
+                                    trigger = has_global_flag
+                                    sxx_outer_demon_level_1 = {	# Civilian
+                                        #sxx_leader_change_value = { TALENT = 0 COMP = 0 }
+                                    }
+                                    sxx_outer_demon_level_2 = {	# Cadet
+                                        sxx_leader_change_value = { TALENT = 20 COMP = 10 }
+                                    }
+                                    sxx_outer_demon_level_3 = {	# Ensign
+                                        sxx_leader_change_value = { TALENT = 40 COMP = 20 }
+                                    }
+                                    sxx_outer_demon_level_4 = {	# Captain
+                                        sxx_leader_change_value = { TALENT = 60 COMP = 30 }
+                                    }
+                                    sxx_outer_demon_level_5 = {	# Commodore
+                                        sxx_leader_change_value = { TALENT = 80 COMP = 40 }
+                                    }
+                                }
+                                sxx_pool_leader_recruit_effect = yes
+                                root = {
+                                    change_variable = { which = sxx_cultivation_data_1_1 value = 1 }
+                                    country_event = { id = sxx_cultivation.1001 }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            event_target:sxx_reserve_leader_pool = {
+                every_owned_leader = {
+                    kill_leader = { show_notification = no }
+                }
+            }
+        }
+
+        ai_chance = {
+            factor = 100
+        }
+    }
+}
+
+# 宗门等级突破
+country_event = {
+    id = sxx_cultivation.1000
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        OR = {
+            has_country_flag = sxx_country_break_to_state_10
+            has_country_flag = sxx_country_break_to_state_9
+            has_country_flag = sxx_country_break_to_state_8
+            has_country_flag = sxx_country_break_to_state_7
+            has_country_flag = sxx_country_break_to_state_6
+            has_country_flag = sxx_country_break_to_state_5
+            has_country_flag = sxx_country_break_to_state_4
+            has_country_flag = sxx_country_break_to_state_3
+            has_country_flag = sxx_country_break_to_state_2
+            has_country_flag = sxx_country_break_to_state_1
+        }
+    }
+
+    immediate = {
+        if = {
+            limit = { is_sxx_buddhism = yes }
+            switch = {
+                trigger = has_country_flag
+                sxx_country_break_to_state_1 = { country_event = { id = sxx_cultivation.1011 } }
+                sxx_country_break_to_state_3 = { country_event = { id = sxx_cultivation.1013 } }
+                sxx_country_break_to_state_4 = { country_event = { id = sxx_cultivation.1014 } }
+                sxx_country_break_to_state_5 = { country_event = { id = sxx_cultivation.1015 } }
+                sxx_country_break_to_state_8 = { country_event = { id = sxx_cultivation.1018 } }
+                sxx_country_break_to_state_10 = { country_event = { id = sxx_cultivation.1020 } }
+            }
+        }
+        else = {
+            switch = {
+                trigger = has_country_flag
+                sxx_country_break_to_state_1 = { country_event = { id = sxx_cultivation.1001 } }
+                sxx_country_break_to_state_2 = { country_event = { id = sxx_cultivation.1002 } }
+                sxx_country_break_to_state_3 = { country_event = { id = sxx_cultivation.1003 } }
+                sxx_country_break_to_state_4 = { country_event = { id = sxx_cultivation.1004 } }
+                sxx_country_break_to_state_5 = { country_event = { id = sxx_cultivation.1005 } }
+                sxx_country_break_to_state_6 = { country_event = { id = sxx_cultivation.1006 } }
+                sxx_country_break_to_state_7 = { country_event = { id = sxx_cultivation.1007 } }
+                sxx_country_break_to_state_10 = { country_event = { id = sxx_cultivation.1010 } }
+            }
+        }
+        remove_country_flag = sxx_country_break_to_state_1
+        remove_country_flag = sxx_country_break_to_state_2
+        remove_country_flag = sxx_country_break_to_state_3
+        remove_country_flag = sxx_country_break_to_state_4
+        remove_country_flag = sxx_country_break_to_state_5
+        remove_country_flag = sxx_country_break_to_state_6
+        remove_country_flag = sxx_country_break_to_state_7
+        remove_country_flag = sxx_country_break_to_state_8
+        remove_country_flag = sxx_country_break_to_state_9
+        remove_country_flag = sxx_country_break_to_state_10
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1001
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1001.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    trigger = {
+        is_sxx_state_1_country = no
+    }
+
+    immediate = {
+        add_modifier = { modifier = sxx_state_1_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_1_country }
+        }
+        add_resource = {
+            influence = 12.5
+            sxx_qiyun = 25
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1002
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1002.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        add_modifier = { modifier = sxx_state_2_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_2_country }
+        }
+        add_resource = {
+            influence = 25
+            sxx_qiyun = 50
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1003
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1003.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        add_modifier = { modifier = sxx_state_3_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_3_country }
+        }
+        add_resource = {
+            influence = 50
+            sxx_qiyun = 100
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+    option = {
+        name = sxx_cultivation.1003.a
+    }
+    option = {
+        name = sxx_cultivation.1003.b
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1004
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1004.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        remove_modifier = sxx_state_3_country
+        add_modifier = { modifier = sxx_state_4_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_4_country }
+        }
+        add_resource = {
+            influence = 100
+            sxx_qiyun = 200
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+
+    option = {
+        name = sxx_cultivation.1004.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1005
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1005.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        remove_modifier = sxx_state_3_country
+        remove_modifier = sxx_state_4_country
+        add_modifier = { modifier = sxx_state_5_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_5_country }
+        }
+        add_resource = {
+            influence = 200
+            sxx_qiyun = 400
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+
+    option = {
+        name = sxx_cultivation.1005.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1006
+    title = sxx_cultivation.1001.name
+    desc = sxx_cultivation.1006.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        remove_modifier = sxx_state_3_country
+        remove_modifier = sxx_state_4_country
+        remove_modifier = sxx_state_5_country
+        add_modifier = { modifier = sxx_state_6_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_6_country }
+        }
+        add_resource = {
+            influence = 400
+            sxx_qiyun = 800
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+
+    option = {
+        name = sxx_cultivation.1006.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1007
+    title = sxx_cultivation.1007.name
+    desc = sxx_cultivation.1007.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        remove_modifier = sxx_state_3_country
+        remove_modifier = sxx_state_4_country
+        remove_modifier = sxx_state_5_country
+        remove_modifier = sxx_state_6_country
+        add_modifier = { modifier = sxx_state_7_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_7_country }
+        }
+        add_resource = {
+            influence = 800
+            sxx_qiyun = 1600
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1001.a
+    }
+
+    option = {
+        name = sxx_cultivation.1007.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1010
+    title = sxx_cultivation.1010.name
+    desc = sxx_cultivation.1010.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_state_1_country
+        remove_modifier = sxx_state_2_country
+        remove_modifier = sxx_state_3_country
+        remove_modifier = sxx_state_4_country
+        remove_modifier = sxx_state_5_country
+        remove_modifier = sxx_state_6_country
+        remove_modifier = sxx_state_7_country
+        add_modifier = { modifier = sxx_state_10_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_state_10_country }
+        }
+        add_resource = {
+            influence = 6400
+            sxx_qiyun = 12800
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1010.a
+    }
+    option = {
+        name = sxx_cultivation.1010.b
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1011
+    title = sxx_cultivation.1011.name
+    desc = sxx_cultivation.1011.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    trigger = {
+        is_sxx_state_1_country = no
+    }
+
+    immediate = {
+        add_modifier = { modifier = sxx_bd_state_1_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_1_country }
+        }
+        add_resource = {
+            influence = 12.5
+            sxx_qiyun = 25
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1011.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1013
+    title = sxx_cultivation.1011.name
+    desc = sxx_cultivation.1013.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_bd_state_1_country
+        add_modifier = { modifier = sxx_bd_state_3_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_3_country }
+        }
+        add_resource = {
+            influence = 50
+            sxx_qiyun = 100
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1011.a
+    }
+    option = {
+        name = sxx_cultivation.1013.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1014
+    title = sxx_cultivation.1011.name
+    desc = sxx_cultivation.1014.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_bd_state_1_country
+        remove_modifier = sxx_bd_state_3_country
+        add_modifier = { modifier = sxx_bd_state_4_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_4_country }
+        }
+        add_resource = {
+            influence = 100
+            sxx_qiyun = 200
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1011.a
+    }
+
+    option = {
+        name = sxx_cultivation.1014.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1015
+    title = sxx_cultivation.1011.name
+    desc = sxx_cultivation.1015.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_bd_state_1_country
+        remove_modifier = sxx_bd_state_3_country
+        remove_modifier = sxx_bd_state_4_country
+        add_modifier = { modifier = sxx_bd_state_5_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_5_country }
+        }
+        add_resource = {
+            influence = 200
+            sxx_qiyun = 400
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1011.a
+    }
+
+    option = {
+        name = sxx_cultivation.1015.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1018
+    title = sxx_cultivation.1018.name
+    desc = sxx_cultivation.1018.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_bd_state_1_country
+        remove_modifier = sxx_bd_state_3_country
+        remove_modifier = sxx_bd_state_4_country
+        remove_modifier = sxx_bd_state_5_country
+        add_modifier = { modifier = sxx_bd_state_8_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_8_country }
+        }
+        add_resource = {
+            influence = 1600
+            sxx_qiyun = 3200
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1011.a
+    }
+
+    option = {
+        name = sxx_cultivation.1018.a
+    }
+}
+
+country_event = {
+    id = sxx_cultivation.1020
+    title = sxx_cultivation.1020.name
+    desc = sxx_cultivation.1020.desc
+
+    is_triggered_only = yes
+    picture = GFX_evt_psionics
+    show_sound = event_mind_over_matter
+
+    immediate = {
+        remove_modifier = sxx_bd_state_1_country
+        remove_modifier = sxx_bd_state_3_country
+        remove_modifier = sxx_bd_state_4_country
+        remove_modifier = sxx_bd_state_5_country
+        remove_modifier = sxx_bd_state_8_country
+        add_modifier = { modifier = sxx_bd_state_10_country }
+    }
+
+    after = {
+        tooltip = {
+            add_modifier = { modifier = sxx_bd_state_10_country }
+        }
+        add_resource = {
+            influence = 6400
+            sxx_qiyun = 12800
+        }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = 24
+        }
+    }
+
+    option = {
+        name = sxx_cultivation.1020.a
+    }
+    option = {
+        name = sxx_cultivation.1020.b
+    }
+}

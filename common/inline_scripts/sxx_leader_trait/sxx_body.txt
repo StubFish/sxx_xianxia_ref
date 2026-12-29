@@ -1,0 +1,71 @@
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_food_upkeep_add = 1
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_food_upkeep_add = 1
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_food_upkeep_add = 1
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_bodyman_pills_use_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_bodyman_pills_use_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    leader_officials_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_bodyman_pills_use_value
+}
+triggered_self_modifier = {
+    potential = {
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+    }
+    sxx_foundation_add = -10
+    mult = owner.value:sxx_country_policy_body_pills_use_value
+}
+triggered_self_modifier = {
+    potential = {
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+        owner = { NOT = { has_valid_civic = civic_sxx_pills_master } }
+    }
+    sxx_leader_hull_body_age_add = 1
+    mult = owner.value:sxx_country_policy_body_pills_use_value
+}
+triggered_self_modifier = {
+    potential = {
+        NOT = { has_leader_flag = sxx_leader_body_law_stop }
+        owner = { has_valid_civic = civic_sxx_pills_master }
+    }
+    sxx_leader_hull_body_age_add = 1.5
+    mult = owner.value:sxx_country_policy_body_pills_use_value
+}

@@ -1,0 +1,1968 @@
+namespace = sxx_fairy
+
+country_event = {
+	id = sxx_fairy.10001
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_country_can_cultivate = yes
+		has_ascension_perk = ap_sxx_ascend_to_fairyland
+	}
+
+	immediate = {
+		every_owned_leader = {
+			limit = {
+				is_variable_set = sxx_fairy_leader_state
+				NOT = { has_trait = leader_trait_sxx_lost_connection_with_body }
+				NOT = { check_variable = { which = sxx_fairy_leader_state value = 9 } }
+			}
+			leader_event = { id = sxx_fairy.10000 days = 30 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_fairy.10000
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_variable_set = sxx_fairy_leader_state
+		NOT = { has_trait = leader_trait_sxx_lost_connection_with_body }
+		NOT = { check_variable = { which = sxx_fairy_leader_state value = 9 } }
+		owner = {
+			sxx_country_can_cultivate = yes
+			has_ascension_perk = ap_sxx_ascend_to_fairyland
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10001 } } # 闭关苦修
+			random_list = {
+				20000 = {}
+				50000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|1| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				30000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|2| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|3| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10002 } } # 外出游历
+			random_list = {
+				60000 = {}
+				20000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|2| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 2 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 10 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10003 } } # 争夺机缘
+			random_list = {
+				75000 = {}
+				15000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|50| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { change_variable = { which = sxx_fairy_leader_talent value = 4 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { change_variable = { which = sxx_fairy_leader_talent value = 20 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = {
+					add_trait = { trait = leader_trait_sxx_lost_connection_with_body }
+					modifier = {
+						factor = 0.5
+						check_variable = { which = sxx_fairy_leader_state value = 7 }
+					}
+					modifier = {
+						factor = 0
+						check_variable = { which = sxx_fairy_leader_state value = 8 }
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10004 } } # 静养疗伤
+			# nothing
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10601 } } # 卷入势力大战
+			random_list = {
+				40000 = {}
+				30000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|2| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				20000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_talent value = 4 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_talent value = 20 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 2 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 10 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { add_trait = { trait = leader_trait_sxx_lost_connection_with_body } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10701 } } # 作为一方领袖参加大战
+			random_list = {
+				40000 = {}
+				30000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|2| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				20000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|100| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_talent value = 4 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_talent value = 20 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 2 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 10 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { add_trait = { trait = leader_trait_sxx_lost_connection_with_body } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10801 } } # 身居幕后操控仙界棋局
+			random_list = {
+				40000 = {}
+				30000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|1| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				20000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|2| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|3| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				5000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				1000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|50| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_talent value = 4 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				100 = { change_variable = { which = sxx_fairy_leader_talent value = 20 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 2 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				100 = { change_variable = { which = sxx_fairy_leader_comprehension value = 10 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_fairy_info value = 10802 } } # 参与仙王之战
+			random_list = {
+				30000 = {}
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|5| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				100 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|10| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|25| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|50| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|100| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				10000 = { change_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_get|MULT|200| } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_talent value = 10 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_talent value = 50 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				2500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 5 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { change_variable = { which = sxx_fairy_leader_comprehension value = 25 } modifier = { mult = value:sxx_fairy_leader_good_get_factor } }
+				500 = { add_trait = { trait = leader_trait_sxx_lost_connection_with_body } }
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { has_trait = leader_trait_sxx_lost_connection_with_body }
+				check_variable = { which = sxx_fairy_leader_xp value >= value:sxx_fairy_leader_xp_max }
+			}
+			if = {
+				limit = {
+					check_variable = { which = sxx_fairy_leader_state value = 6 }
+				}
+				set_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_max }
+				if = {
+					limit = { has_leader_flag = sxx_fairy_leader_state_6_xp_max_reached }
+					remove_leader_flag = sxx_fairy_leader_state_6_xp_max_reached
+					sxx_leader_break_to_fairy_state_7 = yes
+				}
+				else = {
+					set_leader_flag = sxx_fairy_leader_state_6_xp_max_reached
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = sxx_fairy_leader_state value = 7 }
+				}
+				set_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_max }
+				if = {
+					limit = { has_leader_flag = sxx_fairy_leader_state_7_xp_max_reached }
+					random_list = {
+						5000 = {
+							remove_leader_flag = sxx_fairy_leader_state_7_xp_max_reached
+							sxx_leader_break_to_fairy_state_8 = yes modifier = { mult = value:sxx_fairy_leader_good_get_factor }
+						}
+						95000 = {}
+					}
+				}
+				else = {
+					set_leader_flag = sxx_fairy_leader_state_7_xp_max_reached
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = { which = sxx_fairy_leader_state value = 8 }
+				}
+				set_variable = { which = sxx_fairy_leader_xp value = value:sxx_fairy_leader_xp_max }
+				if = {
+					limit = { has_leader_flag = sxx_fairy_leader_state_8_xp_max_reached }
+					random_list = {
+						1000 = {
+							remove_leader_flag = sxx_fairy_leader_state_8_xp_max_reached
+							sxx_leader_break_to_fairy_state_9 = yes
+							modifier = { mult = value:sxx_fairy_leader_good_get_factor }
+							modifier = {
+								factor = 0.1
+								owner = { check_variable = { which = sxx_xiandi_appeared value = 1 } }
+							}
+							modifier = {
+								factor = 0.01
+								owner = { check_variable = { which = sxx_xiandi_appeared value = 2 } }
+							}
+							modifier = {
+								factor = 0
+								owner = { check_variable = { which = sxx_xiandi_appeared value >= 3 } }
+							}
+						}
+						99000 = {}
+					}
+				}
+				else = {
+					set_leader_flag = sxx_fairy_leader_state_8_xp_max_reached
+				}
+			}
+		}
+
+		if = {
+			limit = { NOT = { has_trait = leader_trait_sxx_lost_connection_with_body } }
+			random_list = {
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10001 } # 闭关苦修
+					modifier = {
+						factor = 50
+						check_variable = { which = sxx_fairy_info value = 10001 }
+					}
+				}
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10002 } # 外出游历
+					modifier = {
+						factor = 20
+						check_variable = { which = sxx_fairy_info value = 10002 }
+					}
+				}
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10003 } # 争夺机缘
+					modifier = {
+						factor = 20
+						check_variable = { which = sxx_fairy_info value = 10003 }
+					}
+					modifier = {
+						factor = 2
+						check_variable = { which = sxx_fairy_info value = 10002 } # 外出游历
+					}
+				}
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10004 } # 静养疗伤
+					modifier = {
+						factor = 50
+						check_variable = { which = sxx_fairy_info value = 10004 }
+					}
+					modifier = {
+						factor = 0
+						OR = {
+							check_variable = { which = sxx_fairy_info value = 10001 }
+							check_variable = { which = sxx_fairy_info value = 10801 }
+						}
+					}
+					modifier = {
+						factor = 5
+						check_variable = { which = sxx_fairy_info value = 10003 } # 争夺机缘
+					}
+					modifier = {
+						factor = 5
+						check_variable = { which = sxx_fairy_info value = 10601 } # 卷入势力大战
+					}
+					modifier = {
+						factor = 3
+						check_variable = { which = sxx_fairy_info value = 10703 } # 作为一方领袖参加大战
+					}
+					modifier = {
+						factor = 3
+						check_variable = { which = sxx_fairy_info value = 10802 } # 参与仙王之战
+					}
+				}
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10601 } # 卷入势力大战
+					modifier = {
+						factor = 0
+						NOT = { check_variable = { which = sxx_fairy_leader_state value = 6 } }
+					}
+					modifier = {
+						factor = 20
+						check_variable = { which = sxx_fairy_info value = 10601 }
+					}
+				}
+				10 = {
+					set_variable = { which = sxx_fairy_info value = 10701 } # 作为一方领袖参加大战
+					modifier = {
+						factor = 0
+						NOT = { check_variable = { which = sxx_fairy_leader_state value = 7 } }
+					}
+					modifier = {
+						factor = 20
+						check_variable = { which = sxx_fairy_info value = 10701 }
+					}
+				}
+				50 = {
+					set_variable = { which = sxx_fairy_info value = 10801 } # 身居幕后操控仙界棋局
+					modifier = {
+						factor = 0
+						NOT = { check_variable = { which = sxx_fairy_leader_state value = 8 } }
+					}
+					modifier = {
+						factor = 20
+						check_variable = { which = sxx_fairy_info value = 10801 }
+					}
+				}
+				1 = {
+					set_variable = { which = sxx_fairy_info value = 10802 } # 参与仙王之战
+					modifier = {
+						factor = 0
+						NOT = { check_variable = { which = sxx_fairy_leader_state value = 8 } }
+					}
+					modifier = {
+						factor = 50
+						check_variable = { which = sxx_fairy_info value = 10802 }
+					}
+					modifier = {
+						factor = 0
+						NOT = { check_variable = { which = sxx_fairy_info value = 10801 } } # 身居幕后操控仙界棋局
+					}
+				}
+			}
+		}
+	}
+}
+
+# 飞升选择
+country_event = {
+	id = sxx_fairy.10
+	title = sxx_fairy.10.name
+	desc = sxx_fairy.10.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.10.a
+		custom_tooltip = sxx_fairy.10.a.tt
+	}
+	option = {
+		name = sxx_fairy.10.b
+		custom_tooltip = sxx_fairy.10.b.tt
+	}
+}
+
+# 立地成仙飞升选择
+country_event = {
+	id = sxx_fairy.100
+	title = sxx_fairy.100.name
+	desc = sxx_fairy.100.desc
+	picture = GFX_evt_sxx_lidichengxian
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.100.a
+		trigger = { is_sxx_buddhism = no }
+	}
+	option = {
+		name = sxx_fairy.100.b
+		trigger = { is_sxx_buddhism = yes }
+	}
+}
+
+# 飞升仙界飞升选择
+country_event = {
+	id = sxx_fairy.200
+	title = sxx_fairy.200.name
+	desc = sxx_fairy.200.desc
+	picture = GFX_evt_sxx_feishengchengxian
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.200.a
+	}
+}
+
+# 飞升仙界（非第一）
+country_event = {
+	id = sxx_fairy.210
+	title = sxx_fairy.210.name
+	desc = sxx_fairy.210.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	trigger = {
+		check_variable = { which = sxx_fairy_6_count value < 10 }
+	}
+
+	option = {
+		name = sxx_fairy.210.a
+	}
+}
+
+# 渡劫成仙，发现飞升通道
+leader_event = {
+	id = sxx_fairy.211
+	title = sxx_fairy.211.name
+	desc = {
+		trigger = { owner = { is_sxx_buddhism = no } }
+		text = sxx_fairy.211.desc
+	}
+	desc = {
+		trigger = { owner = { is_sxx_buddhism = yes } }
+		text = sxx_fairy.211.desc.bd
+	}
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	trigger = { owner = { NOT = { has_country_flag = sxx_mijing_tongdao_discovered } } }
+
+	immediate = {
+		owner = { set_country_flag = sxx_mijing_tongdao_discovered }
+	}
+
+	after = {
+		custom_tooltip = sxx_fairy.211.tt
+		hidden_effect = { owner = { set_country_flag = sxx_mijing_tongdao_access } }
+	}
+
+	option = {
+		name = sxx_fairy.211.a
+	}
+	option = {
+		name = sxx_fairy.211.mirror
+		trigger = { owner = { sxx_has_origin_mirror = yes } }
+	}
+}
+
+# 散仙陨落弹窗
+country_event = {
+	id = sxx_fairy.225
+	title = sxx_fairy.220.name
+	desc = sxx_fairy.220.desc
+	picture = GFX_evt_alien_propaganda
+	show_sound = event_factions
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.220.a
+	}
+	option = {
+		name = sxx_fairy.220.b
+	}
+}
+
+# 晋升真仙弹窗
+country_event = {
+	id = sxx_fairy.235
+	title = sxx_fairy.230.name
+	desc = sxx_fairy.230.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.230.a
+	}
+}
+
+# 真仙陨落弹窗
+country_event = {
+	id = sxx_fairy.245
+	title = sxx_fairy.240.name
+	desc = sxx_fairy.240.desc
+	picture = GFX_evt_alien_propaganda
+	show_sound = event_factions
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.220.a
+	}
+	option = {
+		name = sxx_fairy.220.b
+	}
+}
+
+# 晋升仙王弹窗
+country_event = {
+	id = sxx_fairy.255
+	title = sxx_fairy.250.name
+	desc = sxx_fairy.250.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.230.a
+	}
+	option = {
+		name = sxx_fairy.250.a
+	}
+}
+
+# 仙王陨落弹窗
+country_event = {
+	id = sxx_fairy.265
+	title = sxx_fairy.260.name
+	desc = sxx_fairy.260.desc
+	picture = GFX_evt_alien_propaganda
+	show_sound = event_factions
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.260.a
+	}
+	option = {
+		name = sxx_fairy.260.b
+	}
+}
+
+# 晋升仙帝弹窗
+country_event = {
+	id = sxx_fairy.275
+	title = sxx_fairy.270.name
+	desc = sxx_fairy.270.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.270.a
+	}
+}
+
+# 道祖回归
+leader_event = {
+	id = sxx_fairy.280
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_leader_flag = sxx_leader_in_mijing }
+		owner = { is_country_type = sxx_memory_pool }
+	}
+
+	immediate = {
+
+		if = {
+			limit = {
+				any_playable_country = {
+					root.owner = { has_country_flag = sxx_space_leader_pool_of_country@prev }
+					NOT = { any_owned_ship = { has_ship_flag = sxx_ship_of_leader@root } }
+				}
+			}
+			random_playable_country = {
+				limit = {
+					root.owner = { has_country_flag = sxx_space_leader_pool_of_country@prev }
+					NOT = { any_owned_ship = { has_ship_flag = sxx_ship_of_leader@root } }
+				}
+				save_event_target_as = sxx_owner
+			}
+			if = {
+				limit = {
+					check_variable = { which = sxx_leader_state value >= 10 }
+				}
+				event_target:sxx_owner = {
+					root = {
+						#remove_leader_flag = sxx_leader_of_ship@xxx
+						set_owner = prev
+						multiply_variable = { which = sxx_leader_xp value = 0.9 }
+						leader_event = { id = sxx_fairy.281 }
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						event_target:sxx_owner = {
+							sxx_has_origin_mirror = yes
+						}
+						has_trait = leader_trait_sxx_fuzhong
+						NOR = {
+							has_trait = leader_trait_sxx_second_soul_avatar
+							has_trait = leader_trait_sxx_second_soul_avatar_alone
+						}
+					}
+					event_target:sxx_owner = {
+						change_variable = { which = sxx_fuzhong_count value = 1 }
+						sxx_country_mirror_value_get_effect = yes
+					}
+				}
+				sxx_kill_leader_before_effect = yes
+				kill_leader = { show_notification = no }
+			}
+		}
+		else = {
+			leader_event = { id = sxx_fairy.280 days = 360 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_fairy.281
+	title = sxx_fairy.281.name
+	desc = {
+		trigger = { sxx_bd_leader = no }
+		text = sxx_fairy.281.desc
+	}
+	desc = {
+		trigger = { sxx_bd_leader = yes }
+		text = sxx_fairy.281.desc.bd
+	}
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	after = { custom_tooltip = sxx_fairy.281.tt }
+
+	option = {
+		name = sxx_fairy.281.a
+		trigger = { sxx_bd_leader = no }
+	}
+	option = {
+		name = sxx_fairy.281.b
+		trigger = { sxx_bd_leader = no }
+	}
+	option = {
+		name = sxx_fairy.281.c
+		trigger = { sxx_bd_leader = yes }
+	}
+	option = {
+		name = sxx_fairy.281.d
+		trigger = { sxx_bd_leader = yes }
+	}
+}
+
+# 不可名状
+country_event = {
+	id = sxx_fairy.350
+	title = sxx_fairy.350.name
+	desc = sxx_fairy.350.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	mean_time_to_happen = {
+		years = 1000
+		modifier = {
+			factor = value:sxx_fairy_factor|VARIABLE|value_sxx_fairy_5|
+		}
+		modifier = {
+			factor = 0.75
+			has_global_flag = sxx_break_level_1
+		}
+		modifier = {
+			factor = 1.25
+			has_global_flag = sxx_break_level_3
+		}
+		modifier = {
+			factor = 1.5
+			has_global_flag = sxx_break_level_4
+		}
+		modifier = {
+			factor = 2
+			has_global_flag = sxx_worldup_level_1
+		}
+		modifier = {
+			factor = 2
+			has_global_flag = sxx_worldup_level_2
+		}
+		modifier = {
+			factor = 2
+			has_global_flag = sxx_worldup_level_3
+		}
+	}
+
+	trigger = {
+		always = no
+		NOR = {
+			has_country_flag = sxx_indescribable
+			has_country_flag = sxx_losing_asylum
+			sxx_has_origin_system = yes
+		}
+		check_variable = {
+			which = value_sxx_fairy_5
+			value > 0
+		}
+	}
+
+	immediate = {
+		add_event_chain_counter = {
+			event_chain = sxx_ascend_chain
+			counter = sxx_fairy_5
+			amount = -1
+		}
+		subtract_variable = { which = value_sxx_fairy_5 value = 1 }
+		set_country_flag = sxx_indescribable
+		add_modifier = { modifier = sxx_indescribable_modifier }
+		add_resource = { sxx_qiyun = 100000000 }
+	}
+
+	after = {
+		custom_tooltip = sxx_indescribable.tt
+	}
+
+	option = {
+		name = sxx_fairy.350.a
+	}
+}
+
+# Executed as a leader has been fired
+# This = Country
+# From = Leader
+# on_leader_fired
+country_event = {
+	id = sxx_fairy.400
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		is_sxx_state_fairy_country = yes
+		from = { is_variable_set = sxx_fairy_leader_state }
+	}
+
+	immediate = {
+		from = {
+			if = {
+				limit = { check_variable = { which = sxx_fairy_leader_state value = 6 } }
+				root = { change_variable = { which = sxx_fairy_qiyun_value value = 1 } }
+			}
+			else_if = {
+				limit = { check_variable = { which = sxx_fairy_leader_state value = 7 } }
+				root = { change_variable = { which = sxx_fairy_qiyun_value value = 2 } }
+			}
+			else_if = {
+				limit = { check_variable = { which = sxx_fairy_leader_state value = 8 } }
+				root = { change_variable = { which = sxx_fairy_qiyun_value value = 4 } }
+			}
+			else_if = {
+				limit = { check_variable = { which = sxx_fairy_leader_state value = 9 } }
+				root = { change_variable = { which = sxx_fairy_qiyun_value value = 8 } }
+			}
+		}
+	}
+}
+
+# on_five_year_pulse
+# 仙界环境变化
+event = {
+	id = sxx_fairy.500
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		always = no
+		any_country = {
+			is_country_type = default
+			is_sxx_state_fairy_country = yes
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				is_country_type = global_event
+			}
+			random_list = {
+				50 = {}
+				10 = { country_event = { id = sxx_fairy.510 days = 1800 random = 1800 } } # 仙界统一大战
+				10 = { country_event = { id = sxx_fairy.520 days = 1800 random = 1800 } } # 皇极VS元霄
+			}
+		}
+	}
+}
+
+# 转世仙人留下消息
+country_event = {
+	id = sxx_fairy.505
+	title = sxx_fairy.505.name
+	desc = sxx_fairy.505.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	after = {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = sxx_fairy_desc_fired }
+				}
+				country_event = { id = sxx_fairy.508 }
+			}
+			else = {
+				random_list = {
+					1 = { country_event = { id = sxx_fairy.506 } }
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_1_0 }
+								has_country_flag = sxx_fairy_environment_1_0_known
+							}
+						}
+						country_event = { id = sxx_fairy.515 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_1_1 }
+								has_country_flag = sxx_fairy_environment_1_1_known
+							}
+						}
+						country_event = { id = sxx_fairy.516 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_1_2 }
+								has_country_flag = sxx_fairy_environment_1_2_known
+							}
+						}
+						country_event = { id = sxx_fairy.517 }
+					}
+
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_2_0 }
+								has_country_flag = sxx_fairy_environment_2_0_known
+							}
+						}
+						country_event = { id = sxx_fairy.525 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_2_1 }
+								has_country_flag = sxx_fairy_environment_2_1_known
+							}
+						}
+						country_event = { id = sxx_fairy.526 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_2_2 }
+								has_country_flag = sxx_fairy_environment_2_2_known
+							}
+						}
+						country_event = { id = sxx_fairy.527 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOR = {
+									has_global_flag = sxx_fairy_environment_2_3_1
+									has_global_flag = sxx_fairy_environment_2_3_2
+								}
+								OR = {
+									has_country_flag = sxx_fairy_environment_2_3_1_known
+									has_country_flag = sxx_fairy_environment_2_3_2_known
+								}
+							}
+						}
+						country_event = { id = sxx_fairy.528 }
+					}
+					10 = {
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = { has_global_flag = sxx_fairy_environment_3_0 }
+								has_country_flag = sxx_fairy_environment_3_0_known
+							}
+						}
+						country_event = { id = sxx_fairy.529 }
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sxx_fairy.505.a
+	}
+}
+
+# 仙人修炼心得
+country_event = {
+	id = sxx_fairy.506
+	title = sxx_fairy.506.name
+	desc = sxx_fairy.506.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.506.a
+		add_monthly_resource_mult = {
+			resource = sxx_gongfa
+			value = 60
+			max = 2000000
+		}
+	}
+}
+
+# 仙人修炼心得
+country_event = {
+	id = sxx_fairy.508
+	title = sxx_fairy.508.name
+	desc = sxx_fairy.508.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_desc_fired
+	}
+
+	option = {
+		name = sxx_fairy.508.a
+	}
+	option = {
+		name = sxx_fairy.508.b
+		trigger = {
+			is_materialist = yes
+		}
+	}
+	option = {
+		name = sxx_fairy.508.c
+		trigger = {
+			sxx_has_origin_abandoned_by_god = yes
+			NOT = { has_country_flag = sxx_abg_curse_released }
+		}
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.510
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = sxx_fairy_environment_1_0
+		country_event = { id = sxx_fairy.511 days = 1800 random = 5400 }
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.511
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = sxx_fairy_environment_1_0
+		set_global_flag = sxx_fairy_environment_1_1
+		country_event = { id = sxx_fairy.512 days = 1800 random = 5400 }
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.512
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = sxx_fairy_environment_1_1
+		#set_global_flag = sxx_fairy_environment_1_2
+		set_timed_global_flag = { flag = sxx_fairy_environment_1_2 days = 3600 }
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.515
+	title = sxx_fairy.515.name
+	desc = sxx_fairy.515.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_1_0_known
+	}
+
+	option = {
+		name = sxx_fairy.515.a
+		custom_tooltip = sxx_fairy.515.tooltip
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.516
+	title = sxx_fairy.516.name
+	desc = sxx_fairy.516.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_1_1_known
+	}
+
+	option = {
+		name = sxx_fairy.516.a
+		custom_tooltip = sxx_fairy.516.tooltip
+	}
+}
+
+# 仙界统一大战
+country_event = {
+	id = sxx_fairy.517
+	title = sxx_fairy.517.name
+	desc = sxx_fairy.517.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_1_2_known
+	}
+
+	option = {
+		name = sxx_fairy.517.a
+		custom_tooltip = sxx_fairy.517.tooltip
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.520
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_list = {
+			66 = {
+				set_global_flag = sxx_fairy_environment_2_0
+				country_event = { id = sxx_fairy.521 days = 1800 random = 1800 }
+			}
+			33 = {
+				set_timed_global_flag = { flag = sxx_fairy_environment_3_0 days = 3600 }
+			}
+		}
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.521
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = sxx_fairy_environment_2_0
+		set_global_flag = sxx_fairy_environment_2_1
+		country_event = { id = sxx_fairy.522 days = 1800 random = 1800 }
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.522
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = sxx_fairy_environment_2_1
+		set_global_flag = sxx_fairy_environment_2_2
+		country_event = { id = sxx_fairy.523 days = 1800 random = 1800 }
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.523
+	hide_window = yes
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		remove_global_flag = sxx_fairy_environment_2_2
+		random_list = {
+			50 = {
+				set_timed_global_flag = { flag = sxx_fairy_environment_2_3_1 days = 3600 }
+				modifier = {
+					has_global_flag = sxx_zaohua_appeared
+					factor = 0
+				}
+			}
+			50 = { set_timed_global_flag = { flag = sxx_fairy_environment_2_3_2 days = 3600 } }
+		}
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.525
+	title = sxx_fairy.525.name
+	desc = sxx_fairy.525.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_2_0_known
+	}
+
+	option = {
+		name = sxx_fairy.525.a
+		custom_tooltip = sxx_fairy.525.tooltip
+	}
+	option = {
+		name = sxx_fairy.525.b
+		trigger = {
+			sxx_has_origin_abandoned_by_god = yes
+			NOT = { has_country_flag = sxx_abg_curse_released }
+		}
+		custom_tooltip = sxx_fairy.526.tooltip
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.526
+	title = sxx_fairy.526.name
+	desc = sxx_fairy.526.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_2_1_known
+	}
+
+	option = {
+		name = sxx_fairy.526.a
+		custom_tooltip = sxx_fairy.526.tooltip
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.527
+	title = sxx_fairy.527.name
+	desc = sxx_fairy.527.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_2_2_known
+	}
+
+	option = {
+		name = sxx_fairy.527.a
+		custom_tooltip = sxx_fairy.527.tooltip
+	}
+}
+
+# 皇极VS元霄
+country_event = {
+	id = sxx_fairy.528
+	title = sxx_fairy.528.name
+	desc = {
+		text = sxx_fairy.528.1.desc
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_1 }
+	}
+	desc = {
+		text = sxx_fairy.528.2.desc
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_2 }
+	}
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		switch = {
+			trigger = has_global_flag
+			sxx_fairy_environment_2_3_1 = { set_country_flag = sxx_fairy_environment_2_3_1_known }
+			sxx_fairy_environment_2_3_2 = { set_country_flag = sxx_fairy_environment_2_3_2_known }
+		}
+	}
+
+	option = {
+		name = sxx_fairy.528.1.a
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_1 }
+		custom_tooltip = sxx_fairy.528.1.tooltip
+	}
+	option = {
+		name = sxx_fairy.528.2.a
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_2 }
+		custom_tooltip = sxx_fairy.528.2.tooltip
+	}
+	option = {
+		name = sxx_fairy.528.2.b
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_2 }
+		custom_tooltip = sxx_fairy.528.2.tooltip
+	}
+	option = {
+		name = sxx_fairy.528.2.c
+		trigger = { has_global_flag = sxx_fairy_environment_2_3_2 }
+		custom_tooltip = sxx_fairy.528.2.tooltip
+	}
+}
+
+# 皇极VS元霄（错过）
+country_event = {
+	id = sxx_fairy.529
+	title = sxx_fairy.529.name
+	desc = sxx_fairy.529.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = sxx_fairy_environment_3_0_known
+	}
+
+	option = {
+		name = sxx_fairy.529.a
+		custom_tooltip = sxx_fairy.529.tooltip
+	}
+}
+
+
+##### 气运事件 #####
+
+# 召唤仙人
+# country_event = {
+# 	id = sxx_fairy.1000
+# 	title = sxx_fairy.1000.name
+# 	desc = {
+# 		trigger = { has_sxx_worldup_level_1 = no }
+# 		text = sxx_fairy.1000.desc
+# 	}
+# 	desc = {
+# 		trigger = { has_sxx_worldup_level_1 = yes }
+# 		text = sxx_fairy.1000.desc.worldup
+# 	}
+# 	picture = GFX_evt_sxx_blessed_spot
+# 	show_sound = event_mind_over_matter
+# 	is_triggered_only = yes
+#
+# 	option = {
+# 		name = sxx_fairy.1000.a
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_6_summon_count value >= 1 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.a.tooltip
+# 		add_resource = { sxx_stones = -10000 }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { STATE = 6 } }
+# 			subtract_variable = { which = sxx_fairy_6_summon_count value = 1 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 1
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.a.all
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_6_summon_count value >= 2 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 mult = sxx_fairy_6_summon_count }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.a.all.tooltip
+# 		add_resource = { sxx_stones = -10000 mult = sxx_fairy_6_summon_count }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { NUM = root.sxx_fairy_6_summon_count STATE = 6 } }
+# 			set_variable = { which = sxx_fairy_6_summon_count value = 0 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 3
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.b
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_7_summon_count value >= 1 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.b.tooltip
+# 		add_resource = { sxx_stones = -10000 }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { STATE = 7 } }
+# 			subtract_variable = { which = sxx_fairy_7_summon_count value = 1 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 10
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.b.all
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_7_summon_count value >= 2 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 mult = sxx_fairy_7_summon_count }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.b.all.tooltip
+# 		add_resource = { sxx_stones = -10000 mult = sxx_fairy_7_summon_count }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { NUM = root.sxx_fairy_7_summon_count STATE = 7 } }
+# 			set_variable = { which = sxx_fairy_7_summon_count value = 0 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 30
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.c
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_8_summon_count value >= 1 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.c.tooltip
+# 		add_resource = { sxx_stones = -10000 }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { STATE = 8 } }
+# 			subtract_variable = { which = sxx_fairy_8_summon_count value = 1 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 100
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.c.all
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_8_summon_count value >= 2 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 mult = sxx_fairy_8_summon_count }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.c.all.tooltip
+# 		add_resource = { sxx_stones = -10000 mult = sxx_fairy_8_summon_count }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { NUM = root.sxx_fairy_8_summon_count STATE = 8 } }
+# 			set_variable = { which = sxx_fairy_8_summon_count value = 0 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 300
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.d
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_9_summon_count value >= 1 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.d.tooltip
+# 		add_resource = { sxx_stones = -10000 }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { STATE = 9 } }
+# 			subtract_variable = { which = sxx_fairy_9_summon_count value = 1 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 1000
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.d.all
+# 		trigger = {
+# 			check_variable = { which = sxx_fairy_9_summon_count value >= 2 }
+# 		}
+# 		allow = {
+# 			resource_stockpile_compare = { resource = sxx_stones value >= 10000 mult = sxx_fairy_9_summon_count }
+# 		}
+# 		custom_tooltip = sxx_fairy.1000.d.all.tooltip
+# 		add_resource = { sxx_stones = -10000 mult = sxx_fairy_9_summon_count }
+# 		hidden_effect = {
+# 			capital_star = { create_sxx_fairy_ship = { NUM = root.sxx_fairy_9_summon_count STATE = 9 } }
+# 			set_variable = { which = sxx_fairy_9_summon_count value = 0 }
+# 		}
+#
+# 		ai_chance = {
+# 			factor = 3000
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_fairy.1000.back
+#
+# 		ai_chance = {
+# 			factor = 0
+# 		}
+# 	}
+# }
+
+# 灵脉显现
+country_event = {
+	id = sxx_fairy.1020
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1020.desc
+	picture = GFX_evt_sxx_blessed_spot
+	show_sound = event_mind_over_matter
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_fairy.1020.1
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 10 }
+		}
+		add_resource = { sxx_qiyun = -10 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 1 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.2
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 30 }
+		}
+		add_resource = { sxx_qiyun = -30 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 2 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 3
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.3
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 100 }
+		}
+		add_resource = { sxx_qiyun = -100 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 3 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.4
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 300 }
+		}
+		add_resource = { sxx_qiyun = -300 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 4 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 30
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.5
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 1000 }
+		}
+		add_resource = { sxx_qiyun = -1000 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 5 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.6
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 3000 }
+		}
+		add_resource = { sxx_qiyun = -3000 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 6 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 300
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.7
+		allow = {
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 10000 }
+		}
+		add_resource = { sxx_qiyun = -10000 }
+		custom_tooltip = sxx_fairy.1020.tt
+		hidden_effect = {
+			if = {
+				limit = { is_ai = no }
+				set_variable = { which = sxx_qiyun_lingmai value = 7 }
+			}
+			else = {
+				random_owned_planet = {
+					limit = {
+						is_occupied_flag = no
+					}
+					weights = {
+						base = 512
+						modifier = { divide = value:sxx_planet_lingmai_state_pow }
+						modifier = {
+							is_capital = yes
+							mult = 2
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			factor = 1000
+		}
+	}
+	option = {
+		name = sxx_fairy.1020.back
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+# 灵脉显现1
+planet_event = {
+	id = sxx_fairy.1021
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1021.desc
+	picture = GFX_evt_crystal_mining
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_1
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+
+# 灵脉显现2
+planet_event = {
+	id = sxx_fairy.1022
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1022.desc
+	picture = GFX_evt_underground_civilization
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_2
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+
+# 灵脉显现3
+planet_event = {
+	id = sxx_fairy.1023
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1023.desc
+	picture = GFX_evt_planet_beam
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_3
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+
+# 灵脉显现4
+planet_event = {
+	id = sxx_fairy.1024
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1024.desc
+	picture = GFX_evt_asteroid_approaching_planet
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_4
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+
+# 灵脉显现5
+planet_event = {
+	id = sxx_fairy.1025
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1025.desc
+	picture = GFX_evt_overgrown_city
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_5
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+# 灵脉显现6
+planet_event = {
+	id = sxx_fairy.1026
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1026.desc
+	picture = GFX_evt_hidden_door
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_6
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+# 灵脉显现7
+planet_event = {
+	id = sxx_fairy.1027
+	title = sxx_fairy.1020.name
+	desc = sxx_fairy.1027.desc
+	picture = GFX_evt_vortex
+	location = root
+
+	is_triggered_only = yes
+
+	immediate = {
+		add_deposit = d_sxx_lingmai_7
+	}
+
+	option = {
+		name = sxx_fairy.1021.a
+	}
+}
+
+# 真身接战召唤临时化身
+country_event = {
+	id = sxx_fairy.2000
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { #Make sure belligerants are SQ v playable country
+		fromfrom = {
+			any_owned_ship = {
+				check_variable = { which = sxx_true_fairy_avatar_summon_count value >= 1 }
+			}
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			every_owned_ship = {
+				limit = {
+					check_variable = { which = sxx_true_fairy_avatar_summon_count value >= 1 }
+					NOT = { has_ship_flag = sxx_true_fairy_has_summoned_avatar }
+				}
+				set_ship_flag = sxx_true_fairy_has_summoned_avatar
+				switch = {
+					trigger = has_modifier
+					sxx_true_fairy_ship_modifier_1 = {
+						prev = {
+							while = {
+								count = prev.sxx_true_fairy_avatar_summon_count
+								create_ship = {
+									name = "NAME_SXX_Ship_HEAVEN"
+									design = NAME_SXX_Heaven_1
+									effect = {
+										add_modifier = { modifier = sxx_heaven_ship_modifier_1 }
+										set_ship_flag = sxx_true_fairy_avatar_temp
+									}
+								}
+							}
+						}
+					}
+					sxx_true_fairy_ship_modifier_2 = {
+						prev = {
+							while = {
+								count = prev.sxx_true_fairy_avatar_summon_count
+								create_ship = {
+									name = "NAME_SXX_Ship_HEAVEN"
+									design = NAME_SXX_Heaven_2
+									effect = {
+										add_modifier = { modifier = sxx_heaven_ship_modifier_2 }
+										set_ship_flag = sxx_true_fairy_avatar_temp
+									}
+								}
+							}
+						}
+					}
+					sxx_true_fairy_ship_modifier_3 = {
+						prev = {
+							while = {
+								count = prev.sxx_true_fairy_avatar_summon_count
+								create_ship = {
+									name = "NAME_SXX_Ship_HEAVEN"
+									design = NAME_SXX_Heaven_3
+									effect = {
+										add_modifier = { modifier = sxx_heaven_ship_modifier_3 }
+										set_ship_flag = sxx_true_fairy_avatar_temp
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 删除临时化身
+# on_fleet_exit_battle
+fleet_event = {
+	id = sxx_fairy.2005
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { #Make sure belligerants are SQ v playable country
+		any_owned_ship = {
+			has_ship_flag = sxx_true_fairy_avatar_temp
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_in_combat = yes # 触发有时有问题，用这个保底
+			}
+			fleet_event = { id = sxx_fairy.2005 days = 2 }
+		}
+		else = {
+			every_owned_ship = {
+				limit = {
+					has_ship_flag = sxx_true_fairy_avatar_temp
+				}
+				sxx_ship_unassign_one_ship_fleet_leader = yes
+				delete_ship = this
+			}
+		}
+	}
+}
+
+# 删除召唤化身标记
+# on_fleet_exit_battle
+fleet_event = {
+	id = sxx_fairy.2006
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { #Make sure belligerants are SQ v playable country
+		any_owned_ship = {
+			has_ship_flag = sxx_true_fairy_has_summoned_avatar
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_in_combat = yes # 触发有时有问题，用这个保底
+			}
+			fleet_event = { id = sxx_fairy.2006 days = 2 }
+		}
+		else = {
+			every_owned_ship = {
+				limit = {
+					has_ship_flag = sxx_true_fairy_has_summoned_avatar
+				}
+				remove_ship_flag = sxx_true_fairy_has_summoned_avatar
+			}
+		}
+	}
+}

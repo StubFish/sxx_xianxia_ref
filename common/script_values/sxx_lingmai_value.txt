@@ -1,0 +1,254 @@
+sxx_planet_lingmai_state_get = {
+    base = 0
+    modifier = {
+        set = 1
+        has_deposit = d_sxx_lingmai_1
+    }
+    modifier = {
+        set = 2
+        has_deposit = d_sxx_lingmai_2
+    }
+    modifier = {
+        set = 3
+        has_deposit = d_sxx_lingmai_3
+    }
+    modifier = {
+        set = 4
+        has_deposit = d_sxx_lingmai_4
+    }
+    modifier = {
+        set = 5
+        has_deposit = d_sxx_lingmai_5
+    }
+    modifier = {
+        set = 6
+        has_deposit = d_sxx_lingmai_6
+    }
+    modifier = {
+        set = 7
+        has_deposit = d_sxx_lingmai_7
+    }
+    modifier = {
+        set = 8
+        has_deposit = d_sxx_lingmai_8
+    }
+    modifier = {
+        set = 9
+        has_deposit = d_sxx_lingmai_9
+    }
+    modifier = {
+        set = 10
+        has_deposit = d_sxx_lingmai_10
+    }
+    modifier = {
+        set = 11
+        has_deposit = d_sxx_lingmai_11
+    }
+    add = $ADD|0$
+}
+
+sxx_planet_lingmai_state_pow = {
+    base = 0
+    modifier = {
+        set = 1
+        has_deposit = d_sxx_lingmai_1
+    }
+    modifier = {
+        set = 2
+        has_deposit = d_sxx_lingmai_2
+    }
+    modifier = {
+        set = 4
+        has_deposit = d_sxx_lingmai_3
+    }
+    modifier = {
+        set = 8
+        has_deposit = d_sxx_lingmai_4
+    }
+    modifier = {
+        set = 16
+        has_deposit = d_sxx_lingmai_5
+    }
+    modifier = {
+        set = 32
+        has_deposit = d_sxx_lingmai_6
+    }
+    modifier = {
+        set = 64
+        has_deposit = d_sxx_lingmai_7
+    }
+    modifier = {
+        set = 128
+        has_deposit = d_sxx_lingmai_8
+    }
+    modifier = {
+        set = 256
+        has_deposit = d_sxx_lingmai_9
+    }
+    modifier = {
+        set = 512
+        has_deposit = d_sxx_lingmai_10
+    }
+    modifier = {
+        set = 1024
+        has_deposit = d_sxx_lingmai_11
+    }
+}
+
+sxx_planet_shitu_state_get = {
+    base = 0
+    modifier = {
+        set = 1
+        has_deposit = d_sxx_$LAW$_1
+    }
+    modifier = {
+        set = 2
+        has_deposit = d_sxx_$LAW$_2
+    }
+    modifier = {
+        set = 3
+        has_deposit = d_sxx_$LAW$_3
+    }
+    modifier = {
+        set = 4
+        has_deposit = d_sxx_$LAW$_4
+    }
+    modifier = {
+        set = 5
+        has_deposit = d_sxx_$LAW$_5
+    }
+    modifier = {
+        set = 6
+        has_deposit = d_sxx_$LAW$_6
+    }
+    modifier = {
+        set = 7
+        has_deposit = d_sxx_$LAW$_7
+    }
+    modifier = {
+        set = 8
+        has_deposit = d_sxx_$LAW$_8
+    }
+    modifier = {
+        set = 9
+        has_deposit = d_sxx_$LAW$_9
+    }
+    modifier = {
+        set = 10
+        has_deposit = d_sxx_$LAW$_10
+    }
+    modifier = {
+        set = 11
+        has_deposit = d_sxx_$LAW$_11
+    }
+    add = $ADD|0$
+}
+
+sxx_planet_lingmai_xumi_mult = {
+    base = 1
+    divide = value:sxx_planet_xumi_level_pow
+    mult = $MULT|1$
+}
+
+sxx_planet_xumi_level_pow = {
+    base = 2
+    pow = sxx_xumi_level
+    round = yes
+    mult = $MULT|1$
+    add = $ADD|0$
+}
+
+sxx_planet_lingmai_upgrade_value_max = {
+    base = 0
+    modifier = {
+        set = 250
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+    }
+    modifier = {
+        set = 500
+        has_deposit = d_sxx_lingmai_2
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 3 }
+    }
+    modifier = {
+        set = 1000
+        has_deposit = d_sxx_lingmai_3
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 4 }
+    }
+    modifier = {
+        set = 2000
+        has_deposit = d_sxx_lingmai_4
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+    }
+    modifier = {
+        set = 4000
+        has_deposit = d_sxx_lingmai_5
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+    }
+    modifier = {
+        set = 8000
+        has_deposit = d_sxx_lingmai_6
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+    }
+    modifier = {
+        set = 16000
+        has_deposit = d_sxx_lingmai_7
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+    }
+    modifier = {
+        set = 32000
+        has_deposit = d_sxx_lingmai_8
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+    }
+    modifier = {
+        set = 64000
+        has_deposit = d_sxx_lingmai_9
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+    }
+    modifier = {
+        set = 128000
+        has_deposit = d_sxx_lingmai_10
+        sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+    }
+}
+sxx_planet_lingmai_upgrade_value_monthly_add = {
+    base = 0
+    add = owner.value:sxx_resource_income_value|RESOURCE|sxx_lingyun|
+
+    modifier = {
+        owner = { resource_stockpile_compare = { resource = sxx_lingyun value < value:sxx_resource_income_value|RESOURCE|sxx_lingyun| } }
+        add = owner.value:sxx_resource_stored_value|RESOURCE|sxx_lingyun|
+    }
+    modifier = {
+        owner = { resource_stockpile_compare = { resource = sxx_lingyun value >= value:sxx_resource_income_value|RESOURCE|sxx_lingyun| } }
+        mult = 2
+    }
+
+    divide = owner.value:sxx_lingmai_upgrade_planet_count
+}
+
+sxx_country_lingmai_upgrade_value_monthly_add = {
+    base = 0
+    add = value:sxx_resource_income_value|RESOURCE|sxx_lingyun|
+
+    modifier = {
+        resource_stockpile_compare = { resource = sxx_lingyun value < value:sxx_resource_income_value|RESOURCE|sxx_lingyun| }
+        add = value:sxx_resource_stored_value|RESOURCE|sxx_lingyun|
+    }
+    modifier = {
+        resource_stockpile_compare = { resource = sxx_lingyun value >= value:sxx_resource_income_value|RESOURCE|sxx_lingyun| }
+        mult = 2
+    }
+}
+sxx_lingmai_upgrade_planet_count = {
+    base = 0
+    complex_trigger_modifier = {
+        trigger = count_owned_planet
+        parameters = {
+            limit = {
+                sxx_planet_will_upgrade_lingmai = yes
+            }
+        }
+        mode = add
+    }
+    min = 1
+}

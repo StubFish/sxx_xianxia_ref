@@ -1,0 +1,147 @@
+sxx_country_stones_count = {
+    base = 0
+
+    complex_trigger_modifier = {
+        trigger = resource_stockpile_compare
+        parameters = {
+            resource = sxx_stones
+        }
+        mode = add
+    }
+}
+
+sxx_auction_ai_highest_price_base = {
+    base = 0
+
+    complex_trigger_modifier = {
+        trigger = resource_stockpile_compare
+        parameters = {
+            resource = sxx_stones
+        }
+        mode = add
+    }
+
+    divide = value:sxx_auction_remain_stages_count
+}
+
+sxx_auction_remain_stages_count = {
+    base = 0
+
+    add = @sxx_auction_things_total
+    subtract = event_target:sxx_wanjiechamber_country.sxx_auction_state
+    add = 1
+
+    min = 1
+}
+
+value_sxx_auction_thing_base_price = {
+    base = 5000
+
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = 1 } }
+        factor = 0.5
+    }
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = @sxx_auction_things_total } }
+        factor = 2
+    }
+
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+        factor = 5
+    }
+}
+
+value_sxx_auction_lowest_price_add = {
+    base = 500
+
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = 1 } }
+        factor = 0.5
+    }
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = @sxx_auction_things_total } }
+        factor = 2
+    }
+
+    modifier = {
+        event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+        factor = 5
+    }
+}
+
+sxx_auction_price_will_reach = {
+    base = 0
+    add = event_target:sxx_wanjiechamber_country.sxx_auction_low_price_add
+    mult = $MULT$
+
+    add = event_target:sxx_wanjiechamber_country.sxx_auction_now_price
+}
+
+sxx_enclave_cancel_pills_trade_trust = {
+    base = 0
+    modifier = {
+        add = -5
+        root = {
+            has_modifier = sxx_enclave_pills_trade_1
+        }
+    }
+    modifier = {
+        add = -10
+        root = {
+            has_modifier = sxx_enclave_pills_trade_2
+        }
+    }
+    modifier = {
+        add = -15
+        root = {
+            has_modifier = sxx_enclave_pills_trade_3
+        }
+    }
+    modifier = {
+        add = -20
+        root = {
+            has_modifier = sxx_enclave_pills_trade_4
+        }
+    }
+    modifier = {
+        add = -25
+        root = {
+            has_modifier = sxx_enclave_pills_trade_5
+        }
+    }
+}
+
+sxx_enclave_cancel_weapon_trade_trust = {
+    base = 0
+    modifier = {
+        add = -5
+        root = {
+            has_modifier = sxx_enclave_weapon_trade_1
+        }
+    }
+    modifier = {
+        add = -10
+        root = {
+            has_modifier = sxx_enclave_weapon_trade_2
+        }
+    }
+    modifier = {
+        add = -15
+        root = {
+            has_modifier = sxx_enclave_weapon_trade_3
+        }
+    }
+    modifier = {
+        add = -20
+        root = {
+            has_modifier = sxx_enclave_weapon_trade_4
+        }
+    }
+    modifier = {
+        add = -25
+        root = {
+            has_modifier = sxx_enclave_weapon_trade_5
+        }
+    }
+}

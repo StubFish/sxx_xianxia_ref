@@ -1,0 +1,112 @@
+sxx_stones = {
+	tradable = no
+	category = other
+	#market_amount = 50
+	#market_price = 100
+	max = 50000
+
+	visibility_prerequisite = { always = yes }
+	deficit_modifier = sxx_stones_deficit
+#	visibility_prerequisite = { sxx_country_can_cultivate = yes }  # 好像没用
+
+	ai_weight = {
+		weight = 100
+	}
+
+	ai_wants = {
+		base = 100000
+	}
+}
+
+sxx_pills = {
+	tradable = no
+	category = other
+	#market_amount = 5
+	#market_price = 100
+	max = 15000
+
+	visibility_prerequisite = { always = yes }
+	deficit_modifier = sxx_pills_deficit
+#	visibility_prerequisite = { sxx_country_can_cultivate = yes }  # 好像没用
+
+	ai_weight = {
+		weight = 100
+	}
+
+	ai_wants = {
+		base = 10000
+	}
+}
+
+sxx_weapon = {
+	tradable = no
+	category = other
+	#market_amount = 5
+	#market_price = 100
+	max = 15000
+
+	visibility_prerequisite = { always = yes }
+	deficit_modifier = sxx_weapon_deficit
+	#	visibility_prerequisite = { sxx_country_can_cultivate = yes }  # 好像没用
+
+	ai_weight = {
+		weight = 100
+	}
+
+	ai_wants = {
+		base = 10000
+	}
+}
+
+sxx_gongfa = {
+	category = other
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+sxx_lingyun = {
+	category = other
+	allow_deficit = no
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+sxx_qiyun = {
+	category = other
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+sxx_xuesha = {
+	category = other
+
+	visibility_prerequisite = {
+		OR = {
+			is_scope_valid = no
+			has_tradition = tr_sxx_rumo_xueji
+		}
+	}
+	deficit_modifier = sxx_xuesha_deficit
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+sxx_yuanli = {
+}
+
+sxx_world_power = {
+	tradable = no
+	category = other
+
+	ai_weight = {
+		weight = 1
+	}
+}

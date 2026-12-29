@@ -1,0 +1,1691 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_edict_type_sxx_xiuxian"
+		textureFile = "gfx/interface/icons/resources/sxx_xiuxian.dds"
+	}
+	spriteType = {
+		name = "GFX_edict_type_sxx_qiyun"
+		textureFile = "gfx/interface/icons/resources/sxx_qiyun.dds"
+	}
+	spriteType = {
+		name = "GFX_edict_type_sxx_xuesha"
+		textureFile = "gfx/interface/icons/resources/sxx_xuesha.dds"
+	}
+
+	############################# 领袖特质 ###################################
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state1"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_1.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state2"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_2.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state3"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_3.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state4"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_4.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state5"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_5.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state6"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_6.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state7"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_7.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state10"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_10.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_state13"
+		texturefile = "gfx/interface/icons/traits/trait_sxx_state_13.dds"
+	}
+
+	spriteType = {
+		name = "GFX_job_sxx_array_master"
+		texturefile = "gfx/interface/icons/jobs/job_sxx_array_master.dds"
+	}
+
+	spriteType = {
+		name = "GFX_leader_trait_sxx_weapon"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_weapon.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_lost_daolv"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_lost_daolv.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_lost_connection_with_body"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_lost_connection_with_body.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_hedao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_hedao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_second_soul"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_second_soul.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_second_soul_avatar"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_second_soul_avatar.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_fuzhong"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_fuzhong.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_holy_vessel"
+		texturefile = "gfx/interface/icons/traits/leader_trait_sxx_holy_vessel.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_to_fairy"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_to_fairy.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_guanli"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_guanli.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_xianlu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_xianlu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_juejing"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_juejing.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_practice"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_practice.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_pills_saint"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_pills_saint.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_weapon_saint"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_weapon_saint.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_lingmai"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_lingmai.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_lianbao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_lianbao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_kexue"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_kexue.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_zhanzhen"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_zhanzhen.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_huanshu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_huanshu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_gongfa_produce"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_gongfa_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_pills_produce"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_pills_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_weapon_produce"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_weapon_produce.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_swordsman"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_swordsman.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_bodyman"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_bodyman.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_kongwu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_kongwu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_cibei"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_cibei.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_shanle"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_shanle.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_dayu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_dayu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_fennu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_fennu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_jielv"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_jielv.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_xiulian"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_xiulian.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_doufa"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_doufa.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_wudao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_wudao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_hongchen"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_hongchen.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_tanwu"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_tanwu.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_xinmo"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_xinmo.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_xuelian"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_xuelian.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_shengwang"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_shengwang.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_jiangdao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_jiangdao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_zhongqi"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_zhongqi.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_stones_mine"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_stones_mine.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_food_breeding"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_food_breeding.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_stones_make"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_stones_make.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_zhendao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_zhendao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_kuilei"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_kuilei.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_canbao"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_canbao.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_huiyan"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_huiyan.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_wuchi"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_wuchi.dds"
+	}
+
+	spriteType = {
+		name = "GFX_leader_trait_sxx_maimed"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_maimed.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_qusi"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_qusi.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_hunhuan"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_hunhuan.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_qiya"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_qiya.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_zhangtian_bottle"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_zhangtian_bottle.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_faramita"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_faramita.dds"
+	}
+	spriteType = {
+		name = "GFX_leader_trait_sxx_old"
+		texturefile = "gfx/interface/icons/traits/leader_trait_icons/sxx_old.dds"
+	}
+
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_kongwu"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_kongwu.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_cibei"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_cibei.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_shanle"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_shanle.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_dayu"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_dayu.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_fennu"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_fennu.dds"
+	}
+	spriteType = {
+		name = "GFX_icon_councilor_sxx_liangli_jielv"
+		texturefile = "gfx/interface/icons/governments/civics/civic_sxx_jielv.dds"
+	}
+
+	############################################################################
+
+	##### 议程 #####
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_sxx_gongfa"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_sxx_gongfa.dds"
+	}
+	spriteType = {
+		name = "GFX_council_agenda_icon_agenda_sxx_cultivation"
+		texturefile = "gfx/interface/icons/agenda_icons/agenda_sxx_cultivation.dds"
+	}
+
+	spriteType = {
+		name = "GFX_evt_sxx_feishengchengxian"
+		texturefile = "gfx/event_pictures/sxx_feishengchengxian.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_lidichengxian"
+		texturefile = "gfx/event_pictures/sxx_lidichengxian.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_blessed_spot"
+		texturefile = "gfx/event_pictures/sxx_blessed_spot.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_heaven"
+		texturefile = "gfx/event_pictures/sxx_heaven.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_demon_seal"
+		texturefile = "gfx/event_pictures/sxx_demon_seal.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_cangqiong_tree"
+		texturefile = "gfx/event_pictures/sxx_cangqiong_tree.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_coffin"
+		texturefile = "gfx/event_pictures/sxx_coffin.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_battle_1"
+		texturefile = "gfx/event_pictures/sxx_battle_1.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_hongmengta"
+		texturefile = "gfx/event_pictures/sxx_hongmengta.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_guiyixianjie_you"
+		texturefile = "gfx/event_pictures/sxx_guiyixianjie_you.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_guiyixianjie_ming"
+		texturefile = "gfx/event_pictures/sxx_guiyixianjie_ming.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_guiyi_you"
+		texturefile = "gfx/event_pictures/sxx_guiyi_you.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_guiyi_ming"
+		texturefile = "gfx/event_pictures/sxx_guiyi_ming.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_evt_sxx_mirror"
+		texturefile = "gfx/event_pictures/sxx_mirror.dds"
+		masking_texture = "gfx/interface/situation_log/event_mask.dds"
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_relic_sxx_sword_fragment"
+		texturefile = "gfx/interface/icons/relics/r_sxx_sword_fragment.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_zhumo_sword"
+		texturefile = "gfx/interface/icons/relics/r_sxx_zhumo_sword.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_zaohua"
+		texturefile = "gfx/interface/icons/relics/r_sxx_zaohua.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_ruomu_tree"
+		texturefile = "gfx/interface/icons/relics/r_sxx_ruomu_tree.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_mirror"
+		texturefile = "gfx/interface/icons/relics/r_sxx_mirror.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_hunyuan_pot"
+		texturefile = "gfx/interface/icons/relics/r_sxx_hunyuan_pot.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_sword_tomb"
+		texturefile = "gfx/interface/icons/relics/r_sxx_sword_tomb.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_array_disk"
+		texturefile = "gfx/interface/icons/relics/r_sxx_array_disk.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_star_eye"
+		texturefile = "gfx/interface/icons/relics/r_sxx_star_eye.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_zhangtian_bottle"
+		texturefile = "gfx/interface/icons/relics/r_sxx_zhangtian_bottle.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_sheji_map"
+		texturefile = "gfx/interface/icons/relics/r_sxx_sheji_map.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_yunmai"
+		texturefile = "gfx/interface/icons/relics/r_sxx_yunmai.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_pomai"
+		texturefile = "gfx/interface/icons/relics/r_sxx_pomai.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_xuangu_pills"
+		texturefile = "gfx/interface/icons/relics/r_sxx_xuangu_pills.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_huajie_pills"
+		texturefile = "gfx/interface/icons/relics/r_sxx_huajie_pills.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_heaven_repairing_stone"
+		texturefile = "gfx/interface/icons/relics/r_sxx_heaven_repairing_stone.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_coffin"
+		texturefile = "gfx/interface/icons/relics/r_sxx_coffin.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_seed"
+		texturefile = "gfx/interface/icons/relics/r_sxx_seed.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_sphere"
+		texturefile = "gfx/interface/icons/relics/r_sxx_sphere.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_crystal"
+		texturefile = "gfx/interface/icons/relics/r_sxx_crystal.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_relic_sxx_cube"
+		texturefile = "gfx/interface/icons/relics/r_sxx_cube.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_colony_type_sxx_stones"
+		texturefile = "gfx/interface/planetview/colony_type_sxx_stones.dds"
+	}
+	spriteType = {
+		name = "GFX_colony_type_capital_sxx_stones"
+		texturefile = "gfx/interface/planetview/colony_type_capital_sxx_stones.dds"
+	}
+	spriteType = {
+		name = "GFX_colony_type_sxx_gongfa"
+		texturefile = "gfx/interface/planetview/colony_type_sxx_gongfa.dds"
+	}
+	spriteType = {
+		name = "GFX_colony_type_capital_sxx_gongfa"
+		texturefile = "gfx/interface/planetview/colony_type_capital_sxx_gongfa.dds"
+	}
+	spriteType = {
+		name = "GFX_colony_type_capital_sxx_lingyao"
+		texturefile = "gfx/interface/planetview/colony_type_capital_sxx_lingyao.dds"
+	}
+	spriteType = {
+		name = "GFX_colony_type_sxx_heaven"
+		textureFile = "gfx/interface/planetview/colony_type_sxx_heaven.dds"
+	}
+
+	spriteType = {
+		name = "GFX_diplomacy_sxx_sub_sect"
+		texturefile = "gfx/interface/icons/diplomacy/diplomacy_sxx_sub_sect.dds"
+	}
+
+	spriteType = {
+		name = "GFX_ap_sxx_ascend_to_fairyland"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_ascend_to_fairyland.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_build_heaven"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_build_heaven.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_pills_master"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_pills_master.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_weapon_master"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_weapon_master.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_sword"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_sword.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_body"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_body.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_robot_cultivable"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_robot_cultivable.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_ap_sxx_worldupgrade"
+		texturefile = "gfx/interface/icons/ascension_perks/ap_sxx_worldupgrade.dds"
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_1_btn"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl1_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_2_btn"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl2_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_3_btn"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_lvl3_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_4_btn"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl4_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_5_btn"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl5_btn.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_1_btn_small"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl1_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_2_btn_small"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl2_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_3_btn_small"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_lvl3_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_4_btn_small"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl4_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_sxx_worldupgrade_level_5_btn_small"
+		texturefile = "gfx/interface/icons/crisis/Sxx_worldup_Lvl5_btn_small.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_get_holy_vessels"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_get_holy_vessels.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_battlefield"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_battlefield.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_lingshi_weapon_8"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_lingshi_weapon_8.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_fairy_support_1"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_fairy_support_1.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_pop_state_6_support"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_pop_state_6_support.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_cultivation_easier_1"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_cultivation_easier_1.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_fairy_support_2"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_fairy_support_2.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_leader_state_10_support"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_leader_state_10_support.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_weapon_hundun"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_weapon_hundun.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_cultivation_easier_2"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_cultivation_easier_2.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_fairy_support_3"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_fairy_support_3.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_cultivation_easier_3"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_cultivation_easier_3.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_crisis_icon_sxx_taixuan"
+		texturefile = "gfx/interface/icons/crisis/menace_icon_sxx_taixuan.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_ship_part_sxx_armor"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_armor.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_shield"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_shield.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_weapon_s"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_weapon_s.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_weapon_m"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_weapon_m.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_weapon_l"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_weapon_l.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_pd"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_pd.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_fairy_beam"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_fairy_beam.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_fairy_lance"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_fairy_lance.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_fairy_aura"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_fairy_aura.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_fairy_law"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_fairy_law.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_sml"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_ship_sml.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_strike_craft"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_strike_craft.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_torpedo"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_torpedo.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_lance"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_ship_lance.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_beam"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_ship_beam.dds"
+	}
+	spriteType = {
+		name = "GFX_ship_part_sxx_ship_pd"
+		texturefile = "gfx/interface/icons/ship_parts/ship_part_sxx_ship_pd.dds"
+	}
+
+	spriteType = {
+		name = "GFX_wg_sxx_evil"
+		texturefile = "gfx/interface/icons/diplomacy/diplomatic_rival_mutual_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_wg_sxx_anti_evil"
+		texturefile = "gfx/interface/icons/diplomacy/diplomatic_rival_mutual_icon.dds"
+	}
+	spriteType = {
+		name = "GFX_wg_sxx_fe1_humiliation"
+		texturefile = "gfx/interface/icons/diplomacy/diplomacy_opinion.dds"
+	}
+	spriteType = {
+		name = "GFX_wg_sxx_rob_holy_vessel"
+		texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_wg_sxx_wuxing"
+		texturefile = "gfx/interface/icons/diplomacy/diplomacy_war.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_situation_approach_sxx_qiyun"
+		texturefile = "gfx/interface/icons/situation_log/situations/approaches/situation_approach_sxx_qiyun.dds"
+	}
+	spriteType = {
+		name = "GFX_situation_approach_sxx_world_power"
+		texturefile = "gfx/interface/icons/situation_log/situations/approaches/situation_approach_sxx_world_power.dds"
+	}
+
+	spriteType = {
+		name = "GFX_origin_sxx_cultivator_family"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_cultivator_family.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_taoyuan"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_taoyuan.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_state_4"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_state_4.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_yuhua"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_yuhua.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_abandoned_by_god"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_abandoned_by_god.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_heaven_fall"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_heaven_fall.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_system"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_system.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_scion"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_scion.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_ruomu"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_ruomu.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_bloodline"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_bloodline.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_wuxing"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_wuxing.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_mirror"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_mirror.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_time_lord"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_time_lord.dds"
+		alwaystransparent = yes
+	}
+	spriteType = {
+		name = "GFX_origin_sxx_invincible"
+		texturefile = "gfx/event_pictures/origins/origin_sxx_invincible.dds"
+		alwaystransparent = yes
+	}
+
+	spriteType = {
+		name = "GFX_tradition_hex_bg_tradition_sxx_rumo"
+		textureFile = "gfx/interface/traditions/tradition_hex_bg_sxx_rumo.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_tradition_category_tile_tradition_sxx_rumo"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_rumo.dds"
+		borderSize = { x=140 y=140 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_bg_tradition_sxx_rumo"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_rumo.dds"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_icon_tradition_sxx_rumo"
+		textureFile = "gfx/interface/icons/traditions/tree_icons/tradition_icon_sxx_rumo.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_rumo_xueji"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_rumo_xueji.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_rumo_moqi"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_rumo_moqi.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_rumo_xuedan"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_rumo_xuedan.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_rumo_sharen"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_rumo_sharen.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_rumo_shilian"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_rumo_shilian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_tradition_hex_bg_tradition_sxx_linfan"
+		textureFile = "gfx/interface/traditions/tradition_hex_bg_sxx_linfan.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_tradition_category_tile_tradition_sxx_linfan"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_linfan.dds"
+		borderSize = { x=140 y=140 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_bg_tradition_sxx_linfan"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_linfan.dds"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_icon_tradition_sxx_linfan"
+		textureFile = "gfx/interface/icons/traditions/tree_icons/tradition_icon_sxx_linfan.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_linfan_lingxie"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_linfan_lingxie.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_linfan_tongxing"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_linfan_tongxing.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_linfan_tanjiu"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_linfan_tanjiu.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_linfan_shengwang"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_linfan_shengwang.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_linfan_xiaoqian"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_linfan_xiaoqian.dds"
+	}
+
+	spriteType = {
+		name = "GFX_tradition_hex_bg_tradition_sxx_bishi"
+		textureFile = "gfx/interface/traditions/tradition_hex_bg_sxx_bishi.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_tradition_category_tile_tradition_sxx_bishi"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_bishi.dds"
+		borderSize = { x=140 y=140 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_bg_tradition_sxx_bishi"
+		textureFile = "gfx/interface/tiles/tradition_category_tile_sxx_bishi.dds"
+	}
+	spriteType = {
+		name = "GFX_tradition_category_icon_tradition_sxx_bishi"
+		textureFile = "gfx/interface/icons/traditions/tree_icons/tradition_icon_sxx_bishi.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_bishi_qingxiu"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_bishi_qingxiu.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_bishi_yuanzhe"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_bishi_yuanzhe.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_bishi_hongchen"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_bishi_hongchen.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_bishi_lundao"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_bishi_lundao.dds"
+	}
+	spriteType = {
+		name = "GFX_tr_sxx_bishi_lingmai"
+		textureFile = "gfx/interface/icons/traditions/tradition_sxx_bishi_lingmai.dds"
+	}
+
+	spriteType = {
+		name = "GFX_resource_sxx_stones"
+		textureFile = "gfx/interface/icons/resources/sxx_stones.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_stones_large"
+		textureFile = "gfx/interface/icons/resources/sxx_stones_large.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_pills"
+		textureFile = "gfx/interface/icons/resources/sxx_pills.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_pills_large"
+		textureFile = "gfx/interface/icons/resources/sxx_pills_large.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_weapon"
+		textureFile = "gfx/interface/icons/resources/sxx_weapon.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_weapon_large"
+		textureFile = "gfx/interface/icons/resources/sxx_weapon_large.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_world_power"
+		textureFile = "gfx/interface/icons/resources/sxx_world_power.dds"
+	}
+	spriteType = {
+		name = "GFX_resource_sxx_world_power_large"
+		textureFile = "gfx/interface/icons/resources/sxx_world_power_large.dds"
+	}
+
+	spriteType = {
+		name = "GFX_planet_modifier_ground_support_sxx_ground_army"
+		sprite_sheet_sprite_type = "GFX_planet_view_bombarded"
+		default_frame = 1
+	}
+
+	spriteType = {
+		name = "GFX_orbitalring_sxx_shengxiantai"
+		texturefile = "gfx/interface/icons/modules/orbitalring_sxx_shengxiantai.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_star_furnace_0_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_sxx_star_furnace.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_battlefield_0_build_icon"
+		textureFile = "gfx/interface/icons/technologies/tech_sxx_battlefield.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_star_furnace_0_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_1_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_2_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_3_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_4_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_5_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_6_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_7_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_8_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_9_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_star_furnace_10_outliner_icon"
+		textureFile = "gfx/interface/icons/megastructures/sxx_star_furnace.dds"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_city_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_city_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_city_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_city_bg.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_dongfu_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_dongfu_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_dongfu_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_dongfu_bg.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_stones_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_stones_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_stones_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_stones_bg.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_lingyao_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_lingyao_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_lingyao_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_lingyao_bg.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_pw_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_pw_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_pw_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_pw_bg.dds"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_sxx_battlefieldpass_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_sxx_battlefieldpass_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_district_sxx_battlefieldpass_bg"
+		texturefile = "gfx/interface/planetview/district_backgrounds/district_sxx_battlefieldpass_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_pills"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_pills_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_weapon"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_weapon_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_array"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_array_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_lingmai"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_lingmai_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_sword"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_sword_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_body"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_body_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_law_time"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_law_time_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_daozu_ex"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_daozu_ex_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_scripted_action_sxx_leader_ship_daozu_planet"
+		texturefile = "gfx/interface/fleet_view/sxx_leader_ship_daozu_planet_action.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/standard_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_sxx_ground_army"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_selective_action.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_fleet_order_button_ground_support_sxx_ground_army_selected"
+		texturefile = "gfx/interface/fleet_view/fleet_task_ground_support_selective_selected.dds"
+		effectFile = "gfx/FX/buttonstate.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/fleet_view/fleet_task_button_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/action_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_0"
+		texturefile = "gfx/interface/buttons/sxx_button_0.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_1"
+		texturefile = "gfx/interface/buttons/sxx_button_1.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_2"
+		texturefile = "gfx/interface/buttons/sxx_button_2.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_3"
+		texturefile = "gfx/interface/buttons/sxx_button_3.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_4"
+		texturefile = "gfx/interface/buttons/sxx_button_4.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_5"
+		texturefile = "gfx/interface/buttons/sxx_button_5.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_6"
+		texturefile = "gfx/interface/buttons/sxx_button_6.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_7"
+		texturefile = "gfx/interface/buttons/sxx_button_7.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_8"
+		texturefile = "gfx/interface/buttons/sxx_button_8.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_9"
+		texturefile = "gfx/interface/buttons/sxx_button_9.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_1_0"
+		texturefile = "gfx/interface/buttons/sxx_button_1_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_2_0"
+		texturefile = "gfx/interface/buttons/sxx_button_2_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_3_0"
+		texturefile = "gfx/interface/buttons/sxx_button_3_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_4_0"
+		texturefile = "gfx/interface/buttons/sxx_button_4_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_5_0"
+		texturefile = "gfx/interface/buttons/sxx_button_5_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_6_0"
+		texturefile = "gfx/interface/buttons/sxx_button_6_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_7_0"
+		texturefile = "gfx/interface/buttons/sxx_button_7_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_8_0"
+		texturefile = "gfx/interface/buttons/sxx_button_8_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_9_0"
+		texturefile = "gfx/interface/buttons/sxx_button_9_0.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_track_project"
+		texturefile = "gfx/interface/buttons/sxx_button_track_project.dds"
+		noOfFrames = 3
+	}
+	spriteType = {
+		name = "GFX_sxx_button_track_project_selected"
+		texturefile = "gfx/interface/buttons/sxx_button_track_project_selected.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_arrow"
+		texturefile = "gfx/interface/buttons/sxx_arrow.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_24_24_checkbox"
+		texturefile = "gfx/interface/buttons/sxx_button_24_24_checkbox.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3			
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_24_24_checkbox_mask.dds"
+			animationtexturefile = "gfx/interface/buttons/button_268_animated_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 100.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 } 
+			animationframes = { 1 2 3 }
+		}
+	}
+	spriteType = {
+		name = "GFX_sxx_button_24_24_checkbox_0"
+		texturefile = "gfx/interface/buttons/sxx_button_24_24_checkbox_0.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_xueji"
+		texturefile = "gfx/interface/buttons/sxx_button_xueji.dds"
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+		animation = {
+			animationmaskfile = "gfx/interface/buttons/button_sort_mask.dds"
+			animationtexturefile = "gfx/interface/fleet_view/standard_button_texture.dds"
+			animationrotation = 180.0
+			animationlooping = yes
+			animationtime = 12.0
+			animationdelay = 0.0
+			animationblendmode = "overlay"       #add, multiply, overlay
+			animationtype = "scrolling"      #scrolling, rotating, pulsing
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+			animationframes = { 1 2 3 }
+		}
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_wuxing"
+		texturefile = "gfx/interface/buttons/sxx_button_wuxing.dds"
+	}
+
+	spriteType = {
+		name = "GFX_sxx_button_district_1"
+		texturefile = "gfx/interface/buttons/sxx_button_district_1.dds"
+	}
+	spriteType = {
+		name = "GFX_sxx_button_district_2"
+		texturefile = "gfx/interface/buttons/sxx_button_district_2.dds"
+	}
+}

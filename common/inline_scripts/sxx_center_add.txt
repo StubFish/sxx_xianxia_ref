@@ -1,0 +1,23 @@
+option = {
+    name = sxx_lingmai.10.$LEVEL$
+    trigger = { has_deposit = d_sxx_lingmai_$LEVEL$ }
+    remove_deposit = d_sxx_lingmai_$LEVEL$
+    if = {
+        limit = { NOT = { has_deposit = d_sxx_$CLASS$ } }
+        add_deposit = d_sxx_$CLASS$
+    }
+    hidden_effect = {
+        if = {
+            limit = { check_variable = { which = sxx_$CLASS$_level value < $LEVEL$ } }
+            set_variable = { which = sxx_$CLASS$_level value = $LEVEL$ }
+        }
+        change_variable = { which = sxx_planet_$CLASS$_scale value = $MULT$ }
+    }
+    ai_chance = {
+        weight = 0
+        modifier = {
+            add = $LEVEL$0
+            count_deposits = { type = d_sxx_lingmai_$LEVEL$ count >= 3 }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+immune_to_terrify = {
+    icon = mod_blank_modifier
+    percentage = no
+    good = yes
+    category = ship
+}
+
+immune_chance_terrify = {
+    icon = mod_blank_modifier
+    percentage = yes
+    good = no
+    category = ship
+}
+
+terrify_duration_add = {
+    icon = mod_blank_modifier
+    percentage = no
+    good = no
+    category = ship
+}
+
+terrify_duration_mult = {
+    icon = mod_blank_modifier
+    percentage = yes
+    good = no
+    category = ship
+}
+
+immune_to_confuse = {
+    icon = mod_blank_modifier
+    percentage = no
+    good = yes
+    category = ship
+}

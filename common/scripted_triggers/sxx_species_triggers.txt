@@ -1,0 +1,142 @@
+sxx_species_is_not_under_state_1 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_1
+		OR = {
+			has_trait = trait_sxx_state_1
+			has_trait = trait_sxx_state_2
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_1
+			has_trait = trait_sxx_bd_state_3
+			has_trait = trait_sxx_bd_state_4
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_2 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_2
+		OR = {
+			has_trait = trait_sxx_state_2
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_3
+			has_trait = trait_sxx_bd_state_4
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_3 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_3
+		OR = {
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_3
+			has_trait = trait_sxx_bd_state_4
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_4 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_4
+		OR = {
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_4
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_5 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_5
+		OR = {
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_6 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_6
+		OR = {
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_7 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_7
+		OR = {
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_10 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_10
+		OR = {
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_is_not_under_state_13 = {
+	custom_tooltip = {
+		text = text_sxx_species_is_not_under_state_13
+		has_trait = trait_sxx_state_13
+	}
+}

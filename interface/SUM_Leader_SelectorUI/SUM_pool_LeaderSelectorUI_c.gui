@@ -1,0 +1,1549 @@
+# sxx_pool_leaderselector_ui_Window_c
+# sxx_pool_leaderselector_ui_option_c
+# sxx_leaderselector.leader_c
+# sxx_leaderselector.SelectedLeader_c
+# leaderselector_ui_c_BTN
+
+guiTypes = {
+	@Leader_BTN_x1 = 21
+	@Leader_BTN_x2 = 206
+	@Leader_BTN_x3 = 391
+	@Leader_BTN_y1 = 78
+	@Leader_BTN_y2 = 138
+	@Leader_BTN_y3 = 198
+	@Leader_BTN_y4 = 258
+	@Leader_BTN_y5 = 318
+
+	containerWindowType = {
+		name = "sxx_pool_leaderselector_ui_option_c"
+		position = { x = 0 y = 0 }
+		size = { width = 180 height = 30 }
+		moveable = no
+
+		buttonType = {
+			name = "option_button"
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			position = { x = 56 y = 8 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+			clicksound = "confirm_click"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 0  y = 10 }
+			size = { x=170 y= 50 }
+		}
+	}
+
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+	# UI面板窗口
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+	containerWindowType = {
+		name = "sxx_pool_leaderselector_ui_Window_c"
+		size = { width = 820 height = 388 }
+		moveable = yes
+		orientation = center
+		origo = center
+
+		background = {
+			name = "background"
+			quadTextureSprite ="GFX_button_sxx_leaderselector_ui_BG"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+		background = {#标题
+			name = "title_background"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_TBG"
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_Title"
+			position = { x = 21 y = 22 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_Title"
+			buttonFont = "malgun_goth_24" #"SUM_UI_Title"
+			format = center
+			text = sxx_leaderselector.None
+			effect = sxx_pool_leaderselector_ui_c_BTN_all_effect
+			#alwaysTransparent = yes
+		}
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 肖像
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		containerWindowType = {
+			name = "portrait"
+			position = { x = 608 y = 12 }
+			size = { width = 187 height = 268 }
+			clipping = yes
+
+			iconType = {
+				name = "portrait"
+				position = { x = -180 y = 5 }
+				spriteType = "GFX_portrait_mask_SUM"
+				alwaysTransparent = yes
+				scale = 0.7
+			}
+			iconType = { name = "black_frame" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_portrait_shadow_frame" } # hidden
+			iconType = { name = "stripes_1" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_stripes_2" } # hidden
+			iconType = { name = "city_frame" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_portrait_frame" } # hidden
+		}
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 按钮
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN1"
+		#	position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c1
+		#	effect = sxx_pool_leaderselector_ui_c_BTN1_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_grey"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_green"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_blue"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_purple"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_yellow"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_orange"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_red"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN1_white"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c1
+			effect = sxx_pool_leaderselector_ui_c_BTN1_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN2"
+		#	position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c2
+		#	effect = sxx_pool_leaderselector_ui_c_BTN2_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_grey"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_green"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_blue"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_purple"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_yellow"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_orange"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_red"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN2_white"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c2
+			effect = sxx_pool_leaderselector_ui_c_BTN2_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN3"
+		#	position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c3
+		#	effect = sxx_pool_leaderselector_ui_c_BTN3_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_grey"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_green"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_blue"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_purple"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_yellow"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_orange"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_red"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN3_white"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y1 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c3
+			effect = sxx_pool_leaderselector_ui_c_BTN3_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN4"
+		#	position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c4
+		#	effect = sxx_pool_leaderselector_ui_c_BTN4_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_grey"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_green"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_blue"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_purple"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_yellow"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_orange"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_red"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN4_white"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c4
+			effect = sxx_pool_leaderselector_ui_c_BTN4_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN5"
+		#	position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c5
+		#	effect = sxx_pool_leaderselector_ui_c_BTN5_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_grey"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_green"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_blue"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_purple"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_yellow"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_orange"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_red"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN5_white"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c5
+			effect = sxx_pool_leaderselector_ui_c_BTN5_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN6"
+		#	position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c6
+		#	effect = sxx_pool_leaderselector_ui_c_BTN6_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_grey"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_green"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_blue"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_purple"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_yellow"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_orange"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_red"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN6_white"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y2 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c6
+			effect = sxx_pool_leaderselector_ui_c_BTN6_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN7"
+		#	position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c7
+		#	effect = sxx_pool_leaderselector_ui_c_BTN7_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_grey"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_green"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_blue"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_purple"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_yellow"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_orange"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_red"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN7_white"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c7
+			effect = sxx_pool_leaderselector_ui_c_BTN7_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN8"
+		#	position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c8
+		#	effect = sxx_pool_leaderselector_ui_c_BTN8_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_grey"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_green"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_blue"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_purple"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_yellow"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_orange"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_red"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN8_white"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c8
+			effect = sxx_pool_leaderselector_ui_c_BTN8_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN9"
+		#	position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c9
+		#	effect = sxx_pool_leaderselector_ui_c_BTN9_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_grey"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_green"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_blue"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_purple"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_yellow"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_orange"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_red"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN9_white"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y3 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c9
+			effect = sxx_pool_leaderselector_ui_c_BTN9_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN10"
+		#	position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c10
+		#	effect = sxx_pool_leaderselector_ui_c_BTN10_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_grey"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_green"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_blue"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_purple"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_yellow"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_orange"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_red"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN10_white"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c10
+			effect = sxx_pool_leaderselector_ui_c_BTN10_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN11"
+		#	position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c11
+		#	effect = sxx_pool_leaderselector_ui_c_BTN11_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_grey"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_green"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_blue"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_purple"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_yellow"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_orange"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_red"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN11_white"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c11
+			effect = sxx_pool_leaderselector_ui_c_BTN11_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN12"
+		#	position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c12
+		#	effect = sxx_pool_leaderselector_ui_c_BTN12_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_grey"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_green"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_blue"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_purple"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_yellow"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_orange"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_red"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN12_white"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y4 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c12
+			effect = sxx_pool_leaderselector_ui_c_BTN12_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN13"
+		#	position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c13
+		#	effect = sxx_pool_leaderselector_ui_c_BTN13_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_grey"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_green"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_blue"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_purple"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_yellow"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_orange"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_red"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN13_white"
+			position = { x = @Leader_BTN_x1 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c13
+			effect = sxx_pool_leaderselector_ui_c_BTN13_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN14"
+		#	position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c14
+		#	effect = sxx_pool_leaderselector_ui_c_BTN14_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_grey"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_green"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_blue"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_purple"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_yellow"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_orange"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_red"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN14_white"
+			position = { x = @Leader_BTN_x2 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c14
+			effect = sxx_pool_leaderselector_ui_c_BTN14_effect_white
+		}
+		#effectButtonType = {
+		#	name = "sxx_leaderselector_ui_BTN15"
+		#	position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+		#	quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN"
+		#	buttonFont = "malgun_goth_24"
+		#	format = center
+		#	text = sxx_leaderselector.leader_c15
+		#	effect = sxx_pool_leaderselector_ui_c_BTN15_effect
+		#}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_grey"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_grey
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_green"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_green
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_blue"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_blue
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_purple"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_purple
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_yellow"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_yellow
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_orange"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_orange
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_red"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_red
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN15_white"
+			position = { x = @Leader_BTN_x3 y = @Leader_BTN_y5 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.leader_c15
+			effect = sxx_pool_leaderselector_ui_c_BTN15_effect_white
+		}
+		##########################################################################
+		################################ 其他功能按钮 ###############################
+		##########################################################################
+
+		################# 招募 ###################
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_recruit_official"
+			position = { x = 602 y = 290 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			buttonFont = "cg_16b"
+			format = center
+			text = sxx_btn_leader_recruit_official_select
+			effect = sxx_pool_leaderselector_ui_c_BTN_recruit_official_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_recruit_scientist"
+			position = { x = 669 y = 290 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			buttonFont = "cg_16b"
+			format = center
+			text = sxx_btn_leader_recruit_scientist_select
+			effect = sxx_pool_leaderselector_ui_c_BTN_recruit_scientist_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_recruit_commander"
+			position = { x = 736 y = 290 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			buttonFont = "cg_16b"
+			format = center
+			text = sxx_btn_leader_recruit_commander_select
+			effect = sxx_pool_leaderselector_ui_c_BTN_recruit_commander_effect
+		}
+		################# 夺舍 ###################
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_duoshe"
+			position = { x = 602 y = 320 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			buttonFont = "cg_16b"
+			format = center
+			text = sxx_btn_leader_duoshe_select
+			effect = sxx_pool_leaderselector_ui_c_BTN_duoshe_effect
+		}
+		################# 翻页 ###################
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_UP"
+			position = { x = 396 y = 22 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN2"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_UP_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_DOWN"
+			position = { x = 484 y = 22 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN2"
+			buttonFont = "malgun_goth_24"
+			format = center
+			text = sxx_leaderselector.DOWN
+			effect = sxx_pool_leaderselector_ui_c_BTN_DOWN_effect
+		}
+		################# 筛选 ###################
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_grey_select"
+			position = { x = 130 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREY_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_grey_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_white_select"
+			position = { x = 160 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_WHITE_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_white_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_green_select"
+			position = { x = 190 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_GREEN_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_green_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_blue_select"
+			position = { x = 220 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_BLUE_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_blue_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_purple_select"
+			position = { x = 250 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_PURPLE_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_purple_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_yellow_select"
+			position = { x = 280 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_YELLOW_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_yellow_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_orange_select"
+			position = { x = 310 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_ORANGE_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_orange_effect
+		}
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_BTN_red_select"
+			position = { x = 340 y = 26 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN_RED_SELECT"
+			buttonFont = "malgun_goth_24"
+			format = center
+			#text = sxx_leaderselector.UP
+			effect = sxx_pool_leaderselector_ui_c_BTN_red_effect
+		}
+		################# 领袖信息 ###################
+		effectButtonType = {
+			name = "sxx_leaderselector_ui_Name"
+			position = { x = 612 y = 260 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN3"
+			buttonFont = "cg_16b"
+			format = center
+			text =  sxx_leaderselector.SelectedLeader_c
+			#alwaysTransparent = yes
+			effect = sxx_pool_leaderselector_ui_c_BTN_Name_effect
+		}
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 其他组件
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+		instantTextBoxType = {#DESC#隐藏了
+			name = "alien_message"
+			font = "malgun_goth_24"
+			format = "LEFT"
+			orientation = "UPPER_LEFT"
+			position = { x = 9999 y = 9999 }
+			maxWidth = 1120
+			maxHeight = 220
+			alwaysTransparent = yes
+			scrollbartype = "standardtext_slider"
+		}
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 外交窗口相关 别删
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 0 y = 0 }
+			size = { width=820 height = 388 }
+			moveable = no
+
+			instantTextBoxType={#标题
+				name = "action_title"
+				font = "malgun_goth_24"
+				position = { x = 30 y = 27 }
+				maxWidth = 270
+				maxHeight = 37
+				format = CENTER_LEFT
+				fixedSize = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType={ name = "action_desc" font = "malgun_goth_24" position = { x = -1453 y = -12450 } } # hidden
+
+			listboxType = {
+				name = "option_list"
+				position = { x = 613 y = 312 }
+				backGround=""
+				size = { x = 180 y = 70 }
+				scrollbartype = "standardlistbox_slider"
+				spacing = 20
+				borderSize = { x = 0 y = 0 }
+				Orientation = "UPPER_LEFT"
+			}
+		}
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 部分需要显示在较上图层的按钮。一般来说，除了背景等固定在底层的，其他的按钮基本上都是越靠后显示的图层越往上。
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 以下的均不需要，隐藏了
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		instantTextBoxType = { name = "heading" font = "malgun_goth_24" position = { x = -1453 y = -12450 }} # hidden
+		iconType = { name = "empire_header_line" quadTextureSprite = "GFX_line_long_caravaneer" position = { x = -1453 y = -12450 } }
+		buttonType = { name = "alien_message_background" size = { x = 0 y = 0 } position = { x = -1453 y = -12450 } spriteType = "GFX_tiles_dark_area_cut_8" } # hidden
+		buttonType = { name = "confirm_button" quadTextureSprite = "GFX_standard_button_142_34_button" } # hidden
+		buttonType = { name = "tts_button" position = { x = -1466 y = -1639 } spriteType = "GFX_button_tts_start" } # hidden
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = 9999 y = 9999 }
+			size = { width = 0 height = 0 } 	# hide portrait window
+			iconType = { name = "event_picture" spriteType = "GFX_diplomacy_portrait_frame" } # hidden
+			iconType = { name = "portrait" spriteType = "GFX_portrait_character" } # hidden
+		}
+
+		iconType = { name = "empire_info_bg" spriteType = "GFX_diplomacy_dark_fade_bg" } # hidden
+		instantTextBoxType={ name = "empire_name" font = "malgun_goth_24" } # hidden
+		instantTextBoxType={ name = "empire_government_type" font = "cg_16b" } # hidden
+		instantTextBoxType={ name = "empire_personality_type" font = "cg_16b" } # hidden
+		OverlappingElementsBoxType = { name = "empire_ethics_icons" position = { x = -1453 y = -12450 } } # hidden
+		buttonType = { name = "empire_flag" spriteType = "GFX_empire_flag_128" position = { x = -1453 y = -12450 } } # hidden
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -1453 y = -12450 }
+			containerWindowType = { name = "empire_traits_box" } # hidden
+			instantTextBoxType = { name = "empire_traits_label" font = "cg_16b" } # hidden
+			overlappingElementsBoxType = { name = "leader_traits" } # hidden
+			instantTextBoxType = { name = "leader_name" font = "cg_16b" } # hidden
+			instantTextBoxType = { name = "leader_species" font = "cg_16b" } # hidden
+		}
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -1453 y = -12450 }
+			size = { width = 94 height = 30 }
+			iconType = { name = "their_opinion_icon" spriteType = "GFX_diplomacy_opinion" } # hidden
+			instantTextBoxType = { name = "their_opinion" font = "cg_16b" }
+		}
+	}
+}

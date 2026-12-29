@@ -1,0 +1,3749 @@
+############################################## 感谢HN提供的领袖选择器参考 ############################################
+
+namespace = sxx_leaderselector
+# 选择窗口页面功能
+country_event = {
+	id = sxx_leaderselector.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = sxx_ls_leader_id_country value = 1 }
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_1
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 14 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_2
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 13 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_3
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 12 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_4
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 11 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_5
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 10 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_6
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 9 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_7
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 8 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_8
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 7 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_9
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 6 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_10
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 5 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_11
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 4 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_12
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 3 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_13
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 2 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_14
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 1 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		random_owned_leader = { # 这页的第1名领袖
+			limit = {
+				has_leader_flag = sxx_ls_can_be_selected
+				check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+			}
+			save_global_event_target_as = sxx_ls_leader_tobe_view_15
+		}
+		set_variable = { which = sxx_ls_reminder value = 0 }
+		if = {
+			limit = { is_country_type = sxx_memory_pool }
+			from = { country_event = { id = sxx_leaderselector.3 } }
+		}
+		else = { country_event = { id = sxx_leaderselector.2 } }
+	}
+}
+
+# 选择窗口
+country_event = {
+	id = sxx_leaderselector.2
+	title = sxx_leaderselector.2.name
+	desc = sxx_leaderselector.2.name
+	is_triggered_only = yes
+	custom_gui = sxx_leaderselector_ui_Window
+	custom_gui_option = sxx_leaderselector_ui_BTN3
+	picture_event_data = {
+		portrait = event_target:sxx_leaderselector_Selected
+	}
+
+	diplomatic = yes
+
+	trigger = {
+		NOT = { has_active_event = { sxx_leaderselector.2 } }
+	}
+
+	after = {
+		remove_country_flag = sxx_player_leader_selecting
+	}
+
+	option = {
+		name = sxx_leaderselector.QUIT
+		hidden_effect = {
+			set_variable = { which = sxx_ls_leader_id_country value = 0 }
+			every_owned_leader = {
+				set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+			}
+			sxx_leaderselector_Clear_GET_Effect = yes # ？
+			if = {
+				limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+				remove_country_flag = sxx_leaderselector_CF_Evt_Test
+			}
+			if = {
+				limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+				remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+			}
+			#country_event = { id = sxx_leaderselector.1000 }
+		}
+		default_hide_option = yes
+	}
+}
+
+# 选择窗口（招募）
+country_event = {
+	id = sxx_leaderselector.3
+	title = sxx_leaderselector.2.name
+	desc = sxx_leaderselector.2.name
+	is_triggered_only = yes
+	custom_gui = sxx_pool_leaderselector_ui_Window
+	custom_gui_option = sxx_leaderselector_ui_BTN3
+	picture_event_data = {
+		portrait = event_target:sxx_leaderselector_Selected
+	}
+
+	diplomatic = yes
+
+	trigger = {
+		NOT = { has_active_event = { sxx_leaderselector.3 } }
+	}
+
+	after = {
+		remove_country_flag = sxx_player_leader_selecting
+	}
+
+	option = {
+		name = sxx_leaderselector.QUIT
+		hidden_effect = {
+			event_target:sxx_reserve_leader_pool = {
+				set_variable = { which = sxx_ls_leader_id_country value = 0 }
+				every_owned_leader = {
+					#set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+					kill_leader = { show_notification = no }
+				}
+				sxx_leaderselector_Clear_GET_Effect = yes
+			}
+		}
+		default_hide_option = yes
+	}
+}
+
+# UI的Button Effect翻页实现
+country_event = {
+	id = sxx_leaderselector.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = sxx_ls_leader_id_country value = 1 }
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_1
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 14 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_2
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 13 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_3
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 12 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_4
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 11 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_5
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 10 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_6
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 9 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_7
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 8 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_8
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 7 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_9
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 6 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_10
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 5 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_11
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 4 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_12
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 3 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_13
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 2 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_14
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 1 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		random_owned_leader = { # 这页的第1名领袖
+			limit = {
+				has_leader_flag = sxx_ls_can_be_selected
+				check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+			}
+			save_global_event_target_as = sxx_ls_leader_tobe_view_15
+		}
+		set_variable = { which = sxx_ls_reminder value = 0 }
+	}
+}
+
+
+# 领袖选择器 全范围 测试用
+country_event = {
+	id = sxx_leaderselector.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_a } } }
+			country_event = { id = sxx_leaderselector_a.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_b } } }
+			country_event = { id = sxx_leaderselector_b.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_c } } }
+			country_event = { id = sxx_leaderselector_c.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_d } } }
+			country_event = { id = sxx_leaderselector_d.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_e } } }
+			country_event = { id = sxx_leaderselector_e.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_f } } }
+			country_event = { id = sxx_leaderselector_f.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_g } } }
+			country_event = { id = sxx_leaderselector_g.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_h } } }
+			country_event = { id = sxx_leaderselector_h.10 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_i } } }
+			country_event = { id = sxx_leaderselector_i.10 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.11
+	title = sxx_leaderselector.11.name
+	desc = sxx_leaderselector.11.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	option = {
+		name = sxx_leaderselector.11.1
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.11 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+# 领袖招募
+country_event = {
+	id = sxx_leaderselector.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_a } } }
+			country_event = { id = sxx_leaderselector_a.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_b } } }
+			country_event = { id = sxx_leaderselector_b.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_c } } }
+			country_event = { id = sxx_leaderselector_c.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_d } } }
+			country_event = { id = sxx_leaderselector_d.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_e } } }
+			country_event = { id = sxx_leaderselector_e.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_f } } }
+			country_event = { id = sxx_leaderselector_f.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_g } } }
+			country_event = { id = sxx_leaderselector_g.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_h } } }
+			country_event = { id = sxx_leaderselector_h.15 }
+		}
+		else_if = {
+			limit = { NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_i } } }
+			country_event = { id = sxx_leaderselector_i.15 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.20
+	title = sxx_leaderselector.20.name
+	desc = sxx_leaderselector.20.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.20.1
+		trigger = {
+			always = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.21 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.2
+		trigger = {
+			always = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.22 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.3
+		trigger = {
+			always = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.23 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.4
+		trigger = {
+			always = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.24 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.5
+		trigger = {
+			always = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.21
+	title = sxx_leaderselector.21.name
+	desc = sxx_leaderselector.21.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = zhuji STATE = 1 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = yuhuan STATE = 2 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = juding STATE = 2 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = chaoyuan STATE = 2 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = humai STATE = 2 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = ningying STATE = 3 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = huaying STATE = 3 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = lingshe STATE = 3 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = suhun STATE = 4 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = xingshen STATE = 4 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = huoluo STATE = 4 RANK = 1 FOUNDATION = -1000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = huangquan STATE = 4 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = guiyi STATE = 5 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = shaoyin STATE = 5 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = tianchen STATE = 5 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = huajie STATE = 5 RANK = 3 FOUNDATION = -3000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = zhengdao STATE = 6 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_break_pills_use PILLS = jiangchen STATE = 6 RANK = 2 FOUNDATION = -2000 }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.20 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.22
+	title = sxx_leaderselector.21.name
+	desc = sxx_leaderselector.22.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		name = sxx_leaderselector.pills.yuehua
+		trigger = {
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 3 }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_leader_pills_used_full_tt
+				check_variable = { which = sxx_pills_yuehua_used value < 2 }
+			}
+			custom_tooltip = {
+				fail_text = sxx_luqi_not_enough_tt
+				owner = { check_variable = { which = sxx_luqi_amount value >= 150 } }
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_luqi_amount_tt
+		if = {
+			limit = { check_variable = { which = sxx_pills_yuehua_used value = 0 } }
+			sxx_leader_change_value = { TALENT = 6 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_pills_yuehua_used value = 1 } }
+			sxx_leader_change_value = { TALENT = 3 }
+		}
+		owner = { sxx_luqi_change_effect = { AMOUNT = -150 } }
+		hidden_effect = {
+			change_variable = { which = sxx_pills_yuehua_used value = 1 }
+			leader_event = { id = sxx_leaderselector.22 }
+		}
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xuangu FOUNDATION = -40000 STATE = 4 RANK = 3 EVT = 22 } #625
+		sxx_leader_special_pills_change_effect = { PILLS = xuangu FOUNDATION = -40000 AM = -30 AM2 = -30 TALENT = 10 TALENT2 = 5 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = caohuan FOUNDATION = -3200 STATE = 4 RANK = 1 EVT = 22 } #50
+		sxx_leader_special_pills_change_effect = { PILLS = caohuan FOUNDATION = -3200 TALENT = 4 TALENT2 = 2 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = zaizao FOUNDATION = -6400 STATE = 5 RANK = 1 EVT = 22 }
+		sxx_leader_special_pills_change_effect = { PILLS = zaizao FOUNDATION = -6400 TALENT = 8 TALENT2 = 4 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xiusui FOUNDATION = -12800 STATE = 6 RANK = 1 EVT = 22 }
+		sxx_leader_special_pills_change_effect = { PILLS = xiusui FOUNDATION = -12800 TALENT = 12 TALENT2 = 6 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = liansui FOUNDATION = -25600 STATE = 8 RANK = 1 EVT = 22 } #400
+		sxx_leader_special_pills_change_effect = { PILLS = liansui FOUNDATION = -25600 TALENT = 20 TALENT2 = 10 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = cuiti FOUNDATION = -12800 STATE = 5 RANK = 3 EVT = 22 } #200
+		sxx_leader_special_pills_change_effect = { PILLS = cuiti FOUNDATION = -12800 TALENT = 10 TALENT2 = 5 AM = 50 AM2 = 25 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xianti FOUNDATION = -25600 STATE = 7 RANK = 2 EVT = 22 } #400
+		sxx_leader_special_pills_change_effect = { PILLS = xianti FOUNDATION = -25600 TALENT = 12 TALENT2 = 6 COMP = 2 COMP2 = 1 AM = 100 AM2 = 50 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = biying FOUNDATION = -51200 STATE = 9 RANK = 1 EVT = 22 } #800
+		sxx_leader_special_pills_change_effect = { PILLS = biying FOUNDATION = -51200 TALENT = 16 TALENT2 = 8 COMP = 4 COMP2 = 2 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = kumu FOUNDATION = -102400 STATE = 3 RANK = 3 EVT = 22 } #1600
+		sxx_leader_special_pills_change_effect = { PILLS = kumu FOUNDATION = -102400 TALENT = 10 TALENT2 = 5 COMP = -4 COMP2 = -2 }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.20 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.23
+	title = sxx_leaderselector.21.name
+	desc = sxx_leaderselector.23.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		name = sxx_leaderselector.pills.yuegui
+		trigger = {
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 3 }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_leader_pills_used_full_tt
+				check_variable = { which = sxx_pills_yuegui_used value < 2 }
+			}
+			custom_tooltip = {
+				fail_text = sxx_luqi_not_enough_tt
+				owner = { check_variable = { which = sxx_luqi_amount value >= 300 } }
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_luqi_amount_tt
+		if = {
+			limit = { check_variable = { which = sxx_pills_yuegui_used value = 0 } }
+			sxx_leader_change_value = { COMP = 6 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_pills_yuegui_used value = 1 } }
+			sxx_leader_change_value = { COMP = 3 }
+		}
+		owner = { sxx_luqi_change_effect = { AMOUNT = -300 } }
+		hidden_effect = {
+			change_variable = { which = sxx_pills_yuegui_used value = 1 }
+			leader_event = { id = sxx_leaderselector.23 }
+		}
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = qiling FOUNDATION = -3200 STATE = 4 RANK = 1 EVT = 23 } #50
+		sxx_leader_special_pills_change_effect = { PILLS = qiling FOUNDATION = -3200 COMP = 2 COMP2 = 1 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xuanyuan FOUNDATION = -6400 STATE = 5 RANK = 1 EVT = 23 }
+		sxx_leader_special_pills_change_effect = { PILLS = xuanyuan FOUNDATION = -6400 COMP = 4 COMP2 = 2 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = haoyuan FOUNDATION = -12800 STATE = 6 RANK = 1 EVT = 23 }
+		sxx_leader_special_pills_change_effect = { PILLS = haoyuan FOUNDATION = -12800 COMP = 6 COMP2 = 3 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xuanmen FOUNDATION = -25600 STATE = 8 RANK = 1 EVT = 23 } #400
+		sxx_leader_special_pills_change_effect = { PILLS = xuanmen FOUNDATION = -25600 COMP = 10 COMP2 = 5 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xianti FOUNDATION = -25600 STATE = 7 RANK = 2 EVT = 23 } #400
+		sxx_leader_special_pills_change_effect = { PILLS = xianti FOUNDATION = -25600 TALENT = 12 TALENT2 = 6 COMP = 2 COMP2 = 1 AM = 100 AM2 = 50 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = biying FOUNDATION = -51200 STATE = 9 RANK = 1 EVT = 23 } #800
+		sxx_leader_special_pills_change_effect = { PILLS = biying FOUNDATION = -51200 TALENT = 16 TALENT2 = 8 COMP = 4 COMP2 = 2 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = nitian FOUNDATION = -102400 STATE = 10 RANK = 3 EVT = 23 }
+		sxx_leader_special_pills_change_effect = { PILLS = nitian FOUNDATION = -102400 COMP = 10 COMP2 = 5 OVER = yes }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.20 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.24
+	title = sxx_leaderselector.21.name
+	desc = sxx_leaderselector.24.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xuming FOUNDATION = -4800 STATE = 3 RANK = 1 EVT = 24 } #75
+		sxx_leader_special_pills_change_effect = { PILLS = xuming FOUNDATION = -4800 AM = 20 AM2 = 10 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = yanshou FOUNDATION = -9600 STATE = 4 RANK = 1 EVT = 24 } #150
+		sxx_leader_special_pills_change_effect = { PILLS = yanshou FOUNDATION = -9600 AM = 50 AM2 = 25 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = qingming FOUNDATION = -19200 STATE = 5 RANK = 1 EVT = 24 } #300
+		sxx_leader_special_pills_change_effect = { PILLS = qingming FOUNDATION = -19200 AM = 100 AM2 = 50 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = changsheng FOUNDATION = -38400 STATE = 6 RANK = 1 EVT = 24 } #600
+		sxx_leader_special_pills_change_effect = { PILLS = changsheng FOUNDATION = -38400 AM = 200 AM2 = 100 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = liuyang FOUNDATION = -76800 STATE = 7 RANK = 2 EVT = 24 } #1200
+		sxx_leader_special_pills_change_effect = { PILLS = liuyang FOUNDATION = -76800 AM = 500 AM2 = 250 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = cuiti FOUNDATION = -12800 STATE = 5 RANK = 3 EVT = 24 } #200
+		sxx_leader_special_pills_change_effect = { PILLS = cuiti FOUNDATION = -12800 TALENT = 10 TALENT2 = 5 AM = 50 AM2 = 25 }
+	}
+	option = {
+		inline_script = { script = sxx_special_pills/sxx_rare_pills_use PILLS = xianti FOUNDATION = -25600 STATE = 7 RANK = 2 EVT = 24 } #400
+		sxx_leader_special_pills_change_effect = { PILLS = xianti FOUNDATION = -25600 TALENT = 12 TALENT2 = 6 COMP = 2 COMP2 = 1 AM = 100 AM2 = 50 }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.20 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.25
+	title = sxx_leaderselector.21.name
+	desc = sxx_leaderselector.25.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	option = {
+		name = sxx_luqi_pill.ludan
+		trigger = {
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 3 }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_leader_pills_used_full_tt
+				check_variable = { which = sxx_pills_ludan_used value < 2 }
+			}
+			custom_tooltip = {
+				fail_text = sxx_luqi_not_enough_tt
+				owner = { check_variable = { which = sxx_luqi_amount value >= 100 } }
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_luqi_amount_tt
+		if = {
+			limit = { check_variable = { which = sxx_pills_ludan_used value = 0 } }
+			custom_tooltip = sxx_luqi_pill.ludan.tt1
+			hidden_effect = { change_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max|MULT|0.2| } }
+		}
+		else = {
+			custom_tooltip = sxx_luqi_pill.ludan.tt2
+			hidden_effect = { change_variable = { which = sxx_leader_xp value = value:sxx_leader_xp_max|MULT|0.1| } }
+		}
+		owner = { sxx_luqi_change_effect = { AMOUNT = -100 } }
+		hidden_effect = {
+			sxx_set_leader_xp_max_if_over_max = yes
+			change_variable = { which = sxx_pills_ludan_used value = 1 }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_ss.shadow_ss
+		trigger = {
+			NOR = {
+				has_trait = leader_trait_sxx_second_soul
+				has_trait = leader_trait_sxx_second_soul_avatar
+				has_trait = leader_trait_sxx_second_soul_died
+				has_trait = leader_trait_sxx_second_soul_avatar_alone
+			}
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 3 }
+			}
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_luqi_not_enough_tt
+				owner = { check_variable = { which = sxx_luqi_amount value >= 1000 } }
+			}
+			sxx_leader_is_state_4 = yes
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_luqi_amount_tt
+		custom_tooltip = sxx_pills_ss_comp_tt_5
+		hidden_effect = {
+			multiply_variable = { which = sxx_leader_comprehension value = 0.95 }
+			floor_variable = sxx_leader_comprehension
+		}
+		add_trait = leader_trait_sxx_second_soul
+		set_leader_flag = sxx_get_shadow_ss
+		owner = { sxx_luqi_change_effect = { AMOUNT = -1000 } }
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_ss.clone_ss
+		trigger = {
+			NOR = {
+				has_trait = leader_trait_sxx_second_soul
+				has_trait = leader_trait_sxx_second_soul_avatar
+				has_trait = leader_trait_sxx_second_soul_died
+				has_trait = leader_trait_sxx_second_soul_avatar_alone
+			}
+			owner = { check_variable = { which = sxx_clone_ss value > 0 } }
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_ss_not_enough_tt
+				owner = { check_variable = { which = sxx_clone_ss value >= 1 } }
+			}
+			sxx_leader_is_state_4 = yes
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_pills_clone_ss_remain_tt
+		custom_tooltip = sxx_pills_ss_comp_tt_10
+		hidden_effect = {
+			multiply_variable = { which = sxx_leader_comprehension value = 0.9 }
+			floor_variable = sxx_leader_comprehension
+		}
+		add_trait = leader_trait_sxx_second_soul
+		set_leader_flag = sxx_get_clone_ss
+
+		hidden_effect = {
+			owner = { subtract_variable = { which = sxx_clone_ss value = 1 } }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_ss.tongxin_ss
+		trigger = {
+			NOR = {
+				has_trait = leader_trait_sxx_second_soul
+				has_trait = leader_trait_sxx_second_soul_avatar
+				has_trait = leader_trait_sxx_second_soul_died
+				has_trait = leader_trait_sxx_second_soul_avatar_alone
+			}
+			owner = { check_variable = { which = sxx_tongxin_ss value > 0 } }
+		}
+		allow = {
+			custom_tooltip = {
+				fail_text = sxx_ss_not_enough_tt
+				owner = { check_variable = { which = sxx_tongxin_ss value >= 1 } }
+			}
+			sxx_leader_is_state_4 = yes
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_pills_tongxin_ss_remain_tt
+		custom_tooltip = sxx_pills_ss_comp_tt_10
+		hidden_effect = {
+			multiply_variable = { which = sxx_leader_comprehension value = 0.9 }
+			floor_variable = sxx_leader_comprehension
+		}
+		add_trait = leader_trait_sxx_second_soul
+		set_leader_flag = sxx_get_tongxin_ss
+
+		hidden_effect = {
+			owner = { subtract_variable = { which = sxx_tongxin_ss value = 1 } }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.pills.cube
+		trigger = {
+			owner = { check_variable = { which = sxx_pills_cube_count value > 0 } }
+		}
+		allow = {
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_pills_cube_remain_tt
+		add_timed_trait = { trait = leader_trait_sxx_cube days = 10800 }
+		tooltip = { add_trait = { trait = leader_trait_sxx_cube } }
+		hidden_effect = {
+			owner = { subtract_variable = { which = sxx_pills_cube_count value = 1 } }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.pills.crystal
+		trigger = {
+			owner = { check_variable = { which = sxx_pills_crystal_count value >= 1 } }
+		}
+		allow = {
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_pills_crystal_remain_tt
+		add_timed_trait = { trait = leader_trait_sxx_crystal days = 10800 }
+		tooltip = { add_trait = { trait = leader_trait_sxx_crystal } }
+		hidden_effect = {
+			owner = { subtract_variable = { which = sxx_pills_crystal_count value = 1 } }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.pills.sphere
+		trigger = {
+			owner = { check_variable = { which = sxx_pills_sphere_count value >= 1 } }
+		}
+		allow = {
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		custom_tooltip = sxx_pills_sphere_remain_tt
+		add_timed_trait = { trait = leader_trait_sxx_sphere days = 10800 }
+		tooltip = { add_trait = { trait = leader_trait_sxx_sphere } }
+		hidden_effect = {
+			owner = { subtract_variable = { which = sxx_pills_sphere_count value = 1 } }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.pills.guiyi.ming
+		trigger = {
+			owner = { has_country_flag = sxx_get_guiyi_ming }
+		}
+		allow = {
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		add_trait = { trait = leader_trait_sxx_guiyi_ming }
+		hidden_effect = {
+			owner = { remove_country_flag = sxx_get_guiyi_ming }
+			leader_event = { id = sxx_leaderselector.25 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.20 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.30
+	title = sxx_leaderselector.30.name
+	desc = sxx_leaderselector.30.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.30.a
+		trigger = {
+			sxx_leader_has_weapon_trait = no
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.31 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.a2
+		trigger = {
+			sxx_leader_can_have_second_weapon = { STATE = 1 }
+			sxx_leader_has_weapon2_trait = no
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.33 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.b
+		trigger = {
+			sxx_leader_has_weapon_trait = yes
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon_trait = yes
+					}
+				}
+				sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+			}
+			else = {
+				sxx_leader_weapon_upgrade_resource_trigger = yes
+			}
+			custom_tooltip = {
+				fail_text = leader_weapon_level_max_tt
+				NOT = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+			}
+			custom_tooltip = {
+				fail_text = leader_weapon_level_max_hundun_tt
+				NOT = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_10_3 } }
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		if = {
+			limit = {
+				root = {
+					sxx_leader_has_moqi_weapon_trait = yes
+				}
+			}
+			sxx_leader_weapon_upgrade_wanhunfan = yes
+		}
+		else = {
+			sxx_leader_weapon_upgrade = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.b2
+		trigger = {
+			sxx_leader_can_have_second_weapon = { STATE = 1 }
+			sxx_leader_has_weapon2_trait = yes
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon2_trait = yes
+					}
+				}
+				sxx_leader_weapon2_upgrade_resource_trigger_wanhunfan = yes
+			}
+			else = {
+				sxx_leader_weapon2_upgrade_resource_trigger = yes
+			}
+			custom_tooltip = {
+				fail_text = leader_weapon_level_max_tt
+				NOT = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+			}
+			custom_tooltip = {
+				fail_text = leader_weapon_level_max_hundun_tt
+				NOT = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_10_3 } }
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		if = {
+			limit = {
+				root = {
+					sxx_leader_has_moqi_weapon2_trait = yes
+				}
+			}
+			sxx_leader_weapon2_upgrade_wanhunfan = yes
+		}
+		else = {
+			sxx_leader_weapon2_upgrade = yes
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+	}
+	inline_script = { script = sxx_leader_trait/sxx_weapon_hundun FRAGMENT = water }
+	inline_script = { script = sxx_leader_trait/sxx_weapon_hundun FRAGMENT = illiusion }
+	inline_script = { script = sxx_leader_trait/sxx_weapon_hundun FRAGMENT = time }
+	inline_script = { script = sxx_leader_trait/sxx_weapon_hundun FRAGMENT = yang }
+	inline_script = { script = sxx_leader_trait/sxx_weapon_hundun FRAGMENT = yin }
+	inline_script = { script = sxx_leader_trait/sxx_weapon2_hundun FRAGMENT = water }
+	inline_script = { script = sxx_leader_trait/sxx_weapon2_hundun FRAGMENT = illiusion }
+	inline_script = { script = sxx_leader_trait/sxx_weapon2_hundun FRAGMENT = time }
+	inline_script = { script = sxx_leader_trait/sxx_weapon2_hundun FRAGMENT = yang }
+	inline_script = { script = sxx_leader_trait/sxx_weapon2_hundun FRAGMENT = yin }
+	option = {
+		name = sxx_leaderselector.30.b.max
+		trigger = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			sxx_leader_has_weapon_trait = yes
+			check_variable = { which = sxx_leader_weapon_level value < @sxx_leader_weapon_level_9_3 }
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon_trait = yes
+					}
+				}
+				sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+			}
+			else = {
+				sxx_leader_weapon_upgrade_resource_trigger = yes
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon_trait = yes
+					}
+				}
+				while = {
+					limit = {
+						sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+						NOT = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+					}
+					sxx_leader_weapon_upgrade_wanhunfan = yes
+				}
+			}
+			else = {
+				while = {
+					limit = {
+						sxx_leader_weapon_upgrade_resource_trigger = yes
+						NOT = { check_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_9_3 } }
+					}
+					sxx_leader_weapon_upgrade = yes
+				}
+			}
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.b2.max
+		trigger = {
+			sxx_leader_can_have_second_weapon = { STATE = 1 }
+			sxx_leader_has_weapon2_trait = yes
+			check_variable = { which = sxx_leader_weapon2_level value < @sxx_leader_weapon_level_9_3 }
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon2_trait = yes
+					}
+				}
+				sxx_leader_weapon2_upgrade_resource_trigger_wanhunfan = yes
+			}
+			else = {
+				sxx_leader_weapon2_upgrade_resource_trigger = yes
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					root = {
+						sxx_leader_has_moqi_weapon2_trait = yes
+					}
+				}
+				while = {
+					limit = {
+						sxx_leader_weapon2_upgrade_resource_trigger_wanhunfan = yes
+						NOT = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+					}
+					sxx_leader_weapon2_upgrade_wanhunfan = yes
+				}
+			}
+			else = {
+				while = {
+					limit = {
+						sxx_leader_weapon2_upgrade_resource_trigger = yes
+						NOT = { check_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_9_3 } }
+					}
+					sxx_leader_weapon2_upgrade = yes
+				}
+			}
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.c
+		trigger = {
+			sxx_leader_has_weapon_trait = yes
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.32 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.30.c2
+		trigger = {
+			sxx_leader_can_have_second_weapon = { STATE = 1 }
+			sxx_leader_has_weapon2_trait = yes
+		}
+		allow = {
+			NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			leader_event = { id = sxx_leaderselector.34 }
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.31
+	title = sxx_leaderselector.31.name
+	desc = sxx_leaderselector.31.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		name = sxx_leaderselector.31.wanhunfan
+		trigger = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+		}
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_wanhunfan
+				has_trait = leader_trait_sxx_weapon2_wanhunfan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = {
+			add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+			add_resource = { sxx_xuesha = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_wanhunfan }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.shihunjian
+		trigger = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+		}
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_shihunjian
+				has_trait = leader_trait_sxx_weapon2_shihunjian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = {
+			add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+			add_resource = { sxx_xuesha = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_shihunjian }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.1
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jian
+				has_trait = leader_trait_sxx_weapon2_jian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_jian }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_sword_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.2
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhu
+				has_trait = leader_trait_sxx_weapon2_zhu
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_zhu }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.3
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhong
+				has_trait = leader_trait_sxx_weapon2_zhong
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_zhong }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.4
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jing
+				has_trait = leader_trait_sxx_weapon2_jing
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_jing }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.5
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_deng
+				has_trait = leader_trait_sxx_weapon2_deng
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_deng }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.6
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_xia
+				has_trait = leader_trait_sxx_weapon2_xia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_xia }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_state
+			}
+			modifier = {
+				mult = 100
+				check_variable = { which = sxx_leader_state value = 5 }
+				check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.8| }
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.7
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_shan
+				has_trait = leader_trait_sxx_weapon2_shan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_shan }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_pills_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.8
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_chui
+				has_trait = leader_trait_sxx_weapon2_chui
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_chui }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_weapon_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.9
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jia
+				has_trait = leader_trait_sxx_weapon2_jia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_jia }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.10
+		allow = {
+			sxx_leader_weapon_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_pao
+				has_trait = leader_trait_sxx_weapon2_pao
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon_pao }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.30 } }
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+		ai_chance = {
+			weight = 1
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.32
+	title = sxx_leaderselector.32.name
+	desc = sxx_leaderselector.32.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	option = {
+		name = sxx_leaderselector.31.wanhunfan
+		allow = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+			sxx_leader_weapon_change_resource_trigger_moqi = yes
+			has_trait = leader_trait_sxx_weapon_shihunjian
+			NOT = { has_trait = leader_trait_sxx_weapon2_wanhunfan }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect_moqi = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_wanhunfan }
+	}
+	option = {
+		name = sxx_leaderselector.31.shihunjian
+		allow = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+			sxx_leader_weapon_change_resource_trigger_moqi = yes
+			has_trait = leader_trait_sxx_weapon_wanhunfan
+			NOT = { has_trait = leader_trait_sxx_weapon2_shihunjian }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect_moqi = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_shihunjian }
+	}
+	option = {
+		name = sxx_leaderselector.31.1
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jian
+				has_trait = leader_trait_sxx_weapon2_jian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_jian }
+	}
+	option = {
+		name = sxx_leaderselector.31.2
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhu
+				has_trait = leader_trait_sxx_weapon2_zhu
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_zhu }
+	}
+	option = {
+		name = sxx_leaderselector.31.3
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhong
+				has_trait = leader_trait_sxx_weapon2_zhong
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_zhong }
+	}
+	option = {
+		name = sxx_leaderselector.31.4
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jing
+				has_trait = leader_trait_sxx_weapon2_jing
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_jing }
+	}
+	option = {
+		name = sxx_leaderselector.31.5
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_deng
+				has_trait = leader_trait_sxx_weapon2_deng
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_deng }
+	}
+	option = {
+		name = sxx_leaderselector.31.6
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_xia
+				has_trait = leader_trait_sxx_weapon2_xia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_xia }
+	}
+	option = {
+		name = sxx_leaderselector.31.7
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_shan
+				has_trait = leader_trait_sxx_weapon2_shan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_shan }
+	}
+	option = {
+		name = sxx_leaderselector.31.8
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_chui
+				has_trait = leader_trait_sxx_weapon2_chui
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_chui }
+	}
+	option = {
+		name = sxx_leaderselector.31.9
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jia
+				has_trait = leader_trait_sxx_weapon2_jia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_jia }
+	}
+	option = {
+		name = sxx_leaderselector.31.10
+		allow = {
+			sxx_leader_weapon_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_pao
+				has_trait = leader_trait_sxx_weapon2_pao
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon = yes
+			sxx_leader_weapon_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon_pao }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.30 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.33
+	title = sxx_leaderselector.31.name
+	desc = sxx_leaderselector.31.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	option = {
+		name = sxx_leaderselector.31.wanhunfan
+		trigger = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+		}
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger_wanhunfan = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_wanhunfan
+				has_trait = leader_trait_sxx_weapon2_wanhunfan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = {
+			add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+			add_resource = { sxx_xuesha = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_wanhunfan }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.shihunjian
+		trigger = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+		}
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger_wanhunfan = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_shihunjian
+				has_trait = leader_trait_sxx_weapon2_shihunjian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = {
+			add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+			add_resource = { sxx_xuesha = @sxx_leader_weapon_level_1_1_cost mult = -1 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_shihunjian }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.1
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jian
+				has_trait = leader_trait_sxx_weapon2_jian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_jian }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_sword_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.2
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhu
+				has_trait = leader_trait_sxx_weapon2_zhu
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_zhu }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.3
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOT = {
+				has_trait = leader_trait_sxx_weapon_zhong
+				has_trait = leader_trait_sxx_weapon2_zhong
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_zhong }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.4
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jing
+				has_trait = leader_trait_sxx_weapon2_jing
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_jing }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.5
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_deng
+				has_trait = leader_trait_sxx_weapon2_deng
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_deng }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.6
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_xia
+				has_trait = leader_trait_sxx_weapon2_xia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_xia }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_state
+			}
+			modifier = {
+				mult = 100
+				check_variable = { which = sxx_leader_state value = 5 }
+				check_variable = { which = sxx_leader_xp value >= value:sxx_leader_xp_max|MULT|0.8| }
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.7
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOT = {
+				has_trait = leader_trait_sxx_weapon_shan
+				has_trait = leader_trait_sxx_weapon2_shan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_shan }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_pills_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.8
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOT = { has_trait = leader_trait_sxx_weapon2_chui }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_chui }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_weapon_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.8
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_chui
+				has_trait = leader_trait_sxx_weapon2_chui
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_chui }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 2
+			modifier = {
+				pow = sxx_leader_weapon_law_state
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.9
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jia
+				has_trait = leader_trait_sxx_weapon2_jia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_jia }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.31.10
+		allow = {
+			sxx_leader_weapon2_upgrade_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_pao
+				has_trait = leader_trait_sxx_weapon2_pao
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+		add_trait = { trait = leader_trait_sxx_weapon2_pao }
+		hidden_effect = {
+			set_variable = { which = sxx_leader_weapon2_level value = @sxx_leader_weapon_level_1_1 }
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.30 } }
+		ai_chance = {
+			weight = 0
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+		ai_chance = {
+			weight = 1
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.34
+	title = sxx_leaderselector.32.name
+	desc = sxx_leaderselector.32.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	option = {
+		name = sxx_leaderselector.31.wanhunfan
+		allow = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+			sxx_leader_weapon2_change_resource_trigger_moqi = yes
+			has_trait = leader_trait_sxx_weapon2_shihunjian
+			NOT = { has_trait = leader_trait_sxx_weapon_wanhunfan }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect_moqi = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_wanhunfan }
+	}
+	option = {
+		name = sxx_leaderselector.31.shihunjian
+		allow = {
+			owner = { has_active_tradition = tr_sxx_rumo_moqi }
+			sxx_leader_weapon2_change_resource_trigger_moqi = yes
+			has_trait = leader_trait_sxx_weapon_wanhunfan
+			NOT = { has_trait = leader_trait_sxx_weapon2_shihunjian }
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect_moqi = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_shihunjian }
+	}
+	option = {
+		name = sxx_leaderselector.31.1
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jian
+				has_trait = leader_trait_sxx_weapon2_jian
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_jian }
+	}
+	option = {
+		name = sxx_leaderselector.31.2
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhu
+				has_trait = leader_trait_sxx_weapon2_zhu
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_zhu }
+	}
+	option = {
+		name = sxx_leaderselector.31.3
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_zhong
+				has_trait = leader_trait_sxx_weapon2_zhong
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_zhong }
+	}
+	option = {
+		name = sxx_leaderselector.31.4
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jing
+				has_trait = leader_trait_sxx_weapon2_jing
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_jing }
+	}
+	option = {
+		name = sxx_leaderselector.31.5
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_deng
+				has_trait = leader_trait_sxx_weapon2_deng
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_deng }
+	}
+	option = {
+		name = sxx_leaderselector.31.6
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_xia
+				has_trait = leader_trait_sxx_weapon2_xia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_xia }
+	}
+	option = {
+		name = sxx_leaderselector.31.7
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_shan
+				has_trait = leader_trait_sxx_weapon2_shan
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_shan }
+	}
+	option = {
+		name = sxx_leaderselector.31.8
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_chui
+				has_trait = leader_trait_sxx_weapon2_chui
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_chui }
+	}
+	option = {
+		name = sxx_leaderselector.31.9
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_jia
+				has_trait = leader_trait_sxx_weapon2_jia
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_jia }
+	}
+	option = {
+		name = sxx_leaderselector.31.10
+		allow = {
+			sxx_leader_weapon2_change_resource_trigger = yes
+			NOR = {
+				has_trait = leader_trait_sxx_weapon_pao
+				has_trait = leader_trait_sxx_weapon2_pao
+			}
+			hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+		}
+		hidden_effect = {
+			sxx_leader_remove_weapon2 = yes
+			sxx_leader_weapon2_change_cost_effect = yes
+			leader_event = { id = sxx_leaderselector.30 }
+		}
+		add_trait = { trait = leader_trait_sxx_weapon2_pao }
+	}
+	option = {
+		name = sxx_leaderselector.21.back
+		hidden_effect = { leader_event = { id = sxx_leaderselector.30 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.40
+	title = sxx_leaderselector.40.name
+	desc = sxx_leaderselector.40.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 1 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 2 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 3 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 5 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 6 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 7 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 8 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 21 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 22 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 23 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 24 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 25 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 26 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 27 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 28 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 51 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 52 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 53 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 54 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 55 }
+	}
+	option = {
+		inline_script = { script = sxx_practice_select PRACTICE = 56 }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.50
+	title = sxx_leaderselector.50.name
+	desc = sxx_leaderselector.50.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.50.a.1
+		trigger = {
+			is_variable_set = sxx_leader_pills_law_state
+			NOT = { has_leader_flag = sxx_leader_pills_law_stop }
+		}
+		set_leader_flag = sxx_leader_pills_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.a.2
+		trigger = {
+			is_variable_set = sxx_leader_pills_law_state
+			has_leader_flag = sxx_leader_pills_law_stop
+		}
+		remove_leader_flag = sxx_leader_pills_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.b.1
+		trigger = {
+			is_variable_set = sxx_leader_weapon_law_state
+			NOT = { has_leader_flag = sxx_leader_weapon_law_stop }
+		}
+		set_leader_flag = sxx_leader_weapon_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.b.2
+		trigger = {
+			is_variable_set = sxx_leader_weapon_law_state
+			has_leader_flag = sxx_leader_weapon_law_stop
+		}
+		remove_leader_flag = sxx_leader_weapon_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.c.1
+		trigger = {
+			is_variable_set = sxx_leader_array_law_state
+			NOT = { has_leader_flag = sxx_leader_array_law_stop }
+		}
+		set_leader_flag = sxx_leader_array_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.c.2
+		trigger = {
+			is_variable_set = sxx_leader_array_law_state
+			has_leader_flag = sxx_leader_array_law_stop
+		}
+		remove_leader_flag = sxx_leader_array_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.d.1
+		trigger = {
+			is_variable_set = sxx_leader_lingmai_law_state
+			NOT = { has_leader_flag = sxx_leader_lingmai_law_stop }
+		}
+		set_leader_flag = sxx_leader_lingmai_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.d.2
+		trigger = {
+			is_variable_set = sxx_leader_lingmai_law_state
+			has_leader_flag = sxx_leader_lingmai_law_stop
+		}
+		remove_leader_flag = sxx_leader_lingmai_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.e.1
+		trigger = {
+			is_variable_set = sxx_leader_sword_law_state
+			NOT = { has_leader_flag = sxx_leader_sword_law_stop }
+		}
+		set_leader_flag = sxx_leader_sword_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.e.2
+		trigger = {
+			is_variable_set = sxx_leader_sword_law_state
+			has_leader_flag = sxx_leader_sword_law_stop
+		}
+		remove_leader_flag = sxx_leader_sword_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.f.1
+		trigger = {
+			is_variable_set = sxx_leader_body_law_state
+			NOT = { has_leader_flag = sxx_leader_body_law_stop }
+		}
+		set_leader_flag = sxx_leader_body_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.f.2
+		trigger = {
+			is_variable_set = sxx_leader_body_law_state
+			has_leader_flag = sxx_leader_body_law_stop
+		}
+		remove_leader_flag = sxx_leader_body_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.g.1
+		trigger = {
+			is_variable_set = sxx_leader_kongwu_law_state
+			NOT = { has_leader_flag = sxx_leader_kongwu_law_stop }
+		}
+		set_leader_flag = sxx_leader_kongwu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.g.2
+		trigger = {
+			is_variable_set = sxx_leader_kongwu_law_state
+			has_leader_flag = sxx_leader_kongwu_law_stop
+		}
+		remove_leader_flag = sxx_leader_kongwu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.h.1
+		trigger = {
+			is_variable_set = sxx_leader_cibei_law_state
+			NOT = { has_leader_flag = sxx_leader_cibei_law_stop }
+		}
+		set_leader_flag = sxx_leader_cibei_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.h.2
+		trigger = {
+			is_variable_set = sxx_leader_cibei_law_state
+			has_leader_flag = sxx_leader_cibei_law_stop
+		}
+		remove_leader_flag = sxx_leader_cibei_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.i.1
+		trigger = {
+			is_variable_set = sxx_leader_shanle_law_state
+			NOT = { has_leader_flag = sxx_leader_shanle_law_stop }
+		}
+		set_leader_flag = sxx_leader_shanle_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.i.2
+		trigger = {
+			is_variable_set = sxx_leader_shanle_law_state
+			has_leader_flag = sxx_leader_shanle_law_stop
+		}
+		remove_leader_flag = sxx_leader_shanle_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.j.1
+		trigger = {
+			is_variable_set = sxx_leader_dayu_law_state
+			NOT = { has_leader_flag = sxx_leader_dayu_law_stop }
+		}
+		set_leader_flag = sxx_leader_dayu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.j.2
+		trigger = {
+			is_variable_set = sxx_leader_dayu_law_state
+			has_leader_flag = sxx_leader_dayu_law_stop
+		}
+		remove_leader_flag = sxx_leader_dayu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.k.1
+		trigger = {
+			is_variable_set = sxx_leader_fennu_law_state
+			NOT = { has_leader_flag = sxx_leader_fennu_law_stop }
+		}
+		set_leader_flag = sxx_leader_fennu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.k.2
+		trigger = {
+			is_variable_set = sxx_leader_fennu_law_state
+			has_leader_flag = sxx_leader_fennu_law_stop
+		}
+		remove_leader_flag = sxx_leader_fennu_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.l.1
+		trigger = {
+			is_variable_set = sxx_leader_jielv_law_state
+			NOT = { has_leader_flag = sxx_leader_jielv_law_stop }
+		}
+		set_leader_flag = sxx_leader_jielv_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.50.l.2
+		trigger = {
+			is_variable_set = sxx_leader_jielv_law_state
+			has_leader_flag = sxx_leader_jielv_law_stop
+		}
+		remove_leader_flag = sxx_leader_jielv_law_stop
+		hidden_effect = { leader_event = { id = sxx_leaderselector.50 } }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.60
+	title = sxx_leaderselector.60.name
+	desc = sxx_leaderselector.60.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.60.4.kunwu
+		trigger = { owner = { has_country_flag = sxx_mijing_kunwu_access } }
+		allow = {
+			sxx_leader_is_state_4 = yes
+			custom_tooltip = {
+				fail_text = sxx_leaderselector.60.4.kunwu.not_access
+				owner = { NOT = { has_country_flag = sxx_mijing_kunwu_accessed } }
+			}
+		}
+
+		hidden_effect = {
+			owner = { set_country_flag = sxx_mijing_kunwu_accessed }
+			hidden_effect = { owner = { country_event = { id = sxx_mijing.1000 days = 5 } } }
+			if = {
+				limit = {
+					NOT = { any_country = { has_country_flag = sxx_space_leader_pool_of_country@root.owner } }
+				}
+				create_country = {
+					type = sxx_memory_pool
+					effect = {
+						set_country_flag = sxx_space_leader_pool_of_country@root.owner
+					}
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = sxx_space_leader_pool_of_country@root.owner
+				}
+				root = {
+					set_leader_flag = sxx_leader_in_mijing
+					unassign_leader = this
+					set_owner = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.60.6.tongdao
+		trigger = { owner = { has_country_flag = sxx_mijing_tongdao_access } }
+		allow = {
+			OR = {
+				sxx_leader_is_state_6 = yes
+				AND = {
+					sxx_bd_leader = yes
+					sxx_leader_is_state_5 = yes
+				}
+			}
+			custom_tooltip = {
+				fail_text = sxx_leaderselector.60.6.tongdao.not_access
+				owner = { NOT = { has_country_flag = sxx_mijing_tongdao_accessed } }
+			}
+		}
+
+		hidden_effect = {
+			owner = { set_country_flag = sxx_mijing_tongdao_accessed }
+			hidden_effect = { owner = { country_event = { id = sxx_mijing.3000 days = 5 } } }
+			if = {
+				limit = {
+					NOT = { any_country = { has_country_flag = sxx_space_leader_pool_of_country@root.owner } }
+				}
+				create_country = {
+					type = sxx_memory_pool
+					effect = {
+						set_country_flag = sxx_space_leader_pool_of_country@root.owner
+					}
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = sxx_space_leader_pool_of_country@root.owner
+				}
+				root = {
+					set_leader_flag = sxx_leader_in_mijing
+					unassign_leader = this
+					set_owner = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.60.7.shengluo
+		trigger = { owner = { has_country_flag = sxx_mijing_shengluo_access } }
+		allow = {
+			OR = {
+				sxx_leader_is_state_7 = yes
+				sxx_leader_is_state_8 = yes
+			}
+			custom_tooltip = {
+				fail_text = sxx_leaderselector.60.7.shengluo.not_access1
+				owner = { NOT = { has_country_flag = sxx_mijing_shengluo_accessed } }
+			}
+			custom_tooltip = {
+				fail_text = sxx_leaderselector.60.7.shengluo.not_access2
+				NOT = { any_country = { has_relic = r_sxx_sphere } }
+			}
+		}
+
+		hidden_effect = {
+			owner = { set_country_flag = sxx_mijing_shengluo_accessed }
+			hidden_effect = { owner = { country_event = { id = sxx_mijing.2000 days = 5 } } }
+			if = {
+				limit = {
+					NOT = { any_country = { has_country_flag = sxx_space_leader_pool_of_country@root.owner } }
+				}
+				create_country = {
+					type = sxx_memory_pool
+					effect = {
+						set_country_flag = sxx_space_leader_pool_of_country@root.owner
+					}
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = sxx_space_leader_pool_of_country@root.owner
+				}
+				root = {
+					set_leader_flag = sxx_leader_in_mijing
+					unassign_leader = this
+					set_owner = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.60.10.huayang
+		trigger = { owner = { has_country_flag = sxx_mijing_huayang_access } }
+		allow = {
+			sxx_leader_is_state_10 = yes
+			custom_tooltip = {
+				fail_text = sxx_leaderselector.60.10.huayang.not_access
+				owner = { NOT = { has_country_flag = sxx_mijing_huayang_accessed } }
+			}
+		}
+
+		hidden_effect = {
+			owner = { set_country_flag = sxx_mijing_huayang_accessed }
+			hidden_effect = { owner = { country_event = { id = sxx_mijing.5000 days = 5 } } }
+			if = {
+				limit = {
+					NOT = { any_country = { has_country_flag = sxx_space_leader_pool_of_country@root.owner } }
+				}
+				create_country = {
+					type = sxx_memory_pool
+					effect = {
+						set_country_flag = sxx_space_leader_pool_of_country@root.owner
+					}
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = sxx_space_leader_pool_of_country@root.owner
+				}
+				root = {
+					set_leader_flag = sxx_leader_in_mijing
+					unassign_leader = this
+					set_owner = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.100
+	title = sxx_leaderselector.100.name
+	desc = sxx_leaderselector.100.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { exists = event_target:sxx_owner } }
+			fromfrom = { save_event_target_as = sxx_owner }
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.100.a
+		trigger = {
+			owner = { has_valid_civic = civic_sxx_pills_master }
+			OR = {
+				has_trait = leader_trait_sxx_pills_produce_lv1
+				has_trait = leader_trait_sxx_pills_produce_lv2
+			}
+		}
+		hidden_effect = { leader_event = { id = sxx_leaderselector.101 } }
+	}
+	option = {
+		name = sxx_leaderselector.100.b
+		trigger = {
+			has_trait = leader_trait_sxx_second_soul
+			NOT = { has_leader_flag = sxx_second_soul_separated }
+		}
+		allow = { sxx_leader_not_in_tianjie_or_highbreak = yes }
+		owner = {
+			clone_leader = {
+				target = root
+				effect = {
+					set_owner = root.owner
+					copy_flags_and_variables_from = root
+					remove_trait = leader_trait_sxx_second_soul
+					remove_trait = leader_trait_sxx_linggen
+					add_trait = { trait = leader_trait_sxx_second_soul_avatar show_message = no }
+					# fire_on_action = {
+					# 	on_action = on_sxx_leader_replaced_by_cloned
+					# 	scopes = { from = root }
+					# }
+					remove_trait = leader_trait_sxx_practice_changing
+					leader_event = { id = sxx_leader.101 days = 360 } # 圣王
+					save_global_event_target_as = sxx_ss_avatar_of@root
+					root = { save_global_event_target_as = sxx_ss_main_of@prev }
+				}
+			}
+		}
+		set_leader_flag = sxx_second_soul_separated
+	}
+	option = {
+		name = sxx_leaderselector.100.c
+		trigger = {
+			has_trait = leader_trait_sxx_second_soul
+			has_leader_flag = sxx_second_soul_separated
+			exists = event_target:sxx_ss_avatar_of@root
+			event_target:sxx_ss_avatar_of@root = {
+				owner = { is_same_value = root.owner }
+			}
+		}
+		hidden_effect = {
+			event_target:sxx_ss_avatar_of@root = {
+				root = {
+					change_variable = { which = sxx_leader_xp value = prev.sxx_leader_xp }
+					multiply_variable = { which = sxx_leader_xp value = 0.5 }
+				}
+				sxx_kill_leader_before_effect = yes
+				kill_leader = { show_notification = no }
+			}
+			remove_leader_flag = sxx_second_soul_separated
+		}
+	}
+	option = {
+		name = sxx_leaderselector.100.d
+		trigger = {
+			always = no # 超模封印
+			owner = { has_valid_civic = civic_sxx_ghost }
+		}
+		sxx_kill_leader_before_effect = yes
+		kill_leader = { show_notification = yes }
+	}
+	option = {
+		name = sxx_leaderselector.100.mirror.1
+		trigger = {
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 1 }
+			}
+			NOT = { has_trait = leader_trait_sxx_fuzhong }
+		}
+		allow = {
+			sxx_leader_is_state_1 = yes
+			custom_tooltip = {
+				text = sxx_leaderselector.100.mirror.1.age_trigger
+				check_variable = { which = sxx_leader_age value <= 100 }
+			}
+			if = {
+				limit = { owner = { check_variable = { which = sxx_fuzhong_count value < 1 } } }
+				custom_tooltip = {
+					fail_text = sxx_luqi_not_enough_tt
+					owner = { check_variable = { which = sxx_luqi_amount value >= 1000 } }
+				}
+			}
+			else = {
+				always = yes
+			}
+		}
+		if = {
+			limit = { owner = { check_variable = { which = sxx_fuzhong_count value < 1 } } }
+			custom_tooltip = sxx_fuzhong_count_tt
+			custom_tooltip = sxx_luqi_amount_tt
+			owner = { sxx_luqi_change_effect = { AMOUNT = -1000 } }
+		}
+		else = {
+			custom_tooltip = sxx_fuzhong_count_tt
+			hidden_effect = { owner = { subtract_variable = { which = sxx_fuzhong_count value = 1 } } }
+		}
+		add_trait = { trait = leader_trait_sxx_fuzhong }
+		response_text = sxx_leaderselector.100.mirror.1.response
+	}
+	option = {
+		name = sxx_leaderselector.100.mirror.2
+		trigger = {
+			owner = {
+				sxx_has_origin_mirror = yes
+				check_variable = { which = sxx_mirror_count value >= 2 }
+			}
+			has_trait = leader_trait_sxx_fuzhong
+			sxx_leader_has_luqi = no
+		}
+		allow = {
+			always = yes
+		}
+		leader_event = { id = sxx_origin.310 }
+	}
+	option = {
+		name = sxx_leaderselector.time_lord.eat
+		trigger = {
+			owner = {
+				sxx_has_origin_time_lord = yes
+				country_has_situation = { SITUATION = situation_sxx_time_lord }
+			}
+		}
+		allow = {
+			OR = {
+				sxx_leader_is_state_6 = yes
+				sxx_leader_is_state_7 = yes
+			}
+			owner = {
+				any_owned_leader = {
+					has_leader_flag = sxx_time_lord
+				}
+			}
+		}
+		owner = {
+			hidden_effect = {
+				random_owned_leader = {
+					limit = { has_leader_flag = sxx_time_lord }
+					save_event_target_as = sxx_time_lord
+				}
+			}
+			random_situation = {
+				limit = {
+					is_situation_type = situation_sxx_time_lord
+				}
+				if = {
+					limit = { root = { sxx_leader_is_state_6 = yes } }
+					root = {
+						switch = {
+							trigger = has_leader_flag
+							sxx_leader_main_law_1_pills = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_pills_law_state } }
+										add_trait = { trait = leader_trait_sxx_pills_produce_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_1_weapon = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_weapon_law_state } }
+										add_trait = { trait = leader_trait_sxx_weapon_produce_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_1_array = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_array_law_state } }
+										add_trait = { trait = leader_trait_sxx_array_master_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_1_lingmai = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_lingmai_law_state } }
+										add_trait = { trait = leader_trait_sxx_lingmai_master_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_1_sword = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_sword_law_state } }
+										add_trait = { trait = leader_trait_sxx_swordsman_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_1_body = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_body_law_state } }
+										add_trait = { trait = leader_trait_sxx_bodyman_lv2 show_message = yes }
+									}
+								}
+							}
+						}
+					}
+					add_situation_progress = -500
+				}
+				else = {
+					root = {
+						switch = {
+							trigger = has_leader_flag
+							sxx_leader_main_law_2_pills = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_pills_law_state } }
+										add_trait = { trait = leader_trait_sxx_pills_produce_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_2_weapon = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_weapon_law_state } }
+										add_trait = { trait = leader_trait_sxx_weapon_produce_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_2_array = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_array_law_state } }
+										add_trait = { trait = leader_trait_sxx_array_master_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_2_lingmai = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_lingmai_law_state } }
+										add_trait = { trait = leader_trait_sxx_lingmai_master_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_2_sword = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_sword_law_state } }
+										add_trait = { trait = leader_trait_sxx_swordsman_lv2 show_message = yes }
+									}
+								}
+							}
+							sxx_leader_main_law_2_body = {
+								event_target:sxx_time_lord = {
+									if = {
+										limit = { NOT = { is_variable_set = sxx_leader_body_law_state } }
+										add_trait = { trait = leader_trait_sxx_bodyman_lv2 show_message = yes }
+									}
+								}
+							}
+						}
+					}
+					add_situation_progress = -5000
+				}
+			}
+		}
+		sxx_leader_weapon_back_effect = yes
+		sxx_leader_weapon2_back_effect = yes
+		sxx_kill_leader_before_effect = yes
+		kill_leader = { show_notification = no }
+	}
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.101
+	title = sxx_leaderselector.101.name
+	desc = sxx_leaderselector.101.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	# immediate = {
+	# 	if = {
+	# 		limit = { NOT = { exists = event_target:sxx_owner } }
+	# 		fromfromfrom = { save_event_target_as = sxx_owner }
+	# 	}
+	# }
+
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = caohuan STATE = 4 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = zaizao STATE = 5 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xiusui STATE = 6 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = liansui STATE = 8 }
+
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = qiling STATE = 4 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xuanyuan STATE = 5 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = haoyuan STATE = 6 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xuanmen STATE = 8 }
+
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xuming STATE = 3 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = yanshou STATE = 4 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = qingming STATE = 5 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = changsheng STATE = 6 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = liuyang STATE = 7 }
+
+	#inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = kumu STATE = 3 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xuangu STATE = 4 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = cuiti STATE = 5 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = xianti STATE = 7 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = biying STATE = 9 }
+	inline_script = { script = sxx_special_pills/sxx_rare_pills_recipe PILLS = nitian STATE = 10 }
+
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+leader_event = {
+	id = sxx_leaderselector.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		random_country = {
+			limit = {
+				root.owner = {
+					has_country_flag = sxx_reserve_leader_pool_of_country@prev
+				}
+			}
+			country_event = { id = sxx_leaderselector.201 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_leaderselector.201
+	title = sxx_leaderselector.200.name
+	desc = sxx_leaderselector.200.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+
+	is_triggered_only = yes
+
+	immediate = {
+		random_owned_leader = {
+			limit = {
+				sxx_leader_can_duoshe = yes
+			}
+			save_event_target_as = sxx_leader_1
+		}
+		random_owned_leader = {
+			limit = {
+				sxx_leader_can_duoshe = yes
+				NOT = {
+					is_same_value = event_target:sxx_leader_1
+				}
+			}
+			save_event_target_as = sxx_leader_2
+		}
+		random_owned_leader = {
+			limit = {
+				sxx_leader_can_duoshe = yes
+				NOR = {
+					is_same_value = event_target:sxx_leader_1
+					is_same_value = event_target:sxx_leader_2
+				}
+			}
+			save_event_target_as = sxx_leader_3
+		}
+		random_owned_leader = {
+			limit = {
+				sxx_leader_can_duoshe = yes
+				NOR = {
+					is_same_value = event_target:sxx_leader_1
+					is_same_value = event_target:sxx_leader_2
+					is_same_value = event_target:sxx_leader_3
+				}
+			}
+			save_event_target_as = sxx_leader_4
+		}
+		random_owned_leader = {
+			limit = {
+				sxx_leader_can_duoshe = yes
+				NOR = {
+					is_same_value = event_target:sxx_leader_1
+					is_same_value = event_target:sxx_leader_2
+					is_same_value = event_target:sxx_leader_3
+					is_same_value = event_target:sxx_leader_4
+				}
+			}
+			save_event_target_as = sxx_leader_5
+		}
+	}
+
+	option = {
+		name = sxx_leaderselector.200.1
+		trigger = {
+			exists = event_target:sxx_leader_1
+		}
+		hidden_effect = {
+			event_target:sxx_leader_1 = {
+				sxx_leader_duoshe_effect = yes
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.200.2
+		trigger = {
+			exists = event_target:sxx_leader_2
+		}
+		hidden_effect = {
+			event_target:sxx_leader_2 = {
+				sxx_leader_duoshe_effect = yes
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.200.3
+		trigger = {
+			exists = event_target:sxx_leader_3
+		}
+		hidden_effect = {
+			event_target:sxx_leader_3 = {
+				sxx_leader_duoshe_effect = yes
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.200.4
+		trigger = {
+			exists = event_target:sxx_leader_4
+		}
+		hidden_effect = {
+			event_target:sxx_leader_4 = {
+				sxx_leader_duoshe_effect = yes
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.200.5
+		trigger = {
+			exists = event_target:sxx_leader_5
+		}
+		hidden_effect = {
+			event_target:sxx_leader_5 = {
+				sxx_leader_duoshe_effect = yes
+			}
+		}
+	}
+	option = {
+		name = sxx_leaderselector.200.a
+		hidden_effect = { from = { remove_leader_flag = sxx_duoshe_selecting } }
+	}
+}
+
+# 领袖选择器 Evt12的调用 除ruler外全范围  # 其他自用事件，仅作为多个事件调用选择器的示例
+# country_event = {
+# 	id = sxx_leaderselector.20
+# 	hide_window = yes
+# 	is_triggered_only = yes
+#
+# 	immediate = {
+# 		every_owned_leader = {
+# 			limit = {
+# 				is_ruler = no
+# 			}
+# 			remove_leader_flag = sxx_ls_can_be_selected
+# 		}
+# 		set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+# 		every_owned_leader = {
+# 			limit = {
+# 				is_ruler = no
+# 			}
+# 			set_leader_flag = sxx_ls_can_be_selected
+# 			ROOT = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+# 			set_variable = { which = SUM_LS_Selectable_Leader_Num_Leader value = ROOT.sxx_ls_selectable_leader_num_country }
+# 			set_variable = { which = sxx_ls_leader_id_leader value = SUM_LS_Selectable_Leader_Num_Leader }
+# 			set_variable = { which = SUM_LS_Selectable_Leader_Num_Leader value = 0 }
+# 		}
+# 		set_variable = { which = sxx_ls_leader_id_country value = 0 }
+# 		country_event = { id = sxx_leaderselector.1 }
+# 		set_country_flag = sxx_leaderselector_CF_Evt_LC_12
+# 	}
+# }
+
+# 隐藏窗口
+# country_event = {
+# 	id = sxx_leaderselector.1000
+# 	title = sxx_leaderselector.1000.name
+# 	desc = sxx_leaderselector.1000.name
+# 	is_triggered_only = yes
+# 	custom_gui = sxx_leaderselector_ui_Window_hide
+# 	custom_gui_option = sxx_leaderselector_ui_option_hide
+#
+# 	diplomatic = yes
+#
+# 	option = {
+# 		name = sxx_leaderselector.1000.a
+# 		allow = { sxx_leader_selecting_trigger = yes }
+# 		hidden_effect = {
+# 			country_event = { id = sxx_leaderselector.10 }
+# 		}
+# 	}
+# 	option = {
+# 		name = sxx_close
+# 		default_hide_option = yes
+# 	}
+# }

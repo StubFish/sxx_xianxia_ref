@@ -1,0 +1,1150 @@
+building_sxx_daochang_1 = {
+    icon = building_sxx_daochang
+    base_buildtime = 250
+    category = government
+    position_priority = 25
+
+    prerequisites = {
+        "tech_sxx_daochang_1"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 1 MULT = 1 }
+}
+
+building_sxx_daochang_2 = {
+    icon = building_sxx_daochang
+    base_buildtime = 500
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_2"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 2 MULT = 2 }
+}
+
+building_sxx_daochang_3 = {
+    icon = building_sxx_daochang
+    base_buildtime = 750
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_3"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 3 MULT = 4 }
+}
+
+building_sxx_daochang_4 = {
+    icon = building_sxx_daochang
+    base_buildtime = 1000
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_4"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 4 MULT = 8 }
+}
+
+building_sxx_daochang_5 = {
+    icon = building_sxx_daochang
+    base_buildtime = 1250
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_5"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 5 MULT = 16 }
+}
+
+building_sxx_daochang_6 = {
+    icon = building_sxx_daochang
+    base_buildtime = 1500
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_6"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 6 MULT = 32 }
+}
+
+building_sxx_daochang_7 = {
+    icon = building_sxx_daochang
+    base_buildtime = 1750
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_7"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 7 MULT = 64 }
+}
+
+building_sxx_daochang_8 = {
+    icon = building_sxx_daochang
+    base_buildtime = 2000
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_8"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 8 MULT = 128 }
+}
+
+building_sxx_daochang_9 = {
+    icon = building_sxx_daochang
+    base_buildtime = 2250
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_9"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 9 MULT = 256 }
+}
+
+building_sxx_daochang_10 = {
+    icon = building_sxx_daochang
+    base_buildtime = 2500
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_10"
+    }
+
+    upgrades = {
+        "building_sxx_daochang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 10 MULT = 512 }
+}
+
+building_sxx_daochang_11 = {
+    icon = building_sxx_daochang
+    base_buildtime = 2750
+    category = government
+    position_priority = 25
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_daochang/sxx_daochang_common STATE = 11 MULT = 1024 }
+}
+
+building_sxx_liandanfang_1 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 250
+    category = manufacturing
+    position_priority = 26
+
+    prerequisites = {
+        "tech_sxx_liandanfang_1"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 1 MULT = 1 }
+}
+
+building_sxx_liandanfang_2 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 500
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_2"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 2 MULT = 2 }
+}
+
+building_sxx_liandanfang_3 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 750
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_3"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 3 MULT = 4 }
+}
+
+building_sxx_liandanfang_4 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 1000
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_4"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 4 MULT = 8 }
+}
+
+building_sxx_liandanfang_5 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 1250
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_5"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 5 MULT = 16 }
+}
+
+building_sxx_liandanfang_6 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 1500
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_6"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 6 MULT = 32 }
+}
+
+building_sxx_liandanfang_7 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 1750
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_7"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 7 MULT = 64 }
+}
+
+building_sxx_liandanfang_8 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 2000
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_8"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 8 MULT = 128 }
+}
+
+building_sxx_liandanfang_9 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 2250
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_9"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 9 MULT = 256 }
+}
+
+building_sxx_liandanfang_10 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 2500
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_10"
+    }
+
+    upgrades = {
+        "building_sxx_liandanfang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 10 MULT = 512 }
+}
+
+building_sxx_liandanfang_11 = {
+    icon = building_sxx_liandanfang
+    base_buildtime = 2750
+    category = manufacturing
+    position_priority = 26
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_liandanfang/sxx_liandanfang_common STATE = 11 MULT = 1024 }
+}
+
+building_sxx_lianqishi_1 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 250
+    category = manufacturing
+    position_priority = 27
+
+    prerequisites = {
+        "tech_sxx_lianqishi_1"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 1 MULT = 1 }
+}
+
+building_sxx_lianqishi_2 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 500
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_2"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 2 MULT = 2 }
+}
+
+building_sxx_lianqishi_3 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 750
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_3"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 3 MULT = 4 }
+}
+
+building_sxx_lianqishi_4 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 1000
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_4"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 4 MULT = 8 }
+}
+
+building_sxx_lianqishi_5 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 1250
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_5"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 5 MULT = 16 }
+}
+
+building_sxx_lianqishi_6 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 1500
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_6"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 6 MULT = 32 }
+}
+
+building_sxx_lianqishi_7 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 1750
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_7"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 7 MULT = 64 }
+}
+
+building_sxx_lianqishi_8 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 2000
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_8"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 8 MULT = 128 }
+}
+
+building_sxx_lianqishi_9 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 2250
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_9"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 9 MULT = 256 }
+}
+
+building_sxx_lianqishi_10 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 2500
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_10"
+    }
+
+    upgrades = {
+        "building_sxx_lianqishi_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 10 MULT = 512 }
+}
+
+building_sxx_lianqishi_11 = {
+    icon = building_sxx_lianqishi
+    base_buildtime = 2750
+    category = manufacturing
+    position_priority = 27
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_lianqishi/sxx_lianqishi_common STATE = 11 MULT = 1024 }
+}
+
+building_sxx_zongmen_center_1 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 250
+    category = government
+    position_priority = 20
+    empire_limit = 1
+
+    prerequisites = {
+        "tech_sxx_daochang_1"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 1 MULT = 1 }
+}
+building_sxx_zongmen_center_2 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 500
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_2"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 2 MULT = 2 }
+}
+building_sxx_zongmen_center_3 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 750
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_3"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 3 MULT = 4 }
+}
+building_sxx_zongmen_center_4 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 1000
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_4"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 4 MULT = 8 }
+}
+building_sxx_zongmen_center_5 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 1250
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_5"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 5 MULT = 16 }
+}
+building_sxx_zongmen_center_6 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 1500
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_6"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 6 MULT = 32 }
+}
+building_sxx_zongmen_center_7 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 1750
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_7"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 7 MULT = 64 }
+}
+building_sxx_zongmen_center_8 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 2000
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_8"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 8 MULT = 128 }
+}
+building_sxx_zongmen_center_9 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 2250
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_9"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 9 MULT = 256 }
+}
+building_sxx_zongmen_center_10 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 2500
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_10"
+    }
+
+    upgrades = {
+        "building_sxx_zongmen_center_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 10 MULT = 512 }
+}
+building_sxx_zongmen_center_11 = {
+    icon = building_sxx_zongmen
+    base_buildtime = 2750
+    category = government
+    position_priority = 20
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_daochang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_zongmen_center/sxx_zongmen_center_common STATE = 11 MULT = 1024 }
+}
+
+building_sxx_pills_center_1 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 250
+    category = manufacturing
+    position_priority = 21
+    empire_limit = 1
+
+    prerequisites = {
+        "tech_sxx_liandanfang_1"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 1 MULT = 1 }
+}
+
+building_sxx_pills_center_2 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 500
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_2"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 2 MULT = 2 }
+}
+
+building_sxx_pills_center_3 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 750
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_3"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 3 MULT = 4 }
+}
+
+building_sxx_pills_center_4 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 1000
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_4"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 4 MULT = 8 }
+}
+
+building_sxx_pills_center_5 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 1250
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_5"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 5 MULT = 16 }
+}
+
+building_sxx_pills_center_6 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 1500
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_6"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 6 MULT = 32 }
+}
+
+building_sxx_pills_center_7 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 1750
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_7"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 7 MULT = 64 }
+}
+
+building_sxx_pills_center_8 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 2000
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_8"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 8 MULT = 128 }
+}
+
+building_sxx_pills_center_9 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 2250
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_9"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 9 MULT = 256 }
+}
+
+building_sxx_pills_center_10 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 2500
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_10"
+    }
+
+    upgrades = {
+        "building_sxx_pills_center_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 10 MULT = 512 }
+}
+
+building_sxx_pills_center_11 = {
+    icon = building_sxx_pills_center
+    base_buildtime = 2750
+    category = manufacturing
+    position_priority = 21
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_liandanfang_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_pills_center/sxx_pills_center_common STATE = 11 MULT = 1024 }
+}
+
+building_sxx_weapon_center_1 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 250
+    category = manufacturing
+    position_priority = 22
+    empire_limit = 1
+
+    prerequisites = {
+        "tech_sxx_lianqishi_1"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_2"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 1 MULT = 1 }
+}
+
+building_sxx_weapon_center_2 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 500
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_2"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_3"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 2 MULT = 2 }
+}
+
+building_sxx_weapon_center_3 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 750
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_3"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_4"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 3 MULT = 4 }
+}
+
+building_sxx_weapon_center_4 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 1000
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_4"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_5"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 4 MULT = 8 }
+}
+
+building_sxx_weapon_center_5 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 1250
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_5"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_6"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 5 MULT = 16 }
+}
+
+building_sxx_weapon_center_6 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 1500
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_6"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_7"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 6 MULT = 32 }
+}
+
+building_sxx_weapon_center_7 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 1750
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_7"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_8"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 7 MULT = 64 }
+}
+
+building_sxx_weapon_center_8 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 2000
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_8"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_9"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 8 MULT = 128 }
+}
+
+building_sxx_weapon_center_9 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 2250
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_9"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_10"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 9 MULT = 256 }
+}
+
+building_sxx_weapon_center_10 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 2500
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_10"
+    }
+
+    upgrades = {
+        "building_sxx_weapon_center_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 10 MULT = 512 }
+}
+
+building_sxx_weapon_center_11 = {
+    icon = building_sxx_weapon_center
+    base_buildtime = 2750
+    category = manufacturing
+    position_priority = 22
+    can_build = no
+
+    prerequisites = {
+        "tech_sxx_lianqishi_11"
+    }
+
+    inline_script = { script = sxx_buildings/building_sxx_weapon_center/sxx_weapon_center_common STATE = 11 MULT = 1024 }
+}

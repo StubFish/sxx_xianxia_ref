@@ -1,0 +1,732 @@
+sxx_xiuxianzhe_1 = {
+	rank = 5
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.4
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get|MULT|0.5|
+	}
+
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 1 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 50
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_1
+		produces = {
+			trigger = { planet = { has_active_building = building_sxx_daoyuan } }
+			sxx_gongfa = 0.1
+			mult = value:sxx_pop_state_pow
+		}
+	}
+}
+
+sxx_xiuxianzhe_2 = {
+	rank = 6
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.35
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get
+	}
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 2 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 100
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_2
+		produces = {
+			trigger = { owner = { has_active_tradition = tr_sxx_bishi_lundao } }
+			sxx_gongfa = 0.2
+			mult = value:sxx_pop_state_pow
+		}
+	}
+}
+
+sxx_xiuxianzhe_3 = {
+	rank = 7
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.3
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get|MULT|1.5|
+	}
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 3 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 200
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_3
+		produces = {
+			trigger = { owner = { has_active_tradition = tr_sxx_bishi_lundao } }
+			sxx_gongfa = 1
+			mult = value:sxx_pop_state_pow
+		}
+	}
+}
+
+sxx_pop_bd_nc = {
+	rank = 8
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = 0.4
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+		pop_cat_sxx_pop_bd_nc_political_power = 29
+	}
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 400
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_pop_bd_nc
+	}
+}
+
+sxx_pop_bd_center = {
+	rank = 8
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = 0.4
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+		pop_cat_sxx_pop_bd_center_political_power = 29
+	}
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 400
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_pop_bd_center
+	}
+}
+
+sxx_xiuxianzhe_1_unemployment = {
+	rank = 5
+	display_category = sxx_xiuxianzhe_1
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.6
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get|MULT|0.5|
+	}
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 1 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 50
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_1
+	}
+}
+
+sxx_xiuxianzhe_2_unemployment = {
+	rank = 6
+	display_category = sxx_xiuxianzhe_2
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.55
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get
+	}
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 2 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 100
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_2
+	}
+}
+
+sxx_xiuxianzhe_3_unemployment = {
+	rank = 7
+	display_category = sxx_xiuxianzhe_3
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.5
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_1_add = 1
+		mult = value:sxx_pop_lingqi_get|MULT|1.5|
+	}
+	inline_script = { script = sxx_pop_categories/sxx_pop_speed_add CAT = 3 }
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 200
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhe_3
+	}
+}
+
+sxx_pop_bd_nc_unemployment = {
+	rank = 8
+	display_category = sxx_pop_bd_nc
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.5
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 400
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_pop_bd_nc
+	}
+}
+
+sxx_pop_bd_center_unemployment = {
+	rank = 8
+	display_category = sxx_pop_bd_center
+
+	weight = {
+		weight = 1000
+		modifier = {
+			factor = 0.01
+			exists = planet
+			exists = planet.controller
+			planet.controller = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	pop_group_modifier = {
+		pop_happiness = -0.5
+		pop_housing_usage_base = 1
+		pop_amenities_usage_base = 1
+	}
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 400
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			is_enslaved = yes
+		}
+		pop_political_power = -0.75
+	}
+
+	# Triggered Modifiers
+	inline_script = "pop_categories/social_classes_triggered_modifiers"
+	inline_script = "pop_categories/social_classes_triggered_modifiers_no_happiness"
+
+	resources = {
+		category = pop_category_sxx_pop_bd_center
+	}
+}
+
+# 单纯用来加个图标
+sxx_xiuxianzhe = {
+	rank = 5
+	clothes_texture_index = 1
+	change_job_threshold = 1.2
+
+	demotion_time = 1800
+
+	unemployment_penalties = {
+		pop_happiness = -0.40
+	}
+
+	weight = {
+		weight = 1000
+	}
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 50
+	}
+
+	resettlement_cost = {
+		trigger = {
+			owner = {
+				NOT = { has_valid_civic = civic_corvee_system }
+			}
+		}
+		unity = 100
+	}
+
+	resources = {
+		category = pop_category_sxx_xiuxianzhes
+	}
+}
+
+sxx_purge = {
+	rank = 4
+	can_change_category = {
+		is_being_purged = no
+	}
+
+	weight = {
+		weight = 200000
+	}
+
+	custom_demotion_loc = "" # empty to use default loc that doesn't show demotion
+	custom_demotion_icon = "" # empty to show no icon
+
+	# scope: pop to be resettled
+	allow_resettlement = {
+		always = yes
+	}
+
+	resettlement_cost = {
+		energy = 100
+	}
+
+	pop_group_modifier = {
+		pop_political_power = -1
+	}
+}

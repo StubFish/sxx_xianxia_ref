@@ -1,0 +1,143 @@
+sxx_xinxipingbi_category = {
+	desc = sxx_xinxipingbi_category_desc
+	picture = GFX_evt_decryption
+	level = 4
+	max_once_global = yes
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 5
+			habitable_planet_not_urban = yes
+		}
+	}
+
+	on_success = sxx_other_event.10
+}
+
+sxx_cat_monster_category = {
+	desc = sxx_cat_monster_category_desc
+	picture = GFX_evt_alien_ruins
+	level = 1
+	max_once_global = yes
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 10
+			habitable_planet = yes
+		}
+		modifier = {
+			factor = 0
+			from.owner = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+
+	on_success = sxx_other_event.300
+}
+
+sxx_longly_cultivator_category = {
+	desc = sxx_longly_cultivator_category_desc
+	picture = GFX_evt_alien_ruins
+	level = 6
+	max_once_global = yes
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 5
+			habitable_planet_not_urban = yes
+		}
+		modifier = {
+			factor = 0
+			from.owner = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+
+	on_success = sxx_other_event.320
+}
+
+sxx_black_hole_edge_category = {
+	desc = sxx_black_hole_edge_category_desc
+	picture = GFX_evt_black_hole
+	level = 8
+	max_once_global = yes
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 5
+			is_planet_class = pc_black_hole
+		}
+		modifier = {
+			factor = 0
+			from.owner = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+
+	on_success = sxx_other_event.340
+}
+
+sxx_kunwu_category = {
+	desc = sxx_kunwu_category_desc
+	picture = GFX_evt_surreal_visions
+	level = 4
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 20
+			OR = {
+				habitable_planet_not_urban = yes
+				is_planet_class = pc_barren
+				is_planet_class = pc_barren_cold
+			}
+		}
+		modifier = {
+			mult = from.leader.value:sxx_leader_state_pow
+		}
+		modifier = {
+			factor = 0
+			from.owner = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+
+	on_success = sxx_other_event.325
+}
+
+sxx_wanjie_category = {
+	desc = sxx_wanjie_category_desc
+	picture = GFX_evt_surreal_visions
+	level = 2
+	max_once = yes
+
+	spawn_chance = {
+		modifier = {
+			add = 25
+			OR = {
+				habitable_planet_not_urban = yes
+				is_planet_class = pc_barren
+				is_planet_class = pc_barren_cold
+			}
+		}
+		modifier = {
+			mult = from.leader.value:sxx_leader_state_pow
+		}
+		modifier = {
+			factor = 0
+			from.owner = {
+				sxx_country_can_cultivate = no
+			}
+		}
+	}
+
+	on_success = sxx_other_event.330
+}

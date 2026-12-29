@@ -1,0 +1,125 @@
+# CRISIS LEVELS
+# Levels can be unlocked in the order they are written in this file. A later listed level with lower requirements will not be unlocked until the previous levels have been unlocked.
+#
+# level_name = {
+#	perks = {
+#		menp_undertaker		# The menace perks that will be applied when the level is unlocked.
+#		menp_ship_chipper
+#	}
+#	required_menace = 0		# The required amount of Menace to unlock the level
+#	allow = { has_completed_special_project_in_log = CRISIS_SPECIAL_PROJECT_1 }	# You can only unlock this level when this trigger returns true
+#																			# scope COUNTRY, This = country trying to unlock the level
+#	on_unlock = { set_country_flag = CRISIS_LEVEL_FLAG }	# an effect that is triggered when you unlock the level
+#															# scope COUNTRY, This = country the level is being unlocked for
+# }
+
+crisis_sxx_worldupgrade_level_1 = {
+	# REQUIREMENTS
+	required_crisis_currency = 0
+
+	# REWARDS
+	perks = {
+		menp_sxx_get_holy_vessels
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				country_event = { id = sxx_worldup.1 }
+			}
+		}
+	}
+}
+
+crisis_sxx_worldupgrade_level_2 = {
+	allow = {
+		has_relic = r_sxx_sphere
+		has_relic = r_sxx_crystal
+		has_relic = r_sxx_cube
+	}
+
+	# REQUIREMENTS
+	required_crisis_currency = 0
+
+	# REWARDS
+	perks = {
+		menp_sxx_battlefield
+		menp_sxx_lingshi_weapon_8
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			end_event_chain = sxx_worldup_holy_vessel_poi_chain
+			owner = {
+				country_event = { id = sxx_worldup.100 }
+			}
+		}
+	}
+}
+
+crisis_sxx_worldupgrade_level_3 = {
+
+	# REQUIREMENTS
+	required_crisis_currency = 300000
+
+	# REWARDS
+	perks = {
+		menp_sxx_cultivation_easier_1
+		menp_sxx_pop_state_6_support
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				country_event = { id = sxx_worldup.200 }
+			}
+		}
+	}
+}
+
+crisis_sxx_worldupgrade_level_4 = {
+
+	# REQUIREMENTS
+	required_crisis_currency = 1000000
+
+	# REWARDS
+	perks = {
+		menp_sxx_cultivation_easier_2
+		menp_sxx_leader_state_10_support
+		menp_sxx_weapon_hundun
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				country_event = { id = sxx_worldup.300 }
+			}
+		}
+	}
+}
+
+crisis_sxx_worldupgrade_level_5 = {
+
+	# REQUIREMENTS
+	required_crisis_currency = 3000000
+
+	# REWARDS
+	perks = {
+		menp_sxx_cultivation_easier_3
+		menp_sxx_taixuan
+	}
+
+	on_unlock = {
+		hidden_effect = {
+			owner = {
+				country_event = { id = sxx_worldup.400 }
+			}
+			random_country = {
+				limit = {
+					is_country_type = sxx_memory_pool
+				}
+				country_event = { id = sxx_worldup.1000 days = 690 random = 60 }
+			}
+		}
+	}
+}

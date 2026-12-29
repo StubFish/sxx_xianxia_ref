@@ -1,0 +1,189 @@
+sxx_leaderselector_Clear_GET_Effect = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_15
+	clear_global_event_target = sxx_leaderselector_Selected
+}
+
+sxx_leaderselector_Clear_GET_Effect_a = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_a_15
+	clear_global_event_target = sxx_leaderselector_Selected_a
+}
+
+sxx_leaderselector_Clear_GET_Effect_b = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_b_15
+	clear_global_event_target = sxx_leaderselector_Selected_b
+}
+
+sxx_leaderselector_Clear_GET_Effect_c = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_c_15
+	clear_global_event_target = sxx_leaderselector_Selected_c
+}
+
+sxx_leaderselector_Clear_GET_Effect_d = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_d_15
+	clear_global_event_target = sxx_leaderselector_Selected_d
+}
+
+sxx_leaderselector_Clear_GET_Effect_e = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_e_15
+	clear_global_event_target = sxx_leaderselector_Selected_e
+}
+
+sxx_leaderselector_Clear_GET_Effect_f = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_f_15
+	clear_global_event_target = sxx_leaderselector_Selected_f
+}
+
+sxx_leaderselector_Clear_GET_Effect_g = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_g_15
+	clear_global_event_target = sxx_leaderselector_Selected_g
+}
+
+sxx_leaderselector_Clear_GET_Effect_h = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_h_15
+	clear_global_event_target = sxx_leaderselector_Selected_h
+}
+
+sxx_leaderselector_Clear_GET_Effect_i = {
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_1
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_2
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_3
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_4
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_5
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_6
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_7
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_8
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_9
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_10
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_11
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_12
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_13
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_14
+	clear_global_event_target = sxx_ls_leader_tobe_view_i_15
+	clear_global_event_target = sxx_leaderselector_Selected_i
+}

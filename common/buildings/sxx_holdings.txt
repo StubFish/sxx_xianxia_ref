@@ -1,0 +1,106 @@
+
+
+#holding_sxx_stones_mine = {
+#	base_buildtime = @b2_time
+#	owner_type = subject_holding
+#	planet_limit = 1
+#
+#	category = resource
+#
+#	potential = {
+#		always = yes
+#	}
+#
+#	allow = {
+#		planet.owner = {
+#			sxx_country_can_cultivate = no
+#		}
+#		has_sxx_lingmai = yes
+#	}
+#
+#	destroy_trigger = {
+#		planet.owner = {
+#			sxx_country_can_cultivate = yes
+#		}
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = no }
+#		}
+#		job_overlord_sxx_stones_miner_1_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|1|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = no }
+#		}
+#		job_overlord_sxx_stones_miner_2_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|2|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = no }
+#		}
+#		job_overlord_sxx_stones_miner_3_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|3|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = no }
+#		}
+#		job_overlord_sxx_stones_miner_4_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|4|
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = yes }
+#		}
+#		job_overlord_sxx_stones_miner_drone_1_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|1|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = yes }
+#		}
+#		job_overlord_sxx_stones_miner_drone_2_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|2|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = yes }
+#		}
+#		job_overlord_sxx_stones_miner_drone_3_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|3|
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = planet.owner
+#			planet.owner = { is_gestalt = yes }
+#		}
+#		job_overlord_sxx_stones_miner_drone_4_add = 2
+#		multiplier = value:building_sxx_stones_mine_max_count|LEVEL|4|
+#	}
+#
+#	resources = {
+#		category = planet_holdings
+#		cost = {
+#			minerals = @b1_minerals
+#		}
+#		upkeep = {
+#			energy = @b1_upkeep
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = job_overlord_sxx_stones_miner_effect_desc
+#	}
+#}

@@ -1,0 +1,75 @@
+remove_deposit = d_sxx_lingmai_$LEVEL$
+random_list = {
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = kongwu }
+        add_deposit = d_sxx_kongwu_$LEVEL$
+        modifier = { pow = leader.sxx_leader_kongwu_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = kongwu }
+                leader = { check_variable = { which = sxx_leader_kongwu_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = cibei }
+        add_deposit = d_sxx_cibei_$LEVEL$
+        modifier = { pow = leader.sxx_leader_cibei_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = cibei }
+                leader = { check_variable = { which = sxx_leader_cibei_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = shanle }
+        add_deposit = d_sxx_shanle_$LEVEL$
+        modifier = { pow = leader.sxx_leader_shanle_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = shanle }
+                leader = { check_variable = { which = sxx_leader_shanle_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = dayu }
+        add_deposit = d_sxx_dayu_$LEVEL$
+        modifier = { pow = leader.sxx_leader_dayu_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = dayu }
+                leader = { check_variable = { which = sxx_leader_dayu_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = fennu }
+        add_deposit = d_sxx_fennu_$LEVEL$
+        modifier = { pow = leader.sxx_leader_fennu_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = fennu }
+                leader = { check_variable = { which = sxx_leader_fennu_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+    5 = {
+        sxx_planet_shitu_to_lingmai = { LAW = jielv }
+        add_deposit = d_sxx_jielv_$LEVEL$
+        modifier = { pow = leader.sxx_leader_jielv_law_state }
+        modifier = {
+            OR = {
+                sxx_planet_shitu_t$LEVEL$ = { LAW = jielv }
+                leader = { check_variable = { which = sxx_leader_jielv_law_state value < $LEVEL$ } }
+            }
+            mult = 0
+        }
+    }
+}

@@ -1,0 +1,973 @@
+namespace = sxx_practice
+
+country_event = {
+	id = sxx_practice.1000
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = sxx_practice_ui
+
+	option = {
+		name = OK
+	}
+}
+
+country_event = {
+	id = sxx_practice.1001
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = sxx_practice_hide_ui
+
+	option = {
+		name = OK
+	}
+}
+
+country_event = {
+	id = sxx_practice.1002
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = sxx_practice_wuxing_ui
+
+	option = {
+		name = OK
+	}
+}
+
+country_event = {
+	id = sxx_practice.1003
+	is_triggered_only = yes
+	diplomatic = yes
+	custom_gui = sxx_practice_wuxing_hide_ui
+
+	option = {
+		name = OK
+	}
+}
+
+country_event = {
+	id = sxx_practice.2000
+	title = sxx_practice.2000.name
+	desc = sxx_practice.2000.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_ai = no
+		NOT = {
+			is_variable_set = sxx_main_select
+		}
+	}
+
+	option = {
+		name = OK
+		hidden_effect = {
+			if = {
+				limit = {
+					has_sxx_special_practice = yes
+				}
+				country_event = { id = sxx_practice.1000 }
+			}
+			else = {
+				country_event = { id = sxx_practice.1001 }
+			}
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.1
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.101 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.101
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 1 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.2
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.102 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.102
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 2 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.3
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.103 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.103
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 3 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.5
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.105 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.105
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 5 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.6
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.106 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.106
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 6 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.7
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.107 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.107
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 7 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.8
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.108 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.108
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 8 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.9
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.109 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.109
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 9 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.21
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.121 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.121
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 21 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.22
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.122 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.122
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 22 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.23
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.123 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.123
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 23 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.24
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.124 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.124
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 24 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.25
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.125 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.125
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 25 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.26
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.126 days = 1800 }
+		add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.126
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 26 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.27
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.127 days = 1800 }
+		add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.127
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 27 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.28
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.128 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.128
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 28 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.30
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.130 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.130
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 30 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.31
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.131 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.131
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 31 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.32
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		leader_event = { id = sxx_practice.132 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.132
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 32 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.51
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.151 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.151 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.151
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 51 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.52
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.152 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.152 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.152
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 52 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.53
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.153 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.153 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.153
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 53 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.54
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.154 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.154 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.154
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 54 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.55
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.155 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.155 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.155
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 55 }
+	}
+}
+
+leader_event = {
+	id = sxx_practice.56
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				OR = {
+					has_trait = leader_trait_sxx_practice51
+					has_trait = leader_trait_sxx_practice52
+					has_trait = leader_trait_sxx_practice53
+					has_trait = leader_trait_sxx_practice54
+					has_trait = leader_trait_sxx_practice55
+					has_trait = leader_trait_sxx_practice56
+				}
+			}
+			leader_event = { id = sxx_practice.156 days = 360 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 360 }
+		}
+		else = {
+			leader_event = { id = sxx_practice.156 days = 1800 }
+			add_timed_trait = { trait = leader_trait_sxx_practice_changing days = 1800 }
+		}
+	}
+}
+
+leader_event = {
+	id = sxx_practice.156
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		always = yes
+	}
+
+	immediate = {
+		remove_trait = leader_trait_sxx_practice_changing
+		sxx_leader_practice_select_effect = { NUM = 56 }
+	}
+}

@@ -1,0 +1,254 @@
+
+
+#district_sxx_heaven_stones = {
+#    expansion_planner = yes
+#    base_buildtime = 240
+#    is_capped_by_modifier = yes
+#
+#    zone_slots = {
+#        slot_minerals
+#    }
+#
+#    show_on_uncolonized = {
+#        uses_district_set = sxx_heaven
+#        from = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    potential = {
+#        uses_district_set = sxx_heaven
+#        owner = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        owner = { sxx_country_can_cultivate = no }
+#    }
+#
+#    resources = {
+#        category = planet_districts
+#        cost = {
+#            energy = 1000
+#            minerals = 1000
+#            sxx_weapon = 100
+#            sxx_stones = 2000
+#        }
+#        upkeep = {
+#            energy = 10
+#            sxx_stones = 1
+#        }
+#    }
+#
+#    planet_modifier = {
+#        planet_housing_add = 8
+#        #job_sxx_secular_stones_miner_add = 8
+#        sxx_speed_1_add = -0.05
+#        #sxx_pop_speed_1_add = -0.05
+#        district_sxx_heaven_lingyao_max = -1
+#        district_sxx_heaven_liandan_max = -1
+#        district_sxx_heaven_lianqi_max = -1
+#    }
+#
+#    triggered_desc = {
+#        text = job_sxx_secular_stones_miner_effect_desc
+#    }
+#
+#    ai_resource_production = {
+#        trigger = {
+#            always = yes
+#        }
+#        sxx_stones = 160
+#        minerals = 80
+#    }
+#}
+
+#district_sxx_heaven_lingyao = {
+#    expansion_planner = yes
+#    base_buildtime = 240
+#    is_capped_by_modifier = yes
+#
+#    zone_slots = {
+#        slot_food
+#    }
+#
+#    show_on_uncolonized = {
+#        uses_district_set = sxx_heaven
+#        from = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    potential = {
+#        uses_district_set = sxx_heaven
+#        owner = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        owner = { sxx_country_can_cultivate = no }
+#    }
+#
+#    resources = {
+#        category = planet_districts
+#        cost = {
+#            energy = 1000
+#            minerals = 1000
+#            sxx_weapon = 100
+#            sxx_stones = 2000
+#        }
+#        upkeep = {
+#            energy = 10
+#            sxx_stones = 1
+#        }
+#    }
+#
+#    planet_modifier = {
+#        planet_housing_add = 8
+#        job_sxx_secular_farmer_disciple_add = 8
+#        sxx_speed_1_add = -0.05
+#        #sxx_pop_speed_1_add = -0.05
+#        district_sxx_heaven_stones_max = -1
+#        district_sxx_heaven_liandan_max = -1
+#        district_sxx_heaven_lianqi_max = -1
+#    }
+#
+#    triggered_desc = {
+#        text = job_sxx_secular_farmer_disciple_effect_desc
+#    }
+#
+#    ai_resource_production = {
+#        trigger = {
+#            always = yes
+#        }
+#        sxx_stones = 320
+#    }
+#}
+
+#district_sxx_heaven_liandan = {
+#    expansion_planner = yes
+#    base_buildtime = 240
+#    is_capped_by_modifier = yes
+#
+#    zone_slots = {
+#        slot_city_government
+#        slot_city_01
+#        slot_city_02
+#        slot_city_03
+#    }
+#
+#    show_on_uncolonized = {
+#        uses_district_set = sxx_heaven
+#        from = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    potential = {
+#        uses_district_set = sxx_heaven
+#        owner = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        owner = { sxx_country_can_cultivate = no }
+#    }
+#
+#    resources = {
+#        category = planet_districts
+#        cost = {
+#            energy = 1000
+#            minerals = 1000
+#            sxx_weapon = 100
+#            sxx_stones = 2000
+#        }
+#        upkeep = {
+#            energy = 10
+#            sxx_stones = 1
+#        }
+#    }
+#
+#    planet_modifier = {
+#        planet_housing_add = 4
+#        #job_sxx_secular_stones_miner_add = 4
+#        sxx_speed_1_add = -0.05
+#        #sxx_pop_speed_1_add = -0.05
+#        district_sxx_heaven_stones_max = -1
+#        district_sxx_heaven_liandan_max = -1
+#        district_sxx_heaven_lianqi_max = -1
+#    }
+#
+#    triggered_desc = {
+#        text = job_sxx_stones_miner_2_effect_desc
+#    }
+#    triggered_desc = {
+#        text = job_sxx_secular_stones_miner_effect_desc
+#    }
+#
+#    ai_resource_production = {
+#        trigger = {
+#            always = yes
+#        }
+#        sxx_stones = 300
+#    }
+#}
+#
+#district_sxx_heaven_lianqi = {
+#    expansion_planner = yes
+#    base_buildtime = 240
+#    is_capped_by_modifier = yes
+#
+#    zone_slots = {
+#        slot_city_government
+#        slot_city_01
+#        slot_city_02
+#        slot_city_03
+#    }
+#
+#    show_on_uncolonized = {
+#        uses_district_set = sxx_heaven
+#        from = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    potential = {
+#        uses_district_set = sxx_heaven
+#        owner = { sxx_country_can_cultivate = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        owner = { sxx_country_can_cultivate = no }
+#    }
+#
+#    resources = {
+#        category = planet_districts
+#        cost = {
+#            energy = 1000
+#            minerals = 1000
+#            sxx_weapon = 100
+#            sxx_stones = 2000
+#        }
+#        upkeep = {
+#            energy = 10
+#            sxx_stones = 1
+#        }
+#    }
+#
+#    planet_modifier = {
+#        planet_housing_add = 4
+#        #job_sxx_secular_stones_miner_add = 4
+#        sxx_speed_1_add = -0.05
+#        #sxx_pop_speed_1_add = -0.05
+#        district_sxx_heaven_stones_max = -1
+#        district_sxx_heaven_liandan_max = -1
+#        district_sxx_heaven_lianqi_max = -1
+#    }
+#
+#    triggered_desc = {
+#        text = job_sxx_stones_miner_2_effect_desc
+#    }
+#    triggered_desc = {
+#        text = job_sxx_secular_stones_miner_effect_desc
+#    }
+#
+#    ai_resource_production = {
+#        trigger = {
+#            always = yes
+#        }
+#        sxx_stones = 300
+#    }
+#}

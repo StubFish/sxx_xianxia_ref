@@ -1,0 +1,297 @@
+# MENACE PERKS
+# menp_name = {
+#	portrait = "GFX_crisis_1_perk_1"	# Icon that will be used to display the perk
+#	modifier = {						# static modifier added to the country for as long as they have the perk
+#		pop_purge_mult = 5.0
+#	}
+#	on_unlock = {						# Effect that will be executed when the country receives perk
+#		log = "Country [This.GetName] received menace perk 'menp_name'"
+#	}
+#	resources = {						# resources for the country that has the perk. Only upkeep and produces are hooked in
+#		category = menace_perks
+#		produces = {
+#			alloys = 1
+#		}
+#		upkeep = {
+#			energy = 1
+#		}
+#	}
+# }
+
+###Become the Crisis
+menp_sxx_get_holy_vessels = {
+	portrait = "GFX_crisis_icon_sxx_get_holy_vessels"
+
+	on_unlock = {
+		custom_tooltip = unlocks_sxx_get_holy_vessels
+		hidden_effect = {
+			if = {
+				limit = {
+					NAND = {
+						any_country = { has_relic = r_sxx_sphere }
+						any_country = { has_relic = r_sxx_crystal }
+						any_country = { has_relic = r_sxx_cube }
+					}
+				}
+				begin_event_chain = {
+					event_chain = sxx_worldup_holy_vessel_poi_chain
+					target = ROOT
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_country = { has_relic = r_sxx_sphere }
+						}
+					}
+					random_system = {
+						limit = {
+							NOT = { has_star_flag = sxx_forbidden_area }
+						}
+						random_system_planet = {
+							prev = {
+								spawn_planet = {
+									class = pc_astral_scar
+									location = prev
+									orbit_angle_offset = 90
+									orbit_distance_offset = 15
+									size = 20
+									init_effect = {
+										save_global_event_target_as = sxx_sphere_astral_scar
+										prevent_anomaly = yes
+									}
+								}
+							}
+						}
+					}
+					create_point_of_interest = {
+						id = sxx_worldup_holy_vessel_poi.10
+						name = sxx_worldup_holy_vessel_poi_title
+						desc = sxx_worldup_holy_vessel_poi10_desc
+						event_chain = sxx_worldup_holy_vessel_poi_chain
+						location = event_target:sxx_sphere_astral_scar
+					}
+					set_global_flag = no_sxx_sphere
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_country = { has_relic = r_sxx_crystal }
+						}
+					}
+					if = {
+						limit = {
+							any_galaxy_planet = {
+								has_planet_flag = sxx_crystal_planet
+								OR = {
+									uninhabitable_regular_planet = yes
+									habitable_planet = yes
+								}
+							}
+						}
+						random_galaxy_planet = {
+							limit = {
+								has_planet_flag = sxx_crystal_planet
+								OR = {
+									uninhabitable_regular_planet = yes
+									habitable_planet = yes
+								}
+							}
+							save_global_event_target_as = sxx_crystal_planet
+						}
+					}
+					else = {
+						every_galaxy_planet = {
+							limit = {
+								has_planet_flag = sxx_crystal_planet
+							}
+							remove_planet_flag = sxx_crystal_planet
+						}
+						random_galaxy_planet = {
+							limit = {
+								sxx_planet_lingmai_t1 = yes
+								NOR = {
+									has_planet_flag = sxx_taoyuan_planet
+									AND = {
+										exists = owner
+										owner = { is_ai = no }
+										is_capital = yes
+									}
+								}
+							}
+							set_planet_flag = sxx_crystal_planet
+							save_global_event_target_as = sxx_crystal_planet
+						}
+					}
+					create_point_of_interest = {
+						id = sxx_worldup_holy_vessel_poi.20
+						name = sxx_worldup_holy_vessel_poi_title
+						desc = sxx_worldup_holy_vessel_poi20_desc
+						event_chain = sxx_worldup_holy_vessel_poi_chain
+						location = event_target:sxx_crystal_planet
+					}
+					set_global_flag = no_sxx_crystal
+				}
+				if = {
+					limit = {
+						NOT = {
+							any_country = { has_relic = r_sxx_cube }
+						}
+					}
+					random_system = {
+						weights = {
+							base = 1
+							modifier = { has_star_flag = sxx_enclave add = 99999 }
+						}
+						save_global_event_target_as = sxx_cube_system
+					}
+					create_point_of_interest = {
+						id = sxx_worldup_holy_vessel_poi.30
+						name = sxx_worldup_holy_vessel_poi_title
+						desc = sxx_worldup_holy_vessel_poi30_desc
+						event_chain = sxx_worldup_holy_vessel_poi_chain
+						location = event_target:sxx_cube_system
+					}
+					set_global_flag = no_sxx_cube
+				}
+			}
+		}
+	}
+}
+
+menp_sxx_battlefield = {
+	portrait = "GFX_crisis_icon_sxx_battlefield"
+
+	on_unlock = {
+		hidden_effect = { add_research_option = tech_sxx_battlefield }
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+			tooltip = {
+				add_research_option = tech_sxx_battlefield
+			}
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+		#custom_tooltip = unlocks_sxx_battlefield
+	}
+}
+
+menp_sxx_lingshi_weapon_8 = {
+	portrait = "GFX_crisis_icon_sxx_lingshi_weapon_8"
+
+	on_unlock = {
+		hidden_effect = { add_research_option = tech_sxx_lingshi_weapon_8 }
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_2 }
+			tooltip = {
+				add_research_option = tech_sxx_lingshi_weapon_8
+			}
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_pop_state_6_support = {
+	portrait = "GFX_crisis_icon_sxx_pop_state_6_support"
+
+	on_unlock = {
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_3 }
+			custom_tooltip = unlocks_sxx_pop_state_6_support
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_cultivation_easier_1 = {
+	portrait = "GFX_crisis_icon_sxx_cultivation_easier_1"
+
+	on_unlock = {
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_3 }
+			custom_tooltip = unlocks_sxx_cultivation_easier_1
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_leader_state_10_support = {
+	portrait = "GFX_crisis_icon_sxx_leader_state_10_support"
+
+	on_unlock = {
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_4 }
+			custom_tooltip = unlocks_sxx_leader_state_10_support
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_weapon_hundun = {
+	portrait = "GFX_crisis_icon_sxx_weapon_hundun"
+
+	on_unlock = {
+		hidden_effect = {
+			set_country_flag = sxx_fragment_illiusion
+		}
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_4 }
+			custom_tooltip = unlocks_sxx_weapon_hundun
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_cultivation_easier_2 = {
+	portrait = "GFX_crisis_icon_sxx_cultivation_easier_2"
+
+	on_unlock = {
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_4 }
+			custom_tooltip = unlocks_sxx_cultivation_easier_2
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_fairy_support_3 = {
+	portrait = "GFX_crisis_icon_sxx_fairy_support_3"
+
+	on_unlock = {
+		custom_tooltip = unlocks_sxx_fairy_support_3
+	}
+}
+
+menp_sxx_cultivation_easier_3 = {
+	portrait = "GFX_crisis_icon_sxx_cultivation_easier_3"
+
+	on_unlock = {
+		if = {
+			limit = { has_crisis_level = crisis_sxx_worldupgrade_level_5 }
+			custom_tooltip = unlocks_sxx_cultivation_easier_3
+		}
+		else = {
+			custom_tooltip = unlocks_sxx_taixuan
+		}
+	}
+}
+
+menp_sxx_taixuan = {
+	portrait = "GFX_crisis_icon_sxx_taixuan"
+
+	on_unlock = {
+		custom_tooltip = unlocks_sxx_taixuan
+	}
+}

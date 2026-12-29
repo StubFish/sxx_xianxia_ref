@@ -1,0 +1,1 @@
+inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_kongwu_$CENTER$ LEVEL = $LEVEL$ }

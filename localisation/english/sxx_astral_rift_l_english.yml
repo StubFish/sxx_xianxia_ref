@@ -1,0 +1,87 @@
+﻿l_english:
+
+ astral_rift_sxx_other_world:0"Otherworld"
+
+ sxx_astral_rift.100.name:0"A New World"
+ sxx_astral_rift.100.desc:0"Beneath the rift lies a vast continent, full of life, its space filled with dense ambient spirit energy. When we turned to observe the astral rift, we found it becoming unstable—slowly closing, though there is no great urgency; we have enough time to explore."
+ sxx_astral_rift.100.a:0"Explore this new world carefully."
+
+ sxx_astral_rift.105.name:0"Cultivation Civilization"
+ sxx_astral_rift.105.desc:0"After some exploration, we finally found signs of sentient life—a $sxx_state_3$ cultivator! Since both sides communicate by divine sense, we began talking at once.\n\nWe said we were cultivators from a remote star region out on training, and he told us about this place. This is a market world under the super-sect True Martial Holy Land; sects from across the universe and many rogue cultivators come here to trade, making it one of the universe's most famous markets.\n\nFrom his words we learned that this universe's cultivation civilization is very prosperous; sects and clans large and small fill the universe, and the sects that have produced ascenders are too many to count."
+ sxx_astral_rift.105.a:0"Take a look around the market."
+ sxx_astral_rift.105.b:0"Exchange cultivation insights with the local cultivators."
+
+ sxx_astral_rift.110.name:0"Purchase Offer"
+ sxx_astral_rift.110.desc:0"Arriving at the market, we found a dazzling array of heavenly materials, earthly treasures, and peerless divine weapons. Unfortunately, due to the different cultivation systems, they are of little use to us.\n\nThen we found a buying notice—Earth-Core Spirit Milk, 50,000 spirit stones per teacup. Earth-Core Spirit Milk is a common low-to-mid-tier spirit herb in our world, yet here it is so precious. After a simple inquiry, we learned it is an ingredient in their cultivation system used to refine a pill that raises the Nascent Soul-to-Spirit Transformation success rate, but it is nearly extinct."
+ sxx_astral_rift.110.a:0"We have some! Go trade it for spirit stones!"
+ sxx_astral_rift.110.b:0"Too conspicuous. Better not."
+
+ sxx_astral_rift.115.name:0"Cultivation Exchange"
+ sxx_astral_rift.115.desc:0"We exchanged cultivation insights with the local cultivators; due to the differences in our systems, both sides gained much. By referencing their unique methods, we combined certain common points with our own cultivation, clearing many obstacles on our path."
+ sxx_astral_rift.115.a:0"Excellent!"
+ sxx_tafa:0"Borrowing Other Methods"
+
+ sxx_astral_rift.120.name:0"Choice"
+ sxx_astral_rift.120.desc:0"Having handed over the Earth-Core Spirit Milk, we became the focus of the market and drew attention from many sides. Many sects privately contacted us, asking whether we had more Earth-Core Spirit Milk, or where we found it. They are willing to pay a higher price."
+ sxx_astral_rift.120.a:0"Yes, of course we do! We are going to be rich!"
+ sxx_astral_rift.120.b:0"No, we have none left. It was just a residue we found in an alchemy furnace in a secret realm."
+
+ sxx_astral_rift.125.name:0"Exposure"
+ sxx_astral_rift.125.desc1:0"Soon after the trade, we were ambushed!\n\nOn the way back to our lodgings, more than a dozen $sxx_state_5$ powerhouses appeared in an instant, killed [Leader.GetName] on the spot, and performed a horrifying soul search.\n\nOur identity is exposed, the astral rift is exposed, and our world is exposed!\n\nBecause they did not understand our technology, they did not notice our probes. The images sent back show the entire universe boiling over our world: hundreds of super-sects across the universe have united into a vast invasion army and are marching on the astral rift..."
+ sxx_astral_rift.125.desc2:0"Soon after the trade, we were ambushed!\n\nOn the way back to our lodgings, more than a dozen $sxx_state_5$ powerhouses appeared in an instant and attacked [Leader.GetName].\n\nSo [Leader.GetName] stopped hiding their aura; the vast presence of the Void Refining realm pierced the heavens and killed these ignorant Spirit Transformation ants on the spot.\n\nThe earthshaking phenomenon of more than a dozen Spirit Transformation cultivators falling at once soon alerted half the universe. The secret of the astral rift is exposed, and our world is exposed!\n\nBecause they did not understand our technology, they did not notice our probes. The images sent back show the entire universe boiling over our world: hundreds of super-sects across the universe have united into a vast invasion army and are marching on the astral rift..."
+ sxx_astral_rift.125.desc3:0"Soon after the trade, we were ambushed!\n\nOn the way back to our lodgings, more than a dozen $sxx_state_5$ powerhouses appeared in an instant and attacked [Leader.GetName]... and were slapped to death by [Leader.GetName].\n\nThe earthshaking phenomenon of more than a dozen Spirit Transformation cultivators falling at once soon alerted half the universe. The secret of the astral rift is exposed, and our world is exposed!\n\nBecause they did not understand our technology, they did not notice our probes. The images sent back show the entire universe boiling over our world: hundreds of super-sects across the universe have united into a vast invasion army and are marching on the astral rift..."
+ sxx_astral_rift.125.a:0"No, no..."
+ sxx_astral_rift.125.b:0"It does not matter. I will act."
+
+ sxx_astral_rift.130.name:0"Safe Return"
+ sxx_astral_rift.130.desc:0"Because we insisted there was no more Earth-Core Spirit Milk, the various parties gradually lost interest.\n\nAt last, before the rift closed, we found a chance to shake off our pursuers and returned to our universe."
+ sxx_astral_rift.130.a:0"A cautious ship sails for a thousand years."
+
+ sxx_astral_rift.135.name:0"Heavenly King's Power"
+ sxx_astral_rift.135.desc:0"With one stride, our Heavenly King crossed the rift into the otherworld.\n\nBefore the distant enemy could react, a sky-covering giant hand enveloped the entire universe... When we came to, only countless spatial fragments and turbulence remained in the rift.\n\nWait—the Heavenly King has taken something out of the universe's fragments."
+ sxx_astral_rift.135.desc.no_sphere:0"With one stride, our Heavenly King crossed the rift into the otherworld.\n\nBefore the distant enemy could react, a sky-covering giant hand enveloped the entire universe... When we came to, only countless spatial fragments and turbulence remained in the rift."
+ sxx_astral_rift.135.a:0"Uh..."
+
+ sxx_astral_rift.140.name:0"I Am the Heavenly Emperor"
+ sxx_astral_rift.140.desc:0"As the words fell, the Heavenly Emperor appeared in that unfamiliar universe.\n\nIn that universe he stood quietly in the void, seemingly feeling out this brand-new world. The otherworldly cultivators found him and were about to report an enemy attack. Then the Heavenly Emperor slightly released the aura he had always suppressed; a wisp of Immortal Emperor pressure spread instantly. Centered on him, suns went out like candles and the star sea crumbled like dust. Ghastly spatial rifts appeared at once, then in an instant filled the whole universe. Then, like glass breaking, fragments became chunks, chunks became grains, and at last all became nothing.\n\nThat universe was annihilated in a single breath.\n\nThen the Heavenly Emperor reached out, and the only thing in that universe not destroyed flew into his palm."
+ sxx_astral_rift.140.desc.no_sphere:0"As the words fell, the Heavenly Emperor appeared in that unfamiliar universe.\n\nIn that universe he stood quietly in the void, seemingly feeling out this brand-new world. The otherworldly cultivators found him and were about to report an enemy attack. Then the Heavenly Emperor slightly released the aura he had always suppressed; a wisp of Immortal Emperor pressure spread instantly. Centered on him, suns went out like candles and the star sea crumbled like dust. Ghastly spatial rifts appeared at once, then in an instant filled the whole universe. Then, like glass breaking, fragments became chunks, chunks became grains, and at last all became nothing.\n\nThat universe was annihilated in a single breath."
+ sxx_astral_rift.140.a:0"This is the Heavenly Emperor..."
+
+ NAME_SXX_Other_World_Intruder:0"Otherworld Coalition"
+ NAME_SXX_Other_World_Intruder_Fleet_1:0"Coalition Vanguard"
+ NAME_SXX_Other_World_Intruder_Fleet_2:0"Coalition Main Force"
+
+ sxx_other_world_intruder.5.name:0"Otherworldly Invaders"
+ sxx_other_world_intruder.5.desc:0"Sensors show that unfamiliar sentient beings have emerged from an astral rift within [event_target:sxx_explorer.GetName]'s borders, plundering in squads every resource they find."
+ sxx_other_world_intruder.5.a:0"What is going on!?"
+
+ sxx_other_world_intruder.6.name:0"Otherworld Rift Closes"
+ sxx_other_world_intruder.6.desc:0"The astral rift to the otherworld has finally closed; the otherworldly invaders can no longer enter our universe!"
+ sxx_other_world_intruder.6.a:0"It is finally shut."
+
+ sxx_other_world_intruder.21.name:0"Saint Luo Heaven"
+ sxx_other_world_intruder.21.desc:0"Among the belongings of an invader we killed, we found a mysterious jade slip. Deciphered, it shows the owner called himself of the “Saint Clan,” from “Saint Luo Heaven.”\n\nThe alien universe we entered was merely a savage plane within a vast world, and Saint Luo Heaven is one of its mightiest planes, said to hold beings called True Immortals.\n\nThis Saint Clan cultivator hid in the savage plane and followed the army to gather intelligence, and we inadvertently killed him. Now we have obtained the communication coordinates of Saint Luo Heaven from his jade slip; perhaps a sufficiently powerful cultivator could tear space and reach it directly..."
+ sxx_other_world_intruder.21.a:0"Excellent."
+
+ r_sxx_sphere:0"Primordial Chaos Spirit Pearl"
+ r_sxx_sphere_desc:0"A mysterious sphere radiating primordial chaos qi; flesh near it feels its blood qi stirred."
+ sxx_sphere_passive_effect:0"§RDevours the flesh of the fallen§!\n§HFlesh Essence§!:§Y[Root.r_sxx_sphere_count]§!"
+ r_sxx_crystal:0"Origin Amethyst"
+ r_sxx_crystal_desc:0"A purple crystal with wondrous patterns on its surface; it absorbs energy from spirit stones."
+ sxx_crystal_passive_effect:0"§RDevours the true essence of the fallen§!\n§HTrue Essence§!:§Y[Root.r_sxx_crystal_count]§!"
+ r_sxx_cube:0"Divine Crystal Cube"
+ r_sxx_cube_desc:0"A plain grey cube with an inexplicable attraction for souls."
+ sxx_cube_passive_effect:0"§RDevours the souls of the fallen§!\n§HSoul Essence§!:§Y[Root.r_sxx_cube_count]§!"
+ relic_sxx_sphere_active_tooltip:0"Consumes §Y10§! §HFlesh Essence§! to condense 1 §M$leader_trait_sxx_sphere$§!"
+ relic_sxx_crystal_active_tooltip:0"Consumes §Y10§! §HTrue Essence§! to condense 1 §M$leader_trait_sxx_crystal$§!"
+ relic_sxx_cube_active_tooltip:0"Consumes §Y10§! §HSoul Essence§! to condense 1 §M$leader_trait_sxx_cube$§!"
+ r_sxx_sphere_count_not_enough:0"§HFlesh Essence§! insufficient"
+ r_sxx_crystal_count_not_enough:0"§HTrue Essence§! insufficient"
+ r_sxx_cube_count_not_enough:0"§HSoul Essence§! insufficient"
+
+ leader_trait_sxx_cube:0"Divine Crystal Demon Elixir"
+ leader_trait_sxx_cube_desc:0"A supreme elixir condensed from soul essence by the Divine Crystal Cube; it effectively strengthens the mind."
+ leader_trait_sxx_crystal:0"Origin Purple Elixir"
+ leader_trait_sxx_crystal_desc:0"A supreme elixir condensed from true essence by the Origin Amethyst; it effectively improves energy control."
+ leader_trait_sxx_sphere:0"Primordial Chaos Elixir"
+ leader_trait_sxx_sphere_desc:0"A supreme elixir condensed from flesh essence by the Primordial Chaos Spirit Pearl; it effectively improves blood qi vitality."

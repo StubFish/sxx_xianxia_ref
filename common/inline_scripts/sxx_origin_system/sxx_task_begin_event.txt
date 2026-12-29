@@ -1,0 +1,176 @@
+title = sxx_task_$TASK$_chain_title
+desc = sxx_task_$TASK$_chain_desc
+picture = GFX_evt_synth_sabotage
+show_sound = event_default
+is_triggered_only = yes
+
+after = {
+    set_timed_country_flag = { flag = sxx_recently_get_task_$TASK$ days = 1800 }
+}
+
+option = {
+    name = OK
+    begin_event_chain = {
+        event_chain = sxx_task_$TASK$_chain
+        target = this
+    }
+    hidden_effect = {
+        country_event = { id = sxx_task_month_pulse.$TASK$ days = 30 }
+        change_variable = { which = sxx_task_num value = 1 }
+        remove_country_flag = sxx_getting_task
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        NOT = { has_country_flag = sxx_change_task_cd_1 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 1
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_1
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        NOT = { has_country_flag = sxx_change_task_cd_2 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 3
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_2
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        has_country_flag = sxx_change_task_cd_2
+        NOT = { has_country_flag = sxx_change_task_cd_3 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 10
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_3
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        has_country_flag = sxx_change_task_cd_2
+        has_country_flag = sxx_change_task_cd_3
+        NOT = { has_country_flag = sxx_change_task_cd_4 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 30
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_4
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        has_country_flag = sxx_change_task_cd_2
+        has_country_flag = sxx_change_task_cd_3
+        has_country_flag = sxx_change_task_cd_4
+        NOT = { has_country_flag = sxx_change_task_cd_5 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 100
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_5
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        has_country_flag = sxx_change_task_cd_2
+        has_country_flag = sxx_change_task_cd_3
+        has_country_flag = sxx_change_task_cd_4
+        has_country_flag = sxx_change_task_cd_5
+        NOT = { has_country_flag = sxx_change_task_cd_6 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 300
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_6
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}
+
+option = {
+    name = sxx_change_task
+    trigger = {
+        has_country_flag = sxx_change_task_cd_1
+        has_country_flag = sxx_change_task_cd_2
+        has_country_flag = sxx_change_task_cd_3
+        has_country_flag = sxx_change_task_cd_4
+        has_country_flag = sxx_change_task_cd_5
+        has_country_flag = sxx_change_task_cd_6
+        NOT = { has_country_flag = sxx_change_task_cd_7 }
+    }
+    inline_script = {
+        script = sxx_origin_system/sxx_coins_cost
+        COINS = 1000
+    }
+    custom_tooltip = sxx_change_task_tooltip
+    hidden_effect = {
+        set_timed_country_flag = {
+            flag = sxx_change_task_cd_7
+            days = 1800
+        }
+        country_event = { id = sxx_origin_system.200 }
+    }
+}

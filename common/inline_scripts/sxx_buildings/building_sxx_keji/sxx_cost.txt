@@ -1,0 +1,11 @@
+cost = {
+    trigger = { owner = { is_ai = no } }
+    minerals = 250
+    mult = $LEVEL$
+}
+cost = {
+    trigger = { owner = { is_ai = no } }
+    sxx_weapon = 10
+    sxx_gongfa = 200
+    mult = $MULT$
+}

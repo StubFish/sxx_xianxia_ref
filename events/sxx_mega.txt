@@ -1,0 +1,272 @@
+namespace = sxx_mega
+
+country_event = {
+	id = sxx_mega.10
+	title = sxx_mega.10.name
+	desc = sxx_mega.10.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = EXCELLENT
+	}
+}
+
+country_event = {
+	id = sxx_mega.11
+	title = sxx_mega.11.name
+	desc = sxx_mega.11.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = EXCELLENT
+	}
+}
+
+country_event = {
+	id = sxx_mega.12
+	title = sxx_mega.12.name
+	desc = sxx_mega.12.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mega.13
+	title = sxx_mega.13.name
+	desc = sxx_mega.13.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = sxx_mega.14
+	title = sxx_mega.14.name
+	desc = sxx_mega.14.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mega.15
+	title = sxx_mega.15.name
+	desc = sxx_mega.15.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = sxx_mega.16
+	title = sxx_mega.16.name
+	desc = sxx_mega.16.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mega.17
+	title = sxx_mega.17.name
+	desc = sxx_mega.17.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = sxx_mega.18
+	title = sxx_mega.18.name
+	desc = sxx_mega.18.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mega.19
+	title = sxx_mega.19.name
+	desc = sxx_mega.19.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = sxx_mega.20
+	title = sxx_mega.20.name
+	desc = sxx_mega.20.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_megastructure_construction
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.10.pills
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_pills value = 1 } }
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = sxx_mega.10.weapon
+		hidden_effect = {
+			fromfromfrom = { change_variable = { which = sxx_star_furnace_weapon value = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mega.100
+	title = sxx_mega.100.name
+	desc = sxx_mega.100.desc
+
+	show_sound = event_mystic_reveal
+	picture = GFX_evt_astral_rift_crystal_3
+	is_triggered_only = yes
+	location = FROM
+
+	option = {
+		name = sxx_mega.100.a
+		custom_tooltip = sxx_mega.100.a.tt
+	}
+}

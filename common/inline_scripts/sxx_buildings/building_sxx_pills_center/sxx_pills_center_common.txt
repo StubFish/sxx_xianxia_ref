@@ -1,0 +1,60 @@
+planet_limit = 1
+
+building_sets = {
+    government
+    sxx_pills
+    industrial
+    foundry
+    factory
+}
+
+potential = {
+    exists = owner
+    owner = { is_sxx_sect = yes }
+}
+
+allow = {
+    is_capital = yes
+    sxx_planet_center_deposit_level_trigger = { CLASS = zhumai LEVEL = $STATE$ }
+}
+
+destroy_trigger = {
+    exists = owner
+    OR = {
+        owner = { is_sxx_sect = no }
+        is_capital = no
+    }
+}
+
+inline_script = { script = sxx_buildings/sxx_high_resources MULT = $MULT$ }
+
+# triggered_planet_modifier = {
+#     potential = {
+#         NOT = { is_planet_class = pc_sxx_heaven }
+#     }
+#     job_sxx_pills_maker_add = 10
+#     mult = $MULT$
+# }
+
+triggered_desc = {
+    text = building_sxx_pills_center_tt
+}
+
+ai_resource_production = {
+    trigger = {
+        always = yes
+    }
+    energy = 1000
+    minerals = 1000
+    food = 1000
+    consumer_goods = 1000
+    alloys = 1000
+    exotic_gases = 1000
+    rare_crystals = 1000
+    volatile_motes = 1000
+    physics_research = 1000
+    society_research = 1000
+    engineering_research = 1000
+    sxx_pills = 100
+    mult = $STATE$
+}

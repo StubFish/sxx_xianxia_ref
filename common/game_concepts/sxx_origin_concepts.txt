@@ -1,0 +1,298 @@
+concept_sxx_mortal = { }
+
+concept_sxx_state_1 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_1.dds"
+}
+
+concept_sxx_state_2 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_2.dds"
+}
+
+concept_sxx_state_3 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_3.dds"
+}
+
+concept_sxx_state_4 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_4.dds"
+}
+
+concept_sxx_state_5 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_5.dds"
+}
+
+concept_sxx_state_6 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_6.dds"
+}
+
+concept_sxx_state_7 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_7.dds"
+}
+
+concept_sxx_state_10 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_10.dds"
+}
+
+concept_sxx_state_13 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_13.dds"
+}
+
+concept_sxx_bd_state_1 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_1.dds"
+}
+concept_sxx_bd_state_3 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_3.dds"
+}
+concept_sxx_bd_state_4 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_4.dds"
+}
+concept_sxx_bd_state_5 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_5.dds"
+}
+concept_sxx_bd_state_8 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_8.dds"
+}
+concept_sxx_bd_state_10 = {
+    icon = "gfx/interface/icons/traits/trait_sxx_bd_10.dds"
+}
+
+concept_sxx_leader_stones_ration_add = { }
+
+concept_sxx_leader_pills_ration_add = { }
+
+concept_sxx_leader_food_ration_add = { }
+
+concept_sxx_leader_xuesha_ration_add = { }
+
+concept_sxx_leader_qiyun_ration_add = { }
+
+concept_sxx_foundation = { }
+
+concept_sxx_leader_age = {}
+
+concept_sxx_talent = { }
+concept_sxx_leader_talent_before = {}
+concept_sxx_leader_talent_after = {}
+concept_sxx_comprehension = { }
+concept_sxx_leader_comp_before = {}
+concept_sxx_leader_comp_after = {}
+
+concept_sxx_fairy_talent = { }
+
+concept_sxx_fairy_comprehension = { }
+
+concept_sxx_other_speed_add = { }
+
+concept_sxx_other_die_add = { }
+
+concept_sxx_lose_from_break_fail = { }
+
+concept_sxx_pd = {
+    icon = "gfx/interface/icons/traits/trait_sxx_potential_depletion.dds"
+}
+
+concept_sxx_daoguo = { }
+
+concept_sxx_blood_lv1 = { }
+
+concept_sxx_blood_lv2 = { }
+
+concept_sxx_blood_lv3 = { }
+
+concept_sxx_blood_lv4 = { }
+
+concept_sxx_blood_lv5 = { }
+
+concept_sxx_blood_lv6 = { }
+
+concept_sxx_state_1_country = { }
+
+concept_sxx_state_2_country = { }
+
+concept_sxx_state_3_country = { }
+
+concept_sxx_state_4_country = { }
+
+concept_sxx_leader_pills_law_exp = { }
+concept_sxx_leader_weapon_law_exp = { }
+concept_sxx_leader_array_law_exp = { }
+concept_sxx_leader_lingmai_law_exp = { }
+concept_sxx_leader_sword_law_exp = { }
+concept_sxx_leader_body_law_exp = { }
+concept_sxx_leader_kongwu_law_exp = { }
+concept_sxx_leader_cibei_law_exp = { }
+concept_sxx_leader_shanle_law_exp = { }
+concept_sxx_leader_dayu_law_exp = { }
+concept_sxx_leader_fennu_law_exp = { }
+concept_sxx_leader_jielv_law_exp = { }
+
+concept_sxx_shengxian_value = { }
+
+concept_sxx_zhumai_scale = { }
+concept_sxx_zhumai_scale_use = { }
+concept_sxx_zhumai_efficiency = { }
+concept_sxx_zhantan_scale = { }
+concept_sxx_zhantan_scale_use = { }
+concept_sxx_zhantan_efficiency = { }
+
+concept_sxx_time_pass = { }
+
+concept_sxx_clone_ss = { }
+concept_sxx_tongxin_ss = { }
+concept_sxx_shadow_ss = { }
+
+concept_sxx_lingqi_add = { }
+concept_sxx_lingqi_average = { }
+concept_sxx_pop_speed_1_add = { }
+concept_sxx_pop_speed_2_add = { }
+concept_sxx_pop_speed_3_add = { }
+
+concept_sxx_leader_xp_add_show = { }
+
+concept_sxx_leader_xp = { }
+concept_sxx_leader_xp_max = { }
+concept_sxx_cultivation = { }
+concept_sxx_normal_cultivation = { }
+concept_sxx_break = { }
+concept_sxx_tianjie = { }
+concept_sxx_pd_breaking_chance_mult = { }
+concept_sxx_speed = { }
+concept_sxx_speed_1 = { }
+concept_sxx_speed_2 = { }
+concept_sxx_speed_3 = { }
+
+concept_sxx_stop_cultivate = { }
+
+concept_sxx_speed_1_max = { }
+concept_sxx_speed_1_add = { }
+concept_sxx_speed_1_rate = { }
+concept_sxx_speed_1_mult = { }
+concept_sxx_speed_1_gongfa_mult = { }
+concept_sxx_speed_1_extra_mult = { }
+concept_sxx_speed_2_add = { }
+concept_sxx_speed_2_rate = { }
+concept_sxx_speed_2_mult = { }
+concept_sxx_speed_2_gongfa_mult = { }
+concept_sxx_speed_2_extra_mult = { }
+concept_sxx_speed_3_add = { }
+concept_sxx_speed_3_rate = { }
+concept_sxx_speed_3_mult = { }
+concept_sxx_speed_3_gongfa_mult = { }
+concept_sxx_speed_3_extra_mult = { }
+concept_sxx_speed_mult = { }
+concept_sxx_speed_base_mult = { }
+concept_sxx_speed_extra_mult = { }
+concept_sxx_speed_job_mult = { }
+concept_sxx_speed_gongfa_mult = { }
+
+concept_sxx_break_success_chance_mult = { }
+
+concept_sxx_break_die_chance_mult = { }
+
+concept_sxx_break_pd_chance_mult = { }
+
+concept_sxx_normal_die_chance_mult = { }
+
+concept_sxx_normal_pd_chance_mult = { }
+
+concept_sxx_cultivator_spawn_chance_mult = { }
+
+concept_sxx_holy_vessel = { }
+
+concept_sxx_fairy_fusion = {}
+
+concept_sxx_practice = {}
+
+concept_sxx_special_body = {}
+
+concept_sxx_leader_law = {}
+
+concept_sxx_law_pills_1 = {}
+concept_sxx_law_weapon_1 = {}
+concept_sxx_law_array_1 = {}
+concept_sxx_law_lingmai_1 = {}
+concept_sxx_law_sword_1 = {}
+concept_sxx_law_body_1 = {}
+concept_sxx_law_kongwu_1 = {}
+concept_sxx_law_cibei_1 = {}
+concept_sxx_law_shanle_1 = {}
+concept_sxx_law_dayu_1 = {}
+concept_sxx_law_fennu_1 = {}
+concept_sxx_law_jielv_1 = {}
+
+concept_sxx_law_pills_2 = {}
+concept_sxx_law_weapon_2 = {}
+concept_sxx_law_array_2 = {}
+concept_sxx_law_lingmai_2 = {}
+concept_sxx_law_sword_2 = {}
+concept_sxx_law_body_2 = {}
+concept_sxx_law_kongwu_2_1 = {}
+concept_sxx_law_kongwu_2_2 = {}
+concept_sxx_law_cibei_2_1 = {}
+concept_sxx_law_cibei_2_2 = {}
+concept_sxx_law_shanle_2_1 = {}
+concept_sxx_law_shanle_2_2 = {}
+concept_sxx_law_dayu_2_1 = {}
+concept_sxx_law_dayu_2_2 = {}
+concept_sxx_law_fennu_2_1 = {}
+concept_sxx_law_fennu_2_2 = {}
+concept_sxx_law_jielv_2_1 = {}
+concept_sxx_law_jielv_2_2 = {}
+
+concept_sxx_law_pills_3 = {}
+concept_sxx_law_weapon_3 = {}
+concept_sxx_law_array_3 = {}
+concept_sxx_law_lingmai_3 = {}
+concept_sxx_law_sword_3 = {}
+concept_sxx_law_body_3 = {}
+concept_sxx_law_kongwu_3 = {}
+concept_sxx_law_cibei_3 = {}
+concept_sxx_law_shanle_3 = {}
+concept_sxx_law_dayu_3 = {}
+concept_sxx_law_fennu_3 = {}
+concept_sxx_law_jielv_3 = {}
+concept_sxx_law_time_3_alt = {}
+concept_sxx_law_time_3 = {}
+
+concept_sxx_law_pills_state_11 = {}
+concept_sxx_law_weapon_state_11 = {}
+concept_sxx_law_array_state_11 = {}
+concept_sxx_law_lingmai_state_11 = {}
+concept_sxx_law_sword_state_11 = {}
+concept_sxx_law_body_state_11 = {}
+concept_sxx_law_kongwu_state_11 = {}
+concept_sxx_law_cibei_state_11 = {}
+concept_sxx_law_shanle_state_11 = {}
+concept_sxx_law_dayu_state_11 = {}
+concept_sxx_law_fennu_state_11 = {}
+concept_sxx_law_jielv_state_11 = {}
+concept_sxx_law_time_state_11 = {}
+
+concept_sxx_law_metal = {}
+concept_sxx_law_wood = {}
+concept_sxx_law_water = {}
+concept_sxx_law_fire = {}
+concept_sxx_law_soil = {}
+
+concept_sxx_law_metal_0 = {}
+concept_sxx_law_wood_0 = {}
+concept_sxx_law_water_0 = {}
+concept_sxx_law_fire_0 = {}
+concept_sxx_law_soil_0 = {}
+
+concept_sxx_law_metal_1 = {}
+concept_sxx_law_wood_1 = {}
+concept_sxx_law_water_1 = {}
+concept_sxx_law_fire_1 = {}
+concept_sxx_law_soil_1 = {}
+
+concept_sxx_law_metal_2 = {}
+concept_sxx_law_wood_2 = {}
+concept_sxx_law_water_2 = {}
+concept_sxx_law_fire_2 = {}
+concept_sxx_law_soil_2 = {}
+
+concept_sxx_law_metal_3 = {}
+concept_sxx_law_wood_3 = {}
+concept_sxx_law_water_3 = {}
+concept_sxx_law_fire_3 = {}
+concept_sxx_law_soil_3 = {}

@@ -1,0 +1,44 @@
+resources = {
+    category = planet_sxx_$CENTER$_dayu_$LEVEL$s
+    produces = {
+        sxx_pills = 20
+        physics_research = 200
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    produces = {
+        trigger = {
+            owner = { has_edict = sxx_xuedan }
+        }
+        sxx_pills = 20
+        physics_research = 200
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    produces = {
+        trigger = {
+            owner = { has_edict = sxx_xuedan_xiuluo }
+        }
+        sxx_pills = 20
+        physics_research = 200
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    upkeep = {
+        food = 100
+        sxx_weapon = 2.5
+        sxx_stones = 25
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    upkeep = {
+        trigger = {
+            owner = { has_edict = sxx_xuedan }
+        }
+        sxx_xuesha = 25
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+    upkeep = {
+        trigger = {
+            owner = { has_edict = sxx_xuedan_xiuluo }
+        }
+        sxx_xuesha = 25
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+}

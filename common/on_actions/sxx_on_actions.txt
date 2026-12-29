@@ -1,0 +1,760 @@
+on_game_start = {
+	events = {
+		sxx_event.1
+	}
+}
+
+on_game_start_country = {
+	events = {
+		sxx_crisis.10
+		sxx_origin.900
+		sxx_cultivation.1
+		sxx_cultivation.100
+		sxx_event.109
+		sxx_leader.200
+	}
+}
+
+# Triggers when pressing begin in the intro window
+# This = country to press begin
+on_press_begin = {
+	events = {
+		sxx_origin.50
+	}
+}
+
+on_monthly_pulse = {
+	events = {
+		sxx_event.110 # 升仙进度 & 阵法更新
+		sxx_event.162 # 埋骨地保持道侣月数增长
+		sxx_enclave.170
+		sxx_crisis.15 # 添加封印
+		sxx_crisis.30 # 重建堕落空间站
+		sxx_crisis.1150
+		sxx_worldup.1020
+		sxx_crisis.2021
+		sxx_worldup.1511
+		sxx_worldup.1600
+		sxx_origin.120
+	}
+}
+
+# this = country
+on_monthly_pulse_country = {
+	events = {
+		sxx_fairy.10001 # 仙界修炼
+		#sxx_fairy.150 # 位面承载力
+		#sxx_break.1
+		#sxx_break.8
+		sxx_event.140 # 修士克隆
+		sxx_worldup.105
+		sxx_event.116 # 自动感应释土
+		sxx_event.160 # 合欢结道侣
+		sxx_event.161 # 合欢道侣月检
+		sxx_event.170 # 骨龄增长岁数累计触发
+		sxx_event.400
+		sxx_event.25 # 每月释修度化仙修人口
+		sxx_enclave.501
+		sxx_shroud.1100 # 无契约则移除诡异超主洞见
+		sxx_leader.200
+	}
+}
+
+# No scope, like on_game_start
+on_yearly_pulse = {
+	events = {
+		sxx_lingmai.500
+		sxx_event.5
+		sxx_event.125
+		sxx_evil_invasion.100
+		#sxx_crisis.65
+		sxx_crisis.1065
+		sxx_worldup.1035
+	}
+}
+
+# this = country
+on_yearly_pulse_country = {
+	events = {
+		sxx_event.90
+		sxx_leader.201
+		sxx_cultivation.1
+		sxx_ai.80 # 需在sxx_event.115之前
+		sxx_event.115
+		sxx_ai.25
+		sxx_ai.32
+		sxx_ai.100
+		sxx_ai.150
+		sxx_ai.155
+		sxx_ai.165
+		sxx_ai.170
+		sxx_ai.175
+		sxx_ai.200
+		sxx_ai.210
+		sxx_ai.300
+		sxx_event.148
+		sxx_event.212
+		sxx_event.24 # 非释修国家每年释修人口还原
+	}
+	random_events = {
+		100 = 0
+		10 = sxx_shroud.150
+		10 = sxx_shroud.250
+		10 = sxx_shroud.350
+		10 = sxx_shroud.450
+	}
+}
+
+# this = country
+on_five_year_pulse_country = {
+	events = {
+		sxx_practice.2000
+		sxx_other_event.1000
+		sxx_origin.170 # 玄道子弟移交禁地
+		sxx_cultivation.100
+	}
+	random_events = {
+		#75 = 0 ?
+		25 = sxx_precursor.10000	# Private Collector has an artifact (previously: MTTH 20 years)
+		25 = sxx_precursor.10001	# Precursor Anomaly found (previously: MTTH 20 years)
+		#25 = sxx_precursor.311	# Neighbor offers to sell an artifact (previously: MTTH 20 years)
+		#25 = sxx_precursor.314	# Neighbor gifts an artifact (previously: MTTH 20 years)
+	}
+}
+
+# No scope, like on_game_start
+on_five_year_pulse = {
+	events = {
+		sxx_fairy.500
+	}
+}
+
+# this = country
+on_decade_pulse_country = {
+	events = {
+		sxx_other_event.520
+	}
+}
+
+on_colony_10_years_old = {
+	events = {
+		sxx_other_event.400
+	}
+}
+
+# Fires for each planet every 5 years (counting up from colonisation date, includes home planet)
+on_colony_5_year_pulse = {
+	events = {
+	}
+	random_events = {
+		10 = sxx_other_event.370
+		100 = 0
+	}
+}
+
+# No scope, like on_game_start
+# Does not run when loading MP saves due to OOS concerns
+on_single_player_save_game_load = {
+	events = {
+
+	}
+}
+
+# Scope: Leader (after assignment)
+on_leader_assigned = {
+	events = {
+		sxx_crisis.45
+	}
+}
+
+# Executed as a leader has died
+# This = Country
+# From = Leader
+on_leader_death = {
+	events = {
+		sxx_leader.10 # 领袖复活变船
+	}
+}
+
+# A pop has been added to the planet
+# Root = pop
+# From = planet
+# local_pop_amount = variable of how much was grown
+on_pop_group_added = {
+	events = {
+
+	}
+}
+
+# A planet has been colonized.
+# Scope = Planet
+on_colonized = {
+	events = {
+		sxx_event.15
+		sxx_event.21
+		sxx_task.30
+	}
+}
+
+#Fired whenever a new owner is set for a planet,
+#be it after a war or through a trade
+#From = Country scope (new owner)
+#This = Planet scope
+on_planet_transfer = {
+	events = {
+		sxx_other_event.100 # 德罗
+		sxx_origin.260
+	}
+}
+
+# Planet has been terraformed
+# This = Planet
+# From = Terraforming country
+on_terraforming_complete = {
+	events = {
+		sxx_task.20
+	}
+}
+
+#From = Planet/Starbase/Megastructure scope
+#This = Fleet scope
+on_fleet_enter_orbit = {
+	events = {
+		sxx_event.30 # 陆军登陆轰炸
+		sxx_ai.11 # 升空防御
+		sxx_other_world_intruder.10
+		sxx_crisis.1100
+		sxx_worldup.1030
+		sxx_worldup.10
+	}
+}
+
+# a new leader is generated for an empire, to be available for recruitment
+# scope: country, from: leader
+on_leader_spawned = {
+	events = {
+		#sxx_event.200
+	}
+}
+
+# Executed as a leader is hired
+# This = Leader
+on_leader_hired = {
+	events = {
+
+	}
+}
+
+# Executed as a leader has been fired
+# This = Country
+# From = Leader
+on_leader_fired = {
+	events = {
+		sxx_fairy.400
+		sxx_leader.20
+	}
+}
+
+# Executed when a new heir is appointed
+# This = Heir
+on_new_heir = {
+	events = {
+	}
+}
+
+# Executed as new ruler has been set
+# This = Country
+on_ruler_set = {
+	events = {
+		sxx_leader.100
+		sxx_leader.200
+	}
+}
+
+# Triggers when a Special Project to apply a species modification template has completed.
+# Note that this will trigger once for each combination of planet & original species.
+#
+# This = Country
+# From = Species ( Post Modification )
+on_modification_complete = {
+	events = {
+		sxx_event.210
+		sxx_event.211
+	}
+}
+
+# A fleet has entered a system | See also: on_fleet_auto_move_arrival
+# Scope = Fleet
+# From = System
+on_entering_system_fleet = {
+	events = {
+		sxx_ai.10
+		sxx_crisis.1055
+		sxx_worldup.1050
+		sxx_worldup.30
+		sxx_test.10001
+		sxx_test.10002
+	}
+}
+
+# Triggers when trying to open the diplomacy view for countries with custom diplomacy.
+# Country scope
+# This = target country (player)
+# From = source country
+on_custom_diplomacy = {
+	events = {
+		sxx_origin_system.2
+		sxx_enclave.100
+		sxx_enclave.157
+	}
+}
+
+# Triggered when two empires discover each other
+# This = Empire 1
+# From = Empire 2
+# Fromfromfrom = System where contact occurred
+on_first_contact = {
+	events = {
+		#sxx_enclave.101
+		sxx_crisis.21
+	}
+}
+
+# Triggered when a first contact process is finished
+# This = first contact scope
+# From = other country
+on_first_contact_finished = {
+	events = {
+		sxx_evil_invasion.5
+		sxx_origin.250
+	}
+}
+
+# A ship has surveyed a planet.
+# Scope = Ship
+# From = Planet
+on_survey_planet = {
+	events = {
+		sxx_origin.55
+		sxx_task.500
+	}
+	random_events = {
+		#100 = 0 ?
+		6 = sxx_precursor.1		# 天鼎
+		6 = sxx_precursor.201	# 万剑
+		6 = sxx_precursor.401	# 禁神
+		6 = sxx_precursor.601	# 修罗
+		6 = sxx_precursor.801	# 观天
+	}
+}
+
+# This = Aggressor Fleet
+# From = Attacked Fleet
+# FromFrom = Additional Attacked Fleet (if part of ongoing combat)
+# FromFromFrom = Additional Attacked Fleet (if part of ongoing combat)
+on_fleet_combat_joined_attacker = {
+	events = {
+	#	sxx_crisis.1800 # 未启用
+	}
+}
+
+# This = Attacked Fleet
+# From = Aggressor Fleet
+# FromFrom = Additional Attacked Fleet (if joining ongoing combat)
+# FromFromFrom = Additional Attacked Fleet (if joining ongoing combat)
+on_fleet_combat_joined_defender = {
+	events = {
+	#	sxx_crisis.1800 # 未启用
+	}
+}
+
+# This = owner of fleet 1 (destroyed)
+# From = owner of fleet 2 (combatant)
+# FromFrom = fleet 1
+# FromFromFrom = fleet 2
+on_fleet_destroyed_victim = {
+	events = {
+	}
+}
+
+# This = owner of fleet 1 (combatant)
+# From = owner of fleet 2 (destroyed)
+# FromFrom = fleet 1
+# FromFromFrom = fleet 2
+on_fleet_destroyed_perp = {
+	events = {
+		sxx_lingmai.100
+		sxx_event.80
+		sxx_event.81
+	}
+}
+
+# This = owner of ship 1 (destroyed)
+# From = owner of ship 2 (combatant)
+# FromFrom = ship 1
+# FromFromFrom = ship 2
+on_ship_destroyed_victim = {
+	events = {
+		sxx_enclave.140
+		sxx_crisis.1500
+		sxx_crisis.1900
+		sxx_worldup.1200
+		sxx_crisis.2020
+		sxx_worldup.1510
+		sxx_worldup.1550
+		sxx_worldup.1551
+	#	sxx_event.160
+	}
+}
+
+# This = owner of ship 1 (combatant)
+# From = owner of ship 2 (destroyed)
+# FromFrom = ship 1
+# FromFromFrom = ship 2
+on_ship_destroyed_perp = {
+	events = {
+		sxx_lingmai.200
+		sxx_crisis.1045
+		sxx_worldup.1045
+		sxx_other_event.60
+		sxx_other_world_intruder.20
+		sxx_task.80
+		sxx_task.85
+		sxx_task.90
+		sxx_task.95
+		sxx_task.100
+		sxx_task.120
+		sxx_task.130
+		sxx_task.131
+		sxx_task.132
+		sxx_task.133
+		sxx_task.134
+		sxx_task.135
+		sxx_task.136
+		sxx_task.137
+		sxx_task.138
+		sxx_task.139
+		sxx_task.140
+	}
+}
+
+# This = damaged ship
+# From = attacker ship
+on_damage_taken = {
+	events = {
+
+	}
+}
+
+# This = owner of ship
+# From = disbanded ship
+on_ship_disbanded = {
+	events = {
+		sxx_event.7
+	}
+}
+
+# This = owner of fleet
+# From = disbanded fleet
+on_fleet_disbanded = {
+	events = {
+		sxx_event.8
+	}
+}
+
+# This = starbase being destroyed (not ship!)
+# From = fleet that destroyed the starbase
+on_starbase_destroyed = {
+	events = {
+	#	sxx_crisis.1050
+	}
+}
+
+#This = destroyed country
+#From = optional, destroyer (country)
+on_country_destroyed = {
+	events = {
+		sxx_crisis.2000
+		sxx_worldup.1300
+		sxx_task.65
+		sxx_task.67
+		sxx_task.70
+		sxx_task.71
+		sxx_task.72
+		sxx_task.73
+		sxx_task.74
+		sxx_task.180
+		sxx_task.185
+	}
+}
+
+# A country has increased the level of a tech, use last_increased_tech trigger to check tech and level.
+# This = Country
+on_tech_increased = {
+	events = {
+
+	}
+}
+
+# This = owner of fleet 1
+# From = owner of fleet 2
+# FromFrom = fleet 1
+# FromFromFrom = fleet 2
+on_entering_battle = {
+	events = {
+		sxx_event.83
+		sxx_enclave.155
+		sxx_fairy.2000
+		sxx_ai.20
+	}
+}
+
+# This = fleet
+# Fires when a fleet exits combat (either because it won, lost, or any reason)
+# This is fired once for every fleet that was in combat (which is not the case for on_space_battle_won/lost)
+on_fleet_exit_battle = {
+	events = {
+		sxx_fairy.2005
+		sxx_fairy.2006
+	}
+}
+
+# A war is beginning, executed for every country in the war.
+# Root = Country
+# From = War
+on_war_beginning = {
+	events = {
+		sxx_origin.110
+	}
+}
+
+# A war has been won
+# Root = Winner Warleader
+# From = Loser Warleader
+# FromFrom = War
+on_war_won = {
+	events = {
+		sxx_task.50
+		sxx_task.60
+	}
+}
+
+#A building construction has been completed.
+# This = Planet
+on_building_complete = {
+	events = {
+
+	}
+}
+
+# A building construction has been completed, which is an upgrade of previous building.
+# This = Planet
+on_building_upgraded = {
+	events = {
+
+	}
+}
+
+#You have changed the location of your capital. Also called when a country's capital is first set e.g. during galaxy creation (but then FROM is not set)
+#this/root = new capital
+#from = old capital
+on_capital_changed = {
+	events = {
+
+	}
+}
+
+# A ship has been built
+# Root = Ship
+# From = Planet
+on_ship_built = {
+	events = {
+
+	}
+}
+
+# THIS = Ship
+on_jump_drive = {
+	events = {
+		sxx_crisis.2045
+	}
+}
+
+# Executed just as country is changing its government, before the new one is applied
+# THIS = country
+on_pre_government_changed = {
+	events = {
+		sxx_event.105
+	}
+}
+
+# Executed just as country is changing its government, after the new one is applied
+# THIS = country
+on_post_government_changed = {
+	events = {
+		sxx_event.106
+		sxx_event.132 # 添加组装傀儡科技
+	}
+}
+
+# fires when a country releases a sector as a vassal
+# This = released vassal
+# From = overlord
+on_released_as_vassal = {
+	events = {
+		sxx_event.150
+	}
+}
+
+# scope有问题，this好像是工程船，from错误
+on_building_starbase_fe_outpost = {
+	events = {
+		sxx_crisis.35
+	}
+}
+
+on_arch_site_finished = {
+	events = {
+		sxx_task.200
+	}
+}
+
+# Planets starts being terraformed
+# This = Planet
+# From = Terraforming country
+on_terraforming_begun = {
+	events = {
+		sxx_lingmai.105 # Remembers original Planet Class
+	}
+}
+
+
+# Scope:
+# this/root = planet that have been fired upon
+# from = fleet that fired
+#on_destroy_planet_with_PLANET_DESTRUCTION_COMPONENT = {
+#	events = {
+#		planet_destruction.1
+#	}
+#}
+
+# Note: The _queued on_actions also fire when the command is made even if there is nothing else in the queue
+# Similarly, the _unqueued on_actions fire even if you cancel the order while the weapon is on the wind-up to fire
+# They use the same scopes as the standard events
+
+on_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX_DAOZU_queued = {
+	events = {
+		sxx_planet_destruction.50
+	}
+}
+
+on_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX_DAOZU = {
+	events = {
+		#sxx_task.270
+		sxx_planet_destruction.51
+	}
+}
+
+on_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX_FAIRY = {
+	events = {
+		#sxx_other_event.1100
+		sxx_task.270
+		sxx_planet_destruction.1
+	}
+}
+
+on_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX = {
+	events = {
+		#sxx_other_event.1100
+		#sxx_task.270
+		sxx_planet_destruction.1
+	}
+}
+
+on_destroy_planet_with_PLANET_KILLER_CRACKER_SXX = {
+	events = {
+		#sxx_other_event.1100
+		#sxx_task.270
+		sxx_planet_destruction.5
+	}
+}
+
+on_destroy_planet_with_PLANET_KILLER_NEUTRON_SXX = {
+	events = {
+		#sxx_other_event.1100
+		#sxx_task.270
+		sxx_planet_destruction.10
+	}
+}
+
+on_sxx_ship_law_pills_activated = {
+	events = {
+		sxx_law.110
+	}
+}
+on_sxx_ship_law_weapon_activated = {
+	events = {
+		sxx_law.120
+	}
+}
+on_sxx_ship_law_array_activated = {
+	events = {
+		sxx_law.130
+	}
+}
+on_sxx_ship_law_lingmai_activated = {
+	events = {
+		sxx_law.140
+	}
+}
+on_sxx_ship_law_sword_activated = {
+	events = {
+		sxx_law.150
+	}
+}
+on_sxx_ship_law_body_activated = {
+	events = {
+		sxx_law.160
+	}
+}
+on_sxx_ship_law_time_activated = {
+	events = {
+		sxx_law.170
+	}
+}
+
+on_sxx_ship_daozu_ex_activated = {
+	events = {
+		sxx_law.200
+	}
+}
+on_sxx_ship_daozu_planet_activated = {
+	events = {
+		sxx_law.210
+	}
+}
+
+
+# 被替换：from
+# 替换者：this
+on_sxx_leader_replaced_by_cloned = {
+	events = {
+		sxx_leader.1000
+	}
+}
+
+# Fired when a country delves, no matter the result
+# This = Country
+on_shroud_delve = {
+	random_events = {
+		1 = sxx_shroud.2
+	}
+}
+
+# Fired when a country delves but finds nothing of interest
+# This = Country
+on_patron_delve_failed = {
+	random_events = {
+		1000 = sxx_shroud.1
+	}
+}

@@ -1,0 +1,562 @@
+# 半步道祖 盾甲血超过+4400 开始溢出
+# 道祖 攻击超过+700% T槽攻击最大值在60%易伤时开始溢出（单剑道祖+750%）
+
+utility_component_template = {
+	key = "LARGE_FAIRY_SXX_SHIELD"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = 0
+
+	modifier = {
+		ship_shield_add = 1000
+	}
+	#triggered_ship_design_modifier = {
+	#	potential = {
+	#		is_ship_size = sxx_cultivator
+	#	}
+	#	ship_shield_add = 1
+	#	mult = sxx_cultivator_shield_value
+	#}
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_BEAM"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_beam"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "gatebuilder_titan_weapon"
+	tags = { weapon_type_sxx_cultivator }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+
+	on_hit = {
+		sxx_law_hit_effect = yes
+	}
+
+	damage = {
+		min = 160
+		max = 240
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 160
+	accuracy = 1
+	tracking = 1
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+weapon_component_template = {
+	key = "SXX_FAIRY_BEAM_AOE"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_beam"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "gatebuilder_titan_weapon"
+	tags = { weapon_type_sxx_cultivator }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+
+	on_hit = {
+		sxx_law_hit_effect = yes
+	}
+
+	damage = {
+		min = 160
+		max = 240
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 160
+	accuracy = 1
+	tracking = 1
+
+	collateral_damage = 100
+	collateral_range = 80
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_LANCE"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_lance"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "sxx_fairy_lance"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 80
+		max = 120
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 120
+	range = 120
+	accuracy = 1
+	tracking = 0.9
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_S"
+	size = small
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_s"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "blue_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 10
+		max = 15
+	}
+	windup = {
+		min = 1
+		max = 2
+	}
+	total_fire_time = 40
+	range = 60
+	accuracy = 1
+	tracking = 0.6
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_M"
+	size = medium
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_m"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "uv_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 20
+		max = 30
+	}
+	windup = {
+		min = 2
+		max = 3
+	}
+	total_fire_time = 60
+	range = 80
+	accuracy = 1
+	tracking = 0.7
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_L"
+	size = large
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_l"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "xray_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 40
+		max = 60
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 80
+	range = 100
+	accuracy = 1
+	tracking = 0.8
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_PD"
+	size = point_defence
+	entity = "invisible_turret_entity"
+	type = point_defence
+
+	icon = "GFX_ship_part_sxx_pd"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "infrared_laser_s"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_point_defense screen }
+	damage = {
+		min = 1
+		max = 2
+	}
+	windup = {
+		min = 0.2
+		max = 0.3
+	}
+	total_fire_time = 2
+	range = 40
+	accuracy = 1
+	tracking = 0.5
+
+	resources = {
+		category = ship_components
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	hidden = yes
+}
+
+############################# 体修 ##########################
+
+weapon_component_template = {
+	key = "SXX_FAIRY_BEAM_2"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_beam"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "gatebuilder_titan_weapon"
+	tags = { weapon_type_sxx_cultivator }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+
+	on_hit = {
+		sxx_law_hit_effect = yes
+	}
+
+	damage = {
+		min = 160
+		max = 240
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 80
+	accuracy = 1
+	tracking = 1
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_BEAM_AOE_2"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_beam"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "gatebuilder_titan_weapon"
+	tags = { weapon_type_sxx_cultivator }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+
+	on_hit = {
+		sxx_law_hit_effect = yes
+	}
+
+	damage = {
+		min = 160
+		max = 240
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 80
+	accuracy = 1
+	tracking = 1
+
+	collateral_damage = 100
+	collateral_range = 80
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_LANCE_2"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_fairy_lance"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "sxx_fairy_lance"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 80
+		max = 120
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 120
+	range = 60
+	accuracy = 1
+	tracking = 0.9
+
+	resources = {
+		category = ship_components
+	}
+
+	target_weights = {
+		sxx_cultivator = 5
+		titan = 3
+		battleship = 2
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_S_2"
+	size = small
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_s"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "blue_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 10
+		max = 15
+	}
+	windup = {
+		min = 1
+		max = 2
+	}
+	total_fire_time = 40
+	range = 30
+	accuracy = 1
+	tracking = 0.6
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_M_2"
+	size = medium
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_m"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "uv_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 20
+		max = 30
+	}
+	windup = {
+		min = 2
+		max = 3
+	}
+	total_fire_time = 60
+	range = 40
+	accuracy = 1
+	tracking = 0.7
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_WEAPON_L_2"
+	size = large
+	entity = "invisible_turret_entity"
+	type = instant
+
+	icon = "GFX_ship_part_sxx_weapon_l"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "xray_laser_l"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 40
+		max = 60
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 80
+	range = 50
+	accuracy = 1
+	tracking = 0.8
+
+	resources = {
+		category = ship_components
+	}
+
+	hidden = yes
+}
+
+weapon_component_template = {
+	key = "SXX_FAIRY_PD_2"
+	size = point_defence
+	entity = "invisible_turret_entity"
+	type = point_defence
+
+	icon = "GFX_ship_part_sxx_pd"
+	icon_frame = 1
+	power = 0
+
+	projectile_gfx = "infrared_laser_s"
+	tags = { weapon_type_sxx_cultivator }
+	ai_tags = { weapon_role_point_defense screen }
+	damage = {
+		min = 1
+		max = 2
+	}
+	windup = {
+		min = 0.2
+		max = 0.3
+	}
+	total_fire_time = 2
+	range = 20
+	accuracy = 1
+	tracking = 0.5
+
+	resources = {
+		category = ship_components
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	hidden = yes
+}

@@ -1,0 +1,215 @@
+sxx_auction_set_ai_highest_price = {
+    set_variable = { which = sxx_auction_ai_highest_price value = value:sxx_auction_ai_highest_price_base } # 灵石库存被剩余场次均分
+    random_list = { # 最高心理价位随机波动
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.1 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.2 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.3 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.4 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.5 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.6 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.7 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.8 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 1.9 } }
+        10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.1 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.2 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.3 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.4 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.5 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.6 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.7 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.8 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 2.9 } }
+        #10 = { multiply_variable = { which = sxx_auction_ai_highest_price value = 3 } }
+    }
+    if = {
+        limit = {
+            event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = 1 } }
+        }
+        multiply_variable = { which = sxx_auction_ai_highest_price value = 0.5 } # 第一场最高心理价位减半
+    }
+    if = {
+        limit = {
+            check_variable = { which = sxx_auction_ai_highest_price value < sxx_auction_base_price }
+        }
+        random_list = {
+            50 = { set_variable = { which = sxx_auction_ai_highest_price value = 500000000 } } # 若灵石均分后出不起价，有概率孤注一掷当前拍品
+            50 = {
+                modifier = {
+                    factor = 0
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = @sxx_auction_things_total } } # 最后一场不会放弃
+                }
+            }
+        }
+    }
+    if = {
+        limit = {
+            event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_state value = @sxx_auction_things_total } }
+        }
+        set_variable = { which = sxx_auction_ai_highest_price value = 500000000 } # 最后一场全力竞争
+    }
+}
+
+sxx_aution_create_other_country = {
+    create_country = {
+        name = "NAME_Sxx_Auction_Other_Country_1"
+        species = random
+        type = default
+        auto_delete = no
+        authority = auth_sxx_sect
+        effect = {
+            set_country_flag = sxx_aution_other_country
+            add_modifier = { modifier = sxx_resource_max_modifier_temp }
+            calculate_modifier = yes
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session1 } # 每场+10000
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session2 } # 每场+50000
+            }
+            every_playable_country = {
+                limit = {
+                    is_ai = no
+                }
+                establish_communications_no_message = prev
+            }
+        }
+    }
+    create_country = {
+        name = "NAME_Sxx_Auction_Other_Country_2"
+        species = random
+        type = default
+        auto_delete = no
+        authority = auth_sxx_sect
+        effect = {
+            set_country_flag = sxx_aution_other_country
+            add_modifier = { modifier = sxx_resource_max_modifier_temp }
+            calculate_modifier = yes
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session1 } # 每场+10000
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session2 } # 每场+50000
+            }
+            every_playable_country = {
+                limit = {
+                    is_ai = no
+                }
+                establish_communications_no_message = prev
+            }
+        }
+    }
+    create_country = {
+        name = "NAME_Sxx_Auction_Other_Country_3"
+        species = random
+        type = default
+        auto_delete = no
+        authority = auth_sxx_sect
+        effect = {
+            set_country_flag = sxx_aution_other_country
+            add_modifier = { modifier = sxx_resource_max_modifier_temp }
+            calculate_modifier = yes
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session1 } # 每场+10000
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session2 } # 每场+50000
+            }
+            every_playable_country = {
+                limit = {
+                    is_ai = no
+                }
+                establish_communications_no_message = prev
+            }
+        }
+    }
+    create_country = {
+        name = "NAME_Sxx_Auction_Other_Country_4"
+        species = random
+        type = default
+        auto_delete = no
+        authority = auth_sxx_sect
+        effect = {
+            set_country_flag = sxx_aution_other_country
+            add_modifier = { modifier = sxx_resource_max_modifier_temp }
+            calculate_modifier = yes
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session1 } # 每场+10000
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session2 } # 每场+50000
+            }
+            every_playable_country = {
+                limit = {
+                    is_ai = no
+                }
+                establish_communications_no_message = prev
+            }
+        }
+    }
+    create_country = {
+        name = "NAME_Sxx_Auction_Other_Country_5"
+        species = random
+        type = default
+        auto_delete = no
+        authority = auth_sxx_sect
+        effect = {
+            set_country_flag = sxx_aution_other_country
+            add_modifier = { modifier = sxx_resource_max_modifier_temp }
+            calculate_modifier = yes
+            if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 1 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session1 } # 每场+10000
+            }
+            else_if = {
+                limit = {
+                    event_target:sxx_wanjiechamber_country = { check_variable = { which = sxx_auction_session value = 2 } }
+                }
+                add_resource = { sxx_stones = @sxx_auction_other_country_stones_session2 } # 每场+50000
+            }
+            every_playable_country = {
+                limit = {
+                    is_ai = no
+                }
+                establish_communications_no_message = prev
+            }
+        }
+    }
+}
+
+sxx_aution_delete_other_country = {
+    every_country = {
+        limit = {
+            has_country_flag = sxx_aution_other_country
+        }
+        set_country_type = global_event
+        destroy_country = yes
+    }
+}

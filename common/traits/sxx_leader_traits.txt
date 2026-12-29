@@ -1,0 +1,1207 @@
+@sxx_trait_selectable_weight = 100000
+@sxx_trait_ai_weight = 20000
+
+################################################################# 行政官 #####################################################
+
+leader_trait_sxx_huiyan = {
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = scientist
+		ICON = GFX_leader_trait_sxx_huiyan
+		RARITY = veteran
+		COUNCIL = no
+		TIER = none
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_shengxian_monthly_add = 25
+		mult = value:sxx_leader_state_pow
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_stones_mine_lv1 = {
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = GFX_leader_trait_sxx_stones_mine
+		RARITY = veteran
+		COUNCIL = no
+		TIER = 1
+	}
+	triggered_self_modifier = {
+		potential = {
+			exists = planet
+			planet = { has_sxx_lingmai = yes }
+		}
+		leader_officials_sxx_stones_produces_add = 7.5
+		leader_officials_minerals_produces_add = 5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_stones_miners_sxx_stones_produces_add = 0.75
+		planet_sxx_cult_stones_miners_minerals_produces_add = 0.5
+		planet_sxx_secular_stones_miners_sxx_stones_produces_add = 0.15
+		planet_sxx_secular_stones_miners_minerals_produces_add = 0.1
+		mult = sxx_leader_state
+	}
+	triggered_desc = {
+		text = leader_trait_sxx_stones_mine_tt
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	opposites = {
+		leader_trait_sxx_food_breeding_lv1
+		leader_trait_sxx_food_breeding_lv2
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+leader_trait_sxx_stones_mine_lv2 = {
+	replace_traits = { "leader_trait_sxx_stones_mine_lv1" }
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = GFX_leader_trait_sxx_stones_mine
+		RARITY = veteran
+		COUNCIL = no
+		TIER = 2
+	}
+	triggered_self_modifier = {
+		potential = {
+			exists = planet
+			planet = { has_sxx_lingmai = yes }
+		}
+		leader_officials_sxx_stones_produces_add = 15
+		leader_officials_minerals_produces_add = 10
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_stones_miners_sxx_stones_produces_add = 1.5
+		planet_sxx_cult_stones_miners_minerals_produces_add = 1
+		planet_sxx_secular_stones_miners_sxx_stones_produces_add = 0.3
+		planet_sxx_secular_stones_miners_minerals_produces_add = 0.2
+		mult = sxx_leader_state
+	}
+	triggered_desc = {
+		text = leader_trait_sxx_stones_mine_tt
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+		has_base_skill >= 9
+	}
+	opposites = {
+		leader_trait_sxx_food_breeding_lv1
+		leader_trait_sxx_food_breeding_lv2
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_food_breeding_lv1 = {
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = GFX_leader_trait_sxx_food_breeding
+		RARITY = veteran
+		COUNCIL = no
+		TIER = 1
+	}
+	triggered_self_modifier = {
+		potential = {
+			exists = planet
+			planet = { has_sxx_lingmai = yes }
+		}
+		leader_officials_food_produces_add = 15
+		leader_officials_sxx_stones_upkeep_add = 0.625
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_farmer_disciples_food_produces_add = 1.5
+		planet_sxx_secular_farmer_disciples_food_produces_add = 0.3
+		mult = sxx_leader_state
+	}
+	triggered_desc = {
+		text = leader_trait_sxx_food_breeding_tt
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	opposites = {
+		leader_trait_sxx_stones_mine_lv1
+		leader_trait_sxx_stones_mine_lv2
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+leader_trait_sxx_food_breeding_lv2 = {
+	replace_traits = { "leader_trait_sxx_food_breeding_lv1" }
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = official
+		ICON = GFX_leader_trait_sxx_food_breeding
+		RARITY = veteran
+		COUNCIL = no
+		TIER = 2
+	}
+	triggered_self_modifier = {
+		potential = {
+			exists = planet
+			planet = { has_sxx_lingmai = yes }
+		}
+		leader_officials_food_produces_add = 30
+		leader_officials_sxx_stones_upkeep_add = 1.25
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_farmer_disciples_food_produces_add = 3
+		planet_sxx_secular_farmer_disciples_food_produces_add = 0.6
+		mult = sxx_leader_state
+	}
+	triggered_desc = {
+		text = leader_trait_sxx_food_breeding_tt
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+		has_base_skill >= 9
+	}
+	opposites = {
+		leader_trait_sxx_stones_mine
+		leader_trait_sxx_stones_mine_2
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_zhongqi = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_zhongqi
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_speed_mult = -0.1
+		leaders_produces_mult = 0.5
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+leader_trait_sxx_guanli = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_guanli
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	triggered_councilor_modifier = {
+		potential = {
+			is_ruler = yes
+		}
+		sxx_speed_extra_mult = 0.02
+		leaders_produces_mult = 0.03
+		mult = sxx_leader_state
+	}
+	triggered_desc = {
+		text = leader_trait_sxx_guanli_tt
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+		is_ruler = yes
+	}
+	leader_class = { official }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+		factor = 2
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+################################################################# 科学官 #####################################################
+
+leader_trait_sxx_gongfa_produce_lv1 = {
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_gongfa_produce
+		RARITY = veteran
+		COUNCIL = no
+		TIER = 1
+	}
+	inline_script = { script = sxx_leader_trait/sxx_leader_gongfa_produces AMOUNT = 1 }
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { scientist }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_gongfa_produce_lv2 = {
+	leader_trait_type = veteran
+	replace_traits = { "leader_trait_sxx_gongfa_produce_lv1" }
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_gongfa_produce
+		RARITY = paragon
+		COUNCIL = no
+		TIER = 2
+	}
+	inline_script = { script = sxx_leader_trait/sxx_leader_gongfa_produces AMOUNT = 2 }
+	self_modifier = {
+		sxx_leader_comp_before_add = 5
+	}
+	on_gained_effect = {
+		sxx_leader_change_value = { COMP = 5 }
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+		has_base_skill >= 9
+	}
+	leader_class = { scientist }
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_jiangdao = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_jiangdao
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	planet_modifier = {
+		pop_cat_sxx_xiuxianzhe_3_happiness = 0.05
+		pop_cat_sxx_xiuxianzhe_2_happiness = 0.05
+		pop_cat_sxx_xiuxianzhe_1_happiness = 0.05
+	}
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_pop_speed_mult = 0.05
+		mult = sxx_leader_state
+	}
+	leader_potential_add = {
+		NOR = {
+			has_ethic = ethic_authoritarian
+			is_fanatic_authoritarian = yes
+		}
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { scientist }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+		inline_script = paragon/governor_weight_mult
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+################################################################# 指挥官 #####################################################
+
+leader_trait_sxx_wuchi = {
+	leader_trait_type = veteran
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_wuchi
+		RARITY = veteran
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_leader_attack_mult = 0.25
+		sxx_speed_mult = 0.05
+		sxx_break_success_chance_mult = 0.05
+		sxx_pd_breaking_chance_mult = 0.1
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { commander }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+}
+
+leader_trait_sxx_doufa = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_doufa
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_leader_attack_mult = 0.5
+		sxx_leader_shield_add = 250
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { commander }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+############################################################### 通用 ##########################################################
+
+leader_trait_sxx_xiulian = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_xiulian
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_speed_mult = 0.3
+		leaders_produces_mult = -0.2
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_wuchi
+	}
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+leader_trait_sxx_wudao = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_wudao
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_leader_comp_before_add = 15
+	}
+	on_gained_effect = {
+		sxx_leader_change_value = { COMP = 15 }
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+leader_trait_sxx_hongchen = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/icon
+		CLASS = leader
+		ICON = GFX_leader_trait_sxx_hongchen
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	self_modifier = {
+		sxx_speed_mult = 0.1
+		sxx_leader_law_exp_extra_gain = 0.1
+		sxx_normal_pd_chance_mult = -0.25
+		sxx_pd_breaking_chance_mult = 0.25
+		sxx_leader_comp_before_add = 5
+	}
+	on_gained_effect = {
+		sxx_leader_change_value = { COMP = 5 }
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_tanwu_1
+		leader_trait_sxx_tanwu_2
+		leader_trait_sxx_xinmo_1
+		leader_trait_sxx_xinmo_2
+	}
+	selectable_weight = {
+		weight = @sxx_trait_selectable_weight
+	}
+	ai_weight = @sxx_trait_ai_weight
+	background_icon = "GFX_leader_background_destiny_1"
+}
+
+########################################################### 随机负面 ##########################################################
+leader_trait_sxx_tanwu_1 = {
+	leader_trait_type = negative
+	inline_script = {
+		script = trait/icon_negative
+		ICON = GFX_leader_trait_sxx_tanwu
+		COUNCIL = no
+		TIER = 1
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = commander }
+		leader_commanders_sxx_stones_upkeep_add = 0.5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = official }
+		leader_officials_sxx_stones_upkeep_add = 0.5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = scientist }
+		leader_scientists_sxx_stones_upkeep_add = 0.5
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_hongchen
+	}
+	selectable_weight = {
+		weight = 50
+	}
+}
+
+leader_trait_sxx_tanwu_2 = {
+	leader_trait_type = negative
+	replace_traits = { "leader_trait_sxx_tanwu_1" }
+	inline_script = {
+		script = trait/icon_negative
+		ICON = GFX_leader_trait_sxx_tanwu
+		COUNCIL = no
+		TIER = 2
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = commander }
+		leader_commanders_sxx_stones_upkeep_add = 1
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = official }
+		leader_officials_sxx_stones_upkeep_add = 1
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	triggered_self_modifier = {
+		potential = { leader_class = scientist }
+		leader_scientists_sxx_stones_upkeep_add = 1
+		mult = value:sxx_leader_state_pow_time_factor
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_hongchen
+	}
+	selectable_weight = 500
+}
+
+leader_trait_sxx_xinmo_1 = {
+	leader_trait_type = negative
+	inline_script = {
+		script = trait/icon_negative
+		ICON = GFX_leader_trait_sxx_xinmo
+		COUNCIL = no
+		TIER = 1
+	}
+	self_modifier = {
+		sxx_speed_mult = -0.05
+		sxx_normal_pd_chance_mult = 0.1
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_hongchen
+	}
+	selectable_weight = {
+		weight = 50
+	}
+}
+
+leader_trait_sxx_xinmo_2 = {
+	leader_trait_type = negative
+	replace_traits = { "leader_trait_sxx_xinmo_1" }
+	inline_script = {
+		script = trait/icon_negative
+		ICON = GFX_leader_trait_sxx_xinmo
+		COUNCIL = no
+		TIER = 1
+	}
+	self_modifier = {
+		sxx_speed_mult = -0.1
+		sxx_normal_pd_chance_mult = 0.2
+	}
+	leader_potential_add = {
+		sxx_leader_can_get_xiuxian_leader_trait = yes
+	}
+	leader_class = { official scientist commander }
+	opposites = {
+		leader_trait_sxx_hongchen
+	}
+	selectable_weight = {
+		weight = 500
+	}
+}
+
+################################################################ 总督 ##########################################################
+
+#leader_trait_sxx_teacher = {
+#	leader_trait_type = veteran
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = leader
+#		ICON = GFX_leader_trait_sxx_daoshi
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	planet_modifier = {
+#		pop_cat_sxx_xiuxianzhe_3_happiness = 0.05
+#		pop_cat_sxx_xiuxianzhe_2_happiness = 0.05
+#		pop_cat_sxx_xiuxianzhe_1_happiness = 0.05
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_pop_speed_mult = 0.1
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		NOR = {
+#			has_ethic = ethic_authoritarian
+#			has_ethic = ethic_fanatic_authoritarian
+#		}
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#	}
+#	leader_class = { official scientist commander }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#}
+
+#leader_trait_sxx_kexue = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = scientist
+#		ICON = GFX_leader_trait_sxx_kexue
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_researchers_sxx_gongfa_produces_add = 0.2
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_researchers_sxx_gongfa_produces_add = 0.1
+#		mult = sxx_leader_state
+#	}
+#	triggered_self_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		leader_scientists_physics_research_produces_add = 10
+#		leader_scientists_society_research_produces_add = 10
+#		leader_scientists_engineering_research_produces_add = 10
+#		leader_scientists_sxx_gongfa_produces_add = 10
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_scientist_governor
+#		OR = {
+#			has_trait = leader_trait_sxx_gongfa_produce
+#			has_trait = leader_trait_sxx_gongfa_produce_2
+#		}
+#		NOT = { has_ethic = ethic_spiritualist }
+#	}
+#	leader_class = { scientist }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		#inline_script = paragon/pilot_weight_mult
+#		inline_script = paragon/governor_weight_mult
+#		#inline_script = paragon/council_weight_mult
+#		modifier = {
+#			factor = 0.5
+#			owner = { NOT = { has_valid_civic = civic_sxx_keji } }
+#		}
+#		modifier = {
+#			factor = 0.5
+#			owner = { is_materialist = no }
+#		}
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#
+#leader_trait_sxx_canbao = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = commander
+#		ICON = GFX_leader_trait_sxx_canbao
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_jobs_produces_mult = 0.05
+#		sxx_speed_extra_mult = -0.05
+#		logistic_growth_mult = -0.05
+#		pop_happiness = -0.02
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_jobs_produces_mult = 0.025
+#		sxx_speed_extra_mult = -0.025
+#		logistic_growth_mult = -0.025
+#		pop_happiness = -0.01
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_commander_governor
+#	}
+#	leader_class = { commander }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/governor_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#
+#leader_trait_sxx_stones_mine = {
+#	leader_trait_type = veteran
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_stones_mine
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 1
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_miners_sxx_stones_produces_mult = 0.05
+#		planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.05
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_miners_sxx_stones_produces_mult = 0.025
+#		planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.025
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_official_governor
+#	}
+#	leader_class = { official }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/governor_weight_mult
+#		#inline_script = paragon/council_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_stones_mine_2 = {
+#	leader_trait_type = veteran
+#	replace_traits = { "leader_trait_sxx_stones_mine" }
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_stones_mine
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 2
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_miners_sxx_stones_produces_mult = 0.1
+#		planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.1
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_miners_sxx_stones_produces_mult = 0.05
+#		planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.05
+#		mult = sxx_leader_state
+#	}
+#	leader_class = { official }
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_stones_make = {
+#	leader_trait_type = veteran
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_stones_make
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 1
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_makers_produces_mult = 0.05
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_makers_produces_mult = 0.025
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_official_governor
+#	}
+#	leader_class = { official }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/governor_weight_mult
+#		#inline_script = paragon/council_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_stones_make_2 = {
+#	leader_trait_type = veteran
+#	replace_traits = { "leader_trait_sxx_stones_make" }
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_stones_make
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 2
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_makers_produces_mult = 0.1
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		planet_sxx_stones_makers_produces_mult = 0.05
+#		mult = sxx_leader_state
+#	}
+#	leader_class = { official }
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_zhendao = {
+#	leader_trait_type = veteran
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = leader
+#		ICON = GFX_leader_trait_sxx_zhendao
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 1
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_array_strength_mult = 0.01
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_array_strength_mult = 0.005
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		OR = {
+#			has_trait = subclass_official_governor
+#			has_trait = subclass_scientist_governor
+#		}
+#	}
+#	leader_class = { official scientist }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/governor_weight_mult
+#		modifier = {
+#			factor = 0.5
+#			owner = { NOT = { has_valid_civic = civic_sxx_zhenfa } }
+#		}
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_zhendao_2 = {
+#	leader_trait_type = veteran
+#	replace_traits = { "leader_trait_sxx_zhendao" }
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = leader
+#		ICON = GFX_leader_trait_sxx_zhendao
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 2
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_array_strength_mult = 0.02
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_array_strength_mult = 0.01
+#		mult = sxx_leader_state
+#	}
+#	leader_class = { official scientist }
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_kuilei = {
+#	leader_trait_type = veteran
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_kuilei
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 1
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_planet_kuilei_assembly_mult = 0.01
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_planet_kuilei_assembly_mult = 0.005
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_official_governor
+#		owner = { sxx_country_can_use_kuilei = yes }
+#	}
+#	leader_class = { official }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/governor_weight_mult
+#		modifier = {
+#			factor = 0.5
+#			owner = { is_materialist = no }
+#		}
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+#leader_trait_sxx_kuilei_2 = {
+#	leader_trait_type = veteran
+#	replace_traits = { "leader_trait_sxx_kuilei" }
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = official
+#		ICON = GFX_leader_trait_sxx_kuilei
+#		RARITY = veteran
+#		COUNCIL = triggered
+#		TIER = 2
+#	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_planet_kuilei_assembly_mult = 0.02
+#		mult = sxx_leader_state
+#	}
+#	triggered_sector_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_planet_kuilei_assembly_mult = 0.01
+#		mult = sxx_leader_state
+#	}
+#	leader_class = { official }
+#	ai_weight = @sxx_trait_ai_weight
+#}
+#
+################################################################ 内阁 ##########################################################
+#
+#leader_trait_sxx_xianlu = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = scientist
+#		ICON = GFX_leader_trait_sxx_xianlu
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_councilor_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_break_success_chance_mult = 0.03
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_scientist_councilor
+#	}
+#	leader_class = { scientist }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/council_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#
+#leader_trait_sxx_juejing = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = commander
+#		ICON = GFX_leader_trait_sxx_juejing
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_councilor_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		sxx_normal_die_chance_mult = -0.01
+#		sxx_break_die_chance_mult = -0.01
+#		sxx_pd_breaking_chance_mult = 0.02
+#		army_morale = 0.2
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_commander_councilor
+#	}
+#	leader_class = { commander }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/council_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#
+################################################################ 领袖类别专属 ##########################################################
+#
+#leader_trait_sxx_lianbao = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = scientist
+#		ICON = GFX_leader_trait_sxx_lianbao
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		science_ship_survey_speed = 0.25
+#		ship_anomaly_generation_chance_mult = 0.25
+#		ship_anomaly_research_speed_mult = 0.25
+#		ship_archaeological_site_excavation_speed_mult = 0.25
+#		ship_archaeological_site_clues_add = 1
+#		ship_astral_rift_clues_add = 1
+#		ship_shield_mult = 1
+#		ship_armor_mult = 1
+#		ship_hull_mult = 1
+#		ship_shield_regen_add_perc = 0.1
+#		ship_armor_regen_add_perc = 0.1
+#		ship_hull_regen_add_perc = 0.1
+#		ship_ftl_jumpdrive_range_mult = 0.25
+#		ship_jumpdrive_cooldown_mult = -0.1
+#		ship_hyperlane_range_add = 2
+#		ship_sensor_range_add = 1
+#		ship_cloaking_strength_add = 1
+#		ship_speed_mult = 0.25
+#		ship_evasion_mult = 0.1
+#		ship_disengage_chance_mult = 0.1
+#		ship_disengage_opportunities_add = 1
+#		fleet_mia_time_mult = -0.05
+#		ships_upkeep_mult = 0.25
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		OR = {
+#			has_trait = subclass_scientist_explorer
+#			has_trait = subclass_scientist_scholar
+#		}
+#		OR = {
+#			has_trait = leader_trait_sxx_weapon_produce
+#			has_trait = leader_trait_sxx_weapon_produce_2
+#		}
+#	}
+#	leader_class = { scientist }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/pilot_weight_mult
+#		#inline_script = paragon/governor_weight_mult
+#		#inline_script = paragon/council_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#
+#leader_trait_sxx_huanshu = {
+#	leader_trait_type = destiny
+#	inline_script = {
+#		script = trait/icon
+#		CLASS = commander
+#		ICON = GFX_leader_trait_sxx_huanshu
+#		RARITY = paragon
+#		COUNCIL = triggered
+#		TIER = none
+#	}
+#	triggered_army_modifier = {
+#		potential = {
+#			always = yes
+#		}
+#		army_morale_damage_mult = 0.5
+#		army_collateral_damage_mult = -0.1
+#		army_damage_taken_mult = -0.05
+#		mult = sxx_leader_state
+#	}
+#	leader_potential_add = {
+#		sxx_leader_can_get_xiuxian_leader_trait = yes
+#		has_trait = subclass_commander_general
+#	}
+#	leader_class = { commander }
+#	selectable_weight = {
+#		weight = @sxx_trait_selectable_weight
+#		inline_script = paragon/army_weight_mult
+#	}
+#	ai_weight = @sxx_trait_ai_weight
+#	background_icon = "GFX_leader_background_destiny_1"
+#}
+#

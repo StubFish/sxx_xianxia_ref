@@ -1,0 +1,107 @@
+# 修仙起源判定：主起源，或多起源共存追加后写入的国家 flag。
+# flag 名与多起源共存模组保持一致；未启用该模组时 flag 不会出现，行为与原来相同。
+
+sxx_has_origin_cultivator_family = {
+	OR = {
+		has_origin = origin_sxx_cultivator_family
+		has_country_flag = moc_origin_sxx_cultivator_family
+	}
+}
+
+sxx_has_origin_taoyuan = {
+	OR = {
+		has_origin = origin_sxx_taoyuan
+		has_country_flag = moc_origin_sxx_taoyuan
+	}
+}
+
+sxx_has_origin_yuhua = {
+	OR = {
+		has_origin = origin_sxx_yuhua
+		has_country_flag = moc_origin_sxx_yuhua
+	}
+}
+
+sxx_has_origin_abandoned_by_god = {
+	OR = {
+		has_origin = origin_sxx_abandoned_by_god
+		has_country_flag = moc_origin_sxx_abandoned_by_god
+	}
+}
+
+sxx_has_origin_heaven_fall = {
+	OR = {
+		has_origin = origin_sxx_heaven_fall
+		has_country_flag = moc_origin_sxx_heaven_fall
+	}
+}
+
+sxx_has_origin_system = {
+	OR = {
+		has_origin = origin_sxx_system
+		has_country_flag = moc_origin_sxx_system
+	}
+}
+
+sxx_has_origin_scion = {
+	OR = {
+		has_origin = origin_sxx_scion
+		has_country_flag = moc_origin_sxx_scion
+	}
+}
+
+sxx_has_origin_bloodline = {
+	OR = {
+		has_origin = origin_sxx_bloodline
+		has_country_flag = moc_origin_sxx_bloodline
+	}
+}
+
+sxx_has_origin_wuxing = {
+	OR = {
+		has_origin = origin_sxx_wuxing
+		has_country_flag = moc_origin_sxx_wuxing
+	}
+}
+
+sxx_has_origin_mirror = {
+	OR = {
+		has_origin = origin_sxx_mirror
+		has_country_flag = moc_origin_sxx_mirror
+	}
+}
+
+sxx_has_origin_time_lord = {
+	OR = {
+		has_origin = origin_sxx_time_lord
+		has_country_flag = moc_origin_sxx_time_lord
+	}
+}
+
+sxx_has_origin_invincible = {
+	OR = {
+		has_origin = origin_sxx_invincible
+		has_country_flag = moc_origin_sxx_invincible
+	}
+}
+
+sxx_has_origin_evil_invasion = {
+	OR = {
+		has_origin = origin_sxx_evil_invasion
+		has_country_flag = moc_origin_sxx_evil_invasion
+	}
+}
+
+sxx_has_origin_ruomu = {
+	OR = {
+		has_origin = origin_sxx_ruomu
+		has_country_flag = moc_origin_sxx_ruomu
+	}
+}
+
+sxx_has_origin_state_4 = {
+	OR = {
+		has_origin = origin_sxx_state_4
+		has_country_flag = moc_origin_sxx_state_4
+	}
+}

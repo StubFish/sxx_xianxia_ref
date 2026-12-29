@@ -1,0 +1,29 @@
+resources = {
+    category = planet_deposits
+    produces = {
+        trigger = { owner = { has_active_tradition = tr_sxx_bishi_lingmai } }
+        sxx_lingyun = 0.2
+        sxx_qiyun = 0.01
+        mult = $MULT$
+    }
+}
+
+triggered_planet_modifier = {
+    sxx_lingqi_add = 0.3
+    mult = $MULT$
+}
+
+triggered_planet_modifier = {
+    potential = {
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        NOT = { is_planet_class = pc_sxx_heaven }
+    }
+    district_sxx_stones_max_add = 3
+    district_sxx_lingyao_max_add = 3
+    district_sxx_dongfu_max_add = 3
+    district_sxx_pw_max_add = 3
+    #job_sxx_lingmai_cultivator_add = 60
+    mult = value:sxx_planet_lingmai_xumi_mult|MULT|$MULT$|
+}

@@ -1,0 +1,17 @@
+if = {
+    limit = {
+        NOT = { is_variable_set = sxx_fairy_leader_state }
+        owner = {
+            has_technology = tech_sxx_pill_$PILLS$
+            check_variable = { which = sxx_pills_auto_foundation value <= prev.value:sxx_leader_foundation_after_pills|ADD|$FOUNDATION$| }
+            resource_stockpile_compare = { resource = sxx_pills value >= value:sxx_value_add|ADD1|@sxx_pills_cost_t$STATE$_$RANK$|ADD2|sxx_pills_auto_remain| }
+        }
+        event_target:sxx_pool_country = {
+            check_variable = { which = sxx_pool_var_100 value > prev.value:value_sxx_break_chance }
+            check_variable = { which = sxx_pool_var_0 value < prev.value:value_sxx_break_die_chance }
+        }
+    }
+    owner = { add_resource = { sxx_pills = @sxx_pills_cost_t$STATE$_$RANK$ mult = -1 } }
+    sxx_leader_change_value = { FOUNDATION = $FOUNDATION$ }
+    add_trait = { trait = leader_trait_sxx_pill_$PILLS$ }
+}

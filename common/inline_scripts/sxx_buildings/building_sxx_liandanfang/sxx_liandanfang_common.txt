@@ -1,0 +1,60 @@
+planet_limit = 1
+
+building_sets = {
+    government
+    industrial
+    foundry
+    factory
+    sxx_pills
+}
+
+potential = {
+    exists = owner
+    owner = { is_sxx_sect = yes }
+}
+
+allow = {
+    sxx_planet_lingmai_t$STATE$ = yes
+}
+
+destroy_trigger = {
+    exists = owner
+    OR = {
+        owner = { is_sxx_sect = no }
+        sxx_planet_lingmai_t$STATE$ = no
+    }
+}
+
+inline_script = { script = sxx_buildings/sxx_common_resources MULT = $MULT$ }
+
+triggered_planet_modifier = {
+    job_sxx_pills_maker_add = 5
+    sxx_lingqi_add = -0.1
+    mult = $MULT$
+}
+triggered_planet_modifier = {
+    district_sxx_stones_max_add = -1
+    district_sxx_lingyao_max_add = -1
+    district_sxx_dongfu_max_add = -1
+    district_sxx_pw_max_add = -1
+    mult = value:sxx_planet_lingmai_xumi_mult|MULT|$MULT$|
+}
+
+ai_resource_production = {
+    trigger = {
+        always = yes
+    }
+    energy = 1000
+    minerals = 1000
+    food = 1000
+    consumer_goods = 1000
+    alloys = 1000
+    exotic_gases = 1000
+    rare_crystals = 1000
+    volatile_motes = 1000
+    physics_research = 1000
+    society_research = 1000
+    engineering_research = 1000
+    sxx_pills = 100
+    mult = $STATE$
+}

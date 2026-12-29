@@ -1,0 +1,14 @@
+
+sxx_food_upkeep_country = {
+    resource = food
+    type = upkeep
+    category = country
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 1
+    }
+}

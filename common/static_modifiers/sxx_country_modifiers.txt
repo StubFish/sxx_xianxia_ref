@@ -1,0 +1,708 @@
+sxx_state_1_country = {
+	country_influence_produces_mult = 0.1
+}
+sxx_state_2_country = {
+	country_influence_produces_mult = 0.2
+}
+sxx_state_3_country = {
+	country_influence_produces_mult = 0.3
+}
+sxx_state_4_country = {
+	country_influence_produces_mult = 0.4
+}
+sxx_state_5_country = {
+	country_influence_produces_mult = 0.5
+}
+sxx_state_6_country = {
+	country_influence_produces_mult = 0.6
+}
+sxx_state_7_country = {
+	country_influence_produces_mult = 0.7
+}
+sxx_state_10_country = {
+	country_influence_produces_mult = 1
+}
+sxx_state_13_country = {
+	country_influence_produces_mult = 1.3
+}
+sxx_state_fairy_country = {
+	country_influence_produces_mult = 0.3
+}
+
+sxx_bd_state_1_country = {
+	country_influence_produces_mult = 0.1
+}
+sxx_bd_state_3_country = {
+	country_influence_produces_mult = 0.3
+}
+sxx_bd_state_4_country = {
+	country_influence_produces_mult = 0.4
+}
+sxx_bd_state_5_country = {
+	country_influence_produces_mult = 0.5
+}
+sxx_bd_state_8_country = {
+	country_influence_produces_mult = 0.8
+}
+sxx_bd_state_10_country = {
+	country_influence_produces_mult = 1
+}
+
+sxx_zhumai_scale_leader_add_modifier = {
+	hide_from_country_list = yes
+	sxx_zhumai_scale_add = 1
+}
+
+sxx_country_qiyun = {
+	#hide_from_country_list = yes
+	country_base_sxx_qiyun_produces_add = 0.5
+}
+
+sxx_building_zongmen_over_max_penality = {
+	country_sxx_gongfa_produces_mult = -0.1
+}
+
+sxx_xukongposui_modifier = {
+	sxx_break_success_chance_mult = -0.8
+	sxx_break_die_chance_mult = 0.8
+	sxx_speed_extra_mult = -0.8
+	sxx_leader_law_exp_extra_gain = -0.8
+	sxx_pop_die_chance_mult = 0.8
+	sxx_pop_speed_mult = -0.8
+	country_produces_mult = -0.8
+}
+
+artifact_sxx_precursor1_research_completed = {
+	leaders_sxx_pills_produces_mult = 0.2
+}
+
+artifact_sxx_precursor2_research_completed = {
+	sxx_pd_breaking_chance_mult = 0.2
+}
+
+artifact_sxx_precursor3_research_completed = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_array_strength_mult.dds"
+	sxx_array_strength_mult = 0.1
+}
+
+artifact_sxx_precursor4_research_completed = {
+	sxx_break_die_chance_mult = -0.1
+}
+
+artifact_sxx_precursor5_research_completed = {
+	sxx_break_success_chance_mult = 0.05
+}
+
+sxx_artifact_precursor_insight_cooldown = {
+	icon = "gfx/interface/icons/resources/minor_artifacts.dds"
+}
+
+sxx_cultivator_family_pills_master_modifier = {
+	leaders_sxx_pills_produces_mult = 0.2
+	planet_jobs_sxx_pills_produces_mult = 0.2
+}
+
+sxx_cultivator_family_weapon_master_modifier = {
+	leaders_sxx_weapon_produces_mult = 0.2
+	planet_jobs_sxx_weapon_produces_mult = 0.2
+}
+
+sxx_cultivator_family_zhenfa_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_array_strength_mult.dds"
+	sxx_array_strength_mult = 0.2
+}
+
+sxx_cultivator_family_lingmai_modifier = {
+	leaders_sxx_stones_produces_mult = 0.3
+	planet_sxx_secular_stones_miners_sxx_stones_produces_mult = 0.3
+	planet_sxx_cult_stones_miners_sxx_stones_produces_mult = 0.3
+}
+
+sxx_cultivator_family_sword_modifier = {
+	sxx_leader_sword_exp_extra_gain = 0.3
+}
+
+sxx_cultivator_family_body_modifier = {
+	sxx_leader_body_exp_extra_gain = 0.3
+}
+
+sxx_cultivator_family_education_modifier = {
+	all_technology_research_speed = 0.2
+	planet_jobs_sxx_gongfa_produces_mult = 0.2
+	planet_pops_sxx_gongfa_produces_mult = 0.2
+}
+
+sxx_cultivator_family_kuilei_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_planet_kuilei_assembly_mult.dds"
+	sxx_planet_kuilei_assembly_mult = 0.2
+}
+
+sxx_cultivator_family_hehuan_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_daolv_effect_mult.dds"
+	sxx_daolv_effect_mult = 0.2
+}
+
+sxx_cultivator_family_faith_modifier = {
+	#icon = "gfx/interface/icons/modifiers/mod_sxx_yuanli_upkeep_mult.dds"
+	planet_sxx_god_positions_sxx_yuanli_upkeep_mult = -0.2
+	#custom_tooltip = sxx_cultivator_family_faith_modifier_tooltip
+}
+
+sxx_cultivator_family_keji_modifier = {
+	planet_sxx_xundaos_produces_mult = 0.2
+	planet_sxx_keji_buildings_produces_mult = 0.2
+}
+
+sxx_cultivator_family_lingyao_modifier = {
+	planet_sxx_secular_farmer_disciples_food_produces_mult = 0.3
+	planet_sxx_cult_farmer_disciples_food_produces_mult = 0.3
+}
+
+sxx_cultivator_family_ghost_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_ghost_return_effect_mult.dds"
+	sxx_ghost_negetive_mult = -0.25
+}
+
+sxx_cultivator_family_fate_modifier = {
+	country_sxx_qiyun_produces_mult = 0.2
+}
+
+country_sxx_kongwu = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_kongwu.dds"
+	sxx_leader_kongwu_exp_extra_gain = 0.25
+	sxx_leader_comp_after_add = 30
+	custom_tooltip = country_sxx_kongwu_tt
+}
+country_sxx_cibei = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_cibei.dds"
+	sxx_leader_cibei_exp_extra_gain = 0.25
+	custom_tooltip = country_sxx_cibei_tt
+}
+country_sxx_shanle = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_shanle.dds"
+	sxx_leader_shanle_exp_extra_gain = 0.25
+	sxx_law_trait_max_add = 1
+	species_leader_exp_gain = 0.25
+	custom_tooltip = country_sxx_shanle_tt
+}
+country_sxx_dayu = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_dayu.dds"
+	sxx_leader_dayu_exp_extra_gain = 0.25
+	sxx_speed_1_rate = 0.2
+	sxx_speed_2_rate = 0.1
+	sxx_speed_3_rate = 0.1
+	logistic_growth_mult = 0.2
+	custom_tooltip = country_sxx_dayu_tt
+}
+country_sxx_fennu = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_fennu.dds"
+	sxx_leader_fennu_exp_extra_gain = 0.25
+	custom_tooltip = country_sxx_fennu_tt
+}
+country_sxx_jielv = {
+	icon = "gfx/interface/icons/governments/civics/civic_sxx_jielv.dds"
+	sxx_leader_jielv_exp_extra_gain = 0.25
+	planet_stability_add = 10
+	sxx_zhantan_efficiency_max_add = 0.1
+	custom_tooltip = country_sxx_jielv_tt
+}
+
+sxx_freedom = {
+	pop_happiness = 0.1
+	country_unity_produces_mult = 0.1
+}
+
+sxx_abg_curse_released_modifier = {
+	pop_happiness = 0.3
+}
+
+sxx_heaven_fall_last_gift = {
+	icon = gfx/interface/icons/modifiers/mod_sxx_xingjun_modifier_mult.dds
+	sxx_xingjun_modifier_mult = 0.5
+}
+
+sxx_zhumo_modifier_1 = {
+	sxx_speed_extra_mult = 0.25
+}
+
+sxx_zhumo_modifier_2 = {
+	sxx_break_success_chance_mult = 0.1
+	sxx_break_die_chance_mult = -0.2
+}
+
+sxx_exp_of_watcher = {
+	sxx_break_die_chance_mult = -0.05
+	sxx_normal_pd_chance_mult = -0.05
+	sxx_break_success_chance_mult = 0.05
+}
+
+sxx_longly_cultivator_building_exp = {
+	planet_building_build_speed_mult = 0.25
+}
+
+sxx_longly_cultivator_terraforming_exp = {
+	terraform_speed_mult = 0.25
+}
+
+sxx_damao = {
+	pop_happiness = 0.05
+}
+
+sxx_huayang_jian_atk = {
+	custom_tooltip = sxx_mijing.huayang.jian_atk.tt
+	icon = "gfx/interface/icons/modifiers/mod_ship_damage_mult.dds"
+}
+sxx_huayang_jian_dfs = {
+	custom_tooltip = sxx_mijing.huayang.jian_dfs.tt
+	icon = "gfx/interface/icons/modifiers/mod_ship_damage_reduction_mult.dds"
+}
+sxx_huayang_jian_all = {
+	custom_tooltip = sxx_mijing.huayang.jian_all.tt
+	icon = "gfx/interface/icons/modifiers/mod_ship_damage_mult.dds"
+}
+
+sxx_indescribable_modifier = {
+	hide_from_country_list = yes
+	country_base_sxx_qiyun_produces_add = 100
+}
+
+sxx_tafa = {
+	sxx_speed_extra_mult = 0.05
+}
+
+sxx_evil_invasion_modifier_1 = {
+	diplo_weight_mult = -0.75
+	empire_size_penalty_mult = 9
+	country_unity_produces_mult = -0.25
+	country_base_influence_produces_add = -3
+	country_starbase_influence_cost_mult = 5
+	country_claim_influence_cost_mult = 5
+	logistic_growth_mult_reduction = 0.5
+	sxx_speed_extra_mult = -0.6
+	sxx_pop_speed_mult = -0.6
+	sxx_break_die_chance_mult = -0.5
+}
+
+sxx_evil_invasion_modifier_2 = {
+	diplo_weight_mult = -0.75
+	empire_size_penalty_mult = 9
+	country_unity_produces_mult = -0.25
+	country_base_influence_produces_add = -3
+	country_starbase_influence_cost_mult = 5
+	country_claim_influence_cost_mult = 5
+	logistic_growth_mult_reduction = 0.5
+	sxx_speed_extra_mult = -0.5
+	sxx_pop_speed_mult = -0.5
+	sxx_break_die_chance_mult = -0.5
+}
+
+sxx_evil_invasion_modifier_3 = {
+	diplo_weight_mult = -0.75
+	empire_size_penalty_mult = 9
+	country_unity_produces_mult = -0.25
+	country_base_influence_produces_add = -3
+	country_starbase_influence_cost_mult = 5
+	country_claim_influence_cost_mult = 5
+	logistic_growth_mult_reduction = 0.5
+	sxx_speed_extra_mult = -0.4
+	sxx_pop_speed_mult = -0.4
+	sxx_break_die_chance_mult = -0.5
+}
+
+sxx_evil_invasion_modifier_4 = {
+	diplo_weight_mult = -0.75
+	empire_size_penalty_mult = 9
+	country_unity_produces_mult = -0.25
+	country_base_influence_produces_add = -3
+	country_starbase_influence_cost_mult = 5
+	country_claim_influence_cost_mult = 5
+	logistic_growth_mult_reduction = 0.5
+	sxx_speed_extra_mult = -0.3
+	sxx_pop_speed_mult = -0.3
+	sxx_break_die_chance_mult = -0.5
+}
+
+sxx_evil_invasion_modifier_5 = {
+	diplo_weight_mult = -0.75
+	empire_size_penalty_mult = 9
+	country_unity_produces_mult = -0.25
+	country_base_influence_produces_add = -3
+	country_starbase_influence_cost_mult = 5
+	country_claim_influence_cost_mult = 5
+	logistic_growth_mult_reduction = 0.5
+	sxx_speed_extra_mult = -0.2
+	sxx_pop_speed_mult = -0.2
+	sxx_break_die_chance_mult = -0.5
+}
+
+sxx_evil_invasion_begin_modifier = {
+	planet_jobs_produces_mult = 1
+}
+
+sxx_changsheng_country_modifier = {
+	sxx_break_die_chance_mult = -0.1
+	sxx_leader_age_max_monthly_change = 0.1
+}
+
+sxx_fallen_modifier = {
+	planet_max_buildings_add = 12
+	country_naval_cap_add = 200
+	ship_cloaking_detection_add = 10
+}
+
+sxx_xuandao_book = {
+	leaders_produces_mult = 0.5
+	planet_sxx_xiuxian_jobs_produces_mult = 0.5
+	sxx_speed_extra_mult = 0.5
+	sxx_pop_speed_mult = 0.5
+	sxx_break_success_chance_mult = 0.25
+	sxx_break_die_chance_mult = -0.25
+	sxx_pop_die_chance_mult = -0.25
+}
+
+sxx_outer_demon_modifier_1 = {
+	hide_from_country_list = yes
+	ship_weapon_damage = 9
+	damage_vs_country_type_sxx_qingyun_country_mult = -9
+	ship_fire_rate_mult = 2
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 9
+	ship_armor_mult = 9
+	ship_hull_mult = 9
+	ship_shield_regen_add_perc = 0.1
+	ship_armor_regen_add_perc = 0.1
+	ship_hull_regen_add_perc = 0.1
+	#ship_shield_reduction = -9
+	#ship_armor_reduction = -9
+	ship_shield_hardening_add = 10
+	ship_armor_hardening_add = 10
+	ship_base_speed_mult = 0.5
+	ship_speed_mult = 0.5
+	ship_windup_mult = -0.05
+	ship_ftl_jumpdrive_range_mult = 1
+	ship_cloaking_detection_add = 10
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_outer_demon_modifier_2 = {
+	hide_from_country_list = yes
+	ship_weapon_damage = 30
+	damage_vs_country_type_sxx_qingyun_country_mult = -27
+	ship_fire_rate_mult = 2
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 30
+	ship_armor_mult = 30
+	ship_hull_mult = 30
+	ship_shield_regen_add_perc = 0.1
+	ship_armor_regen_add_perc = 0.1
+	ship_hull_regen_add_perc = 0.1
+	#ship_shield_reduction = -9
+	#ship_armor_reduction = -9
+	ship_shield_hardening_add = 10
+	ship_armor_hardening_add = 10
+	ship_base_speed_mult = 0.5
+	ship_speed_mult = 0.5
+	ship_windup_mult = -0.05
+	ship_ftl_jumpdrive_range_mult = 1
+	ship_cloaking_detection_add = 10
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_outer_demon_modifier_3 = {
+	hide_from_country_list = yes
+	ship_weapon_damage = 99
+	damage_vs_country_type_sxx_qingyun_country_mult = -90
+	ship_fire_rate_mult = 2
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 99
+	ship_armor_mult = 99
+	ship_hull_mult = 99
+	ship_shield_regen_add_perc = 0.1
+	ship_armor_regen_add_perc = 0.1
+	ship_hull_regen_add_perc = 0.1
+	#ship_shield_reduction = -9
+	#ship_armor_reduction = -9
+	ship_shield_hardening_add = 10
+	ship_armor_hardening_add = 10
+	ship_base_speed_mult = 0.6
+	ship_speed_mult = 0.6
+	ship_windup_mult = -0.10
+	ship_ftl_jumpdrive_range_mult = 1
+	ship_cloaking_detection_add = 10
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_outer_demon_modifier_4 = {
+	hide_from_country_list = yes
+	ship_weapon_damage = 300
+	damage_vs_country_type_sxx_qingyun_country_mult = -270
+	ship_fire_rate_mult = 2
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 300
+	ship_armor_mult = 300
+	ship_hull_mult = 300
+	ship_shield_regen_add_perc = 0.1
+	ship_armor_regen_add_perc = 0.1
+	ship_hull_regen_add_perc = 0.1
+	#ship_shield_reduction = -9
+	#ship_armor_reduction = -9
+	ship_shield_hardening_add = 10
+	ship_armor_hardening_add = 10
+	ship_base_speed_mult = 0.7
+	ship_speed_mult = 0.7
+	ship_windup_mult = -0.15
+	ship_ftl_jumpdrive_range_mult = 1
+	ship_cloaking_detection_add = 10
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_outer_demon_modifier_5 = {
+	hide_from_country_list = yes
+	ship_weapon_damage = 999
+	damage_vs_country_type_sxx_qingyun_country_mult = -900
+	ship_fire_rate_mult = 2
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 999
+	ship_armor_mult = 999
+	ship_hull_mult = 999
+	ship_shield_regen_add_perc = 0.1
+	ship_armor_regen_add_perc = 0.1
+	ship_hull_regen_add_perc = 0.1
+	#ship_shield_reduction = -9
+	#ship_armor_reduction = -9
+	ship_shield_hardening_add = 10
+	ship_armor_hardening_add = 10
+	ship_base_speed_mult = 0.8
+	ship_speed_mult = 0.8
+	ship_windup_mult = -0.20
+	ship_ftl_jumpdrive_range_mult = 1
+	ship_cloaking_detection_add = 10
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_crisis_defeated = {
+	pop_happiness = 0.2
+}
+
+sxx_guiyi_country_modifier = {
+	ship_speed_reduction = 0.5
+}
+
+sxx_no_lingqi = {
+	sxx_lingqi_add = -10000
+	sxx_speed_1_add = -10000
+}
+
+sxx_taixuan_defeated = {
+	pop_happiness = 0.2
+}
+
+sxx_baicaopillsmaking = {
+	leaders_sxx_pills_produces_mult = 0.2
+}
+sxx_qianbaoweaponmaking = {
+	leaders_sxx_weapon_produces_mult = 0.2
+}
+
+########### 议程 ############
+
+agenda_sxx_gongfa_finish = {
+	leaders_sxx_gongfa_produces_mult = 0.2
+	planet_jobs_sxx_gongfa_produces_mult = 0.2
+	pop_category_sxx_xiuxianzhe_sxx_gongfa_produces_mult = 0.2
+}
+
+agenda_sxx_cultivation_finish = {
+	sxx_speed_extra_mult = 0.2
+	sxx_pop_speed_mult = 0.2
+	country_base_influence_produces_add = -1
+}
+
+########### 虚境修仙契约 ############
+
+covenant_sxx_patron_1 = {
+	icon = "gfx/interface/icons/patrons/the_eater_of_worlds.dds"
+	weapon_type_sxx_cultivator_weapon_fire_rate_mult = 0.5
+	sxx_leader_damage_reduction_mult = 0.1
+	sxx_break_success_chance_mult = 0.25
+	sxx_pd_breaking_chance_mult = 0.5
+	sxx_pop_speed_mult = 0.1
+}
+
+covenant_sxx_patron_2 = {
+	icon = "gfx/interface/icons/patrons/the_cradle_of_souls.dds"
+	sxx_speed_mult = 0.25
+	sxx_leader_comp_after_add = 10
+	sxx_break_die_chance_mult = -0.25
+	sxx_normal_pd_chance_mult = -0.25
+	sxx_pop_speed_mult = 0.3
+	sxx_pop_die_chance_mult = -0.1
+}
+
+covenant_sxx_patron_3 = {
+	icon = "gfx/interface/icons/patrons/the_composer_of_strands.dds"
+	sxx_leader_talent_after_add = 20
+	sxx_leader_age_max_monthly_change = 0.1
+	sxx_foundation_add = 20
+	sxx_lose_from_break_fail = -0.2
+	sxx_pop_speed_mult = 0.1
+	sxx_pop_die_chance_mult = -0.1
+	sxx_cultivator_spawn_chance_mult = 0.5
+}
+
+covenant_sxx_patron_4 = {
+	icon = "gfx/interface/icons/patrons/the_instrument_of_desire.dds"
+	sxx_speed_1_rate = 0.1
+	sxx_speed_2_rate = 0.05
+	sxx_speed_3_rate = 0.05
+	sxx_pop_speed_1_mult = 0.1
+	sxx_pop_speed_2_mult = 0.1
+	sxx_pop_speed_3_mult = 0.1
+	country_sxx_stones_produces_mult = 0.5
+	country_food_produces_mult = 0.5
+	country_sxx_pills_produces_mult = 0.5
+	country_sxx_weapon_produces_mult = 0.5
+	sxx_shengxian_monthly_mult = 0.5
+}
+
+covenant_sxx_patron_5 = {
+	icon = "gfx/interface/icons/patrons/whisperers_in_the_void.dds"
+	sxx_speed_extra_mult = 0.1
+	sxx_leader_law_exp_extra_gain = 0.5
+	sxx_pop_speed_mult = 0.2
+	country_sxx_qiyun_produces_mult = 0.5
+	country_sxx_gongfa_produces_mult = 0.5
+	sxx_array_strength_mult = 0.5
+}
+
+covenant_sxx_patron_6 = {
+	icon = "gfx/interface/icons/patrons/end_of_the_cycle.dds"
+	sxx_leader_talent_after_add = 10
+	sxx_leader_comp_after_add = 5
+	sxx_speed_extra_mult = 1
+	sxx_leader_law_exp_extra_gain = 1
+	sxx_pop_speed_mult = 1
+	sxx_pop_die_chance_mult = -0.25
+	leaders_produces_mult = 1
+	sxx_cultivator_spawn_chance_mult = 1
+}
+
+covenant_sxx_patron_7 = {
+	icon = "gfx/interface/icons/patrons/sxx_own_path.dds"
+	custom_tooltip = covenant_sxx_patron_7_tooltip
+}
+
+sxx_circle_rule_1_modifier = {
+	sxx_speed_extra_mult = -0.5
+}
+
+sxx_circle_rule_2_modifier = {
+	sxx_break_success_chance_mult = -1
+}
+
+sxx_circle_rule_3_modifier = {
+	sxx_break_die_chance_mult = 1
+}
+
+sxx_circle_rule_4_modifier = {
+	sxx_break_pd_chance_mult = 1
+}
+
+sxx_circle_rule_5_modifier = {
+	sxx_cultivator_spawn_chance_mult = -1
+}
+
+###############################
+
+sxx_virtuality_modifier = {
+	icon = "gfx/interface/icons/modifiers/mod_sxx_planet_kuilei_assembly_mult.dds"
+	sxx_planet_kuilei_assembly_mult = 0.5
+}
+
+########### 贸易协定 ############
+
+sxx_enclave_pills_trade_1 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_pills_produces_add = 1
+	monthly_trades_sxx_stones_produces_add = -50
+}
+
+sxx_enclave_pills_trade_2 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_pills_produces_add = 10
+	monthly_trades_sxx_stones_produces_add = -500
+}
+
+sxx_enclave_pills_trade_3 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_pills_produces_add = 100
+	monthly_trades_sxx_stones_produces_add = -5000
+}
+
+sxx_enclave_pills_trade_4 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_pills_produces_add = 1000
+	monthly_trades_sxx_stones_produces_add = -50000
+}
+
+sxx_enclave_pills_trade_5 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_pills_produces_add = 10000
+	monthly_trades_sxx_stones_produces_add = -500000
+}
+
+sxx_enclave_weapon_trade_1 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_weapon_produces_add = 1
+	monthly_trades_sxx_stones_produces_add = -50
+}
+
+sxx_enclave_weapon_trade_2 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_weapon_produces_add = 10
+	monthly_trades_sxx_stones_produces_add = -500
+}
+
+sxx_enclave_weapon_trade_3 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_weapon_produces_add = 100
+	monthly_trades_sxx_stones_produces_add = -5000
+}
+
+sxx_enclave_weapon_trade_4 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_weapon_produces_add = 1000
+	monthly_trades_sxx_stones_produces_add = -50000
+}
+
+sxx_enclave_weapon_trade_5 = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_weapon_produces_add = 10000
+	monthly_trades_sxx_stones_produces_add = -500000
+}
+
+sxx_enclave_trade_cube = {
+	icon = "gfx/interface/icons/modifiers/mod_country_previous_deals.dds"
+	monthly_trades_sxx_stones_produces_add = -10000
+}
+
+sxx_country_start_modifier = {
+	hide_from_country_list = yes
+	district_generator_max_add = 20
+	district_mining_max_add = 20
+	district_farming_max_add = 20
+	district_sxx_stones_max_add = 20
+	district_sxx_lingyao_max_add = 20
+	district_sxx_dongfu_max_add = 20
+	district_sxx_pw_max_add = 20
+}
+
+sxx_resource_max_modifier_temp = {
+	hide_from_country_list = yes
+	country_resource_max_add = 100000000
+}

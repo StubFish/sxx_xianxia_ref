@@ -1,0 +1,356 @@
+ship_section_template = {
+    key = "sxx_space_dragon_red_key"
+    ship_size = sxx_space_dragon_red
+    fits_on_slot = mid
+    #entity = "guardian_01_space_dragon_red_entity"
+    #entity = "empty_section_entity_entity"
+    entity = "space_dragon_red_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "PRIMARY_GUN_01"
+        template = "invisible_titanic_fixed"
+        locatorname = "xl_gun_01"
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_01"
+        template = "invisible_large_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_02"
+        template = "invisible_large_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_03"
+        template = "invisible_large_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_04"
+        template = "invisible_large_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_05"
+        template = "invisible_large_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_06"
+        template = "invisible_large_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_07"
+        template = "invisible_large_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_08"
+        template = "invisible_large_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_01"
+        template = "point_defence_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_02"
+        template = "point_defence_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_03"
+        template = "point_defence_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_04"
+        template = "point_defence_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    large_utility_slots = 5
+}
+
+ship_section_template = {
+    key = sxx_space_dragon_baby_key
+    ship_size = sxx_space_dragon_baby
+    fits_on_slot = mid
+    #entity = "guardian_01_space_dragon_red_entity"
+    #entity = "empty_section_entity_entity"
+    entity = "space_dragon_baby_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "PRIMARY_GUN_01"
+        template = "invisible_extra_large_fixed"
+        locatorname = "xl_gun_01"
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_01"
+        template = "invisible_large_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_02"
+        template = "invisible_large_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_03"
+        template = "invisible_large_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_04"
+        template = "invisible_large_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_05"
+        template = "invisible_large_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_06"
+        template = "invisible_large_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_07"
+        template = "invisible_large_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_08"
+        template = "invisible_large_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_01"
+        template = "point_defence_turret"
+        locatorname = "wing_1_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_02"
+        template = "point_defence_turret"
+        locatorname = "wing_2_3"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_03"
+        template = "point_defence_turret"
+        locatorname = "wing_3_4"
+        is_side_slot = yes
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_04"
+        template = "point_defence_turret"
+        locatorname = "wing_4_3"
+        is_side_slot = yes
+    }
+    large_utility_slots = 3
+}
+
+ship_section_template = {
+    key = "sxx_elderly_tiyanki_key"
+    ship_size = sxx_leviathan_01_elder_tiyanki
+    fits_on_slot = mid
+    entity = "leviathan_01_elder_tiyanki_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "PRIMARY_GUN_01"
+        template = "invisible_titanic_fixed"
+        locatorname = "xl_gun_01"
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_01"
+        template = "invisible_large_turret"
+        locatorname = "head"
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_02"
+        template = "invisible_large_turret"
+        locatorname = "head"
+    }
+    component_slot = {
+        name = "SECONDARY_GUN_03"
+        template = "invisible_large_turret"
+        locatorname = "head"
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_01"
+        template = "invisible_medium_turret"
+        locatorname = "head"
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_02"
+        template = "invisible_medium_turret"
+        locatorname = "head"
+    }
+    component_slot = {
+        name = "TERTIARY_GUN_03"
+        template = "invisible_medium_turret"
+        locatorname = "head"
+    }
+
+    large_utility_slots = 8
+}
+
+# Space Whale Cow Section
+ship_section_template = {
+    key = "sxx_space_whale_1_section"
+    ship_size = sxx_space_whale_1
+    fits_on_slot = mid
+    entity = "space_whale_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "MEDIUM_GUN_01"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_02"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_03"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_04"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_05"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_06"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+
+    large_utility_slots = 6
+}
+
+# Space Whale Bull Section
+ship_section_template = {
+    key = "sxx_space_whale_2_section"
+    ship_size = sxx_space_whale_2
+    fits_on_slot = mid
+    entity = "space_whale_red_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "MEDIUM_GUN_01"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_02"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_03"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_04"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_05"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_06"
+        template = "invisible_medium_turret"
+        locatorname = "gun_01"
+    }
+
+    large_utility_slots = 6
+}
+
+# Space Whale Hatchling Section
+ship_section_template = {
+    key = "sxx_space_whale_3_section"
+    ship_size = sxx_space_whale_3
+    fits_on_slot = mid
+    entity = "empty_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "MEDIUM_GUN_01"
+        template = "invisible_small_turret"
+        locatorname = "root"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_02"
+        template = "invisible_small_turret"
+        locatorname = "root"
+    }
+
+    large_utility_slots = 2
+}
+
+# Space Whale Calf Section
+ship_section_template = {
+    key = "sxx_space_whale_4_section"
+    ship_size = sxx_space_whale_4
+    fits_on_slot = mid
+    entity = "empty_section_entity"
+    icon = "GFX_ship_part_core_mid"
+
+    component_slot = {
+        name = "MEDIUM_GUN_01"
+        template = "invisible_medium_turret"
+        locatorname = "root"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_02"
+        template = "invisible_medium_turret"
+        locatorname = "root"
+    }
+    component_slot = {
+        name = "MEDIUM_GUN_03"
+        template = "invisible_medium_turret"
+        locatorname = "root"
+    }
+
+    large_utility_slots = 4
+}

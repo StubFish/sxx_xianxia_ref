@@ -1,0 +1,28 @@
+#modifier = {
+#	factor = 1.25
+#	has_trait = trait_sxx_kuilei
+#}
+#modifier = {
+#	factor = 1.25
+#	has_trait = trait_robot_sxx_zhongji
+#}
+#modifier = {
+#	factor = 1.1
+#	is_enslaved = yes
+#}
+#modifier = {
+#	factor = 1.25
+#	has_trait = trait_zombie
+#}
+#modifier = {
+#	factor = 1.5
+#	sxx_leader_is_potential_depletion = yes
+#}
+#modifier = {
+#	factor = 0.8
+#	is_sxx_important_pop = yes
+#}
+#modifier = {
+#	add = 10000000
+#	always = yes
+#}

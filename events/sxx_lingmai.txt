@@ -1,0 +1,1763 @@
+namespace = sxx_lingmai
+
+# 总坛扩建
+carrier_event = {
+    id = sxx_lingmai.10
+    title = sxx_lingmai.10.name
+    desc = sxx_lingmai.10.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                owner = {
+                    NOR = {
+                        has_country_flag = sxx_zhumai_proportion211
+                        has_country_flag = sxx_zhumai_proportion411
+                        has_country_flag = sxx_zhumai_proportion321
+                        has_country_flag = sxx_zhumai_proportion312
+                    }
+                }
+            }
+            owner = {
+                if = {
+                    limit = {
+                        is_ai = yes
+                    }
+                    set_country_flag = sxx_zhumai_proportion411
+                }
+                else = {
+                    set_country_flag = sxx_zhumai_proportion211
+                }
+            }
+        }
+    }
+
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 1 MULT = 1 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 2 MULT = 2 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 3 MULT = 4 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 4 MULT = 8 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 5 MULT = 16 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 6 MULT = 32 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 7 MULT = 64 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 8 MULT = 128 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 9 MULT = 256 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 10 MULT = 512 }
+    inline_script = { script = sxx_center_add CLASS = zhumai LEVEL = 11 MULT = 1024 }
+
+    # option = {
+    #     name = sxx_lingmai.10.11.return
+    #     trigger = { has_deposit = d_sxx_zhumai_11 }
+    #     remove_deposit = d_sxx_zhumai_11
+    #     add_deposit = d_sxx_blocker_zhumai_11
+    #     ai_chance = {
+    #         weight = 0
+    #     }
+    # }
+
+    option = {
+        name = sxx_lingmai.10.proportion211
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                NOT = { owner = { has_country_flag = sxx_zhumai_proportion211 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.10.proportion211.tt
+        hidden_effect = {
+            owner = {
+                set_country_flag = sxx_zhumai_proportion211
+                remove_country_flag = sxx_zhumai_proportion411
+                remove_country_flag = sxx_zhumai_proportion321
+                remove_country_flag = sxx_zhumai_proportion312
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.10.proportion411
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                NOT = { owner = { has_country_flag = sxx_zhumai_proportion411 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.10.proportion411.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhumai_proportion211
+                set_country_flag = sxx_zhumai_proportion411
+                remove_country_flag = sxx_zhumai_proportion321
+                remove_country_flag = sxx_zhumai_proportion312
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.10.proportion111
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                owner = {
+                    OR = {
+                        has_country_flag = sxx_zhumai_proportion211
+                        has_country_flag = sxx_zhumai_proportion411
+                        has_country_flag = sxx_zhumai_proportion321
+                        has_country_flag = sxx_zhumai_proportion312
+                    }
+                }
+            }
+        }
+        custom_tooltip = sxx_lingmai.10.proportion111.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhumai_proportion211
+                remove_country_flag = sxx_zhumai_proportion411
+                remove_country_flag = sxx_zhumai_proportion321
+                remove_country_flag = sxx_zhumai_proportion312
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.10.proportion321
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                NOT = { owner = { has_country_flag = sxx_zhumai_proportion321 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.10.proportion321.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhumai_proportion211
+                remove_country_flag = sxx_zhumai_proportion411
+                set_country_flag = sxx_zhumai_proportion321
+                remove_country_flag = sxx_zhumai_proportion312
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.10.proportion312
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                NOT = { owner = { has_country_flag = sxx_zhumai_proportion312 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.10.proportion312.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhumai_proportion211
+                remove_country_flag = sxx_zhumai_proportion411
+                remove_country_flag = sxx_zhumai_proportion321
+                set_country_flag = sxx_zhumai_proportion312
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+        ai_chance = {
+            weight = 1
+        }
+    }
+}
+carrier_event = {
+    id = sxx_lingmai.11
+    title = sxx_lingmai.11.name
+    desc = sxx_lingmai.11.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 1 MULT = 1 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 2 MULT = 2 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 3 MULT = 4 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 4 MULT = 8 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 5 MULT = 16 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 6 MULT = 32 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 7 MULT = 64 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 8 MULT = 128 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 9 MULT = 256 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 10 MULT = 512 }
+    inline_script = { script = sxx_center_add CLASS = zhantan LEVEL = 11 MULT = 1024 }
+
+    option = {
+        name = sxx_lingmai.11.proportion12
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                owner = {
+                    OR = {
+                        has_country_flag = sxx_zhantan_proportion21
+                        has_country_flag = sxx_zhantan_proportion15
+                    }
+                }
+            }
+        }
+        custom_tooltip = sxx_lingmai.11.proportion12.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhantan_proportion21
+                remove_country_flag = sxx_zhantan_proportion15
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.11.proportion21
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                owner = { NOT = { has_country_flag = sxx_zhantan_proportion21 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.11.proportion21.tt
+        hidden_effect = {
+            owner = {
+                set_country_flag = sxx_zhantan_proportion21
+                remove_country_flag = sxx_zhantan_proportion15
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+    option = {
+        name = sxx_lingmai.11.proportion15
+        allow = {
+            custom_tooltip = {
+                fail_text = sxx_lingmai.10.proportion.allow.tt
+                owner = { NOT = { has_country_flag = sxx_zhantan_proportion15 } }
+            }
+        }
+        custom_tooltip = sxx_lingmai.11.proportion15.tt
+        hidden_effect = {
+            owner = {
+                remove_country_flag = sxx_zhantan_proportion21
+                set_country_flag = sxx_zhantan_proportion15
+            }
+        }
+        ai_chance = {
+            weight = 0
+        }
+    }
+
+    # option = {
+    #     name = sxx_lingmai.10.11.return
+    #     trigger = { has_deposit = d_sxx_zhumai_11 }
+    #     remove_deposit = d_sxx_zhumai_11
+    #     add_deposit = d_sxx_blocker_zhumai_11
+    #     ai_chance = {
+    #         weight = 0
+    #     }
+    # }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+        ai_chance = {
+            weight = 1
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.13
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { years_passed < 1 }
+            add_deposit = d_sxx_blocker_lingmai_4
+        }
+        else = {
+            create_country = {
+                name = NAME_SXX_Yaoshou_country
+                species = random
+                type = sxx_event_hostile
+                effect = {
+                    set_country_flag = sxx_yaoshou_country
+                    every_country = {
+                        limit = {
+                            has_country_flag = sxx_yaoshou_country
+                        }
+                        set_faction_hostility = {
+                            set_hostile = no
+                            set_neutral = yes
+                            target = prev
+                        }
+                    }
+                    create_fleet = {
+                        name = NAME_SXX_Yaoshou_fleet
+                        settings = {
+                            can_upgrade = no
+                            can_change_composition = no
+                            can_change_leader = no
+                            uses_naval_capacity = no
+                            spawn_debris = no
+                        }
+                        effect = {
+                            set_owner = prev
+                            set_fleet_flag = sxx_yaoshou_fleet
+                            set_fleet_flag = sxx_yaoshou_fleet_3
+                            set_fleet_flag = sxx_yaoshou_fleet_of_planet@root
+                            random_list = {
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_3
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                    }
+                                }
+                                20 = {
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Grand_Dragon
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Grand_Dragon
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                        }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_3
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_3
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                    }
+                                }
+                                20 = {
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                            }
+                            set_location = {
+                                target = root
+                                distance = 5
+                                angle = random
+                            }
+                            set_fleet_stance = aggressive
+                            set_aggro_range = 500
+                            set_aggro_range_measure_from = self
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.14
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { years_passed < 1 }
+            add_deposit = d_sxx_blocker_lingmai_5
+        }
+        else = {
+            create_country = {
+                name = NAME_SXX_Yaoshou_country
+                species = random
+                type = sxx_event_hostile
+                effect = {
+                    set_country_flag = sxx_yaoshou_country
+                    every_country = {
+                        limit = {
+                            has_country_flag = sxx_yaoshou_country
+                        }
+                        set_faction_hostility = {
+                            set_hostile = no
+                            set_neutral = yes
+                            target = prev
+                        }
+                    }
+                    create_fleet = {
+                        name = NAME_SXX_Yaoshou_fleet
+                        settings = {
+                            can_upgrade = no
+                            can_change_composition = no
+                            can_change_leader = no
+                            uses_naval_capacity = no
+                            spawn_debris = no
+                        }
+                        effect = {
+                            set_owner = prev
+                            set_fleet_flag = sxx_yaoshou_fleet
+                            set_fleet_flag = sxx_yaoshou_fleet_4
+                            set_fleet_flag = sxx_yaoshou_fleet_of_planet@root
+                            random_list = {
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                    }
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                    }
+                                    while = {
+                                        count = 8
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Grand_Dragon
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 16
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 } }
+                                        }
+                                    }
+                                }
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 12
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_4
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 24
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                            }
+                            set_location = {
+                                target = root
+                                distance = 5
+                                angle = random
+                            }
+                            set_fleet_stance = aggressive
+                            set_aggro_range = 500
+                            set_aggro_range_measure_from = self
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.15
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { years_passed < 1 }
+            add_deposit = d_sxx_blocker_lingmai_6
+        }
+        else = {
+            create_country = {
+                name = NAME_SXX_Yaoshou_country
+                species = random
+                type = sxx_event_hostile
+                effect = {
+                    set_country_flag = sxx_yaoshou_country
+                    every_country = {
+                        limit = {
+                            has_country_flag = sxx_yaoshou_country
+                        }
+                        set_faction_hostility = {
+                            set_hostile = no
+                            set_neutral = yes
+                            target = prev
+                        }
+                    }
+                    create_fleet = {
+                        name = NAME_SXX_Yaoshou_fleet
+                        settings = {
+                            can_upgrade = no
+                            can_change_composition = no
+                            can_change_leader = no
+                            uses_naval_capacity = no
+                            spawn_debris = no
+                        }
+                        effect = {
+                            set_owner = prev
+                            set_fleet_flag = sxx_yaoshou_fleet
+                            set_fleet_flag = sxx_yaoshou_fleet_5
+                            set_fleet_flag = sxx_yaoshou_fleet_of_planet@root
+                            random_list = {
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5  } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                    }
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                    }
+                                    while = {
+                                        count = 4
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                    }
+                                    while = {
+                                        count = 8
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 } }
+                                        }
+                                    }
+                                }
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 6
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 6
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 24
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 72
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                            }
+                            set_location = {
+                                target = root
+                                distance = 5
+                                angle = random
+                            }
+                            set_fleet_stance = aggressive
+                            set_aggro_range = 500
+                            set_aggro_range_measure_from = self
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.16
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { years_passed < 1 }
+            add_deposit = d_sxx_blocker_lingmai_7
+        }
+        else = {
+            create_country = {
+                name = NAME_SXX_Yaoshou_country
+                species = random
+                type = sxx_event_hostile
+                effect = {
+                    set_country_flag = sxx_yaoshou_country
+                    every_country = {
+                        limit = {
+                            has_country_flag = sxx_yaoshou_country
+                        }
+                        set_faction_hostility = {
+                            set_hostile = no
+                            set_neutral = yes
+                            target = prev
+                        }
+                    }
+                    create_fleet = {
+                        name = NAME_SXX_Yaoshou_fleet
+                        settings = {
+                            can_upgrade = no
+                            can_change_composition = no
+                            can_change_leader = no
+                            uses_naval_capacity = no
+                            spawn_debris = no
+                        }
+                        effect = {
+                            set_owner = prev
+                            set_fleet_flag = sxx_yaoshou_fleet
+                            set_fleet_flag = sxx_yaoshou_fleet_6
+                            set_fleet_flag = sxx_yaoshou_fleet_of_planet@root
+                            random_list = {
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                    }
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                    }
+                                    while = {
+                                        count = 4
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                    }
+                                    while = {
+                                        count = 8
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 } }
+                                        }
+                                    }
+                                }
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_5
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 72
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 6
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 72
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 144
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_3
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 3 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                            }
+                            set_location = {
+                                target = root
+                                distance = 5
+                                angle = random
+                            }
+                            set_fleet_stance = aggressive
+                            set_aggro_range = 500
+                            set_aggro_range_measure_from = self
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.17
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { years_passed < 1 }
+            add_deposit = d_sxx_blocker_lingmai_8
+        }
+        else = {
+            create_country = {
+                name = NAME_SXX_Yaoshou_country
+                species = random
+                type = sxx_event_hostile
+                effect = {
+                    set_country_flag = sxx_yaoshou_country
+                    every_country = {
+                        limit = {
+                            has_country_flag = sxx_yaoshou_country
+                        }
+                        set_faction_hostility = {
+                            set_hostile = no
+                            set_neutral = yes
+                            target = prev
+                        }
+                    }
+                    create_fleet = {
+                        name = NAME_SXX_Yaoshou_fleet
+                        settings = {
+                            can_upgrade = no
+                            can_change_composition = no
+                            can_change_leader = no
+                            uses_naval_capacity = no
+                            spawn_debris = no
+                        }
+                        effect = {
+                            set_owner = prev
+                            set_fleet_flag = sxx_yaoshou_fleet
+                            set_fleet_flag = sxx_yaoshou_fleet_7
+                            set_fleet_flag = sxx_yaoshou_fleet_of_planet@root
+                            random_list = {
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 } }
+                                    }
+                                    while = {
+                                        count = 2
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 } }
+                                    }
+                                    while = {
+                                        count = 4
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Grand_Dragon
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 } }
+                                    }
+                                    while = {
+                                        count = 8
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Dragonspawn
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 } }
+                                        }
+                                    }
+                                }
+                                40 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Tiyanki_Cow
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_6
+                                        design = NAME_Sxx_Tiyanki_Bull
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                    }
+                                }
+                                30 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                20 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 3
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 36
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 72
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                                10 = {
+                                    create_ship = {
+                                        name = NAME_SXX_Yaoshou_ship_7
+                                        design = NAME_Sxx_Progenitor
+                                        effect = { sxx_create_yaoshou_ship_effect = { STATE = 7 TYPE = tiyanki } }
+                                    }
+                                    while = {
+                                        count = 6
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Cow
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_6
+                                            design = NAME_Sxx_Tiyanki_Bull
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 6 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 72
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_5
+                                            design = NAME_Sxx_Tiyanki_Calf
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 5 TYPE = tiyanki } }
+                                        }
+                                    }
+                                    while = {
+                                        count = 144
+                                        create_ship = {
+                                            name = NAME_SXX_Yaoshou_ship_4
+                                            design = NAME_Sxx_Tiyanki_Hatchling
+                                            effect = { sxx_create_yaoshou_ship_effect = { STATE = 4 TYPE = tiyanki } }
+                                        }
+                                    }
+                                }
+                            }
+                            set_location = {
+                                target = root
+                                distance = 5
+                                angle = random
+                            }
+                            set_fleet_stance = aggressive
+                            set_aggro_range = 500
+                            set_aggro_range_measure_from = self
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.50
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.50.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_lingmai.50.1
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_kongwu_lv1
+                    has_trait = leader_trait_sxx_kongwu_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.51 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.50.2
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_cibei_lv1
+                    has_trait = leader_trait_sxx_cibei_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.52 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.50.3
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_shanle_lv1
+                    has_trait = leader_trait_sxx_shanle_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.53 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.50.4
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_dayu_lv1
+                    has_trait = leader_trait_sxx_dayu_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.54 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.50.5
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_fennu_lv1
+                    has_trait = leader_trait_sxx_fennu_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.55 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.50.6
+        trigger = {
+            exists = leader
+            leader = {
+                OR = {
+                    has_trait = leader_trait_sxx_jielv_lv1
+                    has_trait = leader_trait_sxx_jielv_lv2
+                }
+            }
+        }
+        hidden_effect = {
+            carrier_event = { id = sxx_lingmai.56 }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.51
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.51.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = kongwu LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+carrier_event = {
+    id = sxx_lingmai.52
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.52.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = cibei LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.53
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.53.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = shanle LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.54
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.54.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = dayu LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.55
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.55.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = fennu LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+carrier_event = {
+    id = sxx_lingmai.56
+    title = sxx_lingmai.50.name
+    desc = sxx_lingmai.56.desc
+    picture = GFX_evt_sxx_blessed_spot
+    is_triggered_only = yes
+
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 1 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 2 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 3 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 4 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 5 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 6 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 7 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 8 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 9 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 10 }
+    inline_script = { script = sxx_shitu_set LAW = jielv LEVEL = 11 }
+
+    option = {
+        name = sxx_lingmai.10.back
+        default_hide_option = yes
+    }
+}
+
+# 清除妖兽
+country_event = {
+    id = sxx_lingmai.100
+    title = sxx_lingmai.100.name
+    desc = {
+        text = sxx_lingmai.100.sect.desc
+        trigger = {
+            sxx_country_can_cultivate = yes
+        }
+    }
+    desc = {
+        text = sxx_lingmai.100.not_sect.desc
+        trigger = {
+            sxx_country_can_cultivate = no
+        }
+    }
+    picture = GFX_evt_space_dragon
+    location = event_target:sxx_lingmai_target
+
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            has_country_flag = sxx_yaoshou_country
+        }
+        fromfromfrom = {
+            has_fleet_flag = sxx_yaoshou_fleet
+        }
+    }
+
+    immediate = {
+        fromfromfrom = {
+            solar_system = {
+                random_system_planet = {
+                    limit = {
+                        prevprev = { has_fleet_flag = sxx_yaoshou_fleet_of_planet@prev }
+                    }
+                    save_event_target_as = sxx_lingmai_target
+                }
+            }
+            switch = {
+                trigger = has_fleet_flag
+                sxx_yaoshou_fleet_3 = { event_target:sxx_lingmai_target = { add_deposit = d_sxx_lingmai_4 } }
+                sxx_yaoshou_fleet_4 = { event_target:sxx_lingmai_target = { add_deposit = d_sxx_lingmai_5 } }
+                sxx_yaoshou_fleet_5 = { event_target:sxx_lingmai_target = { add_deposit = d_sxx_lingmai_6 } }
+                sxx_yaoshou_fleet_6 = { event_target:sxx_lingmai_target = { add_deposit = d_sxx_lingmai_7 } }
+                sxx_yaoshou_fleet_7 = { event_target:sxx_lingmai_target = { add_deposit = d_sxx_lingmai_8 } }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.100.a
+        trigger = {
+            NAND = {
+                event_target:sxx_lingmai_target = {
+                    has_planet_flag = sxx_mirror_yaoshou_planet
+                }
+                owner = {
+                    sxx_has_origin_mirror = yes
+                    has_point_of_interest = { poi = sxx_mirror_poi.1 }
+                }
+            }
+        }
+    }
+    option = {
+        name = sxx_lingmai.100.mirror
+        trigger = {
+            event_target:sxx_lingmai_target = {
+                has_planet_flag = sxx_mirror_yaoshou_planet
+            }
+            owner = {
+                sxx_has_origin_mirror = yes
+                has_point_of_interest = { poi = sxx_mirror_poi.1 }
+            }
+        }
+        remove_point_of_interest = sxx_mirror_poi.1
+        hidden_effect = { country_event = { id = sxx_origin.321 days = 2 } }
+    }
+}
+
+planet_event = {
+    id = sxx_lingmai.105
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        while = {
+            limit = { has_deposit = d_sxx_blocker_lingmai_4 }
+            remove_deposit = d_sxx_blocker_lingmai_4
+            planet_event = { id = sxx_lingmai.13 }
+        }
+        while = {
+            limit = { has_deposit = d_sxx_blocker_lingmai_5 }
+            remove_deposit = d_sxx_blocker_lingmai_5
+            planet_event = { id = sxx_lingmai.14 }
+        }
+        while = {
+            limit = { has_deposit = d_sxx_blocker_lingmai_6 }
+            remove_deposit = d_sxx_blocker_lingmai_6
+            planet_event = { id = sxx_lingmai.15 }
+        }
+        while = {
+            limit = { has_deposit = d_sxx_blocker_lingmai_7 }
+            remove_deposit = d_sxx_blocker_lingmai_7
+            planet_event = { id = sxx_lingmai.16 }
+        }
+        while = {
+            limit = { has_deposit = d_sxx_blocker_lingmai_8 }
+            remove_deposit = d_sxx_blocker_lingmai_8
+            planet_event = { id = sxx_lingmai.17 }
+        }
+    }
+}
+
+# This = owner of ship 1 (combatant)
+# From = owner of ship 2 (destroyed)
+# FromFrom = ship 1
+# FromFromFrom = ship 2
+country_event = {
+    id = sxx_lingmai.200
+    title = sxx_lingmai.200.name
+    desc = sxx_lingmai.200.desc
+    picture = GFX_evt_space_dragon
+
+    is_triggered_only = yes
+
+    trigger = {
+        sxx_country_can_cultivate = yes
+        has_active_tradition = tr_mutation_finish
+        fromfromfrom = {
+            switch = {
+                trigger = has_ship_flag
+                sxx_yaoshou_dragon = {
+                    root = { NOT = { has_country_flag = sxx_harvested_dragon_dna } }
+                }
+                sxx_yaoshou_tiyanki = {
+                    root = { NOT = { has_country_flag = sxx_harvested_tiyanki_dna } }
+                }
+                default = { always = no }
+            }
+        }
+    }
+
+    immediate = {
+        fromfromfrom = {
+            switch = {
+                trigger = has_ship_flag
+                sxx_yaoshou_dragon = {
+                    root = {
+                        set_country_flag = sxx_harvested_dragon_dna
+                        set_country_flag = sxx_harvested_dragon_dna_recently
+                        custom_tooltip = sxx_harvested_dragon_dna.tt
+                    }
+                }
+                sxx_yaoshou_tiyanki = {
+                    root = {
+                        set_country_flag = sxx_harvested_tiyanki_dna
+                        set_country_flag = sxx_harvested_tiyanki_dna_recently
+                        custom_tooltip = sxx_harvested_tiyanki_dna.tt
+                    }
+                }
+            }
+        }
+    }
+
+    after = {
+        switch = {
+            trigger = has_country_flag
+            sxx_harvested_dragon_dna_recently = {
+                remove_country_flag = sxx_harvested_dragon_dna_recently
+                custom_tooltip = sxx_harvested_dragon_dna.tt
+            }
+            sxx_harvested_tiyanki_dna_recently = {
+                remove_country_flag = sxx_harvested_tiyanki_dna_recently
+                custom_tooltip = sxx_harvested_tiyanki_dna.tt
+            }
+        }
+    }
+
+    option = {
+        name = sxx_lingmai.100.a
+    }
+}
+
+# on_yearly_pulse
+# 灵脉共鸣衰减 & AI蕴灵 & 移除失效蕴灵 & 移除失效主脉
+event = {
+    id = sxx_lingmai.500
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        always = yes
+    }
+
+    immediate = {
+        every_galaxy_planet = {
+            if = {
+                limit = {
+                    has_modifier = sxx_lingmai_upgrading_modifier
+                    sxx_planet_will_upgrade_lingmai = no
+                }
+                remove_modifier = sxx_lingmai_upgrading_modifier
+            }
+            if = {
+                limit = {
+                    exists = owner
+                    owner = {
+                        sxx_country_can_cultivate = yes
+                        is_ai = yes
+                    }
+                    sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+                }
+                add_modifier = { modifier = sxx_lingmai_upgrading_modifier }
+            }
+            if = {
+                limit = {
+                    is_capital = no
+                    sxx_planet_center_deposit_level_trigger = { CLASS = zhumai LEVEL = 1 }
+                    NOR = {
+                        sxx_planet_has_building = { BUILDING = zongmen_center }
+                        sxx_planet_has_building = { BUILDING = pills_center }
+                        sxx_planet_has_building = { BUILDING = weapon_center }
+                    }
+                }
+                sxx_planet_remove_center_deposit = { CLASS = zhumai }
+            }
+            if = {
+                limit = {
+                    is_capital = no
+                    sxx_planet_center_deposit_level_trigger = { CLASS = zhantan LEVEL = 1 }
+                }
+                sxx_planet_remove_center_deposit = { CLASS = zhantan }
+            }
+        }
+
+        every_country = {
+            every_owned_leader = {
+                limit = { is_variable_set = sxx_lingmai_up_value }
+                multiply_variable = { which = sxx_lingmai_up_value value = 90 }
+                round_variable = sxx_lingmai_up_value
+                multiply_variable = { which = sxx_lingmai_up_value value = 0.01 }
+            }
+        }
+    }
+}

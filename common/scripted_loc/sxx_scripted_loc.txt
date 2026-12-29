@@ -1,0 +1,969 @@
+defined_text = {
+	name = GetSxxState1Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_1
+	}
+	default = sxx_state_1
+}
+defined_text = {
+	name = GetSxxState2Name
+	default = sxx_state_2
+}
+defined_text = {
+	name = GetSxxState3Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_3
+	}
+	default = sxx_state_3
+}
+defined_text = {
+	name = GetSxxState4Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_4
+	}
+	default = sxx_state_4
+}
+defined_text = {
+	name = GetSxxState5Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_5
+	}
+	default = sxx_state_5
+}
+defined_text = {
+	name = GetSxxState6Name
+	default = sxx_state_6
+}
+defined_text = {
+	name = GetSxxState7Name
+	default = sxx_state_7
+}
+defined_text = {
+	name = GetSxxState8Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_8
+	}
+}
+defined_text = {
+	name = GetSxxState10Name
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_bd_state_10
+	}
+	default = sxx_state_10
+}
+defined_text = {
+	name = GetSxxState13Name
+	default = sxx_state_13
+}
+
+defined_text = {
+	name = GetSxxLeaderStateName
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state1
+		}
+		localization_key = sxx_state_1
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state2
+		}
+		localization_key = sxx_state_2
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state3
+		}
+		localization_key = sxx_state_3
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state4
+		}
+		localization_key = sxx_state_4
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state5
+		}
+		localization_key = sxx_state_5
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state6
+		}
+		localization_key = sxx_state_6
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state7
+		}
+		localization_key = sxx_state_7
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state10
+		}
+		localization_key = sxx_state_10
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state1
+		}
+		localization_key = sxx_bd_state_1
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state3
+		}
+		localization_key = sxx_bd_state_3
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state4
+		}
+		localization_key = sxx_bd_state_4
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state5
+		}
+		localization_key = sxx_bd_state_5
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state8
+		}
+		localization_key = sxx_bd_state_8
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_bd_state10
+		}
+		localization_key = sxx_bd_state_10
+	}
+	text = {
+		trigger = {
+			has_trait = leader_trait_sxx_state13
+		}
+		localization_key = sxx_state_13
+	}
+}
+
+defined_text = {
+	name = GetSxxAuthName
+	text = {
+		trigger = {
+			is_sxx_sect = yes
+		}
+		localization_key = sxx_sect_name
+	}
+	text = {
+		trigger = {
+			is_sxx_buddhism = yes
+		}
+		localization_key = sxx_buddhism_name
+	}
+	default = sxx_default_auth_name
+}
+
+defined_text = {
+	name = GetSxxAuthRulerName
+	text = {
+		trigger = {
+			sxx_country_can_cultivate = yes
+		}
+		localization_key = sxx_sect_ruler_name
+	}
+	default = sxx_default_auth_ruler_name
+}
+
+define_text = {
+	name = GetSxxPlanetLingmaiUpgradeValueMonthlyAdd
+	value = value:sxx_planet_lingmai_upgrade_value_monthly_add
+}
+define_text = {
+	name = GetSxxPlanetLingmaiUpgradeValueMax
+	value = value:sxx_planet_lingmai_upgrade_value_max
+}
+defined_text = {
+	name = GetSxxPlanetLingmaiUpgradeTarget
+
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_10
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+		}
+		localization_key = d_sxx_lingmai_11
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_9
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+			NAND = {
+				has_deposit = d_sxx_lingmai_10
+				sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+			}
+		}
+		localization_key = d_sxx_lingmai_10
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_8
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_9
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_7
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_8
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_6
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_7
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_5
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_6
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_4
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_5
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_5
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_3
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 4 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_5
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_4
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_4
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_2
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 3 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_5
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_4
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_3
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 4 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_3
+	}
+	text = {
+		trigger = {
+			has_deposit = d_sxx_lingmai_1
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 2 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_5
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_4
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_3
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 4 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_2
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 3 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_2
+	}
+	text = {
+		trigger = {
+			sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+			NOR = {
+				AND = {
+					has_deposit = d_sxx_lingmai_10
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 11 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_9
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 10 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_8
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 9 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_7
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 8 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_6
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 7 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_5
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 6 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_4
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 5 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_3
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 4 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_2
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 3 }
+				}
+				AND = {
+					has_deposit = d_sxx_lingmai_1
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 2 }
+				}
+			}
+		}
+		localization_key = d_sxx_lingmai_1
+	}
+	default = sxx_none
+}
+
+defined_text = {
+	name = GetSxxAuthFairyCountryName
+	text = {
+		trigger = {
+			sxx_country_can_cultivate = yes
+		}
+		localization_key = sxx_sect_fairy_country_name
+	}
+	default = sxx_default_auth_fairy_country_name
+}
+
+defined_text = {
+	name = GetSxxZongmenCenterScale
+	value = value:sxx_daochang_center_scale
+}
+defined_text = {
+	name = GetSxxPillsCenterScale
+	value = value:sxx_pills_center_scale
+}
+defined_text = {
+	name = GetSxxWeaponCenterScale
+	value = value:sxx_weapon_center_scale
+}
+defined_text = {
+	name = GetSxxBigZhantanCenterScale
+	value = value:sxx_bd_daochang_center_scale
+}
+defined_text = {
+	name = GetSxxSmallZhantanCenterScale
+	value = value:sxx_bd_law_center_scale
+}
+defined_text = {
+	name = GetSxxZongmenCenterEfficiency
+	value = value:sxx_center_efficiency|TYPE|daochang|MULT|100|
+}
+defined_text = {
+	name = GetSxxPillsCenterEfficiency
+	value = value:sxx_center_efficiency|TYPE|pills|MULT|100|
+}
+defined_text = {
+	name = GetSxxWeaponCenterEfficiency
+	value = value:sxx_center_efficiency|TYPE|weapon|MULT|100|
+}
+defined_text = {
+	name = GetSxxBigZhantanCenterEfficiency
+	value = value:sxx_center_efficiency|TYPE|bd_daochang|MULT|100|
+}
+defined_text = {
+	name = GetSxxSmallZhantanCenterEfficiency
+	value = value:sxx_center_efficiency|TYPE|bd_law|MULT|100|
+}
+
+defined_text = {
+	name = GetSxxDaochangName
+	text = {
+		trigger = { owner = { is_sxx_sect = yes } }
+		localization_key = sxx_daochang
+	}
+	text = {
+		trigger = { owner = { is_sxx_buddhism = yes } }
+		localization_key = sxx_daochang_bd
+	}
+}
+
+defined_text = {
+	name = GetSxxCenterName
+	text = {
+		trigger = { owner = { is_sxx_sect = yes } }
+		localization_key = sxx_center
+	}
+	text = {
+		trigger = { owner = { is_sxx_buddhism = yes } }
+		localization_key = sxx_center_bd
+	}
+}
+
+defined_text = {
+	name = GetSxxLeaderSs
+	text = {
+		trigger = { has_leader_flag = sxx_get_clone_ss }
+		localization_key = sxx_ss.clone_ss
+	}
+	text = {
+		trigger = { has_leader_flag = sxx_get_tongxin_ss }
+		localization_key = sxx_ss.tongxin_ss
+	}
+	text = {
+		trigger = { has_leader_flag = sxx_get_shadow_ss }
+		localization_key = sxx_ss.shadow_ss
+	}
+}
+
+defined_text = {
+	name = GetSxxPrecursorCiv
+	text = {
+		trigger = {
+			has_country_flag = sxx_precursor1_artifact_recoverer
+		}
+		localization_key = sxx_precursor1_precursor_civ
+	}
+	text = {
+		trigger = {
+			has_country_flag = sxx_precursor2_artifact_recoverer
+		}
+		localization_key = sxx_precursor2_precursor_civ
+	}
+	text = {
+		trigger = {
+			has_country_flag = sxx_precursor3_artifact_recoverer
+		}
+		localization_key = sxx_precursor3_precursor_civ
+	}
+	text = {
+		trigger = {
+			has_country_flag = sxx_precursor4_artifact_recoverer
+		}
+		localization_key = sxx_precursor4_precursor_civ
+	}
+	text = {
+		trigger = {
+			has_country_flag = sxx_precursor5_artifact_recoverer
+		}
+		localization_key = sxx_precursor5_precursor_civ
+	}
+}
+
+defined_text = {
+	name = GetSxxMortalPopAmount
+	value = value:sxx_mortal_pop_amount
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance1
+	value = value:sxx_bloodline_lv1_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance2
+	value = value:sxx_bloodline_lv2_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance3
+	value = value:sxx_bloodline_lv3_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance4
+	value = value:sxx_bloodline_lv4_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance5
+	value = value:sxx_bloodline_lv5_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxBloodLevelAwakenChance6
+	value = value:sxx_bloodline_lv6_awaken_chance_show
+}
+
+defined_text = {
+	name = GetSxxOpionLossTraderPills
+	value = value:sxx_enclave_cancel_pills_trade_trust
+}
+
+defined_text = {
+	name = GetSxxOpionLossTraderWeapon
+	value = value:sxx_enclave_cancel_weapon_trade_trust
+}
+
+defined_text = {
+	name = GetSxxAuctionThingName
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 1 }
+			}
+		}
+		localization_key = sxx_auction_thing_1
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 2 }
+			}
+		}
+		localization_key = sxx_auction_thing_2
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 3 }
+			}
+		}
+		localization_key = r_sxx_yunmai
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 4 }
+			}
+		}
+		localization_key = r_sxx_pomai
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 5 }
+			}
+		}
+		localization_key = sxx_auction_thing_5
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 11 }
+			}
+		}
+		localization_key = sxx_practice_25_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 12 }
+			}
+		}
+		localization_key = sxx_practice_26_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 13 }
+			}
+		}
+		localization_key = r_sxx_heaven_repairing_stone
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 14 }
+			}
+		}
+		localization_key = sxx_array_lianxin
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 15 }
+			}
+		}
+		localization_key = sxx_practice_51_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 16 }
+			}
+		}
+		localization_key = sxx_practice_53_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 17 }
+			}
+		}
+		localization_key = sxx_practice_54_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 18 }
+			}
+		}
+		localization_key = sxx_practice_55_name
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 21 }
+			}
+		}
+		localization_key = leader_trait_sxx_guiyi_ming
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 22 }
+			}
+		}
+		localization_key = sxx_auction_thing_22
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 23 }
+			}
+		}
+		localization_key = sxx_leaderselector.pills.liansui
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 24 }
+			}
+		}
+		localization_key = sxx_leaderselector.pills.xuanmen
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 91 }
+			}
+		}
+		localization_key = r_sxx_seed
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 92 }
+			}
+		}
+		localization_key = r_sxx_sheji_map
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 93 }
+			}
+		}
+		localization_key = r_sxx_cube
+	}
+	text = {
+		trigger = {
+			event_target:sxx_wanjiechamber_country = {
+				check_variable = { which = sxx_auction_thing value = 94 }
+			}
+		}
+		localization_key = r_sxx_coffin
+	}
+}
+
+defined_text = {
+	name = GetSxxPillsAuto
+	text = {
+		trigger = {
+			has_country_flag = sxx_pills_auto
+		}
+		localization_key = sxx_auto_open_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = sxx_pills_auto }
+		}
+		localization_key = sxx_auto_close_tt
+	}
+}
+
+defined_text = {
+	name = GetSxxWeaponAuto
+	text = {
+		trigger = {
+			has_country_flag = sxx_weapon_auto
+		}
+		localization_key = sxx_auto_open_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = sxx_weapon_auto }
+		}
+		localization_key = sxx_auto_close_tt
+	}
+}
+
+defined_text = {
+	name = GetSxxWeaponAutoState
+	text = {
+		trigger = {
+			check_variable = { which = sxx_weapon_auto_state value = -1 }
+		}
+		localization_key = sxx_weapon_auto_state_low1_tt
+	}
+	text = {
+		trigger = {
+			check_variable = { which = sxx_weapon_auto_state value = 0 }
+		}
+		localization_key = sxx_weapon_auto_state_0_tt
+	}
+	text = {
+		trigger = {
+			check_variable = { which = sxx_weapon_auto_state value = 1 }
+		}
+		localization_key = sxx_weapon_auto_state_high1_tt
+	}
+	text = {
+		trigger = {
+			check_variable = { which = sxx_weapon_auto_state value = 2 }
+		}
+		localization_key = sxx_weapon_auto_state_high2_tt
+	}
+}
+
+defined_text = {
+	name = GetSxxShituAuto
+	text = {
+		trigger = {
+			has_country_flag = sxx_shitu_auto
+		}
+		localization_key = sxx_auto_open_tt
+	}
+	text = {
+		trigger = {
+			NOT = { has_country_flag = sxx_shitu_auto }
+		}
+		localization_key = sxx_auto_close_tt
+	}
+}
+
+defined_text = {
+	name = GetSxxLeaderJianyaValueMax
+	value = value:sxx_leader_law_state_pow|LAW|sword|MULT|5|
+}
+
+defined_text = {
+	name = GetSxxAuctionPriceWillReach1
+	value = value:sxx_auction_price_will_reach|MULT|1|
+}
+
+defined_text = {
+	name = GetSxxAuctionPriceWillReach10
+	value = value:sxx_auction_price_will_reach|MULT|10|
+}
+
+defined_text = {
+	name = GetSxxAuctionPriceWillReach100
+	value = value:sxx_auction_price_will_reach|MULT|100|
+}
+
+defined_text = {
+	name = GetSxxLeaderPower
+	value = value:sxx_leader_power_value
+}

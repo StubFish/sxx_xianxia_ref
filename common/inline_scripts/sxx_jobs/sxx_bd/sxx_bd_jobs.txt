@@ -1,0 +1,31 @@
+category = sxx_pop_bd_$CENTER$
+can_be_automated = no
+
+swappable_data = {
+    default = {
+        condition_string = SXX_JOB_BD$LEVEL$_TRIGGER
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_building_icon/sxx_$CENTER$ }
+        icon = sxx_$LAW$_$LEVEL$
+    }
+}
+
+possible_pre_triggers = {
+    has_owner = yes
+    is_being_purged = no
+    is_being_assimilated = no
+    is_sapient = yes
+}
+
+inline_script = { script = sxx_jobs/sxx_bd/sxx_possible/sxx_bd_$LEVEL$ }
+
+inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_$LAW$ LEVEL = $LEVEL$ CENTER = $CENTER$ }
+
+weight = {
+    weight = 30000
+    add = $LEVEL$0000
+    mult = value:sxx_job_weights_modifier
+    modifier = {
+        mult = 1.2
+        owner = { has_valid_civic = civic_sxx_$LAW$ }
+    }
+}

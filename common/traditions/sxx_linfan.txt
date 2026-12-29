@@ -1,0 +1,116 @@
+########################################### 临凡 ##############################################
+
+tr_sxx_linfan_adopt = {
+    possible = {
+        sxx_country_can_cultivate = yes
+    }
+    on_enabled = {
+        hidden_effect = {
+        }
+    }
+    #unlocks_agenda = agenda_genetic_pursuit
+    modifier = {
+        planet_building_build_speed_mult = 0.50
+        planet_stability_add = 5
+        pop_resettlement_cost_mult = -0.5
+        divided_patrongage_max_subjects = 2
+    }
+}
+
+tr_sxx_linfan_finish = {
+    on_enabled = {
+        hidden_effect = {
+        }
+    }
+    modifier = {
+        planet_building_capacity_add = 1
+        planet_jobs_worker_produces_mult = 0.2
+        planet_jobs_specialist_produces_mult = 0.2
+        planet_jobs_ruler_produces_mult = 0.2
+        ascension_perks_add = 1
+    }
+}
+
+tr_sxx_linfan_tongxing = {
+    modifier = {
+        pop_housing_usage_mult = -0.10
+        sxx_cultivator_spawn_chance_mult = 0.3
+        sxx_shengxian_monthly_mult = 0.2
+    }
+}
+
+tr_sxx_linfan_lingxie = {
+    possible = {
+        is_sxx_state_1_country = yes
+    }
+    on_enabled = {
+        add_research_option = tech_sxx_stones_machine_1
+    }
+    custom_tooltip = tr_sxx_linfan_lingxie_desc
+}
+
+tr_sxx_linfan_tanjiu = {
+    possible = {
+        has_tradition = tr_sxx_linfan_lingxie
+    }
+    modifier = {
+        all_technology_research_speed = 0.25
+        num_tech_alternatives_add = 1
+    }
+}
+
+tr_sxx_linfan_shengwang = {
+    possible = {
+        has_tradition = tr_sxx_linfan_tongxing
+    }
+    modifier = {
+        sxx_zhumai_efficiency_max_add = 0.05
+    }
+    on_enabled = {
+        hidden_effect = {
+            country_event = { id = sxx_leader.100 }
+        }
+    }
+
+    tradition_swap = {
+        inherit_icon = yes
+        inherit_name = yes
+        trigger = {
+            is_sxx_buddhism = yes
+        }
+        modifier = {
+            sxx_zhantan_efficiency_max_add = 0.05
+        }
+        on_enabled = {
+            hidden_effect = {
+                country_event = { id = sxx_leader.100 }
+            }
+        }
+        weight = {
+            factor = 1
+        }
+    }
+
+    custom_tooltip_with_modifiers = tr_sxx_linfan_shengwang_desc
+}
+
+tr_sxx_linfan_xiaoqian = {
+    possible = {
+        has_tradition = tr_sxx_linfan_tongxing
+        is_sxx_state_1_country = yes
+        #has_technology = tech_sxx_xumi_1
+    }
+    on_enabled = {
+        if = {
+            limit = { NOT = { has_technology = tech_sxx_xumi_1 } }
+            hidden_effect = { add_research_option = tech_sxx_xumi_1 }
+            custom_tooltip = tr_sxx_linfan_xiaoqian_desc1
+        }
+        else = {
+            hidden_effect = { add_research_option = tech_sxx_xiaoqian_1 }
+            custom_tooltip = tr_sxx_linfan_xiaoqian_desc2
+        }
+    }
+    # Improved Organic Pop Assembly from Clone Vats
+    #custom_tooltip = tr_sxx_linfan_xiaoqian_desc
+}

@@ -1,0 +1,4000 @@
+namespace = sxx_origin
+
+# 起源开局效果
+country_event = {
+	id = sxx_origin.1
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		NOT = { has_country_flag = sxx_origin_start_done }
+	}
+
+	immediate = {
+		set_country_flag = sxx_origin_start_done
+		if = { # 五行AI变世家
+			limit = {
+				sxx_has_origin_wuxing = yes
+				is_ai = yes
+			}
+			set_origin = origin_sxx_cultivator_family
+		}
+		if = { # 玄鉴AI变世家
+			limit = {
+				sxx_has_origin_mirror = yes
+				is_ai = yes
+			}
+			set_origin = origin_sxx_cultivator_family
+		}
+		if = { # 禁区AI变世家
+			limit = {
+				sxx_has_origin_time_lord = yes
+				is_ai = yes
+			}
+			set_origin = origin_sxx_cultivator_family
+		}
+
+		begin_event_chain = {
+			event_chain = sxx_cultivation_data_chain
+			target = ROOT
+		}
+		add_resource = {
+			sxx_stones = 200
+			sxx_pills = 10
+			sxx_weapon = 10
+			sxx_gongfa = 10
+			sxx_qiyun = 25
+		}
+
+		add_sxx_kuilei_species = yes
+
+		capital_scope = {
+			validate_and_repair_planet_buildings_and_districts = yes
+			if = {
+				limit = { has_building = building_colony_shelter }
+				remove_building = building_colony_shelter
+				add_building = building_capital
+			}
+
+			add_building = building_sxx_shengxiantai
+		}
+
+		if = {
+			limit = { sxx_has_origin_cultivator_family = yes }
+
+				add_resource = {
+					sxx_stones = 1800
+					sxx_pills = 190
+					sxx_weapon = 190
+					sxx_gongfa = 990
+				}
+				add_modifier = { modifier = sxx_state_3_country }
+
+				give_technology = { message = no tech = tech_sxx_liandanfang_1 }
+				give_technology = { message = no tech = tech_sxx_lianqishi_1 }
+				give_technology = { message = no tech = tech_sxx_daochang_1 }
+				give_technology = { message = no tech = tech_sxx_liandanfang_2 }
+				give_technology = { message = no tech = tech_sxx_lianqishi_2 }
+				give_technology = { message = no tech = tech_sxx_daochang_2 }
+				add_research_option = tech_sxx_liandanfang_3
+				add_research_option = tech_sxx_lianqishi_3
+				add_research_option = tech_sxx_daochang_3
+				capital_scope = {
+
+					carrier = { calculate_modifier = yes }
+
+					#add_district = { district_type = district_city
+					#add_district = { district_type = district_city
+					#add_district = { district_type = district_city
+
+					if = {
+						limit = { NOT = { has_building = building_sxx_daochang_2 } }
+						add_building = building_sxx_daochang_2
+					}
+					add_building = building_sxx_liandanfang_2
+					add_building = building_sxx_lianqishi_2
+
+					while = {
+						count = 3
+						#remove_district = district_city
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+					while = {
+						count = 3
+						add_district = { district_type = district_sxx_dongfu ignore_cap = yes }
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 3 TALENT = 120 COMP = 40 AGE = 240 }
+					sxx_set_start_leader = { STATE = 2 AGE = 60 XP = 0 }
+					sxx_set_start_leader = { STATE = 2 AGE = 120 XP = 0.4 }
+					sxx_set_start_leader = { STATE = 2 AGE = 180 XP = 0.8 }
+					sxx_set_start_leader = { CLASS = official STATE = 1 AGE = 15 XP = 0 }
+					sxx_set_start_leader = { CLASS = scientist STATE = 1 AGE = 30 XP = 0.4 }
+					sxx_set_start_leader = { CLASS = commander STATE = 1 AGE = 45 XP = 0.8 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+				#random_owned_leader = {
+				#	limit = { check_variable = { which = sxx_leader_state value = 2 } }
+				#	add_skill = 1 add_trait_no_notify = leader_trait_sxx_pills_produce_lv1
+				#}
+				#random_owned_leader = {
+				#	limit = {
+				#		check_variable = { which = sxx_leader_state value = 2 }
+				#		NOT = { is_variable_set = sxx_leader_pills_law_state }
+				#	}
+				#	add_skill = 1 add_trait_no_notify = leader_trait_sxx_weapon_produce_lv1
+				#}
+				every_owned_leader = {
+					limit = {
+						check_variable = { which = sxx_leader_state value = 2 }
+					}
+					add_skill_without_trait_selection = 1
+				}
+				every_owned_leader = {
+					limit = {
+						check_variable = { which = sxx_leader_state value = 3 }
+					}
+					add_skill_without_trait_selection = 1
+				}
+				country_event = { id = sxx_origin.6 days = 10 }
+			}
+		if = {
+			limit = { sxx_has_origin_taoyuan = yes }
+
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+					add_modifier = { modifier = sxx_taoyuan_modifier }
+					set_planet_flag = sxx_taoyuan_planet
+					if = {
+						limit = {
+							solar_system = {
+								NOR = {
+									has_star_flag = moc_start_machine_world
+									has_star_flag = moc_start_ocean_paradise
+									has_star_flag = moc_start_life_seeded
+									has_star_flag = moc_start_void_dwellers
+									has_star_flag = moc_start_shattered_ring
+									has_star_flag = moc_start_remnants
+									has_star_flag = moc_start_arc_welders
+									has_star_flag = moc_start_post_apocalyptic
+									has_star_flag = moc_start_doomsday
+									has_star_flag = moc_start_moonfall
+								}
+							}
+						}
+						set_planet_size = 30
+						clear_deposits = yes
+						remove_all_districts = yes
+					}
+
+					#add_deposit = d_sxx_daoyuanshan
+					#add_deposit = d_sxx_guzhen
+					#add_deposit = d_sxx_yuelan
+					#add_deposit = d_sxx_zimuhe
+					# add_deposit = d_dust_desert
+					# add_deposit = d_fuming_bog
+					# add_deposit = d_crystal_forest
+					add_deposit = d_sxx_zhenfa
+
+					#while = {
+					#	count = 5
+					#	remove_district = district_generator
+					#	remove_district = district_generator_uncapped
+					#	remove_district = district_farming
+					#	remove_district = district_farming_uncapped
+					#	remove_district = district_mining
+					#	remove_district = district_mining_uncapped
+					#}
+					carrier = { calculate_modifier = yes }
+					if = {
+						limit = {
+							solar_system = {
+								NOR = {
+									has_star_flag = moc_start_machine_world
+									has_star_flag = moc_start_ocean_paradise
+									has_star_flag = moc_start_life_seeded
+									has_star_flag = moc_start_void_dwellers
+									has_star_flag = moc_start_shattered_ring
+									has_star_flag = moc_start_remnants
+									has_star_flag = moc_start_arc_welders
+									has_star_flag = moc_start_post_apocalyptic
+									has_star_flag = moc_start_doomsday
+									has_star_flag = moc_start_moonfall
+								}
+							}
+						}
+						while = {
+							count = 4
+							add_district = { district_type = district_sxx_city ignore_cap = yes }
+						}
+						add_zone = {
+							district = district_sxx_city
+							zone = zone_research_unity
+						}
+						add_zone = {
+							district = district_sxx_city
+							zone = zone_industrial
+						}
+						add_building = {
+							zone = zone_research_unity
+							building = building_research_lab_1
+						}
+						add_building = {
+							zone = zone_industrial
+							building = building_factory_1
+						}
+					}
+
+					#add_building = building_sxx_daochang_1
+
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+			}
+		if = {
+			limit = { sxx_has_origin_yuhua = yes }
+
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+					add_deposit = d_sxx_yuhua_blocker
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+				every_owned_leader = {
+					limit = { is_variable_set = sxx_leader_state }
+					add_trait = { trait = leader_trait_sxx_linggen show_message = no }
+				}
+			}
+		if = {
+			limit = { sxx_has_origin_abandoned_by_god = yes }
+
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 24 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 12 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 18 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 24 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+			}
+		if = {
+			limit = { sxx_has_origin_system = yes }
+
+				add_modifier = { modifier = sxx_state_2_country }
+				capital_scope = {
+
+					if = {
+						limit = { NOT = { has_building = building_sxx_daochang_2 } }
+						add_building = building_sxx_daochang_2
+					}
+
+					#sxx_planet_add_main_species_state_pop = { COUNT = 10 STATE = state_1 STATE_VALUE = 1 }
+					#sxx_planet_add_main_species_state_pop = { STATE = state_2 STATE_VALUE = 2 }
+				}
+				random_owned_leader = {
+					limit = {
+						is_ruler = yes
+						NOT = { has_leader_flag = sxx_pop_leader }
+					}
+					sxx_leader_set_state = { STATE = 2 }
+				}
+				every_owned_leader = {
+					limit = {
+						is_ruler = no
+						NOT = { has_leader_flag = sxx_pop_leader }
+					}
+					sxx_leader_set_state = { STATE = 1 }
+				}
+				country_event = { id = sxx_origin_system.1000 days = 10 }
+			}
+		if = {
+			limit = { sxx_has_origin_scion = yes }
+
+				add_modifier = { modifier = sxx_state_2_country }
+				capital_scope = {
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 2 TALENT = 100 COMP = 50 AGE = 35 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+
+				event_target:sxx_fallen_1 = {
+					set_country_flag = sxx_scion_master
+					add_opinion_modifier = {
+						who = root
+						modifier = opinion_scion
+					}
+					root = {
+						establish_communications_no_message = event_target:sxx_fallen_1
+						set_subject_of = {
+							who = event_target:sxx_fallen_1
+							preset = preset_sxx_scion
+						}
+						add_opinion_modifier = {
+							who = event_target:sxx_fallen_1
+							modifier = opinion_scion
+						}
+						country_event = { id = sxx_origin.105 days = 3 }
+						country_event = { id = sxx_origin.106 days = 1800 random = 3600 }
+						country_event = { id = sxx_origin.139 days = 7200 random = 7200 }
+					}
+				}
+				random_agreement = {
+					limit = {
+						owner = { is_same_value = event_target:sxx_fallen_1 }
+						target = { is_same_value = root }
+					}
+					add_loyalty = 200
+				}
+
+				capital_scope = {
+					solar_system = { save_event_target_as = home_system }
+				}
+				event_target:sxx_fallen_1.capital_scope.solar_system = {
+					save_event_target_as = sxx_fe_target_system
+				}
+				event_target:home_system = {
+					event_target:sxx_fe_target_system = {
+						prev = { # done this way to ensure we don't spawn "orphan wormholes (wormholes that aren't linked to anything)
+							spawn_natural_wormhole = {
+								bypass_type = wormhole
+								random_pos = no
+								orbit_angle = 360
+							}
+						}
+						spawn_natural_wormhole = {
+							bypass_type = wormhole
+							random_pos = no
+							orbit_angle = 270
+						}
+						link_wormholes = prev
+					}
+				}
+				set_country_flag = encountered_first_wormhole
+				add_seen_bypass_type = wormhole
+			}
+		if = {
+			limit = { sxx_has_origin_mirror = yes }
+
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+				ruler = {
+					add_trait = { trait = leader_trait_sxx_fuzhong show_message = no }
+				}
+				random_owned_leader = {
+					limit = {
+						leader_class = official
+						NOT = { has_trait = leader_trait_sxx_fuzhong }
+					}
+					add_trait = { trait = leader_trait_sxx_fuzhong show_message = no }
+				}
+				add_relic = r_sxx_mirror
+				set_variable = { which = sxx_mirror_count value = 1 }
+				set_variable = { which = sxx_mirror_level value = 3 }
+				set_variable = { which = sxx_mirror_value value = 0 }
+				set_variable = { which = sxx_fuzhong_count value = 3 }
+				set_variable = { which = sxx_luqi_amount value = 0 }
+				set_country_flag = sxx_country_can_use_luqi_1_1
+				set_country_flag = sxx_country_can_use_luqi_1_2
+				set_country_flag = sxx_country_can_use_luqi_2_1
+				set_country_flag = sxx_country_can_use_luqi_2_2
+				set_country_flag = sxx_country_can_use_luqi_2_3
+				set_country_flag = sxx_country_can_use_luqi_2_4
+				set_country_flag = sxx_country_can_use_luqi_3_1
+				set_country_flag = sxx_country_can_use_luqi_3_2
+				set_country_flag = sxx_country_can_use_luqi_3_3
+				set_country_flag = sxx_country_can_use_luqi_3_4
+				set_country_flag = sxx_country_can_use_luqi_3_5
+				set_country_flag = sxx_country_can_use_luqi_3_6
+				set_country_flag = sxx_country_can_use_luqi_4_1
+				set_country_flag = sxx_country_can_use_luqi_4_2
+				country_event = { id = sxx_origin.320 days = 30 }
+
+				if = { # 保底生成
+					limit = {
+						NOT = { any_system = { has_star_flag = sxx_mirror_yaoshou_system } }
+					}
+					capital_scope.solar_system = {
+						spawn_system = {
+							min_distance = 20
+							max_distance = 30
+							max_jumps = 0
+							#hyperlane = yes
+							initializer = sxx_mirror_yaoshou_system_init
+						}
+					}
+				}
+			}
+		if = {
+			limit = { sxx_has_origin_time_lord = yes }
+
+				capital_scope.solar_system = {
+					sxx_remove_nebula_ambient_object = yes
+					create_rare_nebula_1 = yes
+					every_system_planet = {
+						limit = {
+							is_planet_class = pc_gaia
+							is_capital = no
+						}
+						add_deposit = d_sxx_lingmai_3
+						add_deposit = d_sxx_lingmai_2
+						add_deposit = d_sxx_lingmai_1
+
+						add_deposit = d_searing_desert
+						add_deposit = d_underwater_vent
+
+						add_deposit = d_ore_rich_caverns
+						add_deposit = d_prosperous_mesa
+
+						add_deposit = d_lush_jungle
+						add_deposit = d_teeming_reef
+					}
+				}
+				add_modifier = { modifier = sxx_state_1_country }
+				capital_scope = {
+					# 5 + 3 energy
+					add_deposit = d_searing_desert
+					add_deposit = d_underwater_vent
+					add_deposit = d_tempestous_mountain
+					# 5 + 3 mining
+					add_deposit = d_ore_rich_caverns
+					add_deposit = d_prosperous_mesa
+					add_deposit = d_submerged_ore_veins
+					# 5 + 3 farming (lithoids swap 3 for minerals)
+					add_deposit = d_lush_jungle
+					add_deposit = d_teeming_reef
+					if = {
+						limit = {
+							owner = { is_lithoid_or_infernal_empire = yes }
+						}
+						add_deposit = d_rich_mountain
+					}
+					else_if = {
+						limit = {
+							owner = { is_lithoid_empire = no }
+						}
+						add_deposit = d_black_soil
+					}
+
+					add_deposit = d_sxx_time_lord_mijing
+
+					carrier = { calculate_modifier = yes }
+					if = {
+						limit = {
+							solar_system = {
+								NOR = {
+									has_star_flag = moc_start_machine_world
+									has_star_flag = moc_start_ocean_paradise
+									has_star_flag = moc_start_life_seeded
+									has_star_flag = moc_start_void_dwellers
+									has_star_flag = moc_start_shattered_ring
+									has_star_flag = moc_start_remnants
+									has_star_flag = moc_start_arc_welders
+									has_star_flag = moc_start_post_apocalyptic
+									has_star_flag = moc_start_doomsday
+									has_star_flag = moc_start_moonfall
+								}
+							}
+						}
+						while = {
+							count = 3
+							remove_district = district_farming
+							remove_district = district_farming
+							remove_district = district_mining
+							remove_district = district_mining
+						}
+						#validate_and_repair_planet_buildings_and_districts = yes
+						while = {
+							count = 2
+							add_district = { district_type = district_generator ignore_cap = yes }
+						}
+					}
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+				sxx_set_start_leader = { STATE = 10 TALENT = 200 COMP = 100 AGE = 0 XP = 0 CLASS = scientist }
+				last_created_leader = {
+					set_leader_tier = leader_tier_legendary
+					set_name = Name_Sxx_Time_Lord
+					add_trait = { trait = leader_trait_sxx_time_lord show_message = no }
+					set_leader_flag = sxx_time_lord
+					set_leader_flag = sxx_time_lord_injury
+					set_leader_flag = sxx_leader_main_law_3_time
+					if = {
+						limit = { species = { species_portrait = sxx_human } }
+						if = {
+							limit = { owner.ruler = { gender = male } }
+							set_gender = male
+							change_leader_portrait = sxx_time_lord_male
+						}
+						else_if = {
+							limit = { owner.ruler = { gender = female } }
+							set_gender = female
+							change_leader_portrait = sxx_time_lord_female
+						}
+						else = {
+							set_gender = indeterminable
+							random_list = {
+								50 = { change_leader_portrait = sxx_time_lord_male }
+								50 = { change_leader_portrait = sxx_time_lord_female }
+							}
+						}
+					}
+				}
+				start_situation = {
+					type = situation_sxx_time_lord
+					target = this
+				}
+				add_research_option = tech_sxx_time_1
+			}
+		if = {
+			limit = { sxx_has_origin_wuxing = yes }
+
+				capital_scope.solar_system = {
+					random_neighbor_system = {
+						limit = {
+							any_system_planet = {
+								OR = {
+									is_planet_class = pc_barren
+									is_planet_class = pc_barren_cold
+								}
+							}
+						}
+						random_system_planet = {
+							limit = {
+								OR = {
+									is_planet_class = pc_barren
+									is_planet_class = pc_barren_cold
+								}
+							}
+							create_archaeological_site = site_sxx_passive_mist # 限1，多起源无效
+						}
+					}
+				}
+
+				random_list = {
+					50 = { set_country_flag = sxx_get_practice_51 }
+					50 = { set_country_flag = sxx_get_practice_55 }
+				}
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+					add_deposit = d_sxx_wuxing_chuancheng
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+			}
+		if = {
+			limit = { sxx_has_origin_evil_invasion = yes }
+
+				add_resource = {
+					sxx_stones = 99800
+					sxx_pills = 9990
+					sxx_weapon = 9990
+					sxx_gongfa = 990
+					sxx_qiyun = 475
+				}
+				capital_scope = {
+					clear_deposits = yes
+					remove_all_districts = yes
+					remove_all_buildings = yes
+
+					add_deposit = d_sxx_zhumai
+					set_variable = { which = sxx_zhumai_level value = 5 }
+					add_deposit = d_sxx_lingmai_5
+					add_deposit = d_sxx_lingmai_5
+					add_deposit = d_sxx_lingmai_5
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					set_variable = { which = sxx_xumi_level value = 3 }
+
+					while = {
+						count = 1
+						add_district = { district_type = district_sxx_city ignore_cap = yes }
+					}
+					while = {
+						count = 5
+						add_district = { district_type = district_sxx_dongfu ignore_cap = yes }
+					}
+					while = {
+						count = 5
+						add_district = { district_type = district_sxx_stones ignore_cap = yes }
+					}
+					while = {
+						count = 5
+						add_district = { district_type = district_sxx_lingyao ignore_cap = yes }
+					}
+					while = {
+						count = 10
+						add_district = { district_type = district_sxx_pw ignore_cap = yes }
+					}
+
+					add_zone = { district = district_sxx_city zone = zone_sxx_default }
+					add_zone = { district = district_sxx_city zone = zone_urban }
+					add_zone = { district = district_sxx_city zone = zone_urban }
+					add_zone = { district = district_sxx_dongfu zone = zone_sxx_dongfu }
+					add_zone = { district = district_sxx_stones zone = zone_sxx_stones }
+					add_zone = { district = district_sxx_lingyao zone = zone_sxx_lingyao }
+					add_zone = { district = district_sxx_pw zone = zone_sxx_pw }
+
+					add_building = { building = building_system_capital zone = zone_sxx_default }
+					add_building = { building = building_sxx_shengxiantai zone = zone_sxx_default }
+					add_building = { building = building_sxx_daochang_5 district = district_sxx_dongfu }
+					add_building = { building = building_sxx_liandanfang_5 district = district_sxx_dongfu }
+					add_building = { building = building_sxx_lianqishi_5 district = district_sxx_dongfu }
+					add_building = { building = building_sxx_pills_processing_center zone = zone_sxx_default }
+					add_building = { building = building_sxx_weapon_processing_center zone = zone_sxx_default }
+					add_building = { building = building_sxx_stones_energy_plant district = district_sxx_stones }
+					add_building = { building = building_sxx_zongmen_center_5 zone = zone_sxx_default }
+					add_building = { building = building_sxx_pills_center_5 district = district_sxx_pw }
+					add_building = { building = building_sxx_weapon_center_5 district = district_sxx_pw }
+
+					sxx_planet_add_main_species_state_pop = { STATE = 1 SIZE = 3000 }
+					sxx_planet_add_main_species_state_pop = { STATE = 2 SIZE = 300 }
+					sxx_planet_add_main_species_state_pop = { STATE = 3 SIZE = 30 }
+				}
+				random_owned_planet = {
+					limit = { is_capital = no }
+
+					clear_deposits = yes
+					remove_all_districts = yes
+					remove_all_buildings = yes
+
+					add_deposit = d_sxx_lingmai_5
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_4
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					add_deposit = d_sxx_lingmai_3
+					set_variable = { which = sxx_xumi_level value = 3 }
+
+					while = {
+						count = 1
+						add_district = { district_type = district_sxx_city ignore_cap = yes }
+					}
+					while = {
+						count = 2
+						add_district = { district_type = district_sxx_dongfu ignore_cap = yes }
+					}
+					while = {
+						count = 6
+						add_district = { district_type = district_sxx_stones ignore_cap = yes }
+					}
+					while = {
+						count = 6
+						add_district = { district_type = district_sxx_lingyao ignore_cap = yes }
+					}
+					while = {
+						count = 2
+						add_district = { district_type = district_sxx_pw ignore_cap = yes }
+					}
+
+					add_zone = { district = district_sxx_city zone = zone_sxx_default }
+					add_zone = { district = district_sxx_city zone = zone_urban }
+					add_zone = { district = district_sxx_city zone = zone_urban }
+					add_zone = { district = district_sxx_dongfu zone = zone_sxx_dongfu }
+					add_zone = { district = district_sxx_stones zone = zone_sxx_stones }
+					add_zone = { district = district_sxx_lingyao zone = zone_sxx_lingyao }
+					add_zone = { district = district_sxx_pw zone = zone_sxx_pw }
+
+					add_building = { building = building_system_capital zone = zone_sxx_default }
+					add_building = { building = building_sxx_shengxiantai zone = zone_sxx_default }
+					add_building = { building = building_sxx_daochang_5 district = district_sxx_dongfu }
+					add_building = { building = building_sxx_liandanfang_5 district = district_sxx_pw }
+					add_building = { building = building_sxx_lianqishi_5 district = district_sxx_pw }
+					add_building = { building = building_sxx_pills_processing_center zone = zone_sxx_default }
+					add_building = { building = building_sxx_weapon_processing_center zone = zone_sxx_default }
+					add_building = { building = building_sxx_stones_energy_plant district = district_sxx_stones }
+
+					create_species = {
+						name = random
+						class = random_non_machine
+						portrait = random
+						traits = random
+						homeworld = this
+						traits = {
+							ideal_planet_class = pc_continental
+							trait = trait_sxx_lingqiqinhe
+							trait = trait_sxx_jiaotashidi
+							trait = trait_docile
+							trait = trait_slow_breeders
+						}
+						effect = {
+							save_event_target_as = sxx_evil_invasion_slave_species
+						}
+					}
+
+					while = {
+						count = 80
+						create_pop_group = {
+							species = event_target:sxx_evil_invasion_slave_species
+						}
+					}
+					event_target:sxx_evil_invasion_slave_species = {
+						sxx_planet_species_add_state_pop = { STATE = 3 SIZE = 30 }
+						sxx_planet_species_add_state_pop = { STATE = 2 SIZE = 300 }
+						sxx_planet_species_add_state_pop = { STATE = 1 SIZE = 1000 }
+					}
+
+					sxx_planet_add_main_species_state_pop = { STATE = 1 SIZE = 500 }
+					sxx_planet_add_main_species_state_pop = { STATE = 2 SIZE = 200 }
+					sxx_planet_add_main_species_state_pop = { STATE = 3 SIZE = 20 }
+				}
+				sxx_set_start_leader = { RULER = yes STATE = 4 TALENT = 125 COMP = 50 AGE = 400 XP = 0.3 }
+				sxx_set_start_leader = { CLASS = official STATE = 4 TALENT = 130 COMP = 45 AGE = 450 XP = 0.2 }
+				capital_scope.colony = { assign_leader = last_created_leader }
+				sxx_set_start_leader = { CLASS = commander STATE = 4 TALENT = 120 COMP = 50 AGE = 350 XP = 0.1 }
+				sxx_set_start_leader = { CLASS = scientist STATE = 3 TALENT = 120 COMP = 40 AGE = 100 XP = 0.75 }
+				every_owned_leader = {
+					add_trait = { trait = leader_trait_sxx_xuelian1 }
+					add_skill = 2
+				}
+				sxx_set_start_leader = { CLASS = official STATE = 3 TALENT = 120 COMP = 30 AGE = 120 XP = 0.3 }
+				sxx_set_start_leader = { CLASS = commander STATE = 3 TALENT = 115 COMP = 35 AGE = 160 XP = 0.4 }
+				sxx_set_start_leader = { CLASS = scientist STATE = 3 TALENT = 110 COMP = 40 AGE = 200 XP = 0.5 }
+				every_owned_leader = {
+					add_skill = 2
+				}
+			}
+		if = {
+			limit = {
+				sxx_has_origin_cultivator_family = no
+				sxx_has_origin_taoyuan = no
+				sxx_has_origin_yuhua = no
+				sxx_has_origin_abandoned_by_god = no
+				sxx_has_origin_system = no
+				sxx_has_origin_scion = no
+				sxx_has_origin_mirror = no
+				sxx_has_origin_time_lord = no
+				sxx_has_origin_wuxing = no
+				sxx_has_origin_evil_invasion = no
+			}
+				if = {
+					limit = {
+						has_origin = origin_cybernetic_creed
+					}
+					country_event = { id = sxx_origin.5 days = 30 }
+				}
+				if = {
+					limit = { is_sxx_buddhism = yes }
+					add_modifier = { modifier = sxx_bd_state_1_country }
+				}
+				else = {
+					add_modifier = { modifier = sxx_state_1_country }
+				}
+				capital_scope = {
+
+					while = {
+						count = 3
+						remove_district = district_farming
+						remove_district = district_farming
+						remove_district = district_mining
+						remove_district = district_mining
+					}
+
+				}
+				if = {
+					limit = { NOT = { has_country_flag = sxx_origin_basic_leaders_done } }
+					sxx_set_start_leader = { RULER = yes STATE = 1 TALENT = 110 COMP = 35 AGE = 30 XP = 0.2 }
+					sxx_set_start_leader = { STATE = 1 AGE = 20 XP = 0 }
+					sxx_set_start_leader = { STATE = 1 AGE = 25 XP = 0.1 }
+					sxx_set_start_leader = { STATE = 1 AGE = 30 XP = 0.2 }
+					set_country_flag = sxx_origin_basic_leaders_done
+				}
+			}
+
+		# 多起源共存：每种基础开局奖励统一取最大值（MAX），不再跨起源累计。
+		if = {
+			limit = { sxx_has_origin_evil_invasion = no }
+
+			# 1. 额外气运取最大值（修仙世家 +75，天命之子 +25）
+			if = {
+				limit = { sxx_has_origin_cultivator_family = yes }
+				add_resource = { sxx_qiyun = 75 }
+			}
+			else_if = {
+				limit = { sxx_has_origin_scion = yes }
+				add_resource = { sxx_qiyun = 25 }
+			}
+
+			capital_scope = {
+				# 2. 母星各阶灵脉数量逐阶取最大值
+				#    五阶：桃源=1，其余=0
+				if = {
+					limit = { owner = { sxx_has_origin_taoyuan = yes } }
+					add_deposit = d_sxx_lingmai_5
+				}
+				#    四阶：桃源=2，世家=1，其余=0
+				if = {
+					limit = { owner = { sxx_has_origin_taoyuan = yes } }
+					while = { count = 2 add_deposit = d_sxx_lingmai_4 }
+				}
+				else_if = {
+					limit = { owner = { sxx_has_origin_cultivator_family = yes } }
+					add_deposit = d_sxx_lingmai_4
+				}
+				#    三阶：桃源/世家=2，系统=0，其余=1
+				if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_taoyuan = yes
+								sxx_has_origin_cultivator_family = yes
+							}
+						}
+					}
+					while = { count = 2 add_deposit = d_sxx_lingmai_3 }
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_yuhua = yes
+								sxx_has_origin_abandoned_by_god = yes
+								sxx_has_origin_scion = yes
+								sxx_has_origin_mirror = yes
+								sxx_has_origin_time_lord = yes
+								sxx_has_origin_wuxing = yes
+								sxx_has_origin_system = no
+							}
+						}
+					}
+					add_deposit = d_sxx_lingmai_3
+				}
+				#    二阶：系统=1，桃源=0，其余=2
+				if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_cultivator_family = yes
+								sxx_has_origin_yuhua = yes
+								sxx_has_origin_abandoned_by_god = yes
+								sxx_has_origin_scion = yes
+								sxx_has_origin_mirror = yes
+								sxx_has_origin_time_lord = yes
+								sxx_has_origin_wuxing = yes
+								AND = {
+									sxx_has_origin_taoyuan = no
+									sxx_has_origin_system = no
+								}
+							}
+						}
+					}
+					while = { count = 2 add_deposit = d_sxx_lingmai_2 }
+				}
+				else_if = {
+					limit = { owner = { sxx_has_origin_system = yes } }
+					add_deposit = d_sxx_lingmai_2
+				}
+				#    一阶：桃源/世家/系统=0，其余=2
+				if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_yuhua = yes
+								sxx_has_origin_abandoned_by_god = yes
+								sxx_has_origin_scion = yes
+								sxx_has_origin_mirror = yes
+								sxx_has_origin_time_lord = yes
+								sxx_has_origin_wuxing = yes
+								NOR = {
+									sxx_has_origin_cultivator_family = yes
+									sxx_has_origin_taoyuan = yes
+									sxx_has_origin_system = yes
+								}
+							}
+						}
+					}
+					while = { count = 2 add_deposit = d_sxx_lingmai_1 }
+				}
+
+				# 3. 灵石/灵药区划数量取最大值（世家=3，系统=0，其余=2）
+				if = {
+					limit = { owner = { sxx_has_origin_cultivator_family = yes } }
+					while = { count = 3 add_district = { district_type = district_sxx_stones ignore_cap = yes } }
+					while = { count = 3 add_district = { district_type = district_sxx_lingyao ignore_cap = yes } }
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_taoyuan = yes
+								sxx_has_origin_yuhua = yes
+								sxx_has_origin_abandoned_by_god = yes
+								sxx_has_origin_scion = yes
+								sxx_has_origin_mirror = yes
+								sxx_has_origin_time_lord = yes
+								sxx_has_origin_wuxing = yes
+								sxx_has_origin_system = no
+							}
+						}
+					}
+					while = { count = 2 add_district = { district_type = district_sxx_stones ignore_cap = yes } }
+					while = { count = 2 add_district = { district_type = district_sxx_lingyao ignore_cap = yes } }
+				}
+
+				# 4. 开局修为人口按境界取最大值（炼气：世家=1000，系统=0，其余=100；筑基：世家=30）
+				if = {
+					limit = { owner = { sxx_has_origin_cultivator_family = yes } }
+					sxx_planet_add_main_species_state_pop = { STATE = 1 SIZE = 1000 }
+					sxx_planet_add_main_species_state_pop = { STATE = 2 SIZE = 30 }
+					owner = { set_country_flag = sxx_origin_max_pop_family }
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								sxx_has_origin_taoyuan = yes
+								sxx_has_origin_yuhua = yes
+								sxx_has_origin_abandoned_by_god = yes
+								sxx_has_origin_scion = yes
+								sxx_has_origin_mirror = yes
+								sxx_has_origin_time_lord = yes
+								sxx_has_origin_wuxing = yes
+								sxx_has_origin_system = no
+							}
+						}
+					}
+					sxx_planet_add_main_species_state_pop = { STATE = 1 SIZE = 100 }
+					owner = { set_country_flag = sxx_origin_max_pop_basic }
+				}
+			}
+		}
+
+		if = {
+			limit = { has_valid_civic = civic_sxx_fuqiyangxing }
+			every_owned_leader = {
+				limit = { is_variable_set = sxx_leader_state }
+				add_trait = { trait = leader_trait_sxx_fuqi show_message = no }
+			}
+		}
+
+		unlock_council_selection = yes
+		if = {
+			limit = { is_sxx_buddhism = no }
+			set_council_position_to_council = councilor_sxx_shouxidizi
+			set_council_position_to_council = councilor_sxx_chuangongzhanglao
+			set_council_position_to_council = councilor_sxx_zhifazhanglao
+		}
+		random_owned_leader = {
+			limit = { is_ruler = no leader_class = official }
+			weights = { add = sxx_leader_state pow = 3 }
+			set_council_position = councilor_sxx_shouxidizi
+		}
+		random_owned_leader = {
+			limit = { is_ruler = no leader_class = scientist }
+			weights = { add = sxx_leader_state pow = 3 }
+			set_council_position = councilor_sxx_chuangongzhanglao
+		}
+		random_owned_leader = {
+			limit = { is_ruler = no leader_class = commander }
+			weights = { add = sxx_leader_state pow = 3 }
+			set_council_position = councilor_sxx_zhifazhanglao
+		}
+
+		add_research_option = tech_sxx_liandanfang_1 add_tech_progress = { tech = tech_sxx_liandanfang_1 progress = 0.5 }
+		add_research_option = tech_sxx_lianqishi_1 add_tech_progress = { tech = tech_sxx_lianqishi_1 progress = 0.5 }
+		add_research_option = tech_sxx_daochang_1 add_tech_progress = { tech = tech_sxx_daochang_1 progress = 0.5 }
+
+		capital_scope = {
+			#add_deposit = d_sxx_lingtian
+			add_deposit = d_sxx_mijing
+			validate_and_repair_planet_buildings_and_districts = yes
+		}
+
+		every_owned_pop_group = {
+			limit = {
+				is_unemployed = yes
+			}
+			planet = {
+				create_pop_group = {
+					pop_group = prev
+					category = civilian
+					size = 0
+					effect = {
+						transfer_pop_amount = {
+							source = prevprev
+							target = this
+							percentage = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 义体信条完成义体飞升局势
+country_event = {
+	id = sxx_origin.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_situation = {
+					is_situation_type = situation_cybernetic_creed_cyberization
+					situation_progress >= 1000
+				}
+			}
+			random_situation = {
+				limit = {
+					is_situation_type = situation_cybernetic_creed_cyberization
+					situation_progress >= 1000
+				}
+				if = {
+					limit = {
+						owner = {
+							has_country_flag = cybernetic_creed_general
+						}
+					}
+					owner = {
+						add_modifier = {
+							modifier = cyber_creed_no_creed_robot_points_modifier
+							days = -1
+						}
+					}
+				}
+				owner = {
+					end_event_chain = cybernetic_creed_chain
+					set_country_flag = can_genemod_cyborg_ritualistic_pops
+					set_country_flag = cyber_creed_finished_situation
+				}
+				destroy_situation = this
+			}
+		}
+		else = {
+			country_event = { id = sxx_origin.5 days = 30 }
+		}
+	}
+}
+
+################################ 修仙世家 ####################################
+
+country_event = {
+	id = sxx_origin.6
+	title = sxx_origin.5.name
+	desc = sxx_origin.5.desc
+	is_triggered_only = yes
+	picture = GFX_evt_friendly_enlightenment
+
+	trigger = {
+		always = no
+		sxx_has_origin_cultivator_family = yes
+	}
+
+	option = {
+		name = sxx_origin.5.a
+		allow = { NOT = { has_civic = civic_sxx_pills_master } }
+		force_add_civic = civic_sxx_pills_master
+		ai_chance = { factor = 6 }
+	}
+	option = {
+		name = sxx_origin.5.b
+		allow = { NOT = { has_civic = civic_sxx_weapon_master } }
+		force_add_civic = civic_sxx_weapon_master
+		ai_chance = { factor = 5 }
+	}
+	option = {
+		name = sxx_origin.5.c
+		allow = { NOT = { has_civic = civic_sxx_zhenfa } }
+		force_add_civic = civic_sxx_zhenfa
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = sxx_origin.5.d
+		allow = { NOT = { has_civic = civic_sxx_lingmai } }
+		force_add_civic = civic_sxx_lingmai
+		ai_chance = { factor = 2 }
+	}
+	option = {
+		name = sxx_origin.5.e
+		allow = { NOT = { has_civic = civic_sxx_sword } }
+		force_add_civic = civic_sxx_sword
+		ai_chance = { factor = 3 }
+	}
+	option = {
+		name = sxx_origin.5.f
+		allow = { NOT = { has_civic = civic_sxx_body } }
+		force_add_civic = civic_sxx_body
+		ai_chance = { factor = 4 }
+	}
+}
+
+################################ 羽化登仙 ####################################
+
+# 首次羽化
+leader_event = {
+	id = sxx_origin.7
+	title = sxx_origin.7.name
+	desc = sxx_origin.7.desc
+	is_triggered_only = yes
+	picture = GFX_evt_disease_outbreak
+	show_sound = event_screams
+
+	trigger = {
+		owner = { NOT = { has_country_flag = sxx_yuhua_broke } }
+	}
+
+	immediate = {
+		owner = { set_country_flag = sxx_yuhua_broke }
+	}
+
+	option = {
+		name = sxx_origin.7.a
+	}
+	option = {
+		name = sxx_origin.7.b
+	}
+}
+
+################################ 神弃一族 ####################################
+
+# 神弃之终
+country_event = {
+	id = sxx_origin.40
+	title = sxx_origin.40.name
+	desc = sxx_origin.40.desc
+	picture = GFX_evt_vortex
+	show_sound = event_celebration
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = sxx_abg_curse_released }
+	}
+
+	immediate = {
+		set_country_flag = sxx_abg_curse_released
+	}
+
+	after = {
+		add_modifier = { modifier = sxx_abg_curse_released_modifier days = 3600 }
+		hidden_effect = {
+			owner_main_species = {
+				every_galaxy_species = {
+					limit = {
+						is_same_species = prev
+						has_trait = trait_sxx_abg
+					}
+					change_species_characteristics = {
+						remove_trait = trait_sxx_abg
+						add_trait = trait_sxx_abg_released
+					}
+				}
+			}
+			every_country = {
+				every_owned_leader = {
+					limit = {
+						species = {
+							is_same_species = root.owner_main_species
+							has_trait = trait_sxx_abg
+						}
+					}
+					modify_species = {
+						species = this
+						remove_trait = trait_sxx_abg
+						add_trait = trait_sxx_abg_released
+					}
+				}
+				every_pool_leader = {
+					limit = {
+						species = {
+							is_same_species = root.owner_main_species
+							has_trait = trait_sxx_abg
+						}
+					}
+					modify_species = {
+						species = this
+						remove_trait = trait_sxx_abg
+						add_trait = trait_sxx_abg_released
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sxx_origin.40.a
+	}
+	option = {
+		name = sxx_origin.40.b
+	}
+}
+
+# 无敌世间
+country_event = {
+	id = sxx_origin.50
+	hide_window = yes
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = {
+				sxx_has_origin_invincible = yes
+			}
+			country_event = { id = sxx_origin.51 }
+		}
+	}
+}
+
+# 无敌世间
+country_event = {
+	id = sxx_origin.51
+	title = sxx_origin.51.name
+	desc = sxx_origin.51.desc
+	picture = GFX_evt_vortex
+	show_sound = event_super_explosion
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_invincible = yes
+	}
+
+	immediate = {
+		set_update_modifiers_batch = begin
+		every_system = { destroy_star_system = yes }
+		every_galaxy_fleet = { destroy_fleet = this }
+		set_update_modifiers_batch = end
+		win = yes
+	}
+
+	option = {
+		name = OK
+	}
+}
+
+# on_survey_planet
+# 天坠破碎极品灵脉
+ship_event = {
+	id = sxx_origin.55
+	title = sxx_origin.55.name
+	desc = sxx_origin.55.desc
+	picture = GFX_evt_crystal_mining
+	is_triggered_only = yes
+	location = from
+
+	trigger = {
+		from = { has_planet_flag = sxx_heaven_fall_lingmai_planet }
+	}
+
+	after = {
+		owner.capital_scope = {
+			add_modifier = { modifier = sxx_heaven_fall_lingmai days = 7200 }
+		}
+	}
+
+	option = {
+		name = sxx_origin.55.a
+	}
+}
+
+# 古天庭真仙
+country_event = {
+	id = sxx_origin.60
+	title = TRANSMISSION
+	desc = sxx_origin.60.desc
+	is_triggered_only = yes
+	location = event_target:sxx_old_heaven
+
+	diplomatic = yes
+
+	trigger = {
+		is_sxx_state_final_country = no
+	}
+
+	picture_event_data = {
+		room = no_video_feed_room
+	}
+
+	option = {
+		name = sxx_origin.60.a
+		response_text = sxx_origin.60.a.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = sxx_origin.60.b
+		response_text = sxx_origin.60.b.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = sxx_origin.60.c
+		response_text = sxx_origin.60.c.response
+		is_dialog_only = yes
+	}
+	option = {
+		name = sxx_origin.60.d
+		response_text = sxx_origin.60.d.response
+		default_hide_option = yes
+		set_country_flag = sxx_country_can_use_qiyun
+		set_country_flag = sxx_country_get_old_zhenxian
+		#add_resource = {
+		#	sxx_gongfa = 10000
+		#}
+		hidden_effect = {
+			#country_event = { id = sxx_origin.65 days = 7200 random = 3600 }
+			event_target:sxx_old_heaven = {
+				set_owner = root
+
+				# add_district = { district_type = district_sxx_heaven_tanlang
+				# add_district = { district_type = district_sxx_heaven_lucun
+				# add_district = { district_type = district_sxx_heaven_lianzhen
+				# add_district = { district_type = district_sxx_heaven_wenqu
+				# add_district = { district_type = district_sxx_heaven_wuqu
+				# add_district = { district_type = district_sxx_heaven_pojun
+				# add_district = { district_type = district_sxx_heaven_jumen
+				# add_building = building_sxx_lingxiao
+				# add_building = building_sxx_tianmen
+				# add_building = building_sxx_tianzhu
+				# add_building = building_sxx_tianzhu
+				# add_building = building_sxx_tianzhu
+				# add_building = building_sxx_tianzhu
+				# #ruin_building = building_sxx_lingxiao
+				# ruin_building = building_sxx_tianmen
+				# ruin_building = building_sxx_tianzhu
+				# ruin_building = building_sxx_tianzhu
+				# ruin_building = building_sxx_tianzhu
+				# ruin_building = building_sxx_tianzhu
+
+				every_owned_pop_group = {
+					set_pop_group_flag = sxx_old_heaven_zhenxian
+					add_modifier = { modifier = sxx_fairy_pop_will_die }
+				}
+			}
+		}
+	}
+}
+
+# 古天庭真仙给功法
+country_event = {
+	id = sxx_origin.65
+	title = TRANSMISSION
+	desc = sxx_origin.65.desc
+	is_triggered_only = yes
+
+	diplomatic = yes
+
+	trigger = {
+		any_owned_pop_group = {
+			has_pop_group_flag = sxx_old_heaven_zhenxian
+		}
+	}
+
+	picture_event_data = {
+		room = no_video_feed_room
+	}
+
+	after = {
+		add_resource = {
+			sxx_gongfa = 100000
+		}
+	}
+
+	option = {
+		name = sxx_origin.65.a
+	}
+}
+
+# 古天庭真仙死亡
+pop_group_event = {
+	id = sxx_origin.70
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_3_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.70 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.71
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_4_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.71 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.72
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_5_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.72 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.73
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_6_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.73 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.74
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_7_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.74 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.75
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_10_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = { country_event = { id = sxx_origin.80 } }
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.75 days = 720 }
+		}
+	}
+}
+
+pop_group_event = {
+	id = sxx_origin.76
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					OR = {
+						NOT = { has_country_flag = sxx_country_get_old_zhenxian }
+						is_sxx_state_13_country = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					owner = {
+						has_country_flag = sxx_country_get_old_zhenxian
+					}
+				}
+				owner = {
+					country_event = { id = sxx_origin.80 }
+					country_event = { id = sxx_origin.85 days = 1 }
+				}
+			}
+			kill_single_pop = yes
+		}
+		else = {
+			pop_group_event = { id = sxx_origin.76 days = 720 }
+		}
+	}
+}
+
+# 古天庭真仙死亡弹窗
+country_event = {
+	id = sxx_origin.80
+	title = sxx_origin.80.name
+	desc = sxx_origin.80.desc
+	picture = GFX_evt_zro_4
+	show_sound = event_life_support_fail
+	is_triggered_only = yes
+
+	trigger = {
+		any_owned_pop_group = {
+			has_pop_group_flag = sxx_old_heaven_zhenxian
+		}
+	}
+
+	after = {
+		add_monthly_resource_mult = {
+			resource = unity
+			value = @tier3unityreward
+		}
+	}
+
+	option = {
+		name = sxx_origin.80.a
+	}
+	option = {
+		name = sxx_origin.80.b
+	}
+}
+
+country_event = {
+	id = sxx_origin.85
+	title = sxx_origin.85.name
+	desc = sxx_origin.85.desc
+	picture = GFX_evt_vortex
+	show_sound = event_mind_over_matter
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_modifier = sxx_heaven_fall_last_gift }
+	}
+
+	after = {
+		add_modifier = { modifier = sxx_heaven_fall_last_gift }
+	}
+
+	option = {
+		name = sxx_origin.85.a
+	}
+}
+
+# 定期送礼触发（堕落触发）
+country_event = {
+	id = sxx_origin.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	# Note that applying a trigger here (such as to mirror the 'limit' below) may not be desirable, as it would break the cycle of "Scion" rewards should the subject empire ever be temporarily stolen from the FE.
+
+	immediate = {
+		every_playable_country = {
+			limit = {
+				sxx_has_origin_scion = yes
+				root = { is_overlord_to = prev }
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+			}
+			random_list = {
+				50 = { # Technologies
+					modifier = {
+						factor = 0
+						sxx_scion_has_techs = yes
+					}
+					country_event = { id = sxx_origin.101 }
+				}
+				50 = { # Resources
+					country_event = { id = sxx_origin.102 }
+				}
+			}
+		}
+		# Repeat
+		country_event = { id = sxx_origin.100 days = 7200 random = 3600 }
+	}
+}
+
+# 堕落礼物：科技
+country_event = {
+	id = sxx_origin.101
+	title = TRANSMISSION
+	desc = "sxx_origin.101.desc"
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	option = {
+		name = sxx_origin.101.a
+		locked_random_list = {
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_zhuji
+						NOT = { can_research_technology = tech_sxx_pill_zhuji }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_zhuji message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_yuhuan
+						NOT = { can_research_technology = tech_sxx_pill_yuhuan }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_yuhuan message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_juding
+						NOT = { can_research_technology = tech_sxx_pill_juding }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_juding message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_chaoyuan
+						NOT = { can_research_technology = tech_sxx_pill_chaoyuan }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_chaoyuan message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_humai
+						NOT = { can_research_technology = tech_sxx_pill_humai }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_humai message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_ningying
+						NOT = { can_research_technology = tech_sxx_pill_ningying }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_ningying message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_huaying
+						NOT = { can_research_technology = tech_sxx_pill_huaying }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_huaying message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_lingshe
+						NOT = { can_research_technology = tech_sxx_pill_lingshe }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_lingshe message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_suhun
+						NOT = { can_research_technology = tech_sxx_pill_suhun }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_suhun message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_xingshen
+						NOT = { can_research_technology = tech_sxx_pill_xingshen }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_xingshen message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_huoluo
+						NOT = { can_research_technology = tech_sxx_pill_huoluo }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_huoluo message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_guiyi
+						NOT = { can_research_technology = tech_sxx_pill_guiyi }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_guiyi message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_shaoyin
+						NOT = { can_research_technology = tech_sxx_pill_shaoyin }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_shaoyin message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_tianchen
+						NOT = { can_research_technology = tech_sxx_pill_tianchen }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_tianchen message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_huajie
+						NOT = { can_research_technology = tech_sxx_pill_huajie }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_huajie message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_zhengdao
+						NOT = { can_research_technology = tech_sxx_pill_zhengdao }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_zhengdao message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_pill_jiangchen
+						NOT = { can_research_technology = tech_sxx_pill_jiangchen }
+					}
+				}
+				give_technology = { tech = tech_sxx_pill_jiangchen message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_xumi_1
+						NOT = { can_research_technology = tech_sxx_xumi_1 }
+					}
+				}
+				give_technology = { tech = tech_sxx_xumi_1 message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_xumi_2
+						NOT = { can_research_technology = tech_sxx_xumi_2 }
+					}
+				}
+				give_technology = { tech = tech_sxx_xumi_2 message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_xumi_3
+						NOT = { can_research_technology = tech_sxx_xumi_3 }
+					}
+				}
+				give_technology = { tech = tech_sxx_xumi_3 message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_xumi_4
+						NOT = { can_research_technology = tech_sxx_xumi_4 }
+					}
+				}
+				give_technology = { tech = tech_sxx_xumi_4 message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_xumi_5
+						NOT = { can_research_technology = tech_sxx_xumi_5 }
+					}
+				}
+				give_technology = { tech = tech_sxx_xumi_5 message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_blessed_spot
+						NOT = { can_research_technology = tech_sxx_blessed_spot }
+					}
+				}
+				give_technology = { tech = tech_sxx_blessed_spot message = yes }
+			}
+			1 = {
+				modifier = {
+					factor = 0
+					OR = {
+						has_technology = tech_sxx_star_furnace
+						NOT = { can_research_technology = tech_sxx_star_furnace }
+					}
+				}
+				give_technology = { tech = tech_sxx_star_furnace message = yes }
+			}
+		}
+	}
+}
+
+# 堕落礼物（资源）
+country_event = {
+	id = sxx_origin.102
+	base = sxx_origin.101
+	option_clear = yes
+
+	option = {
+		name = sxx_origin.101.a
+		locked_random_list = {
+			10 = { add_resource = { energy = 2500 mult = value:sxx_country_state_pow } }
+			10 = { add_resource = { minerals = 2500 mult = value:sxx_country_state_pow } }
+			10 = { add_resource = { food = 2500 mult = value:sxx_country_state_pow } }
+			10 = { add_resource = { consumer_goods = 1250 mult = value:sxx_country_state_pow } }
+			10 = { add_resource = { alloys = 625 mult = value:sxx_country_state_pow } }
+			20 = { add_resource = { sxx_gongfa = 250 mult = value:sxx_country_state_pow } }
+			10 = {
+				custom_tooltip = sxx_xuanyuan_5
+				hidden_effect = { change_variable = { which = sxx_pills_xuanyuan_count value = 5 } }
+			}
+			10 = {
+				custom_tooltip = sxx_zaizao_5
+				hidden_effect = { change_variable = { which = sxx_pills_zaizao_count value = 5 } }
+			}
+			10 = {
+				custom_tooltip = sxx_yanshou_5
+				hidden_effect = { change_variable = { which = sxx_pills_yanshou_count value = 5 } }
+			}
+			10 = {
+				custom_tooltip = sxx_xiusui_2
+				hidden_effect = { change_variable = { which = sxx_pills_xiusui_count value = 2 } }
+			}
+			10 = {
+				custom_tooltip = sxx_haoyuan_2
+				hidden_effect = { change_variable = { which = sxx_pills_haoyuan_count value = 2 } }
+			}
+			10 = {
+				custom_tooltip = sxx_qingming_2
+				hidden_effect = { change_variable = { which = sxx_pills_qingming_count value = 2 } }
+			}
+		}
+	}
+}
+
+# 打招呼
+country_event = {
+	id = sxx_origin.105
+	title = TRANSMISSION
+
+	desc = sxx_origin.105.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	option = {
+		name = sxx_origin.105.a
+		add_resource = { sxx_gongfa = 500 }
+	}
+}
+
+# 蕴脉
+country_event = {
+	id = sxx_origin.106
+	title = TRANSMISSION
+	desc = sxx_origin.106.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	trigger = {
+		capital_scope = {
+			sxx_planet_lingmai_t5 = no
+		}
+	}
+
+	option = {
+		name = sxx_origin.106.a
+		capital_scope = {
+			add_deposit = d_sxx_lingmai_5
+		}
+	}
+}
+
+# 独立战争：召回舰队和领袖
+# via on_war_beginning | this = every involved country; from = war
+country_event = {
+	id = sxx_origin.110
+	title = TRANSMISSION
+	desc = {
+		text = sxx_origin.110.desc.1
+		trigger = {
+			OR = {
+				any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				any_country = {
+					has_country_flag = sxx_space_leader_pool_of_country@root
+					any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				}
+			}
+			NOT = {
+				any_country = {
+					is_at_war_with = root
+					is_sxx_fallen_1 = yes
+					root = {
+						has_country_flag = borrowed_fleet_from_sxx_fallen_1
+						any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+					}
+				}
+			}
+		}
+	}
+	desc = {
+		text = sxx_origin.110.desc.2
+		trigger = {
+			NOR = {
+				any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				any_country = {
+					has_country_flag = sxx_space_leader_pool_of_country@root
+					any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				}
+			}
+			any_country = {
+				is_at_war_with = root
+				is_sxx_fallen_1 = yes
+				root = {
+					has_country_flag = borrowed_fleet_from_sxx_fallen_1
+					any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+				}
+			}
+		}
+	}
+	desc = {
+		text = sxx_origin.110.desc.3
+		trigger = {
+			OR = {
+				any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				any_country = {
+					has_country_flag = sxx_space_leader_pool_of_country@root
+					any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				}
+			}
+			any_country = {
+				is_at_war_with = root
+				is_sxx_fallen_1 = yes
+				root = {
+					has_country_flag = borrowed_fleet_from_sxx_fallen_1
+					any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+				}
+			}
+		}
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		from = {
+			using_war_goal = {
+				type = wg_independence
+				owner = attacker
+			}
+			# Fire only for the attacker, i.e. a subject or Scion
+			any_attacker = { is_same_value = root }
+			any_defender = {
+				is_sxx_fallen_1 = yes
+			}
+		}
+
+		OR = {
+			any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+			any_country = {
+				has_country_flag = sxx_space_leader_pool_of_country@root
+				any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+			}
+			any_country = {
+				is_at_war_with = root
+				is_sxx_fallen_1 = yes
+				root = {
+					has_country_flag = borrowed_fleet_from_sxx_fallen_1
+					any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+				}
+			}
+		}
+	}
+
+	after = { # 不immediate因为影响desc的trigger
+		if = {
+			limit = { any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader } }
+			random_owned_leader = {
+				limit = { has_leader_flag = sxx_fe_gifted_leader }
+				unassign_leader = this
+				set_owner = event_target:sxx_fallen_1
+			}
+		}
+		if = {
+			limit = {
+				any_country = {
+					has_country_flag = sxx_space_leader_pool_of_country@root
+					any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				}
+			}
+			random_country = {
+				limit = {
+					has_country_flag = sxx_space_leader_pool_of_country@root
+					any_owned_leader = { has_leader_flag = sxx_fe_gifted_leader }
+				}
+				random_owned_leader = {
+					limit = { has_leader_flag = sxx_fe_gifted_leader }
+					unassign_leader = this
+					set_owner = event_target:sxx_fallen_1
+					root = {
+						random_owned_ship = {
+							limit = { has_ship_flag = sxx_ship_of_leader@prevprev }
+							delete_ship = this
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				any_country = {
+					is_at_war_with = root
+					is_sxx_fallen_1 = yes
+					root = {
+						has_country_flag = borrowed_fleet_from_sxx_fallen_1
+						any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+					}
+				}
+			}
+			random_controlled_fleet = {
+				limit = { has_fleet_flag = sxx_scion_borrowed_fleet }
+				set_owner = event_target:sxx_fallen_1
+				set_controller = event_target:sxx_fallen_1
+			}
+			remove_country_flag = borrowed_fleet_from_sxx_fallen_1
+		}
+	}
+
+	option = {
+		name = origin.29.a
+	}
+}
+
+# 战争劣势，堕落送修士干预（触发）
+# via on_monthly_pulse (no scope)
+event = {
+	id = sxx_origin.120
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		any_playable_country = {
+			#is_ai = no
+			is_at_war = yes
+			is_subject = yes
+			overlord = { is_at_war = no }
+			any_agreement = {
+				agreement_preset = preset_sxx_scion
+			}
+			NOT = { has_country_flag = sxx_scion_war_help }
+			is_sxx_state_10_country = no
+			OR = {
+				any_war = {
+					any_defender = {
+						is_same_value = prevprev
+					}
+					any_attacker = {
+						OR = {
+							relative_power = {
+								who = prevprev
+								category = fleet
+								value = overwhelming
+							}
+							relative_power = {
+								who = prevprev
+								category = fleet
+								value = superior
+							}
+						}
+					}
+					defender_war_exhaustion > 0.8
+					attacker_war_exhaustion < 0.6
+				}
+				any_war = {
+					any_attacker = {
+						is_same_value = prevprev
+					}
+					any_defender = {
+						OR = {
+							relative_power = {
+								who = prevprev
+								category = fleet
+								value = overwhelming
+							}
+							relative_power = {
+								who = prevprev
+								category = fleet
+								value = superior
+							}
+						}
+					}
+					attacker_war_exhaustion > 0.8
+					defender_war_exhaustion < 0.6
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_playable_country = {
+			limit = {
+				#is_ai = no
+				is_at_war = yes
+				is_subject = yes
+				overlord = { is_at_war = no }
+				any_agreement = {
+					agreement_preset = preset_sxx_scion
+				}
+				NOT = { has_country_flag = sxx_scion_war_help }
+				OR = {
+					any_war = {
+						any_defender = {
+							is_same_value = prevprev
+						}
+						any_attacker = {
+							OR = {
+								relative_power = {
+									who = prevprev
+									category = fleet
+									value = overwhelming
+								}
+								relative_power = {
+									who = prevprev
+									category = fleet
+									value = superior
+								}
+							}
+						}
+						defender_war_exhaustion > 0.8
+						attacker_war_exhaustion < 0.6
+					}
+					any_war = {
+						any_attacker = {
+							is_same_value = prevprev
+						}
+						any_defender = {
+							OR = {
+								relative_power = {
+									who = prevprev
+									category = fleet
+									value = overwhelming
+								}
+								relative_power = {
+									who = prevprev
+									category = fleet
+									value = superior
+								}
+							}
+						}
+						attacker_war_exhaustion > 0.8
+						defender_war_exhaustion < 0.6
+					}
+				}
+			}
+			country_event = { id = sxx_origin.121 }
+		}
+	}
+}
+
+# 战争劣势，堕落送修士干预（弹窗）
+country_event = {
+	id = sxx_origin.121
+	title = TRANSMISSION
+	desc = sxx_origin.121.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	immediate = {
+		overlord = {
+			owner_species = { save_event_target_as = sxx_fe_species }
+		}
+		set_timed_country_flag = { flag = sxx_scion_war_help days = 7200 } # 20 year cooldown
+	}
+
+	option = {
+		name = sxx_origin.121.a
+		hidden_effect = {
+			if = {
+				limit = { scion_losing_defensive_war = yes }
+				random_country = {
+					limit = {
+						NOT = { is_same_value = root}
+						is_at_war = yes
+						is_at_war_with = root
+						scion_losing_defensive_war_combatant = yes
+						OR = {
+							relative_power = {
+								who = root
+								category = fleet
+								value = overwhelming
+							}
+							relative_power = {
+								who = root
+								category = fleet
+								value = superior
+							}
+						}
+					}
+					save_event_target_as = sxx_scion_war_combatant
+				}
+			}
+			else_if = {
+				limit = { scion_losing_offensive_war = yes }
+				random_country = {
+					limit = {
+						NOT = { is_same_value = root}
+						is_at_war = yes
+						is_at_war_with = root
+						scion_losing_offensive_war_combatant = yes
+						OR = {
+							relative_power = {
+								who = root
+								category = fleet
+								value = overwhelming
+							}
+							relative_power = {
+								who = root
+								category = fleet
+								value = superior
+							}
+						}
+					}
+					save_event_target_as = sxx_scion_war_combatant
+				}
+			}
+			set_country_flag = borrowed_fleet_from_sxx_fallen_1
+			capital_scope = {
+				create_fleet = {
+					name = "NAME_SXX_FE1_Cultivator_Fleet_To_Scion"
+					effect = {
+						set_owner = root
+						set_fleet_flag = sxx_scion_borrowed_fleet
+						if = {
+							limit = {
+								event_target:sxx_scion_war_combatant = { fleet_power < 300000 }
+							}
+							while = {
+								count = 6
+								create_ship = {
+									name = NAME_SXX_Cultivator_ship_4
+									design = NAME_SXX_Cultivator_4
+									effect = {
+										set_ship_flag = sxx_pop_ship
+										set_ship_flag = sxx_ship_of_species@event_target:sxx_fallen_1
+										add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+										set_variable = { which = sxx_ship_state value = 4 }
+										set_variable = { which = var_sxx_leader_xp_proportion_value value = 0 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_4 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_4_ex mult = var_sxx_leader_xp_proportion_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_pop_attack_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+										repair_percentage = 1
+										repair_armor_percentage = 1
+										repair_shield_percentage = 1
+									}
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								event_target:sxx_scion_war_combatant = { fleet_power >= 300000 fleet_power < 1000000 }
+							}
+							create_ship = {
+								name = NAME_SXX_Cultivator_ship_5
+								design = NAME_SXX_Cultivator_5
+								effect = {
+									set_ship_flag = sxx_pop_ship
+									set_ship_flag = sxx_ship_of_species@event_target:sxx_fallen_1
+									add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+									set_variable = { which = sxx_ship_state value = 5 }
+									set_variable = { which = var_sxx_leader_xp_proportion_value value = 0 }
+									add_modifier = { modifier = sxx_cultivator_ship_modifier_5 }
+									add_modifier = { modifier = sxx_cultivator_ship_modifier_5_ex mult = var_sxx_leader_xp_proportion_value }
+									add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_pop_attack_value }
+									add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+									add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+									add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+									add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+									add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+									add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+									repair_percentage = 1
+									repair_armor_percentage = 1
+									repair_shield_percentage = 1
+								}
+							}
+							while = {
+								count = 6
+								create_ship = {
+									name = NAME_SXX_Cultivator_ship_4
+									design = NAME_SXX_Cultivator_4
+									effect = {
+										set_ship_flag = sxx_pop_ship
+										set_ship_flag = sxx_ship_of_species@event_target:sxx_fallen_1
+										add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+										set_variable = { which = sxx_ship_state value = 4 }
+										set_variable = { which = var_sxx_leader_xp_proportion_value value = 0 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_4 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_4_ex mult = var_sxx_leader_xp_proportion_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_pop_attack_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+										repair_percentage = 1
+										repair_armor_percentage = 1
+										repair_shield_percentage = 1
+									}
+								}
+							}
+						}
+						else = {
+							while = {
+								count = 6
+								create_ship = {
+									name = NAME_SXX_Cultivator_ship_5
+									design = NAME_SXX_Cultivator_5
+									effect = {
+										set_ship_flag = sxx_pop_ship
+										set_ship_flag = sxx_ship_of_species@event_target:sxx_fallen_1
+										add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+										set_variable = { which = sxx_ship_state value = 5 }
+										set_variable = { which = var_sxx_leader_xp_proportion_value value = 0 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_5 }
+										add_modifier = { modifier = sxx_cultivator_ship_modifier_5_ex mult = var_sxx_leader_xp_proportion_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_pop_attack_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+										add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+										add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+										repair_percentage = 1
+										repair_armor_percentage = 1
+										repair_shield_percentage = 1
+									}
+								}
+							}
+						}
+						set_location = {
+							target = prev
+							distance = 45
+							angle = random
+						}
+					}
+					settings = {
+						can_upgrade = no
+						can_disband = no
+						can_change_composition = no
+						can_change_leader = no
+						uses_naval_capacity = no
+					}
+				}
+			}
+			country_event = { id = sxx_origin.125 days = 1080 }
+		}
+	}
+}
+
+# 3年召回舰队期限
+country_event = {
+	id = sxx_origin.125
+	title = TRANSMISSION
+	desc = {
+		text = sxx_origin.125.desc.1
+		trigger = {
+			NOT = { any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet } }
+		}
+	}
+	desc = {
+		text = sxx_origin.125.desc.2
+		trigger = {
+			any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+		}
+	}
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		has_country_flag = borrowed_fleet_from_sxx_fallen_1
+	}
+
+	option = {
+		name = sxx_origin.125.1
+		trigger = {
+			NOT = { any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet } }
+		}
+	}
+	option = {
+		name = sxx_origin.125.2
+		trigger = {
+			any_controlled_fleet = { has_fleet_flag = sxx_scion_borrowed_fleet }
+		}
+		hidden_effect = {
+			random_controlled_fleet = {
+				limit = {
+					has_fleet_flag = sxx_scion_borrowed_fleet
+					leader = {
+						NOT = { has_leader_flag = leader_death_events_blocked }
+					}
+				}
+				leader = {
+					sxx_kill_leader_before_effect = yes
+					kill_leader = { show_notification = no }
+				}
+				delete_fleet = this
+			}
+			remove_country_flag = borrowed_fleet_from_sxx_fallen_1
+		}
+	}
+}
+
+country_event = {
+	id = sxx_origin.139
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_sxx_state_5_country = yes
+				check_variable = { which = sxx_cultivation_data_5_1 value >= 2 }
+			}
+			country_event = { id = sxx_origin.140 }
+		}
+		else = {
+			country_event = { id = sxx_origin.139 days = 3600 }
+		}
+	}
+}
+# 送讲道者
+country_event = {
+	id = sxx_origin.140
+	title = TRANSMISSION
+	desc = sxx_origin.140.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	immediate = {
+		overlord = {
+			owner_species = { save_event_target_as = sxx_fe_species }
+		}
+		set_country_flag = sxx_scion_gave_leader
+	}
+
+	option = {
+		name = sxx_origin.140.a
+		response_text = sxx_origin.140.a.response
+		custom_tooltip = sxx_origin.140.a.tt
+		create_leader = {
+			name = random
+			species = event_target:sxx_fe_species
+			class = scientist
+			skill = 8
+			event_leader = yes
+			randomize_traits = no
+			tier = leader_tier_renowned
+			effect = {
+				sxx_leader_set_state = { STATE = 5 TALENT = 125 COMP = 75 AGE = 351 XP = 0 }
+				add_trait = { trait = leader_trait_carefree show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_eager show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_sxx_array_master_lv1 show_message = no consume_selection = yes }
+				add_trait = { trait = subclass_scientist_governor show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_sxx_gongfa_produce_lv1 show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_academic_astral_rift_expert show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_sxx_lingmai_master_lv2 show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_sxx_jiangdao show_message = no consume_selection = yes }
+				add_trait = { trait = leader_trait_ancient_knowledge show_message = no }
+				add_trait = { trait = leader_trait_stubborn_2 show_message = no }
+				add_trait = { trait = leader_trait_volatile show_message = no }
+				set_variable = { which = sxx_leader_array_law_state value = 6 }
+				set_variable = { which = sxx_leader_lingmai_law_state value = 6 }
+				sxx_new_leader_get_practice_effect = yes
+
+				set_leader_flag = sxx_fe_gifted_leader
+				save_event_target_as = sxx_fe_gifted_leader
+				fire_on_action = {
+					on_action = on_leader_hired
+				}
+			}
+			custom_description = scion_leader_desc
+			custom_catch_phrase = scion_leader_catch_phrase
+			skip_background_generation = no
+			background_planet = event_target:sxx_fallen_1.capital_scope
+			background_job = sxx_dongfu_cultivator
+			background_ethic = ethic_xenophile
+		}
+		ai_chance = {
+			factor = 10
+		}
+	}
+	option = {
+		name = sxx_origin.140.b
+		response_text = sxx_origin.140.b.response
+	}
+}
+
+# 先驱调查完成
+country_event = {
+	id = sxx_origin.150
+	title = TRANSMISSION
+
+	desc = {
+		text = sxx_origin.150.desc.1
+		trigger = { has_country_flag = sxx_precursor1_world_found }
+	}
+	desc = {
+		text = sxx_origin.150.desc.2
+		trigger = { has_country_flag = sxx_precursor2_world_found }
+	}
+	desc = {
+		text = sxx_origin.150.desc.3
+		trigger = { has_country_flag = sxx_precursor3_world_found }
+	}
+	desc = {
+		text = sxx_origin.150.desc.4
+		trigger = { has_country_flag = sxx_precursor4_world_found }
+	}
+	desc = {
+		text = sxx_origin.150.desc.5
+		trigger = { has_country_flag = sxx_precursor5_world_found }
+	}
+
+	diplomatic = yes
+	is_triggered_only = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	option = {
+		name = sxx_origin.150.a
+		switch = {
+			trigger = has_country_flag
+			sxx_precursor1_world_found = {
+				custom_tooltip = sxx_origin.150.1.tt
+				hidden_effect = {
+					set_country_flag = sxx_precursor1_str
+				}
+			}
+			sxx_precursor2_world_found = {
+				custom_tooltip = sxx_origin.150.2.tt
+				hidden_effect = {
+					set_country_flag = sxx_precursor2_str
+				}
+			}
+			sxx_precursor3_world_found = {
+				custom_tooltip = sxx_origin.150.3.tt
+				hidden_effect = {
+					set_country_flag = sxx_precursor3_str
+				}
+			}
+			sxx_precursor4_world_found = {
+				custom_tooltip = sxx_origin.150.4.tt
+				hidden_effect = {
+					every_galaxy_planet = {
+						limit = {
+							has_planet_flag = sxx_precursor4_colony
+							NOT = { has_planet_flag = sxx_precursor4_homeworld }
+						}
+						clear_deposits = yes
+						add_deposit = d_sxx_lingmai_4
+						add_deposit = d_sxx_lingmai_4
+						add_deposit = d_sxx_lingmai_4
+						add_deposit = d_sxx_lingmai_5
+						add_deposit = d_sxx_lingmai_5
+						add_deposit = d_sxx_lingmai_6
+						add_deposit = d_artifacts_planet_1
+					}
+					every_galaxy_planet = {
+						limit = {
+							has_planet_flag = sxx_precursor4_homeworld
+						}
+						clear_deposits = yes
+						add_deposit = d_sxx_lingmai_5
+						add_deposit = d_sxx_lingmai_5
+						add_deposit = d_sxx_lingmai_5
+						add_deposit = d_sxx_lingmai_6
+						add_deposit = d_sxx_lingmai_6
+						add_deposit = d_sxx_lingmai_7
+						add_deposit = d_artifacts_planet_3
+					}
+				}
+			}
+			sxx_precursor5_world_found = {
+				custom_tooltip = sxx_origin.150.5.tt
+				hidden_effect = {
+					set_country_flag = sxx_precursor5_str
+				}
+			}
+		}
+	}
+}
+
+# 炼虚给丹
+country_event = {
+	id = sxx_origin.160
+	title = TRANSMISSION
+
+	desc = sxx_origin.160.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		is_sxx_state_6_country = yes
+		sxx_has_origin_scion = yes
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+	}
+
+	option = {
+		name = sxx_origin.160.a
+		custom_tooltip = sxx_liansui_1
+		custom_tooltip = sxx_xuanmen_1
+		custom_tooltip = sxx_changsheng_1
+		hidden_effect = {
+			change_variable = { which = sxx_pills_liansui_count value = 1 }
+			change_variable = { which = sxx_pills_xuanmen_count value = 1 }
+			change_variable = { which = sxx_pills_changsheng_count value = 1 }
+		}
+	}
+}
+
+# 移交禁地
+country_event = {
+	id = sxx_origin.170
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			end_game_years_passed >= 25
+			has_ascension_perk = ap_sxx_worldupgrade
+		}
+		NOR = {
+			has_global_flag = sxx_outer_demon_invasion_happened
+			has_global_flag = sxx_scion_accepted_seal
+			has_country_flag = sxx_scion_rejected_seal
+		}
+		is_sxx_state_7_country = yes
+		sxx_has_origin_scion = yes
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+		any_owned_leader = {
+			is_ruler = no
+			check_variable = { which = sxx_leader_state value = 7 }
+		}
+		any_owned_pop_group = {
+			sxx_species_is_not_under_state_5 = yes
+		}
+	}
+
+	immediate = {
+		country_event = { id = sxx_origin.171 random = 1800 }
+	}
+}
+
+# 移交禁地
+country_event = {
+	id = sxx_origin.171
+	title = TRANSMISSION
+
+	desc = sxx_origin.171.desc
+	diplomatic = yes
+	is_triggered_only = yes
+
+	#fire_only_once = yes
+
+	picture_event_data = {
+		portrait = event_target:sxx_fallen_1
+		planet_background = event_target:sxx_fallen_1
+		graphical_culture = event_target:sxx_fallen_1
+		city_level = event_target:sxx_fallen_1
+		room = event_target:sxx_fallen_1
+	}
+
+	trigger = {
+		NOR = {
+			has_global_flag = sxx_outer_demon_invasion_happened
+			has_global_flag = sxx_scion_accepted_seal
+			has_country_flag = sxx_scion_rejected_seal
+		}
+		is_sxx_state_7_country = yes
+		sxx_has_origin_scion = yes
+		is_subject = yes
+		any_agreement = {
+			agreement_preset = preset_sxx_scion
+		}
+		NOT = { is_at_war_with = event_target:sxx_fallen_1 }
+		any_owned_leader = {
+			is_ruler = no
+			check_variable = { which = sxx_leader_state value = 7 }
+		}
+		any_owned_pop_group = {
+			sxx_species_is_not_under_state_5 = yes
+		}
+	}
+
+	option = {
+		name = sxx_origin.171.a
+		response_text = sxx_origin.171.a.response
+		trigger = {
+			exists = event_target:sxx_fallen_1 # 防止多个国家几乎同时点
+		}
+		hidden_effect = {
+			set_global_flag = sxx_scion_accepted_seal
+			every_playable_country = {
+				country_event = { id = sxx_origin.172 days = 2 }
+			}
+		}
+	}
+	option = {
+		name = sxx_origin.171.b
+		response_text = sxx_origin.171.b.response
+		hidden_effect = {
+			set_country_flag = sxx_scion_rejected_seal
+			set_subject_of = {
+				who = none
+			}
+		}
+
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+# 移交禁地
+country_event = {
+	id = sxx_origin.172
+	title = sxx_origin.172.name
+	desc = {
+		text = sxx_origin.172.desc.1
+		trigger = {
+			is_same_value = from
+		}
+	}
+	desc = {
+		text = sxx_origin.172.desc.2
+		trigger = {
+			NOT = { is_same_value = from }
+		}
+	}
+	show_sound = event_default
+	picture = GFX_evt_fallen_empire
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_origin.172.a
+		trigger = {
+			is_same_value = from
+		}
+		custom_tooltip = sxx_origin.172.a.tt
+		set_timed_global_flag = { flag = sxx_fallen_1_sacrifice days = 7200 }
+		add_modifier = { modifier = sxx_xuandao_book }
+
+		hidden_effect = {
+			event_target:sxx_fallen_1 = {
+				every_owned_pop_group = {
+					limit = {
+						sxx_species_has_xiuxian_trait = yes
+					}
+					kill_all_pop = yes
+				}
+				every_owned_starbase = {
+					set_owner = from
+				}
+				every_owned_fleet = {
+					delete_fleet = this
+				}
+				every_owned_planet = {
+					set_owner = from
+				}
+			}
+			event_target:sxx_seal_planet = {
+				set_owner = from
+			}
+			from = {
+				random_owned_leader = {
+					limit = {
+						is_ruler = no
+						check_variable = { which = sxx_leader_state value = 7 }
+					}
+					event_target:sxx_seal_planet = { colony = { assign_leader = last_created_leader } }
+				}
+				weighted_random_owned_pop_group = {
+					limit = {
+						sxx_species_is_not_under_state_5 = yes
+					}
+					resettle_pop_group = {
+						POP_GROUP = this
+						PLANET = event_target:sxx_seal_planet
+						AMOUNT = 1
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = sxx_origin.172.b
+		trigger = {
+			NOT = { is_same_value = from }
+		}
+	}
+}
+
+############################################# 若木道果 #####################################
+
+@sxx_daoguo_lv2_value = 400
+@sxx_daoguo_lv3_value = 1600
+@sxx_daoguo_lv4_value = 6400
+@sxx_daoguo_lv5_value = 25600
+@sxx_daoguo_lv6_value = 102400
+@sxx_daoguo_lv7_value = 409600
+
+country_event = {
+	id = sxx_origin.235
+	title = sxx_origin.235.name
+	desc = sxx_origin.235.desc
+	picture = GFX_evt_surreal_visions
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+		check_variable = { which = sxx_blood_level_event value < 1 }
+	}
+
+	immediate = {
+		set_variable = { which = sxx_blood_level_event value = 1 }
+	}
+
+	option = {
+		name = sxx_origin.235.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.236
+	title = sxx_origin.235.name
+	desc = sxx_origin.236.desc
+	picture = GFX_evt_surreal_visions
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+		check_variable = { which = sxx_blood_level_event value < 2 }
+	}
+
+	immediate = {
+		set_variable = { which = sxx_blood_level_event value = 2 }
+	}
+
+	option = {
+		name = sxx_origin.236.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.237
+	title = sxx_origin.235.name
+	desc = sxx_origin.237.desc
+	picture = GFX_evt_surreal_visions
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+		check_variable = { which = sxx_blood_level_event value < 3 }
+	}
+
+	immediate = {
+		set_variable = { which = sxx_blood_level_event value = 3 }
+	}
+
+	option = {
+		name = sxx_origin.237.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.238
+	title = sxx_origin.235.name
+	desc = sxx_origin.238.desc
+	picture = GFX_evt_surreal_visions
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+		check_variable = { which = sxx_blood_level_event value < 4 }
+	}
+
+	immediate = {
+		set_variable = { which = sxx_blood_level_event value = 4 }
+	}
+
+	option = {
+		name = sxx_origin.238.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.239
+	title = sxx_origin.235.name
+	desc = sxx_origin.239.desc
+	picture = GFX_evt_surreal_visions
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+		check_variable = { which = sxx_blood_level_event value < 5 }
+	}
+
+	immediate = {
+		set_variable = { which = sxx_blood_level_event value = 5 }
+	}
+
+	option = {
+		name = sxx_origin.239.a
+	}
+}
+
+# 建立联系
+first_contact_event = {
+	id = sxx_origin.250
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			AND = {
+				owner = { has_country_flag = sxx_changsheng_country }
+				from = { sxx_has_origin_wuxing = yes }
+			}
+			AND = {
+				from = { has_country_flag = sxx_changsheng_country }
+				owner = { sxx_has_origin_wuxing = yes }
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = sxx_changsheng_country
+				}
+			}
+			from = {
+				country_event = {
+					id = sxx_origin.251
+					days = 2
+					scopes = { from = root.owner }
+				}
+			}
+		}
+		else = {
+			owner = {
+				country_event = {
+					id = sxx_origin.251
+					days = 2
+					scopes = { from = from }
+				}
+			}
+		}
+	}
+}
+
+# 建立联系弹窗
+country_event = {
+	id = sxx_origin.251
+	title = sxx_origin.251.name
+	desc = {
+		text = sxx_origin.251.desc1
+		trigger = {
+			NOT = { has_country_flag = sxx_passive_mist_finished }
+		}
+	}
+	desc = {
+		text = sxx_origin.251.desc2
+		trigger = {
+			has_country_flag = sxx_passive_mist_finished
+		}
+	}
+	picture = GFX_evt_mysterious_signal
+	location = from
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_origin.251.a
+	}
+	option = {
+		name = sxx_origin.251.b
+		trigger = {
+			has_country_flag = sxx_passive_mist_finished
+		}
+	}
+}
+
+# 传承归位
+country_event = {
+	id = sxx_origin.255
+	title = sxx_origin.255.name
+	desc = sxx_origin.255.desc
+	picture = GFX_evt_astral_rift_desert_ruins_first_chamber
+
+	is_triggered_only = yes
+
+	after = {
+		custom_tooltip = sxx_get_practice_52_tooltip
+		set_country_flag = sxx_get_practice_52
+		if = {
+			limit = {
+				has_sxx_all_wuxing_practice = no
+			}
+			locked_random_list = {
+				25 = {
+					custom_tooltip = sxx_get_practice_51_tooltip
+					set_country_flag = sxx_get_practice_51
+					modifier = {
+						factor = 0
+						has_country_flag = sxx_get_practice_51
+					}
+				}
+				25 = {
+					custom_tooltip = sxx_get_practice_53_tooltip
+					set_country_flag = sxx_get_practice_53
+					modifier = {
+						factor = 0
+						has_country_flag = sxx_get_practice_53
+					}
+				}
+				25 = {
+					custom_tooltip = sxx_get_practice_54_tooltip
+					set_country_flag = sxx_get_practice_54
+					modifier = {
+						factor = 0
+						has_country_flag = sxx_get_practice_54
+					}
+				}
+				25 = {
+					custom_tooltip = sxx_get_practice_55_tooltip
+					set_country_flag = sxx_get_practice_55
+					modifier = {
+						factor = 0
+						has_country_flag = sxx_get_practice_55
+					}
+				}
+			}
+		}
+		hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+		add_monthly_resource_mult = {
+			resource = unity
+			value = @tier4unityreward
+		}
+	}
+
+	option = {
+		name = sxx_origin.255.a
+	}
+}
+
+# 血杀传承
+planet_event = {
+	id = sxx_origin.260
+	hide_window = yes
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_planet_flag = sxx_evil_invasion_homeland
+		from = {
+			sxx_has_origin_wuxing = yes
+			has_sxx_all_wuxing_practice = no
+		}
+	}
+
+	immediate = {
+		from = {
+			country_event = { id = sxx_origin.261 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_origin.261
+	title = sxx_origin.261.name
+	desc = sxx_origin.261.desc
+	picture = GFX_evt_astral_rift_desert_ruins_first_chamber
+	location = from
+
+	is_triggered_only = yes
+
+	after = {
+		locked_random_list = {
+			25 = {
+				custom_tooltip = sxx_get_practice_51_tooltip
+				set_country_flag = sxx_get_practice_51
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_51
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_53_tooltip
+				set_country_flag = sxx_get_practice_53
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_53
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_54_tooltip
+				set_country_flag = sxx_get_practice_54
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_54
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_55_tooltip
+				set_country_flag = sxx_get_practice_55
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_55
+				}
+			}
+		}
+		hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+	}
+
+	option = {
+		name = sxx_origin.261.a
+	}
+	option = {
+		name = sxx_origin.261.b
+	}
+}
+
+# 先驱调查完成
+country_event = {
+	id = sxx_origin.265
+	title = sxx_origin.265.name
+	desc = sxx_origin.265.desc
+	picture = GFX_evt_astral_scar
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_wuxing = yes
+		has_sxx_all_wuxing_practice = no
+	}
+
+	after = {
+		locked_random_list = {
+			25 = {
+				custom_tooltip = sxx_get_practice_51_tooltip
+				set_country_flag = sxx_get_practice_51
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_51
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_53_tooltip
+				set_country_flag = sxx_get_practice_53
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_53
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_54_tooltip
+				set_country_flag = sxx_get_practice_54
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_54
+				}
+			}
+			25 = {
+				custom_tooltip = sxx_get_practice_55_tooltip
+				set_country_flag = sxx_get_practice_55
+				modifier = {
+					factor = 0
+					has_country_flag = sxx_get_practice_55
+				}
+			}
+		}
+		hidden_effect = { country_event = { id = sxx_origin.280 days = 1 } }
+	}
+
+	option = {
+		name = sxx_origin.265.a
+	}
+}
+
+# 传承归位
+country_event = {
+	id = sxx_origin.280
+	title = sxx_origin.280.name
+	desc = sxx_origin.280.desc
+	picture = GFX_evt_conclave
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_sxx_all_wuxing_practice = yes
+	}
+
+	after = {
+		add_monthly_resource_mult = {
+			resource = unity
+			value = @tier5unityreward
+		}
+	}
+
+	option = {
+		name = sxx_origin.280.a
+	}
+}
+
+# 仙鉴升级
+country_event = {
+	id = sxx_origin.300
+	title = sxx_origin.300.name
+	desc = sxx_origin.300.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+		check_variable = { which = sxx_mirror_level value < 10 }
+		check_variable = { which = sxx_mirror_value value >= value:sxx_mirror_value_max }
+	}
+
+	immediate = {
+		while = {
+			limit = {
+				check_variable = { which = sxx_mirror_level value < 10 }
+				check_variable = { which = sxx_mirror_value value >= value:sxx_mirror_value_max }
+			}
+			subtract_variable = { which = sxx_mirror_value value = value:sxx_mirror_value_max }
+			change_variable = { which = sxx_mirror_level value = 1 }
+			change_variable = { which = sxx_fuzhong_count value = 1 }
+		}
+		set_variable = { which = sxx_mirror_value value = 0 }
+	}
+
+	after = {
+		hidden_effect = { country_event = { id = sxx_origin.335 days = 10 } }
+	}
+
+	option = {
+		name = sxx_origin.300.a
+	}
+}
+
+leader_event = {
+	id = sxx_origin.310
+	title = sxx_origin.310.name
+	desc = sxx_origin.310.desc
+	is_triggered_only = yes
+	diplomatic = yes
+	picture_event_data = {
+		portrait = root
+		room = enclave_artist_room
+	}
+	immediate = {
+		# if = {
+		# 	limit = { NOT = { exists = event_target:sxx_owner } }
+		# 	fromfromfrom = { save_event_target_as = sxx_owner }
+		# }
+	}
+
+	inline_script = { script = sxx_luqi_event LEVEL = 1 NUM = 1 MIRROR = 3 AMOUNT = 100 }
+	inline_script = { script = sxx_luqi_event LEVEL = 1 NUM = 2 MIRROR = 3 AMOUNT = 100 }
+	inline_script = { script = sxx_luqi_event LEVEL = 2 NUM = 1 MIRROR = 4 AMOUNT = 200 }
+	inline_script = { script = sxx_luqi_event LEVEL = 2 NUM = 2 MIRROR = 4 AMOUNT = 200 }
+	inline_script = { script = sxx_luqi_event LEVEL = 2 NUM = 3 MIRROR = 5 AMOUNT = 200 }
+	inline_script = { script = sxx_luqi_event LEVEL = 2 NUM = 4 MIRROR = 5 AMOUNT = 200 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 1 MIRROR = 6 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 2 MIRROR = 6 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 3 MIRROR = 7 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 4 MIRROR = 7 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 5 MIRROR = 8 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 3 NUM = 6 MIRROR = 8 AMOUNT = 400 }
+	inline_script = { script = sxx_luqi_event LEVEL = 4 NUM = 1 MIRROR = 9 AMOUNT = 800 }
+	inline_script = { script = sxx_luqi_event LEVEL = 4 NUM = 2 MIRROR = 9 AMOUNT = 800 }
+	option = {
+		name = sxx_leaderselector.20.close
+		default_hide_option = yes
+	}
+}
+
+country_event = {
+	id = sxx_origin.320
+	title = sxx_origin.320.name
+	desc = sxx_origin.320.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+
+	# immediate = {
+	# 	if = { # 再次保底生成
+	# 		limit = {
+	# 			NOT = { any_system = { has_star_flag = sxx_mirror_yaoshou_system } }
+	# 		}
+	# 		capital_scope.solar_system = {
+	# 			spawn_system = {
+	# 				min_distance = 20
+	# 				max_distance = 30
+	# 				max_jumps = 0
+	# 				#hyperlane = yes
+	# 				initializer = sxx_mirror_yaoshou_system_init
+	# 			}
+	# 		}
+	# 	}
+	# }
+
+	after = {
+		custom_tooltip = sxx_origin.320.a.tt
+		begin_event_chain = {
+			event_chain = sxx_mirror_poi_chain
+			target = ROOT
+		}
+		hidden_effect = {
+			random_system = {
+				limit = { has_star_flag = sxx_mirror_yaoshou_system }
+				random_system_planet = {
+					limit = { has_planet_flag = sxx_mirror_yaoshou_planet }
+					add_deposit = d_sxx_blocker_lingmai_4
+					root = {
+						create_point_of_interest = {
+							id = sxx_mirror_poi.1
+							name = sxx_mirror_poi_chain_title
+							desc = sxx_mirror_poi1_desc
+							event_chain = sxx_mirror_poi_chain
+							location = prev
+						}
+					}
+				}
+			}
+			event_target:sxx_wanjiechamber_country = {
+				random_owned_fleet = {
+					limit = { has_fleet_flag = trader_enclave_station }
+					root = {
+						create_point_of_interest = {
+							id = sxx_mirror_poi.2
+							name = sxx_mirror_poi_chain_title
+							desc = sxx_mirror_poi2_desc
+							event_chain = sxx_mirror_poi_chain
+							location = prev
+						}
+					}
+				}
+			}
+			create_point_of_interest = {
+				id = sxx_mirror_poi.3
+				name = sxx_mirror_poi_chain_title
+				desc = sxx_mirror_poi3_desc
+				event_chain = sxx_mirror_poi_chain
+				location = root
+			}
+		}
+	}
+
+	option = {
+		name = sxx_origin.320.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.321
+	title = sxx_origin.321.name
+	desc = sxx_origin.321.desc
+	picture = GFX_evt_space_dragon
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+
+	option = {
+		name = sxx_origin.321.a
+		hidden_effect = { country_event = { id = sxx_origin.330 days = 1 } }
+	}
+}
+country_event = {
+	id = sxx_origin.322
+	base = sxx_enclave.105
+	desc_clear = yes
+	option_clear = yes
+
+	title = sxx_enclave.100.name
+	desc = sxx_origin.322.desc
+
+	option = {
+		name = sxx_origin.322.a
+		hidden_effect = { country_event = { id = sxx_origin.323 } }
+	}
+}
+country_event = {
+	id = sxx_origin.323
+	base = sxx_enclave.105
+	desc_clear = yes
+	option_clear = yes
+
+	title = sxx_enclave.100.name
+	desc = sxx_origin.323.desc
+
+	option = {
+		name = sxx_origin.323.a
+		trigger = {
+			has_point_of_interest = { poi = sxx_mirror_poi.2 }
+		}
+		allow = {
+			resource_stockpile_compare = { resource = sxx_stones value >= 20000 }
+		}
+		add_resource = { sxx_stones = -20000 }
+		remove_point_of_interest = sxx_mirror_poi.2
+		hidden_effect = { country_event = { id = sxx_origin.330 days = 1 } }
+	}
+	option = {
+		name = sxx_origin.323.b
+	}
+}
+
+country_event = {
+	id = sxx_origin.330
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { check_variable = { which = sxx_mirror_count value = 1 } }
+			country_event = { id = sxx_origin.331 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_mirror_count value = 2 } }
+			country_event = { id = sxx_origin.332 }
+		}
+		else_if = {
+			limit = { check_variable = { which = sxx_mirror_count value = 3 } }
+			country_event = { id = sxx_origin.333 }
+		}
+		change_variable = { which = sxx_mirror_count value = 1 }
+	}
+}
+country_event = {
+	id = sxx_origin.331
+	title = sxx_origin.331.name
+	desc = sxx_origin.331.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+
+	after = {
+		custom_tooltip = sxx_origin.331.a.tt
+	}
+
+	option = {
+		name = sxx_origin.331.a
+	}
+}
+country_event = {
+	id = sxx_origin.332
+	title = sxx_origin.332.name
+	desc = sxx_origin.332.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+
+	after = {
+		custom_tooltip = sxx_origin.332.a.tt
+	}
+
+	option = {
+		name = sxx_origin.332.a
+	}
+}
+country_event = {
+	id = sxx_origin.333
+	title = sxx_origin.333.name
+	desc = sxx_origin.333.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+
+	after = {
+		custom_tooltip = sxx_origin.333.a.tt
+		sxx_luqi_change_effect = { AMOUNT = 1000 }
+		end_event_chain = sxx_mirror_poi_chain
+		hidden_effect = { country_event = { id = sxx_origin.335 days = 10 } }
+	}
+
+	option = {
+		name = sxx_origin.333.a
+	}
+	option = {
+		name = sxx_origin.333.b
+	}
+}
+
+country_event = {
+	id = sxx_origin.335
+	title = sxx_origin.335.name
+	desc = sxx_origin.335.desc
+	picture = GFX_evt_sxx_mirror
+
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	trigger = {
+		check_variable = { which = sxx_mirror_count value >= 4 }
+		check_variable = { which = sxx_mirror_level value >= 10 }
+	}
+
+	after = {
+		custom_tooltip = sxx_get_fragment_yin_tt
+		set_country_flag = sxx_fragment_yin
+	}
+
+	option = {
+		name = sxx_origin.335.a
+	}
+}
+
+country_event = {
+	id = sxx_origin.340
+	title = sxx_origin.340.name
+	desc = sxx_origin.340.desc
+	diplomatic = yes
+
+	is_triggered_only = yes
+
+	picture_event_data = {
+		room = no_video_feed_room
+	}
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+		check_variable = { which = sxx_mirror_count value >= 4 }
+	}
+
+	immediate = { set_country_flag = sxx_mirror_qingxuan }
+
+	after = { custom_tooltip = sxx_origin.340.tt }
+
+	option = {
+		name = sxx_origin.340.a
+	}
+}
+
+# 多起源共存会在开局当天改母星并写入追加起源 flag。
+# 启用该模组时，把起源开局效果推迟到多起源结算之后，避免先布置再被清掉。
+country_event = {
+	id = sxx_origin.900
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = sxx_mod_loaded
+		if = {
+			limit = { has_global_flag = moc_mod_loaded }
+		}
+		else = {
+			country_event = { id = sxx_origin.1 }
+		}
+	}
+}

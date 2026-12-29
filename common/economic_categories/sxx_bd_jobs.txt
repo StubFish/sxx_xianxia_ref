@@ -1,0 +1,744 @@
+planet_sxx_bd_jobs = {
+    parent = planet_sxx_xiuxian_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_kongwu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_kongwu_1s = {
+    parent = planet_sxx_nc_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_kongwu_2s = {
+    parent = planet_sxx_nc_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_kongwu_3s = {
+    parent = planet_sxx_nc_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_kongwu_4s = {
+    parent = planet_sxx_nc_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_cibei_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_cibei_1s = {
+    parent = planet_sxx_nc_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_cibei_2s = {
+    parent = planet_sxx_nc_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_cibei_3s = {
+    parent = planet_sxx_nc_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_cibei_4s = {
+    parent = planet_sxx_nc_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_shanle_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_shanle_1s = {
+    parent = planet_sxx_nc_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_shanle_2s = {
+    parent = planet_sxx_nc_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_shanle_3s = {
+    parent = planet_sxx_nc_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_shanle_4s = {
+    parent = planet_sxx_nc_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_dayu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_dayu_1s = {
+    parent = planet_sxx_nc_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_dayu_2s = {
+    parent = planet_sxx_nc_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_dayu_3s = {
+    parent = planet_sxx_nc_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_dayu_4s = {
+    parent = planet_sxx_nc_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_fennu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_fennu_1s = {
+    parent = planet_sxx_nc_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_fennu_2s = {
+    parent = planet_sxx_nc_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_fennu_3s = {
+    parent = planet_sxx_nc_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_fennu_4s = {
+    parent = planet_sxx_nc_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_nc_jielv_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_jielv_1s = {
+    parent = planet_sxx_nc_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_jielv_2s = {
+    parent = planet_sxx_nc_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_jielv_3s = {
+    parent = planet_sxx_nc_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_nc_jielv_4s = {
+    parent = planet_sxx_nc_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_kongwu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_kongwu_1s = {
+    parent = planet_sxx_center_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_kongwu_2s = {
+    parent = planet_sxx_center_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_kongwu_3s = {
+    parent = planet_sxx_center_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_kongwu_4s = {
+    parent = planet_sxx_center_kongwu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_cibei_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_cibei_1s = {
+    parent = planet_sxx_center_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_cibei_2s = {
+    parent = planet_sxx_center_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_cibei_3s = {
+    parent = planet_sxx_center_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_cibei_4s = {
+    parent = planet_sxx_center_cibei_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_shanle_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_shanle_1s = {
+    parent = planet_sxx_center_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_shanle_2s = {
+    parent = planet_sxx_center_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_shanle_3s = {
+    parent = planet_sxx_center_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_shanle_4s = {
+    parent = planet_sxx_center_shanle_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_dayu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_dayu_1s = {
+    parent = planet_sxx_center_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_dayu_2s = {
+    parent = planet_sxx_center_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_dayu_3s = {
+    parent = planet_sxx_center_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_dayu_4s = {
+    parent = planet_sxx_center_dayu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_fennu_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_fennu_1s = {
+    parent = planet_sxx_center_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_fennu_2s = {
+    parent = planet_sxx_center_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_fennu_3s = {
+    parent = planet_sxx_center_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_fennu_4s = {
+    parent = planet_sxx_center_fennu_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+
+planet_sxx_center_jielv_jobs = {
+    parent = planet_sxx_bd_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_jielv_1s = {
+    parent = planet_sxx_center_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_jielv_2s = {
+    parent = planet_sxx_center_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_jielv_3s = {
+    parent = planet_sxx_center_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}
+planet_sxx_center_jielv_4s = {
+    parent = planet_sxx_center_jielv_jobs
+    generate_add_modifiers = {
+        produces
+        upkeep
+    }
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    modifier_category = colony
+}

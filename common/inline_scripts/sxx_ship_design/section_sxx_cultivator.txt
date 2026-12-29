@@ -1,0 +1,76 @@
+component = {
+    slot = "TITANIC_01"
+    template = "SXX_FAIRY_$BEAM$"
+}
+component = {
+    slot = "EXTRA_LARGE_GUN_01"
+    template = "SXX_FAIRY_LANCE"
+}
+component = {
+    slot = "EXTRA_LARGE_GUN_02"
+    template = "SXX_FAIRY_LANCE"
+}
+component = {
+    slot = "LARGE_GUN_01"
+    template = "SXX_FAIRY_WEAPON_L"
+}
+component = {
+    slot = "LARGE_GUN_02"
+    template = "SXX_FAIRY_WEAPON_L"
+}
+component = {
+    slot = "LARGE_GUN_03"
+    template = "SXX_FAIRY_WEAPON_L"
+}
+component = {
+    slot = "MEDIUM_GUN_01"
+    template = "SXX_FAIRY_WEAPON_M"
+}
+component = {
+    slot = "MEDIUM_GUN_02"
+    template = "SXX_FAIRY_WEAPON_M"
+}
+component = {
+    slot = "MEDIUM_GUN_03"
+    template = "SXX_FAIRY_WEAPON_M"
+}
+component = {
+    slot = "MEDIUM_GUN_04"
+    template = "SXX_FAIRY_WEAPON_M"
+}
+component = {
+    slot = "SMALL_GUN_01"
+    template = "SXX_FAIRY_WEAPON_S"
+}
+component = {
+    slot = "SMALL_GUN_02"
+    template = "SXX_FAIRY_WEAPON_S"
+}
+component = {
+    slot = "SMALL_GUN_03"
+    template = "SXX_FAIRY_WEAPON_S"
+}
+component = {
+    slot = "SMALL_GUN_04"
+    template = "SXX_FAIRY_WEAPON_S"
+}
+component = {
+    slot = "SMALL_GUN_05"
+    template = "SXX_FAIRY_WEAPON_S"
+}
+component = {
+    slot = "PD_01"
+    template = "SXX_FAIRY_PD"
+}
+component = {
+    slot = "PD_02"
+    template = "SXX_FAIRY_PD"
+}
+component = {
+    slot = "LARGE_UTILITY_1"
+    template = "LARGE_FAIRY_SXX_SHIELD"
+}
+#component = {
+#    slot = "AUX_UTILITY_1"
+#    template = "SXX_CLOAKING"
+#}

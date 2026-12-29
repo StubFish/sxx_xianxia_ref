@@ -1,0 +1,415 @@
+sxx_planet_add_main_species_state_pop = {
+	owner_main_species = {
+		sxx_planet_species_add_state_pop = { STATE = $STATE$ SIZE = $SIZE$ }
+	}
+}
+
+sxx_planet_remove_all_array = {
+	remove_modifier = sxx_array_juling
+	remove_modifier = sxx_array_huzong
+	remove_modifier = sxx_array_yangchun
+	remove_modifier = sxx_array_ningshen
+	remove_modifier = sxx_array_dihuo
+	remove_modifier = sxx_array_xueling
+	remove_modifier = sxx_array_huasheng
+	remove_modifier = sxx_array_lianxin
+}
+
+sxx_planet_remove_all_array_2 = {
+	remove_modifier = sxx_array_juling_2
+	remove_modifier = sxx_array_huzong_2
+	remove_modifier = sxx_array_yangchun_2
+	remove_modifier = sxx_array_ningshen_2
+	remove_modifier = sxx_array_dihuo_2
+	remove_modifier = sxx_array_xueling_2
+	remove_modifier = sxx_array_huasheng_2
+	remove_modifier = sxx_array_lianxin_2
+}
+
+sxx_upgrade_building_zongmen = {
+	switch = {
+		trigger = has_building
+		building_sxx_daochang_1 = { remove_building = building_sxx_daochang_1 add_building = building_sxx_daochang_2 }
+		building_sxx_daochang_2 = { remove_building = building_sxx_daochang_2 add_building = building_sxx_daochang_3 }
+		building_sxx_daochang_3 = { remove_building = building_sxx_daochang_3 add_building = building_sxx_daochang_4 }
+		building_sxx_daochang_4 = { remove_building = building_sxx_daochang_4 add_building = building_sxx_daochang_5 }
+		building_sxx_daochang_5 = { remove_building = building_sxx_daochang_5 add_building = building_sxx_daochang_6 }
+		building_sxx_daochang_6 = { remove_building = building_sxx_daochang_6 add_building = building_sxx_daochang_7 }
+		building_sxx_daochang_7 = { remove_building = building_sxx_daochang_7 add_building = building_sxx_daochang_8 }
+		building_sxx_daochang_8 = { remove_building = building_sxx_daochang_8 add_building = building_sxx_daochang_9 }
+		building_sxx_daochang_9 = { remove_building = building_sxx_daochang_9 add_building = building_sxx_daochang_10 }
+		building_sxx_daochang_10 = {}
+		default = { add_building = building_sxx_daochang_1 }
+	}
+}
+
+sxx_pop_create_state_ship = {
+	create_fleet = {
+		name = NAME_SXX_Cultivator_Fleet_POP_$STATE$
+		settings = {
+			can_upgrade = no
+			#uses_naval_capacity = no
+			spawn_debris = no
+		}
+		effect = {
+			set_owner = prev.owner
+			while = {
+				count = $COUNT|1$
+				create_ship = {
+					name = NAME_SXX_Cultivator_ship_$STATE$
+					design = NAME_SXX_Cultivator_$STATE$
+					effect = {
+						set_ship_flag = sxx_pop_ship
+						set_ship_flag = sxx_ship_of_species@event_target:sxx_ship_species
+						add_modifier = { modifier = sxx_ship_start_modifier days = 1 }
+						set_variable = { which = sxx_ship_state value = $STATE$ }
+						set_variable = { which = var_sxx_leader_xp_proportion_value value = 0 }
+						add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$ }
+						add_modifier = { modifier = sxx_cultivator_ship_modifier_$STATE$_ex mult = var_sxx_leader_xp_proportion_value }
+						add_modifier = { modifier = sxx_leader_ship_modifier_attack mult = prevprev.value:sxx_pop_attack_value }
+						add_modifier = { modifier = sxx_leader_ship_modifier_shield mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_shield_add| }
+						add_modifier = { modifier = sxx_leader_ship_modifier_armor mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_armor_add| }
+						add_modifier = { modifier = sxx_leader_ship_modifier_hull mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_hull_add| }
+						add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_mult mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_damage_reduction_mult| }
+						add_modifier = { modifier = sxx_leader_ship_modifier_damage_reduction_add mult = prevprev.value:sxx_leader_damage_reduction_value }
+						add_modifier = { modifier = sxx_leader_ship_modifier_base_speed mult = prevprev.value:sxx_scripted_modifier_add|MODIFIER|sxx_leader_ship_base_speed_mult| }
+						repair_percentage = 1
+						repair_armor_percentage = 1
+						repair_shield_percentage = 1
+
+						ship_event = { id = sxx_ai.5 days = $AI_DAYS|90$ }
+					}
+				}
+			}
+			set_location = {
+				target = prev.planet
+				distance = 5
+				angle = random
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_trait = trait_sxx_state_6
+			owner = {
+				NOT = {
+					country_has_situation = { SITUATION = situation_sxx_true_fairy }
+				}
+			}
+		}
+		owner = {
+			start_situation = {
+				type = situation_sxx_true_fairy
+				target = owner
+				#effect = { add_situation_progress = value:sxx_ship_damage_to_space_once|BASE|2| }
+			}
+		}
+	}
+}
+
+sxx_planet_xueji_ui_update = {
+	if = {
+		limit = {
+			NOR = {
+				has_planet_flag = sxx_xueji_cs_under_slave
+				has_planet_flag = sxx_xueji_cs_purge
+				has_planet_flag = sxx_xueji_not_cultivable
+			}
+		}
+		remove_planet_flag = sxx_xueji_9
+		switch = {
+			trigger = has_active_building
+			building_sxx_daochang_1 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+				remove_planet_flag = sxx_xueji_5
+				remove_planet_flag = sxx_xueji_4
+				remove_planet_flag = sxx_xueji_3
+				remove_planet_flag = sxx_xueji_2
+				remove_planet_flag = sxx_xueji_1
+			}
+			building_sxx_daochang_2 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+				remove_planet_flag = sxx_xueji_5
+				remove_planet_flag = sxx_xueji_4
+				remove_planet_flag = sxx_xueji_3
+				remove_planet_flag = sxx_xueji_2
+			}
+			building_sxx_daochang_3 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+				remove_planet_flag = sxx_xueji_5
+				remove_planet_flag = sxx_xueji_4
+				remove_planet_flag = sxx_xueji_3
+			}
+			building_sxx_daochang_4 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+				remove_planet_flag = sxx_xueji_5
+				remove_planet_flag = sxx_xueji_4
+			}
+			building_sxx_daochang_5 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+				remove_planet_flag = sxx_xueji_5
+			}
+			building_sxx_daochang_6 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+				remove_planet_flag = sxx_xueji_6
+			}
+			building_sxx_daochang_7 = {
+				remove_planet_flag = sxx_xueji_8
+				remove_planet_flag = sxx_xueji_7
+			}
+			building_sxx_daochang_8 = { remove_planet_flag = sxx_xueji_8 }
+		}
+	}
+}
+
+sxx_planet_remove_center_deposit = {
+	if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 11 } }
+		add_deposit = d_sxx_lingmai_11
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 10 } }
+		add_deposit = d_sxx_lingmai_10
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 9 } }
+		add_deposit = d_sxx_lingmai_9
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 8 } }
+		add_deposit = d_sxx_lingmai_8
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 7 } }
+		add_deposit = d_sxx_lingmai_7
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 6 } }
+		add_deposit = d_sxx_lingmai_6
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 5 } }
+		add_deposit = d_sxx_lingmai_5
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 4 } }
+		add_deposit = d_sxx_lingmai_4
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 3 } }
+		add_deposit = d_sxx_lingmai_3
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 2 } }
+		add_deposit = d_sxx_lingmai_2
+	}
+	else_if = {
+		limit = { check_variable = { which = sxx_$CLASS$_level value = 1 } }
+		add_deposit = d_sxx_lingmai_1
+	}
+	remove_deposit = d_sxx_$CLASS$
+	clear_variable = sxx_$CLASS$_level
+}
+
+sxx_planet_remove_shitu = {
+	remove_deposit = d_sxx_$LAW$_1
+	remove_deposit = d_sxx_$LAW$_2
+	remove_deposit = d_sxx_$LAW$_3
+	remove_deposit = d_sxx_$LAW$_4
+	remove_deposit = d_sxx_$LAW$_5
+	remove_deposit = d_sxx_$LAW$_6
+	remove_deposit = d_sxx_$LAW$_7
+	remove_deposit = d_sxx_$LAW$_8
+	remove_deposit = d_sxx_$LAW$_9
+	remove_deposit = d_sxx_$LAW$_10
+	remove_deposit = d_sxx_$LAW$_11
+}
+
+sxx_planet_shitu_to_lingmai = {
+	switch = {
+		trigger = has_deposit
+		d_sxx_$LAW$_1 = { add_deposit = d_sxx_lingmai_1 remove_deposit = d_sxx_$LAW$_1 }
+		d_sxx_$LAW$_2 = { add_deposit = d_sxx_lingmai_2 remove_deposit = d_sxx_$LAW$_2 }
+		d_sxx_$LAW$_3 = { add_deposit = d_sxx_lingmai_3 remove_deposit = d_sxx_$LAW$_3 }
+		d_sxx_$LAW$_4 = { add_deposit = d_sxx_lingmai_4 remove_deposit = d_sxx_$LAW$_4 }
+		d_sxx_$LAW$_5 = { add_deposit = d_sxx_lingmai_5 remove_deposit = d_sxx_$LAW$_5 }
+		d_sxx_$LAW$_6 = { add_deposit = d_sxx_lingmai_6 remove_deposit = d_sxx_$LAW$_6 }
+		d_sxx_$LAW$_7 = { add_deposit = d_sxx_lingmai_7 remove_deposit = d_sxx_$LAW$_7 }
+		d_sxx_$LAW$_8 = { add_deposit = d_sxx_lingmai_8 remove_deposit = d_sxx_$LAW$_8 }
+		d_sxx_$LAW$_9 = { add_deposit = d_sxx_lingmai_9 remove_deposit = d_sxx_$LAW$_9 }
+		d_sxx_$LAW$_10 = { add_deposit = d_sxx_lingmai_10 remove_deposit = d_sxx_$LAW$_10 }
+		d_sxx_$LAW$_11 = { add_deposit = d_sxx_lingmai_11 remove_deposit = d_sxx_$LAW$_11 }
+	}
+}
+
+sxx_kuilei_fusion_effect = {
+	random_owned_pop_group = {
+		limit = {
+			has_trait = trait_sxx_kuilei
+			NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+			has_pop_group_flag = sxx_$STATE$
+			sxx_leader_is_potential_depletion = no
+			check_variable = {
+				which = sxx_leader_xp
+				value < value:sxx_leader_xp_max
+			}
+			planet = {
+				NOT = {
+					any_owned_pop_group = {
+						has_trait = trait_sxx_kuilei
+						NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+						has_pop_group_flag = sxx_$STATE$
+						sxx_leader_is_potential_depletion = no
+						check_variable = {
+							which = sxx_leader_xp
+							value < value:sxx_leader_xp_max
+						}
+						check_variable = { which = sxx_leader_xp value > prevprev.sxx_leader_xp }
+					}
+				}
+			}
+		}
+		save_event_target_as = sxx_kuilei_xp_high
+	}
+	random_owned_pop_group = {
+		limit = {
+			has_trait = trait_sxx_kuilei
+			NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+			has_pop_group_flag = sxx_$STATE$
+			#NOR = { # 融合事件的条件不好写，会卡
+			#	has_modifier = sxx_leader_pop_modifier
+			#	is_variable_set = sxx_daoguo
+			#}
+			check_variable = {
+				which = sxx_leader_xp
+				value < value:sxx_leader_xp_max
+			}
+			planet = {
+				NOT = {
+					any_owned_pop_group = {
+						has_trait = trait_sxx_kuilei
+						NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+						has_pop_group_flag = sxx_$STATE$
+						#NOR = {
+						#	has_modifier = sxx_leader_pop_modifier
+						#	is_variable_set = sxx_daoguo
+						#}
+						NOT = { is_same_value = event_target:sxx_kuilei_xp_high }
+						check_variable = {
+							which = sxx_leader_xp
+							value < value:sxx_leader_xp_max
+						}
+						check_variable = { which = sxx_leader_xp value < prevprev.sxx_leader_xp }
+					}
+				}
+			}
+			NOT = { is_same_value = event_target:sxx_kuilei_xp_high }
+		}
+		save_event_target_as = sxx_kuilei_xp_low
+	}
+	event_target:sxx_kuilei_xp_high = {
+		if = {
+			limit = {
+				owner = { has_tradition = tr_nanotech_adopt }
+			}
+			change_variable = {
+				which = sxx_leader_xp
+				value = value:sxx_leader_xp_max|MULT|0.1|
+			}
+		}
+		else = {
+			change_variable = {
+				which = sxx_leader_xp
+				value = value:sxx_leader_xp_max|MULT|0.05|
+			}
+		}
+		change_variable = {
+			which = sxx_leader_xp_temp
+			value = event_target:sxx_kuilei_xp_low.sxx_leader_xp
+		}
+		if = {
+			limit = {
+				owner = { has_tradition = tr_nanotech_adopt }
+			}
+			multiply_variable = {
+				which = sxx_leader_xp_temp
+				value = 0.75
+			}
+		}
+		else = {
+			multiply_variable = {
+				which = sxx_leader_xp_temp
+				value = 0.5
+			}
+		}
+		change_variable = {
+			which = sxx_leader_xp
+			value = sxx_leader_xp_temp
+		}
+		clear_variable = sxx_leader_xp_temp
+		sxx_set_leader_xp_max_if_over_max = yes
+		subtract_variable = { which = sxx_leader_foundation value = 1000 }
+		sxx_leader_set_foundation_min_max = yes
+
+		if = {
+			limit = {
+				NOT = { is_variable_set = sxx_daoguo }
+				event_target:sxx_kuilei_xp_low = { is_variable_set = sxx_daoguo }
+			}
+			set_pop_group_flag = sxx_daoguo
+			set_variable = { which = sxx_daoguo value = event_target:sxx_kuilei_xp_low.sxx_daoguo }
+			add_modifier = { modifier = sxx_daoguo_modifier mult = sxx_daoguo }
+			colony = { check_planet_employment = yes }
+		}
+	}
+	event_target:sxx_kuilei_xp_low = {
+		kill_single_pop = yes
+	}
+}
+
+sxx_call_pop_effect = {
+	hidden_effect = {
+		owner = {
+			every_owned_pop_group = {
+				limit = {
+					[[CATEGORY]
+						is_pop_category = $CATEGORY$
+					]
+					[[STATE]
+						has_trait = trait_sxx_state_$STATE$
+					]
+					[[TRAIT]
+						has_trait = $TRAIT$
+					]
+					[[TRIGGER]
+						$TRIGGER$ = yes
+					]
+					planet = {
+						is_occupied_flag = no
+						NOT = { is_same_value = prevprevprev }
+					}
+				}
+				resettle_pop_group = {
+					POP_GROUP = this
+					PLANET = root
+					PERCENTAGE = 1
+				}
+			}
+		}
+	}
+}
+
+planet_clear_sxx_random_modifiers_and_deposits = {
+
+}

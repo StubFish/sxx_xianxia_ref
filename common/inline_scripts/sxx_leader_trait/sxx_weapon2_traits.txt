@@ -1,0 +1,34 @@
+triggered_self_modifier = {
+    potential = {
+        is_variable_set = sxx_leader_state
+    }
+    sxx_speed_base_mult = 0.1
+    mult = sxx_leader_weapon2_level
+}
+triggered_self_modifier = {
+    potential = {
+        is_variable_set = sxx_leader_state
+        has_leader_flag = sxx_huayang_weapon_advance
+    }
+    sxx_leader_extra_attack_mult = 0.25
+    sxx_leader_armor_add = 500
+    sxx_leader_damage_reduction_mult = 0.1
+}
+triggered_desc = {
+    trigger = { check_variable = { which = sxx_leader_weapon2_level value >= @sxx_leader_weapon_level_10_1 } }
+    text = sxx_leader_hundun_weapon2_show_tt
+}
+triggered_desc = {
+    text = sxx_leader_weapon2_show_tt
+}
+leader_potential_add = {
+    is_variable_set = sxx_leader_state
+}
+leader_class = { official scientist commander }
+selectable_weight = {
+    weight = 0
+}
+ai_weight = 0
+custom_subtitle = sxx_weapon_leader_trait
+sorting_priority = 531
+background_icon = "GFX_leader_background_destiny_1"

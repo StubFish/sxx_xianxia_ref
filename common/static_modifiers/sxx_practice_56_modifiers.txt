@@ -1,0 +1,104 @@
+################# 白帝 ######################
+
+sxx_practice_modifier_56_1_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_1_gongfa_mult = 0.2
+	sxx_speed_2_gongfa_mult = 0.2
+	sxx_speed_3_gongfa_mult = 0.2
+	sxx_speed_gongfa_mult = 1
+	sxx_break_success_chance_mult = 0.1
+	sxx_pd_breaking_chance_mult = 0.1
+	sxx_break_die_chance_mult = -0.1
+	sxx_leader_age_max_monthly_change = 0.1
+	sxx_speed_mult = 0.05
+	sxx_speed_2_rate = 0.01
+	sxx_speed_3_rate = 0.02
+	sxx_normal_pd_chance_mult = -0.1
+	sxx_lose_from_break_fail = -0.1
+	sxx_foundation_add = 10
+}
+
+sxx_practice_modifier_56_2_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+	
+sxx_practice_modifier_56_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2
+}
+
+sxx_practice_modifier_56_3_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 4
+}
+
+sxx_practice_modifier_56_4_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_4_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 8
+}
+
+sxx_practice_modifier_56_5_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+	
+sxx_practice_modifier_56_5_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 16
+}
+
+sxx_practice_modifier_56_6_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 32
+}
+
+sxx_practice_modifier_56_7_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_7_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 64
+}
+
+sxx_practice_modifier_56_8_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_8_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 128
+}
+
+sxx_practice_modifier_56_9_0 = {
+	hide_from_country_list = yes
+	custom_tooltip = sxx_practice_modifier_no_effect_tooltip
+}
+
+sxx_practice_modifier_56_9_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 256
+}

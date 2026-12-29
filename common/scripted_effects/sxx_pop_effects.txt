@@ -1,0 +1,733 @@
+sxx_species_remove_xiuxian_trait = {
+	modify_species = {
+		species = this
+		remove_trait = trait_sxx_state_1
+		remove_trait = trait_sxx_state_2
+		remove_trait = trait_sxx_state_3
+		remove_trait = trait_sxx_state_4
+		remove_trait = trait_sxx_state_5
+		remove_trait = trait_sxx_state_6
+		remove_trait = trait_sxx_state_7
+		remove_trait = trait_sxx_bd_state_1
+		remove_trait = trait_sxx_bd_state_3
+		remove_trait = trait_sxx_bd_state_4
+		remove_trait = trait_sxx_bd_state_5
+		remove_trait = trait_sxx_bd_state_8
+	}
+}
+
+sxx_species_remove_sect_trait = {
+	modify_species = {
+		species = this
+		remove_trait = trait_sxx_state_1
+		remove_trait = trait_sxx_state_2
+		remove_trait = trait_sxx_state_3
+		remove_trait = trait_sxx_state_4
+		remove_trait = trait_sxx_state_5
+		remove_trait = trait_sxx_state_6
+		remove_trait = trait_sxx_state_7
+	}
+}
+
+sxx_species_remove_bd_trait = {
+	modify_species = {
+		species = this
+		remove_trait = trait_sxx_bd_state_1
+		remove_trait = trait_sxx_bd_state_3
+		remove_trait = trait_sxx_bd_state_4
+		remove_trait = trait_sxx_bd_state_5
+		remove_trait = trait_sxx_bd_state_8
+	}
+}
+
+sxx_leader_set_potential_depletion = {
+	set_leader_flag = sxx_potential_depletion
+}
+
+sxx_leader_remove_pd = {
+	remove_leader_flag = sxx_potential_depletion
+}
+
+sxx_leader_set_foundation_min_max = {
+	if = {
+		limit = {
+			check_variable = {
+				which = sxx_leader_foundation
+				value > 20000
+			}
+		}
+		set_variable = { which = sxx_leader_foundation value = 20000 }
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				which = sxx_leader_foundation
+				value < 0
+			}
+		}
+		set_variable = { which = sxx_leader_foundation value = 0 }
+	}
+}
+
+sxx_kill_leader_before_effect = {
+	hidden_effect = {
+		clear_variable = sxx_leader_state
+		set_leader_flag = sxx_leader_is_dead
+		remove_trait = leader_trait_sxx_state1
+		remove_trait = leader_trait_sxx_state2
+		remove_trait = leader_trait_sxx_state3
+		remove_trait = leader_trait_sxx_state4
+		remove_trait = leader_trait_sxx_state5
+		remove_trait = leader_trait_sxx_state6
+		remove_trait = leader_trait_sxx_state7
+		remove_trait = leader_trait_sxx_state10
+		remove_trait = leader_trait_sxx_state13
+		remove_trait = leader_trait_sxx_bd_state1
+		remove_trait = leader_trait_sxx_bd_state3
+		remove_trait = leader_trait_sxx_bd_state4
+		remove_trait = leader_trait_sxx_bd_state5
+		remove_trait = leader_trait_sxx_bd_state8
+		remove_trait = leader_trait_sxx_bd_state10
+		remove_trait = leader_trait_sxx_pills_produce_lv1
+		remove_trait = leader_trait_sxx_pills_produce_lv2
+		remove_trait = leader_trait_sxx_weapon_produce_lv1
+		remove_trait = leader_trait_sxx_weapon_produce_lv2
+		remove_trait = leader_trait_sxx_array_master_lv1
+		remove_trait = leader_trait_sxx_array_master_lv2
+		remove_trait = leader_trait_sxx_lingmai_master_lv1
+		remove_trait = leader_trait_sxx_lingmai_master_lv2
+		remove_trait = leader_trait_sxx_swordsman_lv1
+		remove_trait = leader_trait_sxx_swordsman_lv2
+		remove_trait = leader_trait_sxx_bodyman_lv1
+		remove_trait = leader_trait_sxx_bodyman_lv2
+		remove_trait = leader_trait_sxx_kongwu_lv1
+		remove_trait = leader_trait_sxx_kongwu_lv2
+		remove_trait = leader_trait_sxx_cibei_lv1
+		remove_trait = leader_trait_sxx_cibei_lv2
+		remove_trait = leader_trait_sxx_shanle_lv1
+		remove_trait = leader_trait_sxx_shanle_lv2
+		remove_trait = leader_trait_sxx_dayu_lv1
+		remove_trait = leader_trait_sxx_dayu_lv2
+		remove_trait = leader_trait_sxx_fennu_lv1
+		remove_trait = leader_trait_sxx_fennu_lv2
+		remove_trait = leader_trait_sxx_jielv_lv1
+		remove_trait = leader_trait_sxx_jielv_lv2
+	}
+}
+
+sxx_leader_really_die_effect_no_kill = {
+	if = {
+		limit = {
+			is_variable_set = sxx_leader_state
+		}
+		if = {
+			limit = {
+				owner = { has_valid_civic = civic_sxx_ghost }
+				check_variable = { which = sxx_leader_state value <= 5 }
+				sxx_ghost_leader = no
+				sxx_leader_not_in_tianjie_or_highbreak = yes
+			}
+			save_event_target_as = sxx_dead_leader
+			owner = {
+				clone_leader = {
+					target = prev
+					effect = {
+						save_event_target_as = sxx_cloned_leader
+						copy_flags_and_variables_from = event_target:sxx_dead_leader
+						fire_on_action = {
+							on_action = on_sxx_leader_replaced_by_cloned
+							scopes = { from = from }
+						}
+						# set_variable = { which = sxx_leader_age value = 0 } # 这里为何不生效？
+						sxx_leader_remove_highbreak = yes
+						remove_trait = leader_trait_sxx_linggen
+						add_trait = { trait = leader_trait_sxx_ghost }
+					}
+				}
+				event_target:sxx_cloned_leader = {
+					set_variable = { which = sxx_leader_age value = 0 }
+				}
+			}
+			sxx_leader_remove_weapon = yes
+			sxx_leader_remove_weapon2 = yes
+			clear_variable = sxx_leader_weapon_level
+			clear_variable = sxx_leader_weapon2_level
+			clear_variable = sxx_jianya_value
+			remove_trait = leader_trait_sxx_fuzhong
+		}
+
+		if = {
+			limit = {
+				owner = { sxx_has_origin_mirror = yes }
+				has_trait = leader_trait_sxx_fuzhong
+				NOR = {
+					has_trait = leader_trait_sxx_second_soul_avatar
+					has_trait = leader_trait_sxx_second_soul_avatar_alone
+				}
+			}
+			owner = {
+				change_variable = { which = sxx_fuzhong_count value = 1 }
+				sxx_country_mirror_value_get_effect = yes
+			}
+		}
+
+		owner = {
+			if = {
+				limit = {
+					has_valid_civic = civic_sxx_sword
+					has_ascension_perk = ap_sxx_sword
+					prev = { is_variable_set = sxx_jianya_value }
+				}
+				change_variable = { which = sxx_jianya_value value = prev.sxx_jianya_value }
+			}
+		}
+
+
+		sxx_leader_weapon_back_effect = yes
+		sxx_leader_break_remove_traits_effect = yes
+		sxx_leader_remove_tianjie = yes
+		sxx_leader_remove_highbreak = yes
+
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_sphere }
+			}
+			owner = {
+				change_variable = { which = r_sxx_sphere_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_crystal }
+			}
+			owner = {
+				change_variable = { which = r_sxx_crystal_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_cube }
+			}
+			owner = {
+				change_variable = { which = r_sxx_cube_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		sxx_kill_leader_before_effect = yes
+	}
+}
+
+sxx_leader_really_die_effect = {
+	if = {
+		limit = {
+			is_variable_set = sxx_leader_state
+		}
+		if = {
+			limit = {
+				owner = { has_valid_civic = civic_sxx_ghost }
+				check_variable = { which = sxx_leader_state value <= 5 }
+				sxx_ghost_leader = no
+				sxx_leader_not_in_tianjie_or_highbreak = yes
+			}
+			save_event_target_as = sxx_dead_leader
+			owner = {
+				clone_leader = {
+					target = prev
+					effect = {
+						save_event_target_as = sxx_cloned_leader
+						copy_flags_and_variables_from = event_target:sxx_dead_leader
+						fire_on_action = {
+							on_action = on_sxx_leader_replaced_by_cloned
+							scopes = { from = from }
+						}
+						# set_variable = { which = sxx_leader_age value = 0 } # 这里为何不生效？
+						sxx_leader_remove_highbreak = yes
+						remove_trait = leader_trait_sxx_linggen
+						add_trait = { trait = leader_trait_sxx_ghost }
+					}
+				}
+				event_target:sxx_cloned_leader = {
+					set_variable = { which = sxx_leader_age value = 0 }
+				}
+			}
+			sxx_leader_remove_weapon = yes
+			sxx_leader_remove_weapon2 = yes
+			clear_variable = sxx_leader_weapon_level
+			clear_variable = sxx_leader_weapon2_level
+			clear_variable = sxx_jianya_value
+			remove_trait = leader_trait_sxx_fuzhong
+		}
+
+		if = {
+			limit = {
+				owner = { sxx_has_origin_mirror = yes }
+				has_trait = leader_trait_sxx_fuzhong
+				NOR = {
+					has_trait = leader_trait_sxx_second_soul_avatar
+					has_trait = leader_trait_sxx_second_soul_avatar_alone
+				}
+			}
+			owner = {
+				change_variable = { which = sxx_fuzhong_count value = 1 }
+				sxx_country_mirror_value_get_effect = yes
+			}
+		}
+
+		owner = {
+			if = {
+				limit = {
+					has_valid_civic = civic_sxx_sword
+					has_ascension_perk = ap_sxx_sword
+					prev = { is_variable_set = sxx_jianya_value }
+				}
+				change_variable = { which = sxx_jianya_value value = prev.sxx_jianya_value }
+			}
+		}
+
+		sxx_leader_weapon_back_effect = yes
+		sxx_leader_break_remove_traits_effect = yes
+		sxx_leader_remove_tianjie = yes
+		sxx_leader_remove_highbreak = yes
+
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_sphere }
+			}
+			owner = {
+				change_variable = { which = r_sxx_sphere_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_crystal }
+			}
+			owner = {
+				change_variable = { which = r_sxx_crystal_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		if = {
+			limit = {
+				owner = { has_relic = r_sxx_cube }
+			}
+			owner = {
+				change_variable = { which = r_sxx_cube_count value = prev.value:sxx_leader_state_pow }
+			}
+		}
+		sxx_kill_leader_before_effect = yes
+		kill_leader = { show_notification = yes }
+	}
+	else = {
+		kill_leader = { show_notification = yes }
+	}
+}
+
+sxx_leader_die_and_become_yuhuaxian_if_possible = {
+	if = {
+		limit = {
+			owner = {
+				sxx_has_origin_yuhua = yes
+			}
+			has_trait = leader_trait_sxx_linggen
+			is_sxx_state_4_leader = yes
+			is_sxx_state_6_leader = no
+			sxx_leader_not_in_tianjie_or_highbreak = yes
+		}
+		save_event_target_as = sxx_dead_leader
+		owner = {
+			country_event = { id = sxx_origin.7 }
+			clone_leader = {
+				target = prev
+				effect = {
+					set_owner = prev
+					copy_flags_and_variables_from = event_target:sxx_dead_leader
+					# fire_on_action = {
+					# 	on_action = on_sxx_leader_replaced_by_cloned
+					# 	scopes = { from = from }
+					# }
+					remove_trait = leader_trait_sxx_practice_changing
+					leader_event = { id = sxx_leader.101 days = 360 }
+					remove_trait = leader_trait_sxx_second_soul
+					remove_trait = leader_trait_sxx_second_soul_avatar
+					remove_trait = leader_trait_sxx_second_soul_died
+					remove_trait = leader_trait_sxx_second_soul_avatar_alone
+					remove_trait = leader_trait_sxx_linggen
+					sxx_leader_remove_weapon = yes
+					sxx_leader_remove_weapon2 = yes
+					clear_variable = sxx_leader_weapon_level
+					clear_variable = sxx_leader_weapon2_level
+					clear_variable = sxx_jianya_value
+					remove_trait = leader_trait_sxx_fuzhong
+					sxx_leader_really_die_effect = yes
+				}
+			}
+		}
+		add_trait = { trait = leader_trait_sxx_yuhua }
+		remove_trait = leader_trait_sxx_linggen
+		set_variable = { which = sxx_leader_age value = 0 }
+		if = {
+			limit = { check_variable = { which = sxx_leader_state value = 4 } }
+			add_timed_trait = { trait = leader_trait_sxx_yuhua_early days = 3600 }
+		}
+	}
+	else = {
+		sxx_leader_really_die_effect = yes
+	}
+}
+
+sxx_planet_xueji_effect = {
+	switch = {
+		trigger = has_planet_flag
+		sxx_xueji_cs_under_limit = {
+			every_owned_pop_group = {
+				limit = {
+					OR = {
+						has_citizenship_type = { type = citizenship_limited country = owner }
+						is_enslaved = yes
+						is_being_purged = yes
+					}
+					switch = {
+						trigger = has_trait
+						trait_sxx_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_state_2 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_state_3 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_state_4 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						trait_sxx_state_5 = { planet = { has_planet_flag = sxx_xueji_5 } }
+						trait_sxx_state_6 = { planet = { has_planet_flag = sxx_xueji_6 } }
+						trait_sxx_state_7 = { planet = { has_planet_flag = sxx_xueji_7 } }
+						trait_sxx_bd_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_bd_state_3 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_bd_state_4 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_bd_state_5 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						default = {
+							switch = {
+								trigger = is_pop_category
+								civilian = { planet = { has_planet_flag = sxx_xueji_civilian } }
+								worker = { planet = { has_planet_flag = sxx_xueji_worker } }
+								specialist = { planet = { has_planet_flag = sxx_xueji_specialist } }
+								ruler = { planet = { has_planet_flag = sxx_xueji_ruler } }
+								default = { planet = { has_planet_flag = sxx_xueji_other } }
+							}
+						}
+					}
+				}
+				planet = {
+					switch = {
+						trigger = has_planet_flag
+						sxx_xueji_per10 = { prev = { sxx_pop_xueji_effect = { PER = 10 } } }
+						sxx_xueji_per25 = { prev = { sxx_pop_xueji_effect = { PER = 25 } } }
+						sxx_xueji_per50 = { prev = { sxx_pop_xueji_effect = { PER = 50 } } }
+						sxx_xueji_per100 = { prev = { sxx_pop_xueji_effect = { PER = 100 } } }
+					}
+				}
+			}
+		}
+		sxx_xueji_cs_under_slave = {
+			every_owned_pop_group = {
+				limit = {
+					OR = {
+						is_enslaved = yes
+						is_being_purged = yes
+					}
+					switch = {
+						trigger = has_trait
+						trait_sxx_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_state_2 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_state_3 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_state_4 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						trait_sxx_state_5 = { planet = { has_planet_flag = sxx_xueji_5 } }
+						trait_sxx_state_6 = { planet = { has_planet_flag = sxx_xueji_6 } }
+						trait_sxx_state_7 = { planet = { has_planet_flag = sxx_xueji_7 } }
+						trait_sxx_bd_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_bd_state_3 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_bd_state_4 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_bd_state_5 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						default = {
+							switch = {
+								trigger = is_pop_category
+								civilian = { planet = { has_planet_flag = sxx_xueji_civilian } }
+								worker = { planet = { has_planet_flag = sxx_xueji_worker } }
+								specialist = { planet = { has_planet_flag = sxx_xueji_specialist } }
+								ruler = { planet = { has_planet_flag = sxx_xueji_ruler } }
+								default = { planet = { has_planet_flag = sxx_xueji_other } }
+							}
+						}
+					}
+				}
+				planet = {
+					switch = {
+						trigger = has_planet_flag
+						sxx_xueji_per10 = { prev = { sxx_pop_xueji_effect = { PER = 10 } } }
+						sxx_xueji_per25 = { prev = { sxx_pop_xueji_effect = { PER = 25 } } }
+						sxx_xueji_per50 = { prev = { sxx_pop_xueji_effect = { PER = 50 } } }
+						sxx_xueji_per100 = { prev = { sxx_pop_xueji_effect = { PER = 100 } } }
+					}
+				}
+			}
+		}
+		sxx_xueji_cs_purge = {
+			every_owned_pop_group = {
+				limit = {
+					is_being_purged = yes
+					switch = {
+						trigger = has_trait
+						trait_sxx_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_state_2 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_state_3 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_state_4 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						trait_sxx_state_5 = { planet = { has_planet_flag = sxx_xueji_5 } }
+						trait_sxx_state_6 = { planet = { has_planet_flag = sxx_xueji_6 } }
+						trait_sxx_state_7 = { planet = { has_planet_flag = sxx_xueji_7 } }
+						trait_sxx_bd_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_bd_state_3 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_bd_state_4 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_bd_state_5 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						default = {
+							switch = {
+								trigger = is_pop_category
+								civilian = { planet = { has_planet_flag = sxx_xueji_civilian } }
+								worker = { planet = { has_planet_flag = sxx_xueji_worker } }
+								specialist = { planet = { has_planet_flag = sxx_xueji_specialist } }
+								ruler = { planet = { has_planet_flag = sxx_xueji_ruler } }
+								default = { planet = { has_planet_flag = sxx_xueji_other } }
+							}
+						}
+					}
+				}
+				planet = {
+					switch = {
+						trigger = has_planet_flag
+						sxx_xueji_per10 = { prev = { sxx_pop_xueji_effect = { PER = 10 } } }
+						sxx_xueji_per25 = { prev = { sxx_pop_xueji_effect = { PER = 25 } } }
+						sxx_xueji_per50 = { prev = { sxx_pop_xueji_effect = { PER = 50 } } }
+						sxx_xueji_per100 = { prev = { sxx_pop_xueji_effect = { PER = 100 } } }
+					}
+				}
+			}
+		}
+		default = {
+			every_owned_pop_group = {
+				limit = {
+					switch = {
+						trigger = has_trait
+						trait_sxx_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_state_2 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_state_3 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_state_4 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						trait_sxx_state_5 = { planet = { has_planet_flag = sxx_xueji_5 } }
+						trait_sxx_state_6 = { planet = { has_planet_flag = sxx_xueji_6 } }
+						trait_sxx_state_7 = { planet = { has_planet_flag = sxx_xueji_7 } }
+						trait_sxx_bd_state_1 = { planet = { has_planet_flag = sxx_xueji_1 } }
+						trait_sxx_bd_state_3 = { planet = { has_planet_flag = sxx_xueji_2 } }
+						trait_sxx_bd_state_4 = { planet = { has_planet_flag = sxx_xueji_3 } }
+						trait_sxx_bd_state_5 = { planet = { has_planet_flag = sxx_xueji_4 } }
+						default = {
+							switch = {
+								trigger = is_pop_category
+								civilian = { planet = { has_planet_flag = sxx_xueji_civilian } }
+								worker = { planet = { has_planet_flag = sxx_xueji_worker } }
+								specialist = { planet = { has_planet_flag = sxx_xueji_specialist } }
+								ruler = { planet = { has_planet_flag = sxx_xueji_ruler } }
+								default = { planet = { has_planet_flag = sxx_xueji_other } }
+							}
+						}
+					}
+				}
+				planet = {
+					switch = {
+						trigger = has_planet_flag
+						sxx_xueji_per10 = { prev = { sxx_pop_xueji_effect = { PER = 10 } } }
+						sxx_xueji_per25 = { prev = { sxx_pop_xueji_effect = { PER = 25 } } }
+						sxx_xueji_per50 = { prev = { sxx_pop_xueji_effect = { PER = 50 } } }
+						sxx_xueji_per100 = { prev = { sxx_pop_xueji_effect = { PER = 100 } } }
+					}
+				}
+			}
+		}
+	}
+}
+
+sxx_pop_xueji_effect = {
+	if = {
+		limit = {
+			has_virtual_species_trait = no
+		}
+		clear_variable = sxx_xueji_pop_amount
+		export_trigger_value_to_variable = {
+			trigger = pop_group_size
+			variable = sxx_xueji_pop_amount
+		}
+		multiply_variable = { which = sxx_xueji_pop_amount value = $PER|100$ }
+		multiply_variable = { which = sxx_xueji_pop_amount value = 0.01 }
+		floor_variable = sxx_xueji_pop_amount
+		switch = {
+			trigger = has_trait
+			trait_sxx_state_1 = { owner = { add_resource = { sxx_xuesha = 10 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_2 = { owner = { add_resource = { sxx_xuesha = 100 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_3 = { owner = { add_resource = { sxx_xuesha = 1000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_4 = { owner = { add_resource = { sxx_xuesha = 10000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_5 = { owner = { add_resource = { sxx_xuesha = 100000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_6 = { owner = { add_resource = { sxx_xuesha = 1000000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_state_7 = { owner = { add_resource = { sxx_xuesha = 10000000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_bd_state_1 = { owner = { add_resource = { sxx_xuesha = 10 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_bd_state_3 = { owner = { add_resource = { sxx_xuesha = 100 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_bd_state_4 = { owner = { add_resource = { sxx_xuesha = 1000 mult = prev.sxx_xueji_pop_amount } } }
+			trait_sxx_bd_state_5 = { owner = { add_resource = { sxx_xuesha = 10000 mult = prev.sxx_xueji_pop_amount } } }
+			default = { owner = { add_resource = { sxx_xuesha = 5 mult = prev.sxx_xueji_pop_amount } } }
+		}
+		if = {
+			limit = {
+				owner = {
+					has_active_tradition = tr_sxx_rumo_finish
+					#has_valid_civic = civic_sxx_fate
+				}
+			}
+			switch = {
+				trigger = has_trait
+				trait_sxx_state_1 = { owner = { add_resource = { sxx_qiyun = 0.1 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_2 = { owner = { add_resource = { sxx_qiyun = 1 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_3 = { owner = { add_resource = { sxx_qiyun = 10 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_4 = { owner = { add_resource = { sxx_qiyun = 100 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_5 = { owner = { add_resource = { sxx_qiyun = 1000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_6 = { owner = { add_resource = { sxx_qiyun = 10000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_7 = { owner = { add_resource = { sxx_qiyun = 100000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_1 = { owner = { add_resource = { sxx_qiyun = 0.1 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_3 = { owner = { add_resource = { sxx_qiyun = 1 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_4 = { owner = { add_resource = { sxx_qiyun = 10 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_5 = { owner = { add_resource = { sxx_qiyun = 100 mult = prev.sxx_xueji_pop_amount } } }
+				default = { owner = { add_resource = { sxx_qiyun = 0.05 mult = prev.sxx_xueji_pop_amount } } }
+			}
+		}
+		kill_pop_group = {
+			pop_group = this
+			amount = sxx_xueji_pop_amount
+		}
+	}
+}
+sxx_pop_xueji_effect_1 = {
+	switch = {
+		trigger = has_trait
+		trait_sxx_state_1 = { owner = { add_resource = { sxx_xuesha = 10 } } }
+		trait_sxx_state_2 = { owner = { add_resource = { sxx_xuesha = 100 } } }
+		trait_sxx_state_3 = { owner = { add_resource = { sxx_xuesha = 1000 } } }
+		trait_sxx_state_4 = { owner = { add_resource = { sxx_xuesha = 10000 } } }
+		trait_sxx_state_5 = { owner = { add_resource = { sxx_xuesha = 100000 } } }
+		trait_sxx_state_6 = { owner = { add_resource = { sxx_xuesha = 1000000 } } }
+		trait_sxx_state_7 = { owner = { add_resource = { sxx_xuesha = 10000000 } } }
+		trait_sxx_bd_state_1 = { owner = { add_resource = { sxx_xuesha = 10 } } }
+		trait_sxx_bd_state_3 = { owner = { add_resource = { sxx_xuesha = 100 } } }
+		trait_sxx_bd_state_4 = { owner = { add_resource = { sxx_xuesha = 1000 } } }
+		trait_sxx_bd_state_5 = { owner = { add_resource = { sxx_xuesha = 10000 } } }
+		default = { owner = { add_resource = { sxx_xuesha = 5 } } }
+	}
+	if = {
+		limit = {
+			owner = {
+				has_active_tradition = tr_sxx_rumo_finish
+				#has_valid_civic = civic_sxx_fate
+			}
+		}
+		switch = {
+			trigger = has_trait
+			trait_sxx_state_1 = { owner = { add_resource = { sxx_qiyun = 0.1 } } }
+			trait_sxx_state_2 = { owner = { add_resource = { sxx_qiyun = 1 } } }
+			trait_sxx_state_3 = { owner = { add_resource = { sxx_qiyun = 10 } } }
+			trait_sxx_state_4 = { owner = { add_resource = { sxx_qiyun = 100 } } }
+			trait_sxx_state_5 = { owner = { add_resource = { sxx_qiyun = 1000 } } }
+			trait_sxx_state_6 = { owner = { add_resource = { sxx_qiyun = 10000 } } }
+			trait_sxx_state_7 = { owner = { add_resource = { sxx_qiyun = 100000 } } }
+			trait_sxx_bd_state_1 = { owner = { add_resource = { sxx_qiyun = 0.1 } } }
+			trait_sxx_bd_state_3 = { owner = { add_resource = { sxx_qiyun = 1 } } }
+			trait_sxx_bd_state_4 = { owner = { add_resource = { sxx_qiyun = 10 } } }
+			trait_sxx_bd_state_5 = { owner = { add_resource = { sxx_qiyun = 100 } } }
+			default = { owner = { add_resource = { sxx_qiyun = 0.05 } } }
+		}
+	}
+	kill_pop_group = {
+		pop_group = this
+		amount = 1
+	}
+}
+
+sxx_planet_pop_xueji_effect_pk = {
+	every_owned_pop_group = {
+		if = {
+			limit = {
+				has_virtual_species_trait = no
+			}
+			clear_variable = sxx_xueji_pop_amount
+			export_trigger_value_to_variable = {
+				trigger = pop_group_size
+				variable = sxx_xueji_pop_amount
+			}
+			# multiply_variable = { which = sxx_xueji_pop_amount value = $PER|100$ }
+			# multiply_variable = { which = sxx_xueji_pop_amount value = 0.01 }
+			floor_variable = sxx_xueji_pop_amount
+			switch = {
+				trigger = has_trait
+				trait_sxx_state_1 = { from.owner = { add_resource = { sxx_xuesha = 10 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_2 = { from.owner = { add_resource = { sxx_xuesha = 100 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_3 = { from.owner = { add_resource = { sxx_xuesha = 1000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_4 = { from.owner = { add_resource = { sxx_xuesha = 10000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_5 = { from.owner = { add_resource = { sxx_xuesha = 100000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_6 = { from.owner = { add_resource = { sxx_xuesha = 1000000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_state_7 = { from.owner = { add_resource = { sxx_xuesha = 10000000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_1 = { from.owner = { add_resource = { sxx_xuesha = 10 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_3 = { from.owner = { add_resource = { sxx_xuesha = 100 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_4 = { from.owner = { add_resource = { sxx_xuesha = 1000 mult = prev.sxx_xueji_pop_amount } } }
+				trait_sxx_bd_state_5 = { from.owner = { add_resource = { sxx_xuesha = 10000 mult = prev.sxx_xueji_pop_amount } } }
+				default = { from.owner = { add_resource = { sxx_xuesha = 5 mult = prev.sxx_xueji_pop_amount } } }
+			}
+			if = {
+				limit = {
+					from.owner = {
+						has_active_tradition = tr_sxx_rumo_finish
+						#has_valid_civic = civic_sxx_fate
+					}
+				}
+				switch = {
+					trigger = has_trait
+					trait_sxx_state_1 = { from.owner = { add_resource = { sxx_qiyun = 0.1 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_2 = { from.owner = { add_resource = { sxx_qiyun = 1 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_3 = { from.owner = { add_resource = { sxx_qiyun = 10 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_4 = { from.owner = { add_resource = { sxx_qiyun = 100 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_5 = { from.owner = { add_resource = { sxx_qiyun = 1000 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_6 = { from.owner = { add_resource = { sxx_qiyun = 10000 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_state_7 = { from.owner = { add_resource = { sxx_qiyun = 100000 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_bd_state_1 = { from.owner = { add_resource = { sxx_qiyun = 0.1 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_bd_state_3 = { from.owner = { add_resource = { sxx_qiyun = 1 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_bd_state_4 = { from.owner = { add_resource = { sxx_qiyun = 10 mult = prev.sxx_xueji_pop_amount } } }
+					trait_sxx_bd_state_5 = { from.owner = { add_resource = { sxx_qiyun = 100 mult = prev.sxx_xueji_pop_amount } } }
+					default = { from.owner = { add_resource = { sxx_qiyun = 0.05 mult = prev.sxx_xueji_pop_amount } } }
+				}
+			}
+			# kill_pop_group = {
+			# 	pop_group = this
+			# 	amount = sxx_xueji_pop_amount
+			# }
+		}
+	}
+}
+
+sxx_remove_daolv_modifier = {
+	remove_modifier = sxx_daolv_modifier_0
+	remove_modifier = sxx_daolv_modifier_5
+	remove_modifier = sxx_daolv_modifier_10
+	remove_modifier = sxx_daolv_modifier_20
+	remove_modifier = sxx_daolv_modifier_50
+	remove_modifier = sxx_daolv_modifier_100
+}
+
+sxx_pop_remove_daolv = {
+	sxx_remove_daolv_modifier = yes
+	clear_variable = sxx_daolv_months
+	if = {
+		limit = {
+			exists = event_target:sxx_daolv_of@this
+		}
+		event_target:sxx_daolv_of@this = {
+			sxx_remove_daolv_modifier = yes
+			clear_variable = sxx_daolv_months
+			clear_global_event_target = sxx_daolv_of@this
+		}
+		clear_global_event_target = sxx_daolv_of@this
+	}
+}

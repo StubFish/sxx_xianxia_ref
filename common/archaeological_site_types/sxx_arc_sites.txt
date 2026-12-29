@@ -1,0 +1,386 @@
+site_sxx_demon_rift = {
+	desc = site_sxx_demon_rift_desc
+	picture = GFX_evt_underground_civilization
+	stages = 6
+	max_instances = 1
+
+	weight = {
+		base = 0
+		modifier = {
+			add = 100
+			is_planet_class = pc_barren
+		}
+		modifier = {
+			factor = 0
+			has_global_flag = site_sxx_demon_rift_finished
+		}
+	}
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	potential = {
+		hidden_trigger = {
+			owner = { sxx_country_can_cultivate = yes }
+		}
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 10
+		event = sxx_site.1000
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1001
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1002
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1003
+		icon = GFX_archaeology_runes_B4
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1004
+		icon = GFX_archaeology_runes_B5
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1005
+		icon = GFX_archaeology_runes_B6
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_demon_site_failed_events } }
+	}
+}
+
+site_sxx_zhumo = {
+	desc = site_sxx_zhumo_desc
+	picture = GFX_evt_shattered_planet
+	stages = 4
+	max_instances = 1
+
+	weight = {
+		base = 0
+		modifier = {
+			add = 50
+			OR = {
+				is_planet_class = pc_barren
+				is_planet_class = pc_barren_cold
+			}
+		}
+		modifier = {
+			factor = 5
+			solar_system = {
+				NOT = { has_star_flag = sxx_fallen_1_system }
+				any_neighbor_system = {
+					OR = {
+						has_star_flag = sxx_fallen_1_system
+						any_neighbor_system = {
+							has_star_flag = sxx_fallen_1_system
+						}
+					}
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			has_global_flag = site_sxx_zhumo_finished
+		}
+	}
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 4
+		event = sxx_site.1100
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 8
+		event = sxx_site.1101
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 10
+		event = sxx_site.1102
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 6
+		event = sxx_site.1103
+		icon = GFX_archaeology_runes_B4
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_arc_sites_random_events } }
+	}
+}
+
+site_sxx_vanishing_civilization = {
+	desc = site_sxx_vanishing_civilization_desc
+	picture = GFX_evt_overgrown_city
+	stages = 6
+	max_instances = 1
+
+	weight = {
+		base = 0
+		modifier = {
+			add = 200
+			habitable_planet_not_urban = yes
+			has_owner = no
+		}
+		modifier = {
+			factor = 0
+			has_global_flag = site_sxx_vanishing_civilization_finished
+		}
+	}
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+	}
+
+	stage = {
+		difficulty = 6
+		event = sxx_site.1200
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 6
+		event = sxx_site.1201
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 8
+		event = sxx_site.1202
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 4
+		event = sxx_site.1203
+		icon = GFX_archaeology_runes_B4
+	}
+	stage = {
+		difficulty = 4
+		event = sxx_site.1204
+		icon = GFX_archaeology_runes_B5
+	}
+	stage = {
+		difficulty = 4
+		event = sxx_site.1205
+		icon = GFX_archaeology_runes_B6
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_arc_sites_random_events } }
+	}
+}
+
+site_sxx_sea_of_asteroid = {
+	desc = site_sxx_sea_of_asteroid_desc
+	picture = GFX_evt_asteroid_field
+	stages = 6
+	weight = 0
+	max_instances = 1
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	potential = {
+		hidden_trigger = {
+			owner = {
+				sxx_has_origin_heaven_fall = yes
+			}
+		}
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+		owner = {
+			sxx_has_origin_heaven_fall = yes
+		}
+	}
+
+	stage = {
+		difficulty = 2 #3
+		event = sxx_site.1300
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 3 #6
+		event = sxx_site.1301
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 4 #6
+		event = sxx_site.1302
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 5 #8
+		event = sxx_site.1303
+		icon = GFX_archaeology_runes_B4
+	}
+	stage = {
+		difficulty = 8 #10
+		event = sxx_site.1304
+		icon = GFX_archaeology_runes_B5
+	}
+	stage = {
+		difficulty = 8 #10
+		event = sxx_site.1305
+		icon = GFX_archaeology_runes_B6
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_arc_sites_random_events } }
+	}
+}
+
+site_sxx_passive_mist = {
+	desc = site_sxx_passive_mist_desc
+	picture = GFX_evt_gray_gooed_planet
+	stages = 5
+	weight = 0
+	max_instances = 1
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	potential = {
+		hidden_trigger = {
+			owner = {
+				sxx_has_origin_wuxing = yes
+			}
+		}
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+		owner = {
+			sxx_has_origin_wuxing = yes
+		}
+	}
+
+	stage = {
+		difficulty = 4
+		event = sxx_site.1400
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 6
+		event = sxx_site.1401
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 4
+		event = sxx_site.1402
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 3
+		event = sxx_site.1403
+		icon = GFX_archaeology_runes_B4
+	}
+	stage = {
+		difficulty = 3
+		event = sxx_site.1404
+		icon = GFX_archaeology_runes_B5
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_arc_sites_random_events } }
+	}
+}
+
+site_sxx_graveyard_of_watcher = {
+	desc = site_sxx_graveyard_of_watcher_desc
+	picture = GFX_evt_asteroid_field
+	stages = 4
+	max_instances = 1
+
+	weight = {
+		base = 0
+		modifier = {
+			add = 50
+			OR = {
+				is_planet_class = pc_asteroid
+				is_planet_class = pc_ice_asteroid
+			}
+		}
+		#modifier = {
+		#	factor = 0
+		#	has_global_flag = site_sxx_graveyard_of_watcher_finished
+		#}
+	}
+
+	allow = {
+		is_ship_class = shipclass_science_ship
+		exists = leader
+	}
+
+	potential = {
+		hidden_trigger = {
+			owner = { sxx_country_can_cultivate = yes }
+		}
+	}
+
+	visible = {
+		default_site_visible_trigger = yes
+		owner = { sxx_country_can_cultivate = yes }
+	}
+
+	stage = {
+		difficulty = 4
+		event = sxx_site.2000
+		icon = GFX_archaeology_runes_B1
+	}
+	stage = {
+		difficulty = 3
+		event = sxx_site.2001
+		icon = GFX_archaeology_runes_B2
+	}
+	stage = {
+		difficulty = 5
+		event = sxx_site.2002
+		icon = GFX_archaeology_runes_B3
+	}
+	stage = {
+		difficulty = 7
+		event = sxx_site.2003
+		icon = GFX_archaeology_runes_B4
+	}
+
+	on_roll_failed = {
+		from = { standard_archaeological_site_on_roll_failed = { RANDOM_EVENTS = sxx_arc_sites_random_events } }
+	}
+}

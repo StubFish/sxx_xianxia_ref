@@ -1,0 +1,15 @@
+triggered_self_modifier = {
+	potential = { leader_class = commander }
+	leader_commanders_sxx_gongfa_produces_add = $AMOUNT$
+	mult = value:sxx_leader_gongfa_produces_mult_value
+}
+triggered_self_modifier = {
+	potential = { leader_class = official }
+	leader_officials_sxx_gongfa_produces_add = $AMOUNT$
+	mult = value:sxx_leader_gongfa_produces_mult_value
+}
+triggered_self_modifier = {
+	potential = { leader_class = scientist }
+	leader_scientists_sxx_gongfa_produces_add = $AMOUNT$
+	mult = value:sxx_leader_gongfa_produces_mult_value
+}

@@ -1,0 +1,155 @@
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+    }
+    leader_commanders_sxx_pills_produces_add = $PILLS$
+    leader_commanders_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+    }
+    leader_officials_sxx_pills_produces_add = $PILLS$
+    leader_officials_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+    }
+    leader_scientists_sxx_pills_produces_add = $PILLS$
+    leader_scientists_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+    }
+    leader_commanders_food_upkeep_add = $FOOD$
+    leader_commanders_sxx_weapon_upkeep_add = $WEAPON$
+    leader_commanders_sxx_stones_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+    }
+    leader_officials_food_upkeep_add = $FOOD$
+    leader_officials_sxx_weapon_upkeep_add = $WEAPON$
+    leader_officials_sxx_stones_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+    }
+    leader_scientists_food_upkeep_add = $FOOD$
+    leader_scientists_sxx_weapon_upkeep_add = $WEAPON$
+    leader_scientists_sxx_stones_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_commanders_sxx_pills_produces_add = $PILLS$
+    leader_commanders_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_officials_sxx_pills_produces_add = $PILLS$
+    leader_officials_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_scientists_sxx_pills_produces_add = $PILLS$
+    leader_scientists_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_commanders_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_officials_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        owner = { has_edict = sxx_xuedan }
+    }
+    leader_scientists_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_commanders_sxx_pills_produces_add = $PILLS$
+    leader_commanders_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_officials_sxx_pills_produces_add = $PILLS$
+    leader_officials_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_scientists_sxx_pills_produces_add = $PILLS$
+    leader_scientists_physics_research_produces_add = $PHYSICS$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_commanders_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_officials_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        owner = { has_edict = sxx_xuedan_xiuluo }
+    }
+    leader_scientists_sxx_xuesha_upkeep_add = $STONES$
+    mult = value:sxx_leader_pills_produces_mult_value
+}

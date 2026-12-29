@@ -1,0 +1,34 @@
+@base_agenda_cost = 7000
+# Remember to update initial progress for "agenda_infinite_opportunities" in game_start.60 if above is changed.
+
+agenda_sxx_gongfa = {
+	agenda_cost = @base_agenda_cost
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+	allow = {
+		always = yes
+	}
+	modifier = {
+		leaders_sxx_gongfa_produces_mult = 0.05
+		planet_jobs_sxx_gongfa_produces_mult = 0.05
+		#pop_category_sxx_xiuxianzhe_sxx_gongfa_produces_mult = 0.05
+	}
+	finish_modifier = agenda_sxx_gongfa_finish
+}
+
+agenda_sxx_cultivation = {
+	agenda_cost = @base_agenda_cost
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+	allow = {
+		always = yes
+	}
+	modifier = {
+		sxx_speed_extra_mult = 0.05
+		sxx_pop_speed_mult = 0.05
+		country_base_influence_produces_add = -0.5
+	}
+	finish_modifier = agenda_sxx_cultivation_finish
+}

@@ -1,0 +1,765 @@
+############################################## 感谢HN提供的领袖选择器参考 ############################################
+
+# sxx_leaderselector_c
+# sxx_ls_leader_tobe_view_c
+# sxx_player_leader_selecting_c
+# sxx_leaderselector_ui_Window_c
+# sxx_leaderselector_ui_option_c
+# sxx_pool_leaderselector_ui_Window_c
+# sxx_pool_leaderselector_ui_option_c
+#
+# sxx_leaderselector_Clear_GET_Effect_c
+# sxx_leaderselector_Selected_c
+
+# 其他相关
+# sxx_leader_selecting_trigger
+# sxx_leaderselector.10
+# sxx_leaderselector.15
+# decision_sxx_select_leader
+# 2个UI文件，4个button_effect文件，1个se文件，1个events文件，1个本地化文件
+
+namespace = sxx_leaderselector_c
+# 选择窗口页面功能
+country_event = {
+	id = sxx_leaderselector_c.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = sxx_ls_leader_id_country value = 1 }
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_1
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 14 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_2
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 13 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_3
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 12 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_4
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 11 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_5
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 10 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_6
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 9 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_7
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 8 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_8
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 7 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_9
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 6 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_10
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 5 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_11
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 4 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_12
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 3 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_13
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 2 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_14
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 1 }
+			if = {
+				limit = { is_country_type = sxx_memory_pool }
+				from = { country_event = { id = sxx_leaderselector_c.3 } }
+			}
+			else = { country_event = { id = sxx_leaderselector_c.2 } }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		random_owned_leader = { # 这页的第1名领袖
+			limit = {
+				has_leader_flag = sxx_ls_can_be_selected
+				check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+			}
+			save_global_event_target_as = sxx_ls_leader_tobe_view_c_15
+		}
+		set_variable = { which = sxx_ls_reminder value = 0 }
+		if = {
+			limit = { is_country_type = sxx_memory_pool }
+			from = { country_event = { id = sxx_leaderselector_c.3 } }
+		}
+		else = { country_event = { id = sxx_leaderselector_c.2 } }
+	}
+}
+
+# 选择窗口
+country_event = {
+	id = sxx_leaderselector_c.2
+	title = sxx_leaderselector.2.name
+	desc = sxx_leaderselector.2.name
+	is_triggered_only = yes
+	custom_gui = sxx_leaderselector_ui_Window_c
+	custom_gui_option = sxx_leaderselector_ui_option_c
+	picture_event_data = {
+		portrait = event_target:sxx_leaderselector_Selected_c
+	}
+	# immediate = { #感觉在和空气斗智斗勇，白写了一堆并不需要的检定，于是保留作为耻辱柱 #万一是我又理解错了真的有用呢（） #好吧移除了还真没用，好好挂着吧 这告诉我们不能熬夜写mod，会变傻
+	# 	set_variable = { which = sxx_leaderselector_ui_Page value = 1 }
+	# 	set_variable = { which = sxx_leaderselector_ui_PageValue value = sxx_ls_selectable_leader_num_country }
+	# 	divide_variable = { which = sxx_leaderselector_ui_PageValue value = 15 }
+	# }
+
+	diplomatic = yes
+
+	trigger = {
+		NOT = { has_active_event = { sxx_leaderselector_c.2 } }
+	}
+
+	after = {
+		remove_country_flag = sxx_player_leader_selecting_c
+	}
+
+	option = {
+		name = sxx_leaderselector.QUIT
+		hidden_effect = {
+			set_variable = { which = sxx_ls_leader_id_country value = 0 }
+			every_owned_leader = {
+				set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+			}
+			sxx_leaderselector_Clear_GET_Effect_c = yes # ？
+			if = {
+				limit = { has_country_flag = sxx_leaderselector_CF_Evt_Test }
+				remove_country_flag = sxx_leaderselector_CF_Evt_Test
+			}
+			if = {
+				limit = { has_country_flag = sxx_leaderselector_CF_Evt_LC_12 }
+				remove_country_flag = sxx_leaderselector_CF_Evt_LC_12
+			}
+			#country_event = { id = sxx_leaderselector.1000 }
+		}
+		default_hide_option = yes
+	}
+}
+
+# 选择窗口（招募）
+country_event = {
+	id = sxx_leaderselector_c.3
+	title = sxx_leaderselector.2.name
+	desc = sxx_leaderselector.2.name
+	is_triggered_only = yes
+	custom_gui = sxx_pool_leaderselector_ui_Window_c
+	custom_gui_option = sxx_pool_leaderselector_ui_option_c
+	picture_event_data = {
+		portrait = event_target:sxx_leaderselector_Selected_c
+	}
+
+	diplomatic = yes
+
+	trigger = {
+		NOT = { has_active_event = { sxx_leaderselector_c.3 } }
+	}
+
+	after = {
+		remove_country_flag = sxx_player_leader_selecting_c
+	}
+
+	option = {
+		name = sxx_leaderselector.QUIT
+		hidden_effect = {
+			event_target:sxx_reserve_leader_pool = {
+				set_variable = { which = sxx_ls_leader_id_country value = 0 }
+				every_owned_leader = {
+					#set_variable = { which = sxx_ls_leader_id_leader value = 0 }
+					kill_leader = { show_notification = no }
+				}
+				sxx_leaderselector_Clear_GET_Effect_c = yes
+			}
+		}
+		default_hide_option = yes
+	}
+}
+
+# UI的Button Effect翻页实现
+country_event = {
+	id = sxx_leaderselector_c.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		change_variable = { which = sxx_ls_leader_id_country value = 1 }
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_1
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 14 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_2
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 13 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_3
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 12 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_4
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 11 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_5
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 10 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_6
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 9 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_7
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 8 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_8
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 7 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_9
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 6 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_10
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 5 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_11
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 4 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_12
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 3 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_13
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 2 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value <= sxx_ls_selectable_leader_num_country }}
+			random_owned_leader = { # 这页的第1名领袖
+				limit = {
+					has_leader_flag = sxx_ls_can_be_selected
+					check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+				}
+				save_global_event_target_as = sxx_ls_leader_tobe_view_c_14
+			}
+		}
+		if = {
+			limit = { check_variable = { which = sxx_ls_leader_id_country value = sxx_ls_selectable_leader_num_country }}
+			set_variable = { which = sxx_ls_reminder value = 1 }
+			break = yes
+		}
+		else = { change_variable = { which = sxx_ls_leader_id_country value = 1 }}
+
+		random_owned_leader = { # 这页的第1名领袖
+			limit = {
+				has_leader_flag = sxx_ls_can_be_selected
+				check_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_leader_id_country }
+			}
+			save_global_event_target_as = sxx_ls_leader_tobe_view_c_15
+		}
+		set_variable = { which = sxx_ls_reminder value = 0 }
+	}
+}
+
+
+
+# 领袖选择器 全范围 测试用
+country_event = {
+	id = sxx_leaderselector_c.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { any_country = { has_country_flag = sxx_player_leader_selecting_c } }
+	}
+
+	immediate = {
+		set_timed_country_flag = { flag = sxx_player_leader_selecting_c days = 1800 } # 同时只能有一名玩家使用选择器
+
+		every_owned_leader = {
+			remove_leader_flag = sxx_ls_can_be_selected
+		}
+
+		set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+
+		every_owned_leader = { #赋予领袖ID变量
+			limit = { is_variable_set = sxx_leader_state NOT = { has_leader_flag = sxx_leader_cannot_be_selected } }
+			set_leader_flag = sxx_ls_can_be_selected
+			ROOT = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+
+			set_variable = { which = sxx_ls_leader_id_leader value = ROOT.sxx_ls_selectable_leader_num_country }
+			#set_variable = { which = SUM_LS_Selectable_Leader_Num_Leader value = ROOT.sxx_ls_selectable_leader_num_country }
+			#set_variable = { which = sxx_ls_leader_id_leader value = SUM_LS_Selectable_Leader_Num_Leader }
+
+			# set_variable = { which = SUM_LS_Selectable_Leader_Num_Leader value = 0 }
+		}
+
+		set_variable = { which = sxx_ls_leader_id_country value = 0 }
+		country_event = { id = sxx_leaderselector_c.1 }
+		set_country_flag = sxx_leaderselector_CF_Evt_Test
+	}
+}
+
+# 领袖招募
+country_event = {
+	id = sxx_leaderselector_c.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_timed_country_flag = { flag = sxx_player_leader_selecting_c days = 1800 } # 同时只能有一名玩家使用选择器
+
+		event_target:sxx_reserve_leader_pool = {
+			save_event_target_as = sxx_reserve_leader_pool
+			every_owned_leader = {
+				remove_leader_flag = sxx_ls_can_be_selected
+			}
+
+			set_variable = { which = sxx_ls_selectable_leader_num_country value = 0 }
+
+			every_owned_leader = { #赋予领袖ID变量
+				limit = { is_variable_set = sxx_leader_state }
+				set_leader_flag = sxx_ls_can_be_selected
+				prev = { change_variable = { which = sxx_ls_selectable_leader_num_country value = 1 }}
+				set_variable = { which = sxx_ls_leader_id_leader value = prev.sxx_ls_selectable_leader_num_country }
+			}
+
+			set_variable = { which = sxx_ls_leader_id_country value = 0 }
+			country_event = { id = sxx_leaderselector_c.1 }
+		}
+	}
+}

@@ -1,0 +1,27 @@
+has_deposit = d_sxx_lingmai_$LEVEL$
+OR = {
+    AND = {
+        leader = { check_variable = { which = sxx_leader_kongwu_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = kongwu } }
+    }
+    AND = {
+        leader = { check_variable = { which = sxx_leader_cibei_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = cibei } }
+    }
+    AND = {
+        leader = { check_variable = { which = sxx_leader_shanle_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = shanle } }
+    }
+    AND = {
+        leader = { check_variable = { which = sxx_leader_dayu_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = dayu } }
+    }
+    AND = {
+        leader = { check_variable = { which = sxx_leader_fennu_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = fennu } }
+    }
+    AND = {
+        leader = { check_variable = { which = sxx_leader_jielv_law_state value >= $LEVEL$ } }
+        NOT = { sxx_planet_shitu_t$LEVEL$ = { LAW = jielv } }
+    }
+}

@@ -1,0 +1,4605 @@
+namespace = sxx_mijing
+
+############################# 昆吾山 ##############################
+
+country_event = {
+	id = sxx_mijing.1000
+	title = sxx_mijing.1000.name
+	desc = sxx_mijing.1000.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			save_event_target_as = sxx_mijing_explorer
+		}
+	}
+
+	option = {
+		name = sxx_mijing.1000.1
+		hidden_effect = { country_event = { id = sxx_mijing.1005 } }
+	}
+	option = {
+		name = sxx_mijing.1000.2
+		hidden_effect = { country_event = { id = sxx_mijing.1300 } }
+	}
+	option = {
+		name = sxx_mijing.1000.3
+		hidden_effect = { country_event = { id = sxx_mijing.1500 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1005
+	title = sxx_mijing.1005.name
+	desc = sxx_mijing.1005.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1005.1
+		hidden_effect = { country_event = { id = sxx_mijing.1010 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1010
+	title = sxx_mijing.1010.name
+	desc = sxx_mijing.1010.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1010.1
+		hidden_effect = { country_event = { id = sxx_mijing.1015 days = 5 } }
+	}
+	option = {
+		name = sxx_mijing.1010.2
+		hidden_effect = { country_event = { id = sxx_mijing.1200 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1015
+	title = sxx_mijing.1015.name
+	desc = sxx_mijing.1015.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		hidden_effect = {
+			random_list = {
+				70 = { country_event = { id = sxx_mijing.1020 } }
+				30 = { country_event = { id = sxx_mijing.1305 days = 10 } }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.1015.1
+	}
+	option = {
+		name = sxx_mijing.1015.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1020
+	title = sxx_mijing.1020.name
+	desc = sxx_mijing.1020.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+	
+	after = {
+		event_target:sxx_mijing_explorer = {
+			set_leader_flag = sxx_mijing.kunwu.map
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state2_has_stones_t3
+					sxx_pills = @sxx_state2_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state2_has_stones_t3 }
+				change_variable = { which = sxx_me_pills value = @sxx_state2_has_pw_t2 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.1020.1
+		hidden_effect = { country_event = { id = sxx_mijing.1025 } }
+	}
+	option = {
+		name = sxx_mijing.1020.2
+		hidden_effect = { country_event = { id = sxx_mijing.1400 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.1020.3
+		hidden_effect = { country_event = { id = sxx_mijing.1315 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1025
+	title = sxx_mijing.1025.name
+	desc = sxx_mijing.1025.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1025.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				has_leader_flag = sxx_mijing.kunwu.map
+			}
+		}
+		hidden_effect = { country_event = { id = sxx_mijing.1030 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.1025.2
+		hidden_effect = { country_event = { id = sxx_mijing.1100 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1030
+	title = sxx_mijing.1030.name
+	desc = {
+		text = sxx_mijing.1030.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.kunwu.map } }
+	}
+	desc = {
+		text = sxx_mijing.1030.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.kunwu.map } } }
+	}
+	picture = GFX_evt_astral_rift_volcano_obelisk
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = { event_target:sxx_mijing_explorer = { remove_leader_flag = sxx_mijing.kunwu.map } }
+
+	option = {
+		name = sxx_mijing.1030.1
+		hidden_effect = { country_event = { id = sxx_mijing.1035 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.1030.2
+		custom_tooltip = sxx_mijing.1030.2.tt
+		hidden_effect = { country_event = { id = sxx_mijing.1036 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1035
+	title = sxx_mijing.1035.name
+	desc = sxx_mijing.1035.desc
+	picture = GFX_evt_behemoth_fight
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1035.1
+		custom_tooltip = sxx_mijing.1035.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1040 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1036
+	title = sxx_mijing.1036.name
+	desc = {
+		text = sxx_mijing.1036.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t5| } } }
+	}
+	desc = {
+		text = sxx_mijing.1036.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t5| } } }
+	}
+	picture = GFX_evt_psionic_battle
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1036.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t5| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_weapon = @sxx_state5_has_pw_t1
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_weapon value = @sxx_state5_has_pw_t1 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1045 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1036.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t5| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1040
+	title = sxx_mijing.1040.name
+	desc = {
+		text = sxx_mijing.1040.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.1040.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t3| } } }
+	}
+	picture = GFX_evt_behemoth_fight
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1040.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t1
+					sxx_pills = @sxx_state4_has_pw_t3
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t1 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t3 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1045 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1040.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1045
+	title = sxx_mijing.1045.name
+	desc = sxx_mijing.1045.desc
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1045.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1050 days = 5 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1045.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1070 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1050
+	title = sxx_mijing.1050.name
+	desc = sxx_mijing.1050.desc
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1050.1
+		custom_tooltip = sxx_mijing.1050.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1051 days = 5 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1050.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1052 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1051
+	title = sxx_mijing.1051.name
+	desc = {
+		text = sxx_mijing.1051.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.2|SUB|@sxx_power_state4_t4| } } }
+	}
+	desc = {
+		text = sxx_mijing.1051.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.2|SUB|@sxx_power_state4_t4| } } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1051.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.2|SUB|@sxx_power_state4_t4| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t2
+					sxx_pills = @sxx_state4_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t2 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t5 }
+			}
+			set_leader_flag = sxx_mijing.kunwu.help
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1055 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1051.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.2|SUB|@sxx_power_state4_t4| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1052
+	title = sxx_mijing.1052.name
+	desc = {
+		text = sxx_mijing.1052.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state4_t7| } } }
+	}
+	desc = {
+		text = sxx_mijing.1052.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state4_t7| } } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1052.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state4_t7| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state5_has_stones_t1
+					sxx_pills = @sxx_state5_has_pw_t1
+					sxx_weapon = @sxx_state5_has_pw_t1
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state5_has_stones_t1 }
+				change_variable = { which = sxx_me_pills value = @sxx_state5_has_pw_t1 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state5_has_pw_t1 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1065 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1052.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state4_t7| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1055
+	title = sxx_mijing.1055.name
+	desc = {
+		text = sxx_mijing.1055.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.kunwu.help } }
+	}
+	desc = {
+		text = sxx_mijing.1055.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.kunwu.help } } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1055.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1060 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1060
+	title = sxx_mijing.1060.name
+	desc = {
+		text = sxx_mijing.1060.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.kunwu.help } }
+	}
+	desc = {
+		text = sxx_mijing.1060.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.kunwu.help } } }
+	}
+	picture = GFX_evt_tomb_world
+
+	is_triggered_only = yes
+	
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1060.1
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.kunwu.help } }
+			hidden_effect = { event_target:sxx_mijing_explorer = { remove_leader_flag = sxx_mijing.kunwu.help } }
+			sxx_country_add_sp_pill = { PILL = cuiti AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_ss_tongxin } }
+			custom_tooltip = sxx_ss_tongxin_get_tt
+			hidden_effect = {
+				event_target:sxx_mijing_explorer = { remove_leader_flag = sxx_me_ss_tongxin }
+				change_variable = { which = sxx_tongxin_ss value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1065
+	title = sxx_mijing.1065.name
+	desc = sxx_mijing.1065.desc
+	picture = GFX_evt_tomb_world
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1065.1
+		sxx_mijing_finish_common_effect = yes
+		sxx_country_add_sp_pill = { PILL = xianti AMOUNT = 1 }
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_ss_tongxin } }
+			custom_tooltip = sxx_ss_tongxin_get_tt
+			hidden_effect = {
+				event_target:sxx_mijing_explorer = { remove_leader_flag = sxx_me_ss_tongxin }
+				change_variable = { which = sxx_tongxin_ss value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1070
+	title = sxx_mijing.1070.name
+	desc = sxx_mijing.1070.desc
+	picture = GFX_evt_astral_rift_volcano_obelisk
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1070.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1075 days = 5 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1070.2
+		allow = {
+			NAND = {
+				has_valid_civic = civic_sxx_fuqiyangxing
+				event_target:sxx_mijing_explorer = { has_trait = leader_trait_sxx_fuqi }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1080 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1075
+	title = sxx_mijing.1075.name
+	desc = {
+		text = sxx_mijing.1075.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.1075.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1075.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_weapon = @sxx_state5_has_pw_t1
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_weapon value = @sxx_state5_has_pw_t1 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1055 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1075.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1055 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1080
+	title = sxx_mijing.1080.name
+	desc = {
+		text = sxx_mijing.1080.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value < prev.value:sxx_leader_comprehension_value|ADD|-50| } } NOT = { has_trait = leader_trait_sxx_fuzhong } } }
+	}
+	desc = {
+		text = sxx_mijing.1080.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_comprehension_value|ADD|-50| } } NOT = { has_trait = leader_trait_sxx_fuzhong } } }
+	}
+	desc = {
+		text = sxx_mijing.1080.desc.fuzhong
+		trigger = { event_target:sxx_mijing_explorer = { has_trait = leader_trait_sxx_fuzhong } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1080.1
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value < prev.value:sxx_leader_comprehension_value|ADD|-50| } } NOT = { has_trait = leader_trait_sxx_fuzhong } } }
+		event_target:sxx_mijing_explorer = {
+			add_trait = leader_trait_sxx_gumo
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1085 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1080.2
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value >= prev.value:sxx_leader_comprehension_value|ADD|-50| } } NOT = { has_trait = leader_trait_sxx_fuzhong } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+	option = {
+		name = sxx_mijing.1080.fuzhong
+		trigger = { event_target:sxx_mijing_explorer = { has_trait = leader_trait_sxx_fuzhong } }
+		event_target:sxx_mijing_explorer = {
+			if = {
+				limit = {
+					root = { sxx_has_origin_mirror = yes }
+					NOR = {
+						has_trait = leader_trait_sxx_second_soul_avatar
+						has_trait = leader_trait_sxx_second_soul_avatar_alone
+					}
+				}
+				root = {
+					change_variable = { which = sxx_fuzhong_count value = 1 }
+					sxx_country_mirror_value_get_effect = yes
+				}
+			}
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1085
+	title = sxx_mijing.1085.name
+	desc = sxx_mijing.1085.desc
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1085.1
+		custom_tooltip = sxx_mijing.1085.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1090 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1090
+	title = sxx_mijing.1090.name
+	desc = {
+		text = sxx_mijing.1090.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.3|SUB|@sxx_power_state5_t2| } } }
+	}
+	desc = {
+		text = sxx_mijing.1090.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.3|SUB|@sxx_power_state5_t2| } } }
+	}
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1090.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.3|SUB|@sxx_power_state5_t2| } } }
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1095 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1090.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.3|SUB|@sxx_power_state5_t2| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1095
+	title = sxx_mijing.1095.name
+	desc = sxx_mijing.1095.desc
+	picture = GFX_evt_tomb_world
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1095.1
+		sxx_mijing_finish_common_effect = yes
+		add_resource = {
+			sxx_stones = @sxx_state6_has_stones_t2
+			sxx_pills = @sxx_state5_has_pw_t5
+			sxx_weapon = @sxx_state5_has_pw_t5
+		}
+		sxx_country_add_sp_pill = { PILL = qingming AMOUNT = 2 }
+		sxx_country_add_sp_pill = { PILL = yanshou AMOUNT = 5 }
+		custom_tooltip = sxx_ss_tongxin_get_tt
+		hidden_effect = {
+			change_variable = { which = sxx_tongxin_ss value = 1 }
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_me_ss_tongxin
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1100
+	title = sxx_mijing.1100.name
+	desc = sxx_mijing.1100.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1100.1
+		custom_tooltip = sxx_mijing.1100.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.1105 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.1100.2
+		custom_tooltip = sxx_mijing.1100.2.tt
+		hidden_effect = { country_event = { id = sxx_mijing.1110 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1105
+	title = sxx_mijing.1105.name
+	desc = {
+		text = sxx_mijing.1105.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t5| } } }
+	}
+	desc = {
+		text = sxx_mijing.1105.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t5| } } }
+	}
+	picture = GFX_evt_psionic_battle
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1105.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t5| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t5
+					sxx_pills = @sxx_state4_has_pw_t5
+					sxx_weapon = @sxx_state5_has_pw_t2
+				}
+				custom_tooltip = sxx_ss_tongxin_get_tt
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t5 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t5 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state5_has_pw_t2 }
+				set_leader_flag = sxx_me_ss_tongxin
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1030 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1105.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t5| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1110
+	title = sxx_mijing.1110.name
+	desc = {
+		text = sxx_mijing.1110.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.1110.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t3| } } }
+	}
+	picture = GFX_evt_psionic_battle
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1110.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t3
+					sxx_pills = @sxx_state4_has_pw_t3
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t3 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t3 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1030 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1200
+	title = sxx_mijing.1200.name
+	desc = sxx_mijing.1200.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1200.1
+		hidden_effect = { country_event = { id = sxx_mijing.1025 } }
+	}
+	option = {
+		name = sxx_mijing.1200.2
+		hidden_effect = { country_event = { id = sxx_mijing.1400 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.1200.3
+		hidden_effect = { country_event = { id = sxx_mijing.1315 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1300
+	title = sxx_mijing.1300.name
+	desc = sxx_mijing.1300.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1300.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1305 days = 60 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1305
+	title = sxx_mijing.1305.name
+	desc = sxx_mijing.1305.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1305.1
+		custom_tooltip = sxx_mijing.1305.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1310 days = 10 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1305.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1315 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1310
+	title = sxx_mijing.1310.name
+	desc = {
+		text = sxx_mijing.1310.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t2| } } }
+	}
+	desc = {
+		text = sxx_mijing.1310.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t2| } } }
+	}
+	picture = GFX_evt_excavation_team
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1310.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t2| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t2
+					sxx_pills = @sxx_state4_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t2 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t2 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1025 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1310.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t2| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t2
+					sxx_pills = @sxx_state4_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t2 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t2 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1315 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t2| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1315
+	title = sxx_mijing.1315.name
+	desc = sxx_mijing.1315.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1315.1
+		sxx_mijing_finish_common_effect = yes
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.kunwu.map
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1400
+	title = sxx_mijing.1400.name
+	desc = sxx_mijing.1400.desc
+	picture = GFX_evt_baol_ruins
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1400.1
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_pills = @sxx_state4_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t5 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1405 days = 10 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1400.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1315 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1405
+	title = sxx_mijing.1405.name
+	desc = sxx_mijing.1405.desc
+	picture = GFX_evt_baol_ruins
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_pills = @sxx_state5_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_pills value = @sxx_state5_has_pw_t5 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.1405.1
+		custom_tooltip = sxx_mijing.1405.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1410 days = 10 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1405.2
+		custom_tooltip = sxx_mijing.1405.2.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1410 days = 5 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1410
+	title = sxx_mijing.1410.name
+	desc = {
+		text = sxx_mijing.1410.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.1410.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+	}
+	picture = GFX_evt_psionic_battle
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1410.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state4_has_stones_t3
+					sxx_pills = @sxx_state4_has_pw_t3
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state4_has_stones_t3 }
+				change_variable = { which = sxx_me_pills value = @sxx_state4_has_pw_t3 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1315 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1500
+	title = sxx_mijing.1500.name
+	desc = sxx_mijing.1500.desc
+	picture = GFX_evt_behemoth_fight
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1500.1
+		custom_tooltip = sxx_mijing.1500.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.1505 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1505
+	title = sxx_mijing.1505.name
+	desc = {
+		text = sxx_mijing.1505.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t6| } } }
+	}
+	desc = {
+		text = sxx_mijing.1505.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t6| } } }
+	}
+	picture = GFX_evt_behemoth_fight
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1505.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t6| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_weapon = @sxx_state5_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_weapon value = @sxx_state5_has_pw_t2 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.1510 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state4_t6| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.1510
+	title = sxx_mijing.1510.name
+	desc = sxx_mijing.1510.desc
+	picture = GFX_nexus_storm
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.1510.1
+		hidden_effect = { country_event = { id = sxx_mijing.1100 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.1020.3
+		hidden_effect = { country_event = { id = sxx_mijing.1315 days = 60 } }
+	}
+}
+
+############################# 圣罗天 ##############################
+
+country_event = {
+	id = sxx_mijing.2000
+	title = sxx_mijing.2000.name
+	desc = {
+		text = sxx_mijing.2000.desc
+		trigger = { NOT = { has_ascension_perk = ap_sxx_worldupgrade } }
+	}
+	desc = {
+		text = sxx_mijing.2000.desc_worldup
+		trigger = { has_ascension_perk = ap_sxx_worldupgrade }
+	}
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			save_event_target_as = sxx_mijing_explorer
+		}
+	}
+
+	option = {
+		name = sxx_mijing.2000.1
+		hidden_effect = { country_event = { id = sxx_mijing.2005 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.2000.2
+		hidden_effect = { country_event = { id = sxx_mijing.2025 days = 60 } }
+	}
+	option = {
+		name = sxx_mijing.2000.3
+		hidden_effect = { country_event = { id = sxx_mijing.2050 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2005
+	title = sxx_mijing.2005.name
+	desc = sxx_mijing.2005.desc
+	picture = GFX_evt_excavation_team
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2005.1
+		custom_tooltip = sxx_mijing.2005.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.2010 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2010
+	title = sxx_mijing.2010.name
+	desc = {
+		text = sxx_mijing.2010.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t3| } } } # 飘羽的主场有阵法加持，天罡不懂
+	}
+	desc = {
+		text = sxx_mijing.2010.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t3| } } }
+	}
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2010.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state7_has_stones_t2
+					sxx_weapon = @sxx_state7_has_pw_t1
+				}
+				sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state7_has_stones_t2 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state7_has_pw_t1 }
+				set_leader_flag = sxx_me_pill_xuanmen
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2100 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2025
+	title = sxx_mijing.2025.name
+	desc = sxx_mijing.2025.desc
+	picture = GFX_evt_excavation_team
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2025.1
+		custom_tooltip = sxx_mijing.2025.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.2030 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2030
+	title = sxx_mijing.2030.name
+	desc = {
+		text = sxx_mijing.2030.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.2030.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t3| } } }
+	}
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2030.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state7_has_stones_t1
+					sxx_pills = @sxx_state7_has_pw_t4
+					sxx_weapon = @sxx_state7_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state7_has_stones_t1 }
+				change_variable = { which = sxx_me_pills value = @sxx_state7_has_pw_t4 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state7_has_pw_t2 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2100 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2050
+	title = sxx_mijing.2050.name
+	desc = sxx_mijing.2050.desc
+	picture = GFX_evt_sxx_blessed_spot
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_mijing.2050.1
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.shengluo.out
+			}
+			country_event = { id = sxx_mijing.2100 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2100
+	title = sxx_mijing.2100.name
+	desc = sxx_mijing.2100.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	option = {
+		name = sxx_mijing.2100.1
+		hidden_effect = {
+			if = {
+				limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.shengluo.out } }
+				country_event = { id = sxx_mijing.2200 days = 30 }
+			}
+			else = {
+				country_event = { id = sxx_mijing.2300 days = 30 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.2100.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2400 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2200
+	title = sxx_mijing.2200.name
+	desc = sxx_mijing.2200.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2200.1
+		hidden_effect = { country_event = { id = sxx_mijing.2205 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2205
+	title = sxx_mijing.2205.name
+	desc = sxx_mijing.2205.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2205.1
+		custom_tooltip = sxx_mijing.2205.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.2210 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2210
+	title = sxx_mijing.2210.name
+	desc = {
+		text = sxx_mijing.2210.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state7_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.2210.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state7_t3| } } }
+	}
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2210.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state7_t3| } } }
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2215 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state7_t3| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2215
+	title = sxx_mijing.2215.name
+	desc = sxx_mijing.2215.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_xuanmen } }
+			sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_liansui } }
+			sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 2 }
+		}
+		add_relic = r_sxx_sphere
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.shengluo.out
+				remove_leader_flag = sxx_mijing.shengluo.secret
+				remove_leader_flag = sxx_me_pill_xuanmen
+				remove_leader_flag = sxx_me_pill_liansui
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.2215.1
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2300
+	title = sxx_mijing.2300.name
+	desc = sxx_mijing.2300.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2300.1
+		custom_tooltip = sxx_mijing.2300.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.2310 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2310
+	title = sxx_mijing.2310.name
+	desc = {
+		text = sxx_mijing.2310.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t6| } } }
+	}
+	desc = {
+		text = sxx_mijing.2310.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t6| } } }
+	}
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2310.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t6| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_pills = @sxx_state7_has_pw_t5
+				}
+				sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 2 }
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_pills value = @sxx_state7_has_pw_t5 }
+				set_leader_flag = sxx_me_pill_liansui
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2315 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.9|SUB|@sxx_power_state7_t6| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2315
+	title = sxx_mijing.2315.name
+	desc = sxx_mijing.2315.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2315.1
+		custom_tooltip = sxx_mijing.2315.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.2320 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.2315.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				has_leader_flag = sxx_mijing.shengluo.secret
+			}
+		}
+		hidden_effect = { country_event = { id = sxx_mijing.2350 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2320
+	title = sxx_mijing.2320.name
+	desc = {
+		text = sxx_mijing.2320.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t7| } } }
+	}
+	desc = {
+		text = sxx_mijing.2320.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t7| } } }
+	}
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2320.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t7| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_relic = r_sxx_sphere
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2325 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.2320.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t7| } } }
+		custom_tooltip = sxx_mijing.2320.2.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.2330 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t7| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2325
+	title = sxx_mijing.2325.name
+	desc = sxx_mijing.2325.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_xuanmen } }
+			sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_liansui } }
+			sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 2 }
+		}
+		add_relic = r_sxx_sphere
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.shengluo.out
+				remove_leader_flag = sxx_mijing.shengluo.secret
+				remove_leader_flag = sxx_me_pill_xuanmen
+				remove_leader_flag = sxx_me_pill_liansui
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.2325.1
+	}
+	option = {
+		name = sxx_mijing.2325.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2330
+	title = sxx_mijing.2330.name
+	desc = {
+		text = sxx_mijing.2330.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t8| } } }
+	}
+	desc = {
+		text = sxx_mijing.2330.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t8| } } }
+	}
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2330.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t8| } } }
+		sxx_mijing_finish_common_effect = yes
+		add_resource = { sxx_world_power = 300000 }
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_xuanmen } }
+			sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_liansui } }
+			sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 2 }
+		}
+		add_relic = r_sxx_sphere
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.shengluo.out
+				remove_leader_flag = sxx_mijing.shengluo.secret
+				remove_leader_flag = sxx_me_pill_xuanmen
+				remove_leader_flag = sxx_me_pill_liansui
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t8| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2350
+	title = sxx_mijing.2350.name
+	desc = sxx_mijing.2350.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.2350.1
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_xuanmen } }
+			sxx_country_add_sp_pill = { PILL = xuanmen AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_liansui } }
+			sxx_country_add_sp_pill = { PILL = liansui AMOUNT = 2 }
+		}
+		add_relic = r_sxx_sphere
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.shengluo.out
+				remove_leader_flag = sxx_mijing.shengluo.secret
+				remove_leader_flag = sxx_me_pill_xuanmen
+				remove_leader_flag = sxx_me_pill_liansui
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.2400
+	title = sxx_mijing.2400.name
+	desc = sxx_mijing.2400.desc
+	picture = GFX_evt_sxx_hongmengta
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.shengluo.secret
+			}
+			if = {
+				limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.shengluo.out } }
+				country_event = { id = sxx_mijing.2200 days = 30 }
+			}
+			else = {
+				country_event = { id = sxx_mijing.2300 days = 30 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.2400.1
+	}
+
+	option = {
+		name = sxx_mijing.2400.2
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				add_trait = { trait = leader_trait_sxx_guiyi_xie }
+			}
+		}
+	}
+}
+
+################################ 飞升通道 ######################################
+
+country_event = {
+	id = sxx_mijing.3000
+	title = sxx_mijing.3000.name
+	desc = sxx_mijing.3000.desc
+	picture = GFX_evt_vortex
+
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			save_event_target_as = sxx_mijing_explorer
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3000.1
+		hidden_effect = { country_event = { id = sxx_mijing.3005 days = 60 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3005
+	title = sxx_mijing.3005.name
+	desc = sxx_mijing.3005.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3005.1
+		trigger = { sxx_has_origin_mirror = no }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.east }
+			country_event = { id = sxx_mijing.3010 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3005.mirror
+		trigger = { sxx_has_origin_mirror = yes }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.east }
+			country_event = { id = sxx_mijing.3010 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3005.2
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.west }
+			country_event = { id = sxx_mijing.3200 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3005.3
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.south }
+			country_event = { id = sxx_mijing.3400 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3005.4
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.north }
+			country_event = { id = sxx_mijing.3600 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3010
+	title = sxx_mijing.3010.name
+	desc = sxx_mijing.3010.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3010.1
+		trigger = { sxx_has_origin_mirror = no }
+		hidden_effect = { country_event = { id = sxx_mijing.3015 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3010.mirror
+		trigger = { sxx_has_origin_mirror = yes }
+		hidden_effect = { country_event = { id = sxx_mijing.3015 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3010.2
+		hidden_effect = { country_event = { id = sxx_mijing.3100 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3015
+	title = sxx_mijing.3015.name
+	desc = sxx_mijing.3015.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3015.1
+		trigger = { sxx_has_origin_mirror = no }
+		hidden_effect = { country_event = { id = sxx_mijing.3020 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3015.mirror
+		trigger = { sxx_has_origin_mirror = yes }
+		hidden_effect = { country_event = { id = sxx_mijing.3020 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3015.2
+		hidden_effect = { country_event = { id = sxx_mijing.3060 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3020
+	title = sxx_mijing.3020.name
+	desc = sxx_mijing.3020.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3020.1
+		custom_tooltip = sxx_mijing.3020.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.3025 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3025
+	title = sxx_mijing.3025.name
+	desc = {
+		text = sxx_mijing.3025.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } } }
+	}
+	desc = {
+		text = sxx_mijing.3025.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3025.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } }
+			sxx_has_origin_mirror = no
+		}
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state6_has_stones_t5
+					sxx_weapon = @sxx_state6_has_pw_t5
+					sxx_pills = @sxx_state6_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state6_has_stones_t5 }
+				change_variable = { which = sxx_me_pills value = @sxx_state6_has_pw_t5 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state6_has_pw_t5 }
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3800 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3025.1.mirror
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } }
+			sxx_has_origin_mirror = yes
+		}
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state6_has_stones_t5
+					sxx_weapon = @sxx_state6_has_pw_t5
+					sxx_pills = @sxx_state6_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state6_has_stones_t5 }
+				change_variable = { which = sxx_me_pills value = @sxx_state6_has_pw_t5 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state6_has_pw_t5 }
+				set_leader_flag = sxx_get_mirror
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3800 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3025.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } }
+			event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } }
+			sxx_has_origin_mirror = no
+		}
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state6_has_stones_t5
+					sxx_weapon = @sxx_state6_has_pw_t5
+					sxx_pills = @sxx_state6_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state6_has_stones_t5 }
+				change_variable = { which = sxx_me_pills value = @sxx_state6_has_pw_t5 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state6_has_pw_t5 }
+				set_leader_flag = sxx_mijing.tongdao.way
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3100 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3025.2.mirror
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } }
+			event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } }
+			sxx_has_origin_mirror = yes
+		}
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state6_has_stones_t5
+					sxx_weapon = @sxx_state6_has_pw_t5
+					sxx_pills = @sxx_state6_has_pw_t5
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state6_has_stones_t5 }
+				change_variable = { which = sxx_me_pills value = @sxx_state6_has_pw_t5 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state6_has_pw_t5 }
+				set_leader_flag = sxx_get_mirror
+				set_leader_flag = sxx_mijing.tongdao.way
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3100 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state6_t4| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3060
+	title = sxx_mijing.3060.name
+	desc = sxx_mijing.3060.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_gongfa = @sxx_practice_cost_t3_7
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_gongfa value = @sxx_practice_cost_t3_7 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3060.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3025.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3100 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3100
+	title = sxx_mijing.3100.name
+	desc = sxx_mijing.3100.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3100.1
+		hidden_effect = { country_event = { id = sxx_mijing.3105 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3100.2
+		hidden_effect = { country_event = { id = sxx_mijing.3150 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3105
+	title = sxx_mijing.3105.name
+	desc = {
+		text = sxx_mijing.3105.desc.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					check_variable = { which = sxx_leader_array_law_state value >= 6 }
+					check_variable = { which = sxx_leader_kongwu_law_state value >= 6 }
+					event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-75| } }
+				}
+			}
+		}
+	}
+	desc = {
+		text = sxx_mijing.3105.desc.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				NOR = {
+					check_variable = { which = sxx_leader_array_law_state value >= 6 }
+					check_variable = { which = sxx_leader_kongwu_law_state value >= 6 }
+					event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-75| } }
+				}
+			}
+		}
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		if = {
+			limit = {
+				event_target:sxx_mijing_explorer = {
+					OR = {
+						check_variable = { which = sxx_leader_array_law_state value >= 6 }
+						check_variable = { which = sxx_leader_kongwu_law_state value >= 6 }
+						event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-75| } }
+					}
+				}
+			}
+			event_target:sxx_mijing_explorer = {
+				add_trait = { trait = leader_trait_sxx_guiyi_zhou }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3105.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3105.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3015 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3150
+	title = sxx_mijing.3150.name
+	desc = sxx_mijing.3150.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.tongdao.wenlu
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3105.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3105.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3015 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3200
+	title = sxx_mijing.3200.name
+	desc = sxx_mijing.3200.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3200.1
+		hidden_effect = { country_event = { id = sxx_mijing.3205 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3200.2
+		hidden_effect = { country_event = { id = sxx_mijing.3300 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3205
+	title = sxx_mijing.3205.name
+	desc = sxx_mijing.3205.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3205.1
+		hidden_effect = { country_event = { id = sxx_mijing.3210 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3205.2
+		hidden_effect = { country_event = { id = sxx_mijing.3260 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3210
+	title = sxx_mijing.3210.name
+	desc = sxx_mijing.3210.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3210.1
+		custom_tooltip = sxx_mijing.3210.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.3215 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3215
+	title = sxx_mijing.3215.name
+	desc = {
+		text = sxx_mijing.3215.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t1| } } }
+	}
+	desc = {
+		text = sxx_mijing.3215.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t1| } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3215.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t1| } } }
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				sxx_country_add_sp_pill = { PILL = biying AMOUNT = 1 }
+			}
+			hidden_effect = {
+				set_leader_flag = sxx_me_pill_biying
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3800 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3215.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t1| } }
+			event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } }
+		}
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				sxx_country_add_sp_pill = { PILL = biying AMOUNT = 1 }
+			}
+			hidden_effect = {
+				set_leader_flag = sxx_me_pill_biying
+				set_leader_flag = sxx_mijing.tongdao.way
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3300 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state7_t1| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3260
+	title = sxx_mijing.3260.name
+	desc = sxx_mijing.3260.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3260.1
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_modifier = { modifier = sxx_baicaopillsmaking } }
+			set_leader_flag = sxx_me_mod_baicaopillsmaking
+		}
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3260.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3300 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3300
+	title = sxx_mijing.3300.name
+	desc = sxx_mijing.3300.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3300.1
+		hidden_effect = { country_event = { id = sxx_mijing.3305 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3300.2
+		hidden_effect = { country_event = { id = sxx_mijing.3360 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3305
+	title = sxx_mijing.3305.name
+	desc = sxx_mijing.3305.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_weapon = @sxx_state7_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_weapon value = @sxx_state7_has_pw_t2 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3305.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3305.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3205 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3360
+	title = sxx_mijing.3360.name
+	desc = sxx_mijing.3360.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			add_trait = { trait = leader_trait_sxx_jinhong }
+			hidden_effect = {
+				set_leader_flag = sxx_mijing.tongdao.way
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3360.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3360.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = { country_event = { id = sxx_mijing.3205 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3400
+	title = sxx_mijing.3400.name
+	desc = sxx_mijing.3400.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3400.1
+		hidden_effect = { country_event = { id = sxx_mijing.3405 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3400.2
+		hidden_effect = { country_event = { id = sxx_mijing.3500 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3405
+	title = sxx_mijing.3405.name
+	desc = sxx_mijing.3405.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3405.1
+		hidden_effect = { country_event = { id = sxx_mijing.3410 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3405.2
+		hidden_effect = { country_event = { id = sxx_mijing.3460 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3410
+	title = sxx_mijing.3410.name
+	desc = sxx_mijing.3410.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = { event_target:sxx_mijing_explorer = { sxx_leader_change_value = { COMP = 2 } } }
+
+	option = {
+		name = sxx_mijing.3410.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3800 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3410.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		event_target:sxx_mijing_explorer = {
+			hidden_effect = { set_leader_flag = sxx_mijing.tongdao.way }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3500 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3460
+	title = sxx_mijing.3460.name
+	desc = sxx_mijing.3460.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = { event_target:sxx_mijing_explorer = { sxx_leader_change_value = { COMP = 5 AM = -500 } } }
+
+	option = {
+		name = sxx_mijing.3460.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3460.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		event_target:sxx_mijing_explorer = {
+			hidden_effect = { set_leader_flag = sxx_mijing.tongdao.way }
+		}
+		hidden_effect = { country_event = { id = sxx_mijing.3500 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3500
+	title = sxx_mijing.3500.name
+	desc = sxx_mijing.3500.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3500.1
+		hidden_effect = { country_event = { id = sxx_mijing.3505 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3500.2
+		hidden_effect = { country_event = { id = sxx_mijing.3560 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3505
+	title = sxx_mijing.3505.name
+	desc = sxx_mijing.3505.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_modifier = { modifier = sxx_qianbaoweaponmaking } }
+			set_leader_flag = sxx_me_mod_qianbaoweaponmaking
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3505.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3505.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3405 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3560
+	title = sxx_mijing.3560.name
+	desc = {
+		text = sxx_mijing.3560.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-90| } } } }
+	}
+	desc = {
+		text = sxx_mijing.3560.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_comprehension_value|ADD|-90| } } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3560.1
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-90| } } } }
+		event_target:sxx_mijing_explorer = { sxx_leader_change_value = { TALENT = 20 COMP = -5 } }
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3560.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_comprehension_value|ADD|-90| } }
+				NOT = { has_leader_flag = sxx_mijing.tongdao.way }
+			}
+		}
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { TALENT = 20 COMP = -5 }
+			hidden_effect = { set_leader_flag = sxx_mijing.tongdao.way }
+		}
+		hidden_effect = { country_event = { id = sxx_mijing.3405 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.1110.2
+		trigger = { event_target:sxx_mijing_explorer = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_leader_comprehension_value|ADD|-90| } } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3600
+	title = sxx_mijing.3600.name
+	desc = sxx_mijing.3600.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3600.1
+		hidden_effect = { country_event = { id = sxx_mijing.3605 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3600.2
+		hidden_effect = { country_event = { id = sxx_mijing.3700 days = 90 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3605
+	title = sxx_mijing.3605.name
+	desc = sxx_mijing.3605.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3605.1
+		hidden_effect = { country_event = { id = sxx_mijing.3610 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3605.2
+		hidden_effect = { country_event = { id = sxx_mijing.3660 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3610
+	title = sxx_mijing.3610.name
+	desc = {
+		text = sxx_mijing.3610.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.tongdao.wenlu } }
+	}
+	desc = {
+		text = sxx_mijing.3610.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = {  has_leader_flag = sxx_mijing.tongdao.wenlu } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3610.1
+		trigger = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.tongdao.wenlu } }
+		hidden_effect = { country_event = { id = sxx_mijing.3615 } }
+	}
+	option = {
+		name = sxx_mijing.3610.2
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3610.3
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3700 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3615
+	title = sxx_mijing.3615.name
+	desc = sxx_mijing.3615.desc
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3615.1
+		custom_tooltip = sxx_mijing.3615.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.3620 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3620
+	title = sxx_mijing.3620.name
+	desc = sxx_mijing.3620.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = { hidden_effect = { country_event = { id = sxx_mijing.3625 days = 30 } } }
+
+	option = {
+		name = sxx_mijing.3620.1
+	}
+	option = {
+		name = sxx_mijing.3620.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3625
+	title = sxx_mijing.3625.name
+	desc = sxx_mijing.3625.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_get_fragment_water_tt
+			set_leader_flag = sxx_me_fragment_water
+			tooltip = { add_resource = { sxx_qiyun = 2000 } }
+			hidden_effect = { change_variable = { which = sxx_me_qiyun value = 2000 } }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3625.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3625.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3700 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3660
+	title = sxx_mijing.3660.name
+	desc = sxx_mijing.3660.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_resource = { sxx_qiyun = 2000 } }
+			hidden_effect = { change_variable = { which = sxx_me_qiyun value = 2000 } }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3660.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3660.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3700 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3700
+	title = sxx_mijing.3700.name
+	desc = sxx_mijing.3700.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3700.1
+		hidden_effect = { country_event = { id = sxx_mijing.3705 days = 30 } }
+	}
+	option = {
+		name = sxx_mijing.3700.2
+		hidden_effect = { country_event = { id = sxx_mijing.3760 days = 30 } }
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3705
+	title = sxx_mijing.3705.name
+	desc = sxx_mijing.3705.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				sxx_country_add_sp_pill = { PILL = kumu AMOUNT = 3 }
+			}
+			hidden_effect = {
+				set_leader_flag = sxx_me_pill_kumu
+				set_leader_flag = sxx_mijing.tongdao.way
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3705.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3705.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3605 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3760
+	title = sxx_mijing.3760.name
+	desc = sxx_mijing.3760.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				add_resource = {
+					sxx_pills = @sxx_state7_has_pw_t2
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_pills value = @sxx_state7_has_pw_t2 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3760.1
+		hidden_effect = { country_event = { id = sxx_mijing.3800 days = 90 } }
+	}
+	option = {
+		name = sxx_mijing.3760.2
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.way } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.tongdao.way }
+			country_event = { id = sxx_mijing.3605 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3800
+	title = sxx_mijing.3800.name
+	desc = {
+		text = sxx_mijing.3800.desc.1
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } } }
+	}
+	desc = {
+		text = sxx_mijing.3800.desc.2
+		trigger = { event_target:sxx_mijing_explorer = { has_trait = leader_trait_sxx_guiyi_you } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.3800.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.3810 days = 60 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3800.2
+		trigger = {
+			event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } }
+			sxx_has_origin_mirror = no
+		}
+		allow = { hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.east } } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				set_leader_flag = sxx_mijing.tongdao.east
+				add_trait = { trait = leader_trait_sxx_guiyi_you }
+			}
+			country_event = { id = sxx_mijing.3010 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3800.mirror
+		trigger = {
+			event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } }
+			sxx_has_origin_mirror = yes
+		}
+		allow = { hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.east } } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				set_leader_flag = sxx_mijing.tongdao.east
+				add_trait = { trait = leader_trait_sxx_guiyi_you }
+			}
+			country_event = { id = sxx_mijing.3010 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3800.3
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } } }
+		allow = { hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.west } } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				set_leader_flag = sxx_mijing.tongdao.west
+				add_trait = { trait = leader_trait_sxx_guiyi_you }
+			}
+			country_event = { id = sxx_mijing.3200 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3800.4
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } } }
+		allow = { hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.south } } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				set_leader_flag = sxx_mijing.tongdao.south
+				add_trait = { trait = leader_trait_sxx_guiyi_you }
+			}
+			country_event = { id = sxx_mijing.3400 days = 90 }
+		}
+	}
+	option = {
+		name = sxx_mijing.3800.5
+		trigger = { event_target:sxx_mijing_explorer = { NOT = { has_trait = leader_trait_sxx_guiyi_you } } }
+		allow = { hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.tongdao.north } } } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				set_leader_flag = sxx_mijing.tongdao.north
+				add_trait = { trait = leader_trait_sxx_guiyi_you }
+			}
+			country_event = { id = sxx_mijing.3600 days = 90 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.3810
+	title = sxx_mijing.3810.name
+	desc = sxx_mijing.3810.desc
+	picture = GFX_evt_sxx_guiyixianjie_you
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_kumu } }
+			sxx_country_add_sp_pill = { PILL = kumu AMOUNT = 3 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_biying } }
+			sxx_country_add_sp_pill = { PILL = biying AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_fragment_water } }
+			custom_tooltip = sxx_get_fragment_water_tt
+			set_country_flag = sxx_fragment_water
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_mod_baicaopillsmaking } }
+			add_modifier = { modifier = sxx_baicaopillsmaking }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_mod_qianbaoweaponmaking } }
+			add_modifier = { modifier = sxx_qianbaoweaponmaking }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_get_mirror } }
+			hidden_effect = { country_event = { id = sxx_origin.330 days = 1 } }
+			remove_point_of_interest = sxx_mirror_poi.3
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_mijing.tongdao.way
+				remove_leader_flag = sxx_mijing.tongdao.east
+				remove_leader_flag = sxx_mijing.tongdao.west
+				remove_leader_flag = sxx_mijing.tongdao.south
+				remove_leader_flag = sxx_mijing.tongdao.north
+				remove_leader_flag = sxx_me_pill_kumu
+				remove_leader_flag = sxx_me_pill_biying
+				remove_leader_flag = sxx_me_fragment_water
+				remove_leader_flag = sxx_me_mod_baicaopillsmaking
+				remove_leader_flag = sxx_me_mod_qianbaoweaponmaking
+				remove_leader_flag = sxx_get_mirror
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.3810.1
+	}
+	option = {
+		name = sxx_mijing.3810.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5000
+	title = sxx_mijing.5000.name
+	desc = sxx_mijing.5000.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			save_event_target_as = sxx_mijing_explorer
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5000.1
+		hidden_effect = { country_event = { id = sxx_mijing.5005 days = 10 } }
+	}
+	option = {
+		name = sxx_mijing.5000.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5010 days = 20 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 2 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5005
+	title = sxx_mijing.5005.name
+	desc = sxx_mijing.5005.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	inline_script = sxx_mijing_huayang_place
+}
+
+country_event = {
+	id = sxx_mijing.5006
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	immediate = {
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { check_variable = { which = sxx_mijing.huayang.attention value >= 15 } } }
+			country_event = { id = sxx_mijing.5980 }
+		}
+		else = {
+			country_event = { id = sxx_mijing.5007 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5007
+	title = sxx_mijing.5005.name
+	desc = sxx_mijing.5007.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	inline_script = sxx_mijing_huayang_place
+}
+
+country_event = {
+	id = sxx_mijing.5010
+	title = sxx_mijing.5010.name
+	desc = sxx_mijing.5010.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5010.1
+		custom_tooltip = sxx_mijing.5010.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place3
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5050
+	title = sxx_mijing.5050.name
+	desc = sxx_mijing.5050.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5050.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5055 days = 10 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5050.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5075 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5055
+	title = sxx_mijing.5055.name
+	desc = sxx_mijing.5055.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5055.1.tt
+		event_target:sxx_mijing_explorer = {
+			set_leader_flag = sxx_mijing.huayang.place6
+			tooltip = {
+				add_resource = {
+					sxx_stones = @sxx_state10_has_stones_t1
+					sxx_weapon = @sxx_state10_has_pw_t1
+					sxx_pills = @sxx_state10_has_pw_t1
+				}
+			}
+			hidden_effect = {
+				change_variable = { which = sxx_me_stones value = @sxx_state10_has_stones_t1 }
+				change_variable = { which = sxx_me_pills value = @sxx_state10_has_pw_t1 }
+				change_variable = { which = sxx_me_weapon value = @sxx_state10_has_pw_t1 }
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5055.1
+		hidden_effect = { country_event = { id = sxx_mijing.5006 days = 10 } }
+	}
+	option = {
+		name = sxx_mijing.5055.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					has_trait = leader_trait_sxx_lingmai_master_lv1
+					has_trait = leader_trait_sxx_lingmai_master_lv2
+					has_trait = leader_trait_sxx_shanle_lv1
+					has_trait = leader_trait_sxx_shanle_lv1
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5057 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5055.3
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				has_trait = leader_trait_sxx_guiyi_ming
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5058 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5057
+	title = sxx_mijing.5057.name
+	desc = sxx_mijing.5057.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5057.1
+		event_target:sxx_mijing_explorer = {
+			add_trait = { trait = leader_trait_sxx_guiyi_ming }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5058
+	title = sxx_mijing.5058.name
+	desc = sxx_mijing.5058.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5058.1
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_mijing.5058.1.tt
+			hidden_effect = { set_leader_flag = leader_trait_sxx_guiyi_ming_advance }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5075
+	title = sxx_mijing.5075.name
+	desc = sxx_mijing.5075.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5075.1.tt
+	}
+
+	option = {
+		name = sxx_mijing.5075.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5080 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5075.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5085 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 2 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5080
+	title = sxx_mijing.5080.name
+	desc = sxx_mijing.5080.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5080.1
+		custom_tooltip = sxx_mijing.5080.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place4
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5085
+	title = sxx_mijing.5085.name
+	desc = sxx_mijing.5085.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5085.1
+		custom_tooltip = sxx_mijing.5085.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place5
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5100
+	title = sxx_mijing.5100.name
+	desc = sxx_mijing.5100.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5100.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5105 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5100.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					has_trait = leader_trait_sxx_weapon_produce_lv1
+					has_trait = leader_trait_sxx_weapon_produce_lv2
+					has_trait = leader_trait_sxx_fennu_lv1
+					has_trait = leader_trait_sxx_fennu_lv2
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5130 days = 180 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 3 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5105
+	title = sxx_mijing.5105.name
+	desc = sxx_mijing.5105.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5105.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5110 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5105.2
+		custom_tooltip = sxx_mijing.5105.2.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 3 }
+			}
+			country_event = { id = sxx_mijing.5125 days = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5110
+	title = sxx_mijing.5110.name
+	desc = sxx_mijing.5110.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5110.1
+		custom_tooltip = sxx_mijing.5010.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place3
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5125
+	title = sxx_mijing.5125.name
+	desc = {
+		text = sxx_mijing.5125.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t2| } } }
+	}
+	desc = {
+		text = sxx_mijing.5125.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t2| } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5125.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t2| } }
+		}
+		custom_tooltip = sxx_mijing.5125.1.tt
+		event_target:sxx_mijing_explorer = {
+			set_leader_flag = sxx_mijing.huayang.place7
+			sxx_leader_change_value = { XP = 2500 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5125.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t2| } }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_leader_in_mijing
+				leader_event = { id = sxx_fairy.280 days = 360 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5130
+	title = sxx_mijing.5130.name
+	desc = sxx_mijing.5130.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5130.1
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_mijing.5130.1.tt
+			hidden_effect = { set_leader_flag = sxx_huayang_weapon_advance }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5150
+	title = sxx_mijing.5150.name
+	desc = sxx_mijing.5150.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5150.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5155 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5150.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					has_trait = leader_trait_sxx_array_master_lv1
+					has_trait = leader_trait_sxx_array_master_lv2
+					has_trait = leader_trait_sxx_kongwu_lv1
+					has_trait = leader_trait_sxx_kongwu_lv2
+					has_trait = leader_trait_sxx_time_lord
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5175 days = 180 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5155
+	title = sxx_mijing.5155.name
+	desc = sxx_mijing.5155.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			tooltip = {
+				sxx_country_add_sp_pill = { PILL = nitian AMOUNT = 1 }
+			}
+			set_leader_flag = sxx_me_pill_nitian
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5190 days = 60 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5155.1
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5175
+	title = sxx_mijing.5175.name
+	desc = sxx_mijing.5175.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_mijing.5175.1.tt
+			set_leader_flag = sxx_mijing.huayang.time_array
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5190 days = 60 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5175.1
+	}
+	option = {
+		name = sxx_mijing.5175.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5190
+	title = sxx_mijing.5190.name
+	desc = sxx_mijing.5190.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5190.1
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 2500 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5190.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				has_trait = leader_trait_sxx_time_lord
+			}
+		}
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 15000 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 60 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5190.3
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 10000 }
+			hidden_effect = { change_variable = { which = sxx_mijing.huayang.attention value = 3 } }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 360 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5200
+	title = sxx_mijing.5200.name
+	desc = sxx_mijing.5200.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5200.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5205 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5200.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5225 days = 60 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5205
+	title = sxx_mijing.5205.name
+	desc = sxx_mijing.5205.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5205.1.tt
+	}
+
+	option = {
+		name = sxx_mijing.5205.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					has_trait = leader_trait_sxx_swordsman_lv1
+					has_trait = leader_trait_sxx_swordsman_lv2
+				}
+			}
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5206 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5205.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5207 days = 30 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5206
+	title = sxx_mijing.5206.name
+	desc = sxx_mijing.5206.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5206.1
+		custom_tooltip = sxx_mijing.5055.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place6
+			}
+			country_event = { id = sxx_mijing.5210 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5207
+	title = sxx_mijing.5207.name
+	desc = sxx_mijing.5207.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5207.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5210 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5210
+	title = sxx_mijing.5210.name
+	desc = sxx_mijing.5210.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5210.1
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_modifier = { modifier = sxx_huayang_jian_atk } }
+			set_leader_flag = sxx_mijing.huayang.jian_atk
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5210.2
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_modifier = { modifier = sxx_huayang_jian_dfs } }
+			set_leader_flag = sxx_mijing.huayang.jian_dfs
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5210.3
+		event_target:sxx_mijing_explorer = {
+			tooltip = { add_modifier = { modifier = sxx_huayang_jian_all } }
+			set_leader_flag = sxx_mijing.huayang.jian_all
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 1 }
+			}
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5225
+	title = sxx_mijing.5225.name
+	desc = sxx_mijing.5225.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5225.1.tt
+	}
+
+	option = {
+		name = sxx_mijing.5225.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5230 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5225.2
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5240 days = 30 }
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 2 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5230
+	title = sxx_mijing.5230.name
+	desc = sxx_mijing.5230.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5230.1
+		custom_tooltip = sxx_mijing.5125.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				set_leader_flag = sxx_mijing.huayang.place7
+			}
+			country_event = { id = sxx_mijing.5006 days = 10 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5240
+	title = sxx_mijing.5240.name
+	desc = sxx_mijing.5240.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5240.1
+		event_target:sxx_mijing_explorer = {
+			add_trait = { trait = leader_trait_sxx_guiyi_ming_sword }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5250
+	title = sxx_mijing.5250.name
+	desc = sxx_mijing.5250.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5250.1
+		custom_tooltip = sxx_mijing.5250.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 2 }
+			}
+			country_event = { id = sxx_mijing.5251 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5251
+	title = sxx_mijing.5251.name
+	desc = {
+		text = sxx_mijing.5251.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state10_t1| } } }
+	}
+	desc = {
+		text = sxx_mijing.5251.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state10_t1| } } }
+	}
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5251.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state10_t1| } }
+		}
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 1000 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5255 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5251.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state10_t1| } }
+		}
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 1000 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5260 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5251.3
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.8|SUB|@sxx_power_state10_t1| } }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_leader_in_mijing
+				leader_event = { id = sxx_fairy.280 days = 360 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5255
+	title = sxx_mijing.5255.name
+	desc = sxx_mijing.5255.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5255.1
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 500 }
+			add_trait = { trait = leader_trait_sxx_wanling }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5260
+	title = sxx_mijing.5260.name
+	desc = sxx_mijing.5260.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5055.1.tt
+		event_target:sxx_mijing_explorer = {
+			set_leader_flag = sxx_mijing.huayang.place6
+			set_leader_flag = sxx_mijing.huayang.jinwu
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5260.1
+	}
+	option = {
+		name = sxx_mijing.5260.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5300
+	title = sxx_mijing.5300.name
+	desc = sxx_mijing.5300.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5300.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				OR = {
+					has_trait = leader_trait_sxx_weapon_produce_lv1
+					has_trait = leader_trait_sxx_weapon_produce_lv2
+					has_trait = leader_trait_sxx_fennu_lv1
+					has_trait = leader_trait_sxx_fennu_lv1
+				}
+			}
+		}
+		custom_tooltip = sxx_mijing.5300.1.tt
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5305 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5300.2
+		custom_tooltip = sxx_mijing.5300.2.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 2 }
+			}
+			country_event = { id = sxx_mijing.5310 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5305
+	title = sxx_mijing.5305.name
+	desc = sxx_mijing.5305.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5305.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.core value = 1 }
+			}
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5305.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				check_variable = { which = sxx_mijing.huayang.core value = 0 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5305.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				check_variable = { which = sxx_mijing.huayang.core value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5310
+	title = sxx_mijing.5310.name
+	desc = sxx_mijing.5310.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5305.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.core value = 1 }
+			}
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5310.1
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				check_variable = { which = sxx_mijing.huayang.core value = 0 }
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5305.2
+		trigger = {
+			event_target:sxx_mijing_explorer = {
+				check_variable = { which = sxx_mijing.huayang.core value = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5350
+	title = sxx_mijing.5350.name
+	desc = sxx_mijing.5350.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5350.1
+		custom_tooltip = sxx_mijing.5350.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 3 }
+			}
+			country_event = { id = sxx_mijing.5355 days = 60 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5355
+	title = sxx_mijing.5355.name
+	desc = {
+		text = sxx_mijing.5355.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.7|SUB|@sxx_power_state10_t3| } } }
+	}
+	desc = {
+		text = sxx_mijing.5355.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.7|SUB|@sxx_power_state10_t3| } } }
+	}
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5355.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.7|SUB|@sxx_power_state10_t3| } }
+		}
+		custom_tooltip = sxx_mijing.5305.1.tt
+		event_target:sxx_mijing_explorer = {
+			sxx_leader_change_value = { XP = 5000 }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.core value = 1 }
+			}
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5355.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|0.7|SUB|@sxx_power_state10_t3| } }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_leader_in_mijing
+				leader_event = { id = sxx_fairy.280 days = 360 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5400
+	title = sxx_mijing.5400.name
+	desc = sxx_mijing.5400.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5400.1
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5405 days = 30 }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5405
+	title = sxx_mijing.5405.name
+	desc = sxx_mijing.5405.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5405.1
+		custom_tooltip = sxx_mijing.5405.1.tt
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				change_variable = { which = sxx_mijing.huayang.attention value = 3 }
+			}
+			if = {
+				limit = {
+					event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jinwu }
+				}
+				country_event = { id = sxx_mijing.5410 days = 60 }
+			}
+			else = {
+				country_event = { id = sxx_mijing.5415 days = 60 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5410
+	title = sxx_mijing.5410.name
+	desc = {
+		text = sxx_mijing.5410.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t7| } } }
+	}
+	desc = {
+		text = sxx_mijing.5410.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t7| } } }
+	}
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5410.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t7| } }
+		}
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_get_fragment_yang_tt
+			set_leader_flag = sxx_me_fragment_yang
+			sxx_leader_change_value = { XP = 7500 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5410.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t7| } }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_leader_in_mijing
+				leader_event = { id = sxx_fairy.280 days = 360 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5415
+	title = sxx_mijing.5415.name
+	desc = {
+		text = sxx_mijing.5415.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state10_t7| } } }
+	}
+	desc = {
+		text = sxx_mijing.5415.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state10_t7| } } }
+	}
+	picture = GFX_evt_sxx_battle_1
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5415.1
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state10_t7| } }
+		}
+		event_target:sxx_mijing_explorer = {
+			custom_tooltip = sxx_get_fragment_yang_tt
+			set_leader_flag = sxx_me_fragment_yang
+			sxx_leader_change_value = { XP = 7500 }
+		}
+		hidden_effect = {
+			country_event = { id = sxx_mijing.5006 days = 30 }
+		}
+	}
+	option = {
+		name = sxx_mijing.5415.2
+		trigger = {
+			event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1.5|SUB|@sxx_power_state10_t7| } }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				remove_leader_flag = sxx_leader_in_mijing
+				leader_event = { id = sxx_fairy.280 days = 360 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5980
+	title = sxx_mijing.5980.name
+	desc = sxx_mijing.5980.desc
+	picture = GFX_evt_sxx_guiyi_ming
+	show_sound = extradimensional_crisis_ambient_stage_3
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		custom_tooltip = sxx_mijing.5980.1.tt
+		hidden_effect = { country_event = { id = sxx_mijing.5981 days = 10 } }
+	}
+
+	option = {
+		name = sxx_mijing.5980.1
+	}
+	option = {
+		name = sxx_mijing.5980.2
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5981
+	title = sxx_mijing.5981.name
+	desc = {
+		text = sxx_mijing.5981.desc.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t8| } } }
+	}
+	desc = {
+		text = sxx_mijing.5981.desc.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t8| } } }
+	}
+	picture = GFX_evt_sxx_guiyi_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	option = {
+		name = sxx_mijing.5981.1
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t8| } } }
+		event_target:sxx_mijing_explorer = { add_timed_trait = { trait = leader_trait_sxx_maimed days = 3600 } }
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_atk }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_atk } }
+				}
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_dfs }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_dfs } }
+				}
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_all }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_all } }
+				}
+			}
+		}
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_nitian } }
+			sxx_country_add_sp_pill = { PILL = nitian AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_fragment_yang } }
+			custom_tooltip = sxx_get_fragment_yang_tt
+			set_country_flag = sxx_fragment_yang
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.time_array } }
+			custom_tooltip = sxx_mijing.5175.1.tt
+			set_country_flag = sxx_get_time_array
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_atk } }
+			add_modifier = { modifier = sxx_huayang_jian_atk }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_dfs } }
+			add_modifier = { modifier = sxx_huayang_jian_dfs }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_all } }
+			add_modifier = { modifier = sxx_huayang_jian_all }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				clear_variable = sxx_mijing.huayang.attention
+				clear_variable = sxx_mijing.huayang.core
+				remove_leader_flag = sxx_mijing.huayang.place3
+				remove_leader_flag = sxx_mijing.huayang.place4
+				remove_leader_flag = sxx_mijing.huayang.place5
+				remove_leader_flag = sxx_mijing.huayang.place6
+				remove_leader_flag = sxx_mijing.huayang.place7
+				remove_leader_flag = sxx_mijing.huayang.place1.went
+				remove_leader_flag = sxx_mijing.huayang.place2.went
+				remove_leader_flag = sxx_mijing.huayang.place3.went
+				remove_leader_flag = sxx_mijing.huayang.place4.went
+				remove_leader_flag = sxx_mijing.huayang.place5.went
+				remove_leader_flag = sxx_mijing.huayang.place6.went
+				remove_leader_flag = sxx_mijing.huayang.place7.went
+				remove_leader_flag = sxx_me_pill_nitian
+				remove_leader_flag = sxx_mijing.huayang.time_array
+				remove_leader_flag = sxx_mijing.huayang.jian_atk
+				remove_leader_flag = sxx_mijing.huayang.jian_dfs
+				remove_leader_flag = sxx_mijing.huayang.jian_all
+				remove_leader_flag = sxx_mijing.huayang.jinwu
+			}
+		}
+	}
+	option = {
+		name = sxx_mijing.5981.2
+		trigger = { event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > event_target:sxx_mijing_explorer.value:sxx_leader_power_value|MULT|1|SUB|@sxx_power_state10_t8| } } }
+		event_target:sxx_mijing_explorer = {
+			sxx_kill_leader_before_effect = yes
+			kill_leader = { show_notification = no }
+		}
+	}
+}
+
+country_event = {
+	id = sxx_mijing.5990
+	title = sxx_mijing.5990.name
+	desc = sxx_mijing.5990.desc
+	picture = GFX_evt_sxx_guiyixianjie_ming
+
+	is_triggered_only = yes
+
+	trigger = { exists = event_target:sxx_mijing_explorer }
+
+	after = {
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_atk }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_atk } }
+				}
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_dfs }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_dfs } }
+				}
+				if = {
+					limit = { has_leader_flag = sxx_mijing.huayang.jian_all }
+					owner = { add_modifier = { modifier = sxx_huayang_jian_all } }
+				}
+			}
+		}
+		sxx_mijing_finish_common_effect = yes
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_pill_nitian } }
+			sxx_country_add_sp_pill = { PILL = nitian AMOUNT = 1 }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_me_fragment_yang } }
+			custom_tooltip = sxx_get_fragment_yang_tt
+			set_country_flag = sxx_fragment_yang
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.time_array } }
+			custom_tooltip = sxx_mijing.5175.1.tt
+			set_country_flag = sxx_get_time_array
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_atk } }
+			add_modifier = { modifier = sxx_huayang_jian_atk }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_dfs } }
+			add_modifier = { modifier = sxx_huayang_jian_dfs }
+		}
+		if = {
+			limit = { event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.jian_all } }
+			add_modifier = { modifier = sxx_huayang_jian_all }
+		}
+		hidden_effect = {
+			event_target:sxx_mijing_explorer = {
+				clear_variable = sxx_mijing.huayang.attention
+				clear_variable = sxx_mijing.huayang.core
+				remove_leader_flag = sxx_mijing.huayang.place3
+				remove_leader_flag = sxx_mijing.huayang.place4
+				remove_leader_flag = sxx_mijing.huayang.place5
+				remove_leader_flag = sxx_mijing.huayang.place6
+				remove_leader_flag = sxx_mijing.huayang.place7
+				remove_leader_flag = sxx_mijing.huayang.place1.went
+				remove_leader_flag = sxx_mijing.huayang.place2.went
+				remove_leader_flag = sxx_mijing.huayang.place3.went
+				remove_leader_flag = sxx_mijing.huayang.place4.went
+				remove_leader_flag = sxx_mijing.huayang.place5.went
+				remove_leader_flag = sxx_mijing.huayang.place6.went
+				remove_leader_flag = sxx_mijing.huayang.place7.went
+				remove_leader_flag = sxx_mijing.huayang.core.went
+				remove_leader_flag = sxx_me_pill_nitian
+				remove_leader_flag = sxx_mijing.huayang.time_array
+				remove_leader_flag = sxx_mijing.huayang.jian_atk
+				remove_leader_flag = sxx_mijing.huayang.jian_dfs
+				remove_leader_flag = sxx_mijing.huayang.jian_all
+				remove_leader_flag = sxx_mijing.huayang.jinwu
+			}
+		}
+	}
+
+	option = {
+		name = sxx_mijing.5990.1
+	}
+	option = {
+		name = sxx_mijing.5990.2
+		trigger = { has_ascension_perk = ap_sxx_worldupgrade }
+	}
+}

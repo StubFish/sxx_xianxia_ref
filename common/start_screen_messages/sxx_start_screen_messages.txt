@@ -1,0 +1,125 @@
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_CULTICATOR_FAMILY"
+
+	trigger = {
+		sxx_has_origin_cultivator_family = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_TAOYUAN"
+
+	trigger = {
+		sxx_has_origin_taoyuan = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_state_4"
+
+	trigger = {
+		sxx_has_origin_state_4 = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_YUHUA"
+
+	trigger = {
+		sxx_has_origin_yuhua = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_ABANDONED_BY_GOD"
+
+	trigger = {
+		sxx_has_origin_abandoned_by_god = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_HEAVEN_FALL"
+
+	trigger = {
+		sxx_has_origin_heaven_fall = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_SYSTEM"
+
+	trigger = {
+		sxx_has_origin_system = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_SCION"
+
+	trigger = {
+		sxx_has_origin_scion = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_RUOMU"
+
+	trigger = {
+		sxx_has_origin_ruomu = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_BLOODLINE"
+
+	trigger = {
+		sxx_has_origin_bloodline = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_WUXING"
+
+	trigger = {
+		sxx_has_origin_wuxing = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_MIRROR"
+
+	trigger = {
+		sxx_has_origin_mirror = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_TIME_LORD"
+
+	trigger = {
+		sxx_has_origin_time_lord = yes
+	}
+}
+
+part = {
+	location = 0
+	localization = "START_SCREEN_SXX_INVINCIBLE"
+
+	trigger = {
+		sxx_has_origin_invincible = yes
+	}
+}

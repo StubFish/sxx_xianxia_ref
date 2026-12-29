@@ -1,0 +1,21 @@
+ai_resource_production = {
+    trigger = {
+        always = yes
+    }
+    energy = 1000
+    minerals = 1000
+    food = 1000
+    consumer_goods = 1000
+    alloys = 1000
+    exotic_gases = 1000
+    rare_crystals = 1000
+    volatile_motes = 1000
+    physics_research = 1000
+    society_research = 1000
+    engineering_research = 1000
+    sxx_stones = 500
+    sxx_pills = 50
+    sxx_weapon = 50
+    sxx_gongfa = 50
+    mult = $MULT$
+}

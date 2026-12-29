@@ -1,0 +1,628 @@
+has_sxx_array = {
+	OR = {
+		has_modifier = sxx_array_juling
+		has_modifier = sxx_array_huzong
+		has_modifier = sxx_array_yangchun
+		has_modifier = sxx_array_ningshen
+		has_modifier = sxx_array_dihuo
+		has_modifier = sxx_array_xueling
+		has_modifier = sxx_array_huasheng
+		has_modifier = sxx_array_lianxin
+	}
+}
+
+has_sxx_array_2 = {
+	OR = {
+		has_modifier = sxx_array_juling_2
+		has_modifier = sxx_array_huzong_2
+		has_modifier = sxx_array_yangchun_2
+		has_modifier = sxx_array_ningshen_2
+		has_modifier = sxx_array_dihuo_2
+		has_modifier = sxx_array_xueling_2
+		has_modifier = sxx_array_huasheng_2
+		has_modifier = sxx_array_lianxin_2
+	}
+}
+
+will_sxx_ai_build_zongmen = {
+	OR = {
+		is_capital = yes
+		has_sxx_lingmai = yes
+	}
+	NOT = { is_planet_class = pc_sxx_heaven }
+}
+
+sxx_planet_center_deposit_level_trigger = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_$CLASS$_level_trigger
+		has_deposit = d_sxx_$CLASS$
+		check_variable = { which = sxx_$CLASS$_level value >= $LEVEL$ }
+	}
+}
+
+has_sxx_lingmai = {
+	OR = {
+		has_deposit = d_sxx_lingmai_1
+		has_deposit = d_sxx_lingmai_2
+		has_deposit = d_sxx_lingmai_3
+		has_deposit = d_sxx_lingmai_4
+		has_deposit = d_sxx_lingmai_5
+		has_deposit = d_sxx_lingmai_6
+		has_deposit = d_sxx_lingmai_7
+		has_deposit = d_sxx_lingmai_8
+		has_deposit = d_sxx_lingmai_9
+		has_deposit = d_sxx_lingmai_10
+		has_deposit = d_sxx_lingmai_11
+	}
+}
+
+sxx_planet_lingmai_t0 = {
+	always = yes
+}
+
+sxx_planet_lingmai_t1 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t1
+		OR = {
+			has_deposit = d_sxx_lingmai_1
+			has_deposit = d_sxx_lingmai_2
+			has_deposit = d_sxx_lingmai_3
+			has_deposit = d_sxx_lingmai_4
+			has_deposit = d_sxx_lingmai_5
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t2 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t2
+		OR = {
+			has_deposit = d_sxx_lingmai_2
+			has_deposit = d_sxx_lingmai_3
+			has_deposit = d_sxx_lingmai_4
+			has_deposit = d_sxx_lingmai_5
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t3 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t3
+		OR = {
+			has_deposit = d_sxx_lingmai_3
+			has_deposit = d_sxx_lingmai_4
+			has_deposit = d_sxx_lingmai_5
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t4 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t4
+		OR = {
+			has_deposit = d_sxx_lingmai_4
+			has_deposit = d_sxx_lingmai_5
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t5 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t5
+		OR = {
+			has_deposit = d_sxx_lingmai_5
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t6 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t6
+		OR = {
+			has_deposit = d_sxx_lingmai_6
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t7 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t7
+		OR = {
+			has_deposit = d_sxx_lingmai_7
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t8 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t8
+		OR = {
+			has_deposit = d_sxx_lingmai_8
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t9 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t9
+		OR = {
+			has_deposit = d_sxx_lingmai_9
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t10 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t10
+		OR = {
+			has_deposit = d_sxx_lingmai_10
+			has_deposit = d_sxx_lingmai_11
+		}
+	}
+}
+
+sxx_planet_lingmai_t11 = {
+	custom_tooltip = {
+		fail_text = text_sxx_planet_lingmai_t11
+		has_deposit = d_sxx_lingmai_11
+	}
+}
+
+sxx_planet_shitu_t1 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_1
+		has_deposit = d_sxx_$LAW$_2
+		has_deposit = d_sxx_$LAW$_3
+		has_deposit = d_sxx_$LAW$_4
+		has_deposit = d_sxx_$LAW$_5
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t2 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_2
+		has_deposit = d_sxx_$LAW$_3
+		has_deposit = d_sxx_$LAW$_4
+		has_deposit = d_sxx_$LAW$_5
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t3 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_3
+		has_deposit = d_sxx_$LAW$_4
+		has_deposit = d_sxx_$LAW$_5
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t4 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_4
+		has_deposit = d_sxx_$LAW$_5
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t5 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_5
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t6 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_6
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t7 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_7
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t8 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_8
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t9 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_9
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t10 = {
+	OR = {
+		has_deposit = d_sxx_$LAW$_10
+		has_deposit = d_sxx_$LAW$_11
+	}
+}
+sxx_planet_shitu_t11 = {
+	has_deposit = d_sxx_$LAW$_11
+}
+
+
+sxx_planet_will_upgrade_lingmai = {
+	has_modifier = sxx_lingmai_upgrading_modifier
+	exists = owner
+	owner = { sxx_country_can_cultivate = yes }
+	sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+}
+
+sxx_planet_leader_lingmai_common_law_state_trigger = {
+	OR = {
+		AND = {
+			colony = { exists = leader }
+			colony.leader = {
+				is_variable_set = sxx_leader_state
+				check_variable = { which = sxx_leader_lingmai_law_state value >= $STATE$ }
+			}
+		}
+		owner = {
+			is_sxx_buddhism = yes
+			any_owned_leader = {
+				sxx_leader_is_liangli = { LAW = shanle }
+				is_variable_set = sxx_leader_state
+				check_variable = { which = sxx_leader_shanle_law_state value >= $STATE$ }
+			}
+		}
+	}
+}
+sxx_planet_leader_lingmai_common_law_state_trigger_equal = {
+	OR = {
+		AND = {
+			colony = { exists = leader }
+			colony.leader = {
+				is_variable_set = sxx_leader_state
+				check_variable = { which = sxx_leader_lingmai_law_state value = $STATE$ }
+			}
+		}
+		owner = {
+			is_sxx_buddhism = yes
+			any_owned_leader = {
+				sxx_leader_is_liangli = { LAW = shanle }
+				is_variable_set = sxx_leader_state
+				check_variable = { which = sxx_leader_shanle_law_state value = $STATE$ }
+			}
+		}
+	}
+}
+
+has_sxx_cangqiong_tree = {
+	OR = {
+		has_deposit = d_sxx_cangqiong_tree_0
+		has_deposit = d_sxx_cangqiong_tree_1
+		has_deposit = d_sxx_cangqiong_tree_2
+		has_deposit = d_sxx_cangqiong_tree_3
+		has_deposit = d_sxx_cangqiong_tree_4
+	}
+}
+
+can_generate_lingmai = {
+	OR = {
+		is_planet_class = pc_alpine
+		is_planet_class = pc_ocean
+		is_planet_class = pc_continental
+		is_planet_class = pc_tropical
+		is_planet_class = pc_arctic
+		is_planet_class = pc_arid
+		is_planet_class = pc_desert
+		is_planet_class = pc_savannah
+		is_planet_class = pc_tundra
+		is_planet_class = pc_volcanic
+		is_planet_class = pc_gaia
+		is_planet_class = pc_nuked
+		is_planet_class = pc_sxx_blessed_spot
+	}
+}
+
+sxx_planet_has_building = {
+	OR = {
+		has_active_building = building_sxx_$BUILDING$_1
+		has_active_building = building_sxx_$BUILDING$_2
+		has_active_building = building_sxx_$BUILDING$_3
+		has_active_building = building_sxx_$BUILDING$_4
+		has_active_building = building_sxx_$BUILDING$_5
+		has_active_building = building_sxx_$BUILDING$_6
+		has_active_building = building_sxx_$BUILDING$_7
+		has_active_building = building_sxx_$BUILDING$_8
+		has_active_building = building_sxx_$BUILDING$_9
+		has_active_building = building_sxx_$BUILDING$_10
+		has_active_building = building_sxx_$BUILDING$_11
+	}
+}
+
+is_sxx_blessed_spot = {
+	OR = {
+		is_planet_class = pc_sxx_blessed_spot
+		has_modifier = sxx_tiangong
+	}
+}
+
+sxx_kuilei_fusion_trigger = {
+	any_owned_pop_group = {
+		has_trait = trait_sxx_kuilei
+		NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+		has_pop_group_flag = sxx_$STATE$
+		sxx_leader_is_potential_depletion = no
+		check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max }
+	}
+	count_owned_pop_group = {
+		count >= 2
+		limit = {
+			has_trait = trait_sxx_kuilei
+			NOT = { has_pop_group_flag = sxx_no_normal_cultivate_pop }
+			has_pop_group_flag = sxx_$STATE$
+			check_variable = { which = sxx_leader_xp value < value:sxx_leader_xp_max }
+		}
+	}
+}
+
+sxx_planet_can_set_array = {
+	custom_tooltip = {
+		fail_text = fail_text_sxx_planet_can_set_array
+		OR = {
+			any_owned_pop_group = { has_job = sxx_array_master }
+			has_active_building = building_sxx_keji_zhenfa_1
+			has_active_building = building_sxx_keji_zhenfa_2
+			has_active_building = building_sxx_keji_zhenfa_3
+			has_active_building = building_sxx_keji_zhenfa_4
+			has_active_building = building_sxx_keji_zhenfa_5
+			has_active_building = building_sxx_keji_zhenfa_6
+			has_active_building = building_sxx_keji_zhenfa_7
+			has_active_building = building_sxx_keji_zhenfa_8
+			has_active_building = building_sxx_keji_zhenfa_9
+		}
+	}
+}
+
+can_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX_DAOZU = {
+	if = {
+		limit = {
+			from = { has_fleet_flag = sxx_time_lord_ship }
+		}
+		from.owner = {
+			NOT = { country_has_situation = { SITUATION = situation_sxx_time_lord } }
+		}
+	}
+}
+
+can_destroy_planet_with_PLANET_KILLER_STAR_CRACKER_SXX = {
+	if = {
+		limit = {
+			is_star = yes
+		}
+		solar_system = {
+			NOT = {
+				any_system_planet_colony = {
+					exists = leader
+					leader = { is_sxx_state_7_leader = yes }
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = is_black_hole
+			NOT = { is_planet_class = pc_black_hole }
+		}
+		custom_tooltip = {
+			fail_text = star_owner_is_not_hostile
+			OR = {
+				NOT = { exists = space_owner }
+				space_owner = { is_hostile = from.owner }
+			}
+		}
+	}
+	else = {
+		NAND = {
+			exists = leader
+			leader = { is_sxx_state_7_leader = yes }
+		}
+		OR = {
+			can_destroy_planet_with_PLANET_KILLER_CRACKER = yes
+			hidden_trigger = {
+				AND = {
+					custom_tooltip = {
+						fail_text = fotd_cant_collossus
+						NOT = { has_planet_flag = fotd_seperatist_planet@from.owner }
+						exists = from.owner
+						from.owner = {
+							NOT = { has_country_flag = fotd_seperatist_country@from.owner }
+						}
+					}
+					NOT = { exists = owner }
+					OR = {
+						NOT = { exists = space_owner }
+						AND = {
+							exists = space_owner
+							space_owner = { is_same_value = from.owner }
+						}
+					}
+					OR = {
+						is_planet_class = pc_sxx_blessed_spot
+						is_planet_class = pc_sxx_heaven
+					}
+				}
+			}
+		}
+	}
+}
+
+can_destroy_planet_with_PLANET_KILLER_CRACKER_SXX = {
+	NAND = {
+		exists = leader
+		leader = { is_sxx_state_6_leader = yes }
+	}
+	OR = {
+		can_destroy_planet_with_PLANET_KILLER_CRACKER = yes
+		hidden_trigger = {
+			AND = {
+				custom_tooltip = {
+					fail_text = fotd_cant_collossus
+					NOT = { has_planet_flag = fotd_seperatist_planet@from.owner }
+					exists = from.owner
+					from.owner = {
+						NOT = { has_country_flag = fotd_seperatist_country@from.owner }
+					}
+				}
+				NOT = { exists = owner }
+				OR = {
+					NOT = { exists = space_owner }
+					AND = {
+						exists = space_owner
+						space_owner = { is_same_value = from.owner }
+					}
+				}
+				OR = {
+					is_planet_class = pc_sxx_blessed_spot
+					is_planet_class = pc_sxx_heaven
+				}
+			}
+		}
+	}
+}
+
+can_destroy_planet_with_PLANET_KILLER_NEUTRON_SXX = {
+	NOR = {
+		AND = {
+			exists = leader
+			leader = { is_sxx_state_5_leader = yes }
+		}
+		any_owned_pop_group = { sxx_species_is_not_under_state_5 = yes }
+	}
+	OR = {
+		can_destroy_planet_with_PLANET_KILLER_NEUTRON = yes
+		hidden_trigger = {
+			OR = {
+				is_planet_class = pc_sxx_blessed_spot
+				is_planet_class = pc_sxx_heaven
+			}
+			custom_tooltip = {
+				fail_text = fotd_cant_collossus
+				NOT = { has_planet_flag = fotd_seperatist_planet@from.owner }
+				exists = from.owner
+				from.owner = {
+					NOT = { has_country_flag = fotd_seperatist_country@from.owner }
+				}
+			}
+			custom_tooltip = {
+				fail_text = is_not_hostile
+				OR = {
+					planet_is_hostile_or_crisis = yes
+					AND = {
+						exists = owner
+						owner = {
+							is_country_type = primitive
+						}
+						from.owner = {
+							OR = {
+								has_ethic = ethic_xenophobe
+								is_fanatic_xenophobe = yes
+							}
+						}
+					}
+					AND = { # at war with primitive space owner
+						exists = space_owner
+						exists = owner
+						owner = {
+							is_primitive = yes
+						}
+						space_owner = {
+							OR = {
+								is_at_war_with = from.owner
+								is_country_type = swarm
+								is_country_type = extradimensional
+								is_country_type = extradimensional_2
+								is_country_type = extradimensional_3
+								is_country_type = ai_empire
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				fail_text = is_unpopulated
+				pop_amount > 0
+			}
+		}
+	}
+}

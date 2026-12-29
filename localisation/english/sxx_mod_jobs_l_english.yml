@@ -1,0 +1,41 @@
+﻿l_english:
+
+ mod_planet_sxx_nc_cibei_1s_sxx_qiyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_cibei_1£$job_sxx_nc_cibei_1_plural$ produces £sxx_qiyun£$sxx_qiyun$"
+ mod_planet_sxx_nc_cibei_2s_sxx_qiyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_cibei_1£$job_sxx_nc_cibei_2_plural$ produces £sxx_qiyun£$sxx_qiyun$"
+ mod_planet_sxx_nc_cibei_3s_sxx_qiyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_cibei_1£$job_sxx_nc_cibei_3_plural$ produces £sxx_qiyun£$sxx_qiyun$"
+ mod_planet_sxx_nc_cibei_4s_sxx_qiyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_cibei_1£$job_sxx_nc_cibei_4_plural$ produces £sxx_qiyun£$sxx_qiyun$"
+
+ mod_planet_sxx_nc_shanle_1s_sxx_lingyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_shanle_1£$job_sxx_nc_shanle_1_plural$ produces £sxx_lingyun£$sxx_lingyun$"
+ mod_planet_sxx_nc_shanle_2s_sxx_lingyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_shanle_1£$job_sxx_nc_shanle_2_plural$ produces £sxx_lingyun£$sxx_lingyun$"
+ mod_planet_sxx_nc_shanle_3s_sxx_lingyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_shanle_1£$job_sxx_nc_shanle_3_plural$ produces £sxx_lingyun£$sxx_lingyun$"
+ mod_planet_sxx_nc_shanle_4s_sxx_lingyun_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_shanle_1£$job_sxx_nc_shanle_4_plural$ produces £sxx_lingyun£$sxx_lingyun$"
+
+ mod_planet_sxx_nc_dayu_1s_sxx_pills_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_1_plural$ produces £sxx_pills£$sxx_pills$"
+ mod_planet_sxx_nc_dayu_2s_sxx_pills_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_2_plural$ produces £sxx_pills£$sxx_pills$"
+ mod_planet_sxx_nc_dayu_3s_sxx_pills_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_3_plural$ produces £sxx_pills£$sxx_pills$"
+ mod_planet_sxx_nc_dayu_4s_sxx_pills_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_4_plural$ produces £sxx_pills£$sxx_pills$"
+
+ mod_planet_sxx_nc_dayu_1s_physics_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_1_plural$ produces £physics_research£$physics_research$"
+ mod_planet_sxx_nc_dayu_2s_physics_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_2_plural$ produces £physics_research£$physics_research$"
+ mod_planet_sxx_nc_dayu_3s_physics_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_3_plural$ produces £physics_research£$physics_research$"
+ mod_planet_sxx_nc_dayu_4s_physics_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_dayu_1£$job_sxx_nc_dayu_4_plural$ produces £physics_research£$physics_research$"
+
+ mod_planet_sxx_nc_fennu_1s_sxx_weapon_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_1_plural$ produces £sxx_weapon£$sxx_weapon$"
+ mod_planet_sxx_nc_fennu_2s_sxx_weapon_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_2_plural$ produces £sxx_weapon£$sxx_weapon$"
+ mod_planet_sxx_nc_fennu_3s_sxx_weapon_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_3_plural$ produces £sxx_weapon£$sxx_weapon$"
+ mod_planet_sxx_nc_fennu_4s_sxx_weapon_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_4_plural$ produces £sxx_weapon£$sxx_weapon$"
+
+ mod_planet_sxx_nc_fennu_1s_engineering_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_1_plural$ produces £engineering_research£$engineering_research$"
+ mod_planet_sxx_nc_fennu_2s_engineering_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_2_plural$ produces £engineering_research£$engineering_research$"
+ mod_planet_sxx_nc_fennu_3s_engineering_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_3_plural$ produces £engineering_research£$engineering_research$"
+ mod_planet_sxx_nc_fennu_4s_engineering_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_fennu_1£$job_sxx_nc_fennu_4_plural$ produces £engineering_research£$engineering_research$"
+
+ mod_planet_sxx_nc_jielv_1s_sxx_gongfa_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_1_plural$ produces £sxx_gongfa£$sxx_gongfa$"
+ mod_planet_sxx_nc_jielv_2s_sxx_gongfa_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_2_plural$ produces £sxx_gongfa£$sxx_gongfa$"
+ mod_planet_sxx_nc_jielv_3s_sxx_gongfa_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_3_plural$ produces £sxx_gongfa£$sxx_gongfa$"
+ mod_planet_sxx_nc_jielv_4s_sxx_gongfa_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_4_plural$ produces £sxx_gongfa£$sxx_gongfa$"
+
+ mod_planet_sxx_nc_jielv_1s_society_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_1_plural$ produces £society_research£$society_research$"
+ mod_planet_sxx_nc_jielv_2s_society_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_2_plural$ produces £society_research£$society_research$"
+ mod_planet_sxx_nc_jielv_3s_society_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_3_plural$ produces £society_research£$society_research$"
+ mod_planet_sxx_nc_jielv_4s_society_research_produces_add:0"Each $pop_group_unit$ of £job_sxx_nc_jielv_1£$job_sxx_nc_jielv_4_plural$ produces £society_research£$society_research$"

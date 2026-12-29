@@ -1,0 +1,2955 @@
+############################################################## 炼丹 ######################################################
+#
+#building_sxx_keji_pills_1 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 300
+#    category = manufacturing
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_sxx_liandanfang_1 }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_pills_2 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 450
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_pills_3 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 600
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_pills_4 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 750
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_pills_5 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 900
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_pills_6 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 1050
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_pills_7 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 1200
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_pills_8 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 1350
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_pills_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_pills_9 = {
+#    icon = building_sxx_keji_pills
+#    base_buildtime = 1500
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_pills_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_pills_master
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_pills LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 炼器 ######################################################
+#
+#building_sxx_keji_weapon_1 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 300
+#    category = manufacturing
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_sxx_lianqishi_1 }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_weapon_2 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 450
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_weapon_3 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 600
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_weapon_4 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 750
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_weapon_5 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 900
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_weapon_6 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 1050
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_weapon_7 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 1200
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_weapon_8 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 1350
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_weapon_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_weapon_9 = {
+#    icon = building_sxx_keji_weapon
+#    base_buildtime = 1500
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_weapon_master
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_weapon_master
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_weapon LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 魔道 ######################################################
+#
+#building_sxx_keji_evil_way_1 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 300
+#    category = manufacturing
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_cloning }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_evil_way_2 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 450
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_evil_way_3 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 600
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_evil_way_4 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 750
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_evil_way_5 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 900
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_evil_way_6 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 1050
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_evil_way_7 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 1200
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_evil_way_8 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 1350
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_evil_way_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_evil_way_9 = {
+#    icon = building_sxx_keji_evil_way
+#    base_buildtime = 1500
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_active_tradition = tr_sxx_rumo_adopt
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_active_tradition = tr_sxx_rumo_adopt
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_evil_way LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 灵植 ######################################################
+#
+#building_sxx_keji_lingyao_1 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 300
+#    category = resource
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_sxx_lingyao_1 }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_lingyao_2 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 450
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_lingyao_3 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 600
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_lingyao_4 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 750
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_lingyao_5 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 900
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_lingyao_6 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 1050
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_lingyao_7 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 1200
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_lingyao_8 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 1350
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_lingyao_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_lingyao_9 = {
+#    icon = building_sxx_keji_lingyao
+#    base_buildtime = 1500
+#    can_build = no
+#    category = resource
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_lingyao
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_lingyao
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_lingyao LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 炼丹 ######################################################
+#
+#building_sxx_keji_zhenfa_1 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 300
+#    category = manufacturing
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_sxx_array_juling }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_zhenfa_2 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 450
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_zhenfa_3 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 600
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_zhenfa_4 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 750
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_zhenfa_5 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 900
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_zhenfa_6 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 1050
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_zhenfa_7 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 1200
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_zhenfa_8 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 1350
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_zhenfa_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_zhenfa_9 = {
+#    icon = building_sxx_keji_zhenfa
+#    base_buildtime = 1500
+#    can_build = no
+#    category = manufacturing
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            has_valid_civic = civic_sxx_zhenfa
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    has_valid_civic = civic_sxx_zhenfa
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_zhenfa LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 普政傀儡 ######################################################
+#
+#building_sxx_keji_kuilei_1 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 300
+#    category = pop_assembly
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_robomodding }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_kuilei_2 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 450
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_kuilei_3 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 600
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_kuilei_4 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 750
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_kuilei_5 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 900
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_kuilei_6 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1050
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_kuilei_7 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1200
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_kuilei_8 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1350
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_kuilei_9 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1500
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            sxx_country_can_use_kuilei = yes
+#            is_individual_machine = no
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    AND = {
+#                        sxx_country_can_use_kuilei = yes
+#                        is_individual_machine = no
+#                    }
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 9 MULT = 256 }
+#}
+#
+############################################################## 个械傀儡 ######################################################
+#
+#building_sxx_keji_kuilei_m_1 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 300
+#    category = pop_assembly
+#    position_priority = 104
+#    empire_limit = {
+#        base = 0
+#        modifier = {
+#            add = 1
+#            is_sxx_state_1_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_5_country = yes
+#        }
+#        modifier = {
+#            add = 1
+#            is_sxx_state_13_country = yes
+#        }
+#    }
+#    planet_limit = 1
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_1_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_1_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_1_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    prerequisites = { tech_robomodding_m }
+#    show_tech_unlock_if = {
+#        owner = {
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_2"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 1 MULT = 1 }
+#}
+#
+#building_sxx_keji_kuilei_m_2 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 450
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_2_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_2_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_2_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_3"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 2 MULT = 2 }
+#}
+#
+#building_sxx_keji_kuilei_m_3 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 600
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_3_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_3_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_3_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_4"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 3 MULT = 4 }
+#}
+#
+#building_sxx_keji_kuilei_m_4 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 750
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_4_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_4_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_4_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_5"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 4 MULT = 8 }
+#}
+#
+#building_sxx_keji_kuilei_m_5 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 900
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_5_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_5_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_5_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_6"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 5 MULT = 16 }
+#}
+#
+#building_sxx_keji_kuilei_m_6 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1050
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_6_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_6_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_6_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_7"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 6 MULT = 32 }
+#}
+#
+#building_sxx_keji_kuilei_m_7 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1200
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_7_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_7_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_7_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_8"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 7 MULT = 64 }
+#}
+#
+#building_sxx_keji_kuilei_m_8 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1350
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_10_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_10_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_10_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    upgrades = {
+#        "building_sxx_keji_kuilei_m_9"
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 8 MULT = 128 }
+#}
+#
+#building_sxx_keji_kuilei_m_9 = {
+#    icon = building_sxx_keji_kuilei
+#    base_buildtime = 1500
+#    can_build = no
+#    category = pop_assembly
+#    position_priority = 104
+#
+#    potential = {
+#        exists = owner
+#        owner = {
+#            is_sxx_state_13_country = yes
+#            has_valid_civic = civic_sxx_keji
+#            is_individual_machine = yes
+#        }
+#        planet = {
+#            NOT = { is_planet_class = pc_sxx_heaven }
+#        }
+#    }
+#
+#    allow = {
+#        planet = { is_sxx_state_9_planet = yes }
+#    }
+#
+#    destroy_trigger = {
+#        exists = owner
+#        OR = {
+#            owner = {
+#                NAND = {
+#                    has_valid_civic = civic_sxx_keji
+#                    is_individual_machine = yes
+#                }
+#            }
+#            is_sxx_state_9_planet = no
+#            is_planet_class = pc_sxx_heaven
+#        }
+#    }
+#
+#    inline_script = { script = sxx_buildings/building_sxx_keji/sxx_kuilei LEVEL = 9 MULT = 256 }
+#}

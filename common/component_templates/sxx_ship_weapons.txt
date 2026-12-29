@@ -1,0 +1,4325 @@
+@sxx_weapon_cost_pd = 0.01
+@sxx_stones_upkeep_pd = 0.0005
+
+@sxx_weapon_cost_s = 0.025
+@sxx_stones_upkeep_s = 0.00125
+
+@sxx_weapon_cost_m = 0.05
+@sxx_stones_upkeep_m = 0.0025
+
+@sxx_weapon_cost_l = 0.1
+@sxx_stones_upkeep_l = 0.005
+
+@sxx_weapon_cost_x = 0.5
+@sxx_stones_upkeep_x = 0.025
+
+@sxx_weapon_cost_t = 2.5
+@sxx_stones_upkeep_t = 0.125
+
+@sxx_t1_weight = 10
+@sxx_t2_weight = 20
+@sxx_t3_weight = 40
+@sxx_t4_weight = 80
+@sxx_t5_weight = 160
+@sxx_t6_weight = 320
+@sxx_t7_weight = 640
+@sxx_t8_weight = 1280
+@sxx_t9_weight = 2560
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_1"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -50
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_BEAM_1"
+	upgrades_to = "SXX_SHIP_BEAM_2"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 2500
+		max = 5000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 1
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_1"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -25
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_LANCE_1"
+	upgrades_to = "SXX_SHIP_LANCE_2"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 500
+		max = 1000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 1
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_1"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_1"
+	upgrades_to = "SXX_SHIP_STRIKE_CRAFT_2"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -8
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 1
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 3 max = 10 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 5
+	armor = 10
+	shield = 10
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_1"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_TORPEDO_1"
+	upgrades_to = "SXX_SHIP_TORPEDO_2"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 1
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 100 max = 200 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 5
+	missile_health = 5
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_1"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -10
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SML_1"
+	upgrades_to = "SXX_SHIP_L_2"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 250
+		max = 400
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 1
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_1"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -5
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SML_1"
+	upgrades_to = "SXX_SHIP_M_2"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 100
+		max = 160
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 1
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_1"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -2
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SML_1"
+	upgrades_to = "SXX_SHIP_S_2"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 30
+		max = 45
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 1
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_1"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -1
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_PD_1"
+	upgrades_to = "SXX_SHIP_PD_2"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 5
+		max = 10
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 1
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_2"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -100
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_BEAM_2"
+	upgrades_to = "SXX_SHIP_BEAM_3"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 5000
+		max = 10000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 2
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_2"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -50
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_LANCE_2"
+	upgrades_to = "SXX_SHIP_LANCE_3"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 1000
+		max = 2000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 2
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_2"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_2"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_3"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -16
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 2
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 6 max = 20 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 10
+	armor = 20
+	shield = 20
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_2"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_TORPEDO_2"
+	upgrades_to = "SXX_SHIP_TORPEDO_3"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -10
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 2
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 200 max = 400 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 10
+	missile_health = 10
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_2"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -20
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SML_2"
+	upgrades_to = "SXX_SHIP_L_3"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 500
+		max = 800
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 2
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_2"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -10
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SML_2"
+	upgrades_to = "SXX_SHIP_M_3"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 200
+		max = 320
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 2
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_2"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -4
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SML_2"
+	upgrades_to = "SXX_SHIP_S_3"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 60
+		max = 90
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 2
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_2"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -2
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_PD_2"
+	upgrades_to = "SXX_SHIP_PD_3"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 10
+		max = 20
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 2
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_3"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -150
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_BEAM_3"
+	upgrades_to = "SXX_SHIP_BEAM_4"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 10000
+		max = 20000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 4
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_3"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -75
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_LANCE_3"
+	upgrades_to = "SXX_SHIP_LANCE_4"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 2000
+		max = 4000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 4
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_3"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_3"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_4"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -24
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 4
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 12 max = 40 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 20
+	armor = 40
+	shield = 40
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_3"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_TORPEDO_3"
+	upgrades_to = "SXX_SHIP_TORPEDO_4"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 4
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 400 max = 800 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 20
+	missile_health = 20
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_3"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -30
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SML_3"
+	upgrades_to = "SXX_SHIP_L_4"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 1000
+		max = 1600
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 4
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_3"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -15
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SML_3"
+	upgrades_to = "SXX_SHIP_M_4"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 400
+		max = 640
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 4
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_3"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -6
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SML_3"
+	upgrades_to = "SXX_SHIP_S_4"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 120
+		max = 180
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 4
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_3"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -3
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_PD_3"
+	upgrades_to = "SXX_SHIP_PD_4"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 20
+		max = 40
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 4
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_4"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -200
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_BEAM_4"
+	upgrades_to = "SXX_SHIP_BEAM_5"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 20000
+		max = 40000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 8
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_4"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -100
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_LANCE_4"
+	upgrades_to = "SXX_SHIP_LANCE_5"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 4000
+		max = 8000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 8
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_4"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_4"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_5"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -32
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 8
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 24 max = 80 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 40
+	armor = 80
+	shield = 80
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_4"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_TORPEDO_4"
+	upgrades_to = "SXX_SHIP_TORPEDO_5"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 8
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 800 max = 1600 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 40
+	missile_health = 40
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_4"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -40
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SML_4"
+	upgrades_to = "SXX_SHIP_L_5"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 2000
+		max = 3200
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 8
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_4"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -20
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SML_4"
+	upgrades_to = "SXX_SHIP_M_5"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 800
+		max = 1280
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 8
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_4"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -8
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SML_4"
+	upgrades_to = "SXX_SHIP_S_5"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 240
+		max = 360
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 8
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_4"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -4
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_PD_4"
+	upgrades_to = "SXX_SHIP_PD_5"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 40
+		max = 80
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 8
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_5"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -250
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_BEAM_5"
+	upgrades_to = "SXX_SHIP_BEAM_6"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 40000
+		max = 80000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 16
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_5"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -125
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_LANCE_5"
+	upgrades_to = "SXX_SHIP_LANCE_6"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 8000
+		max = 16000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 16
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_5"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_5"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_6"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 16
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 48 max = 160 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 80
+	armor = 160
+	shield = 160
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_5"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_TORPEDO_5"
+	upgrades_to = "SXX_SHIP_TORPEDO_6"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -50
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 16
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 1600 max = 3200 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 80
+	missile_health = 80
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_5"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -50
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SML_5"
+	upgrades_to = "SXX_SHIP_L_6"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 4000
+		max = 6400
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 16
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_5"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -25
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SML_5"
+	upgrades_to = "SXX_SHIP_M_6"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 1600
+		max = 2560
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 16
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_5"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -10
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SML_5"
+	upgrades_to = "SXX_SHIP_S_6"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 480
+		max = 720
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 16
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_5"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -5
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_PD_5"
+	upgrades_to = "SXX_SHIP_PD_6"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 80
+		max = 160
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 16
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_6"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -300
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_BEAM_6"
+	upgrades_to = "SXX_SHIP_BEAM_7"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 80000
+		max = 160000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 32
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_6"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -150
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_LANCE_6"
+	upgrades_to = "SXX_SHIP_LANCE_7"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 16000
+		max = 32000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 32
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_6"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_6"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_7"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -48
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 32
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 96 max = 320 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 160
+	armor = 320
+	shield = 320
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_6"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_TORPEDO_6"
+	upgrades_to = "SXX_SHIP_TORPEDO_7"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 32
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 3200 max = 6400 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 160
+	missile_health = 160
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_6"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -60
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SML_6"
+	upgrades_to = "SXX_SHIP_L_7"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 8000
+		max = 12800
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 32
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_6"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -30
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SML_6"
+	upgrades_to = "SXX_SHIP_M_7"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 3200
+		max = 5120
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 32
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_6"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -12
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SML_6"
+	upgrades_to = "SXX_SHIP_S_7"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 960
+		max = 1440
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 32
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_6"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -6
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_PD_6"
+	upgrades_to = "SXX_SHIP_PD_7"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 160
+		max = 320
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 32
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_7"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -350
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_BEAM_7"
+	upgrades_to = "SXX_SHIP_BEAM_8"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 160000
+		max = 320000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 64
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_7"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -175
+
+	firing_arc = 25
+	min_range = 10
+
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_LANCE_7"
+	upgrades_to = "SXX_SHIP_LANCE_8"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 32000
+		max = 64000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 64
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_7"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_7"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_8"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -56
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 64
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 192 max = 640 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 320
+	armor = 640
+	shield = 640
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_7"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_TORPEDO_7"
+	upgrades_to = "SXX_SHIP_TORPEDO_8"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -70
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 64
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 6400 max = 12800 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 320
+	missile_health = 320
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_7"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -70
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SML_7"
+	upgrades_to = "SXX_SHIP_L_8"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 16000
+		max = 25600
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 64
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_7"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -35
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SML_7"
+	upgrades_to = "SXX_SHIP_M_8"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 6400
+		max = 10240
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 64
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_7"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -14
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SML_7"
+	upgrades_to = "SXX_SHIP_S_8"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 1920
+		max = 2880
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 64
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_7"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -7
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_PD_7"
+	upgrades_to = "SXX_SHIP_PD_8"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 320
+		max = 640
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 64
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_8"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -400
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { tech_sxx_lingshi_weapon_8 }
+	component_set = "SXX_SHIP_BEAM_8"
+	upgrades_to = "SXX_SHIP_BEAM_9"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 320000
+		max = 640000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 128
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_8"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -200
+
+	firing_arc = 25
+	min_range = 10
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_LANCE_8"
+	upgrades_to = "SXX_SHIP_LANCE_9"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 64000
+		max = 128000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 128
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_8"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_8"
+	UPGRADES_TO = "SXX_SHIP_STRIKE_CRAFT_9"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -64
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 128
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 384 max = 1280 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 640
+	armor = 1280
+	shield = 1280
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_8"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_TORPEDO_8"
+	upgrades_to = "SXX_SHIP_TORPEDO_9"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -80
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 128
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 12800 max = 25600 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 640
+	missile_health = 640
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_8"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -80
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SML_8"
+	upgrades_to = "SXX_SHIP_L_9"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 32000
+		max = 51200
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 128
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_8"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -40
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SML_8"
+	upgrades_to = "SXX_SHIP_M_9"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 12800
+		max = 20480
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 128
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_8"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -16
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SML_8"
+	upgrades_to = "SXX_SHIP_S_9"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 3840
+		max = 5760
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 128
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_8"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -8
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_PD_8"
+	upgrades_to = "SXX_SHIP_PD_9"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 640
+		max = 1280
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 128
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_BEAM_9"
+	size = titanic
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_beam"
+	icon_frame = 1
+	power = -450
+
+	firing_arc = 10.0
+	min_range = 30.0
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_BEAM_9"
+	projectile_gfx = "perdition_beam"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery t_slot }
+	#ai_tags = { weapon_role_artillery }
+	#ai_tag_weight = 0
+	damage = {
+		min = 640000
+		max = 1280000
+	}
+	windup = {
+		min = 20
+		max = 40
+	}
+	total_fire_time = 200
+	range = 300
+	accuracy = 0.90
+	tracking = 0
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_t
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_t
+			mult = 256
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_LANCE_9"
+	size = extra_large
+	type = instant
+
+	icon = "GFX_ship_part_sxx_ship_lance"
+	icon_frame = 1
+	power = -225
+
+	firing_arc = 25
+	min_range = 10
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_LANCE_9"
+	projectile_gfx = "sxx_ship_lance"
+	tags = { weapon_type_sxx_lingshi weapon_role_artillery x_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 0
+	damage = {
+		min = 128000
+		max = 256000
+	}
+	windup = {
+		min = 10
+		max = 20
+	}
+	total_fire_time = 100
+	range = 180
+	accuracy = 0.90
+	tracking = 0.05
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_x
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_x
+			mult = 256
+		}
+	}
+
+	target_weights = {
+		titan = 3
+		battleship = 2
+	}
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+strike_craft_component_template = {
+	key = "SXX_SHIP_STRIKE_CRAFT_9"
+	size = LARGE
+	entity = "yuzu_rs_drone_entity"
+
+	weapon_type = point_defence
+	projectile_gfx = "strike_craft_laser_2"
+
+	icon = "GFX_ship_part_sxx_ship_strike_craft"
+	icon_frame = 1
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_STRIKE_CRAFT_9"
+
+	tags = { weapon_type_sxx_lingshi }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	power = -72
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 256
+		}
+	}
+
+	count = 5
+	regeneration_per_day = 0.5
+	launch_time = 1.5
+
+	damage = { min = 768 max = 2560 }
+	cooldown = 2.5
+	range = 15
+	engagement_range = 150
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 1280
+	armor = 2560
+	shield = 2560
+	evasion = 0.90
+
+	speed = 1000
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	ship_behavior = "fighters_behavior"
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_TORPEDO_9"
+	size = torpedo
+	entity = "turret_torpedo_entity"
+
+	icon = "GFX_ship_part_sxx_ship_torpedo"
+	icon_frame = 1
+	type = missile
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_TORPEDO_9"
+	projectile_gfx = "sxx_large_torpedo"
+	tags = { weapon_type_sxx_lingshi g_slot }
+	ai_tags = { weapon_role_anti_shield explosive explosive_stealth }
+	ai_tag_weight = 0
+
+	power = -90
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 256
+		}
+	}
+
+	firing_arc = 25.0
+
+	damage = { min = 25600 max = 51200 }
+	windup = {
+		min = 1
+		max = 10
+	}
+	total_fire_time = 200
+	range = 50
+	accuracy = 1.00
+	tracking = 0.20
+
+	missile_speed = 20 # 跟表里的不一样
+	missile_evasion = 0
+	missile_armor = 1280
+	missile_health = 1280
+	missile_retarget_range = 200
+
+	shield_penetration = 1.0
+	shield_damage = 0.75
+	hull_damage = 1.5
+
+	size_damage_factor = 1
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_L_9"
+	size = large
+	type = instant
+	entity = "large_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -90
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SML_9"
+	projectile_gfx = "plasma_thrower_l"
+	tags = { weapon_type_sxx_lingshi l_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 64000
+		max = 102400
+	}
+	windup = {
+		min = 5
+		max = 10
+	}
+	total_fire_time = 50
+	range = 100
+	accuracy = 0.80
+	tracking = 0.20
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_l
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_l
+			mult = 256
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_M_9"
+	size = medium
+	type = instant
+	entity = "medium_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -45
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SML_9"
+	projectile_gfx = "plasma_thrower_m"
+	tags = { weapon_type_sxx_lingshi m_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 25600
+		max = 40960
+	}
+	windup = {
+		min = 4
+		max = 8
+	}
+	total_fire_time = 40
+	range = 75
+	accuracy = 0.85
+	tracking = 0.25
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_m
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_m
+			mult = 256
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_S_9"
+	size = small
+	type = instant
+	entity = "small_laser_gun_entity"
+
+	icon = "GFX_ship_part_sxx_ship_sml"
+	icon_frame = 1
+	power = -18
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SML_9"
+	projectile_gfx = "plasma_thrower_s"
+	tags = { weapon_type_sxx_lingshi s_slot }
+	ai_tags = { weapon_role_artillery gunship }
+	ai_tag_weight = 0
+	damage = {
+		min = 7680
+		max = 11520
+	}
+	windup = {
+		min = 3
+		max = 6
+	}
+	total_fire_time = 30
+	range = 50
+	accuracy = 0.90
+	tracking = 0.30
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_s
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_s
+			mult = 256
+		}
+	}
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+weapon_component_template = {
+	key = "SXX_SHIP_PD_9"
+	size = point_defence
+	type = instant
+	entity = "turret_point_defence_entity"
+
+	icon = "GFX_ship_part_sxx_ship_pd"
+	icon_frame = 1
+	power = -9
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_PD_9"
+	projectile_gfx = "red_laser_pd"
+	tags = { weapon_type_sxx_lingshi weapon_type_point_defense }
+	ai_tags = { weapon_role_point_defense screen }
+	#ai_tag_weight = 0
+	damage = {
+		min = 2560
+		max = 5120
+	}
+	windup = {
+		min = 0.1
+		max = 0.2
+	}
+	total_fire_time = 10
+	range = 30
+	accuracy = 0.80
+	tracking = 0.50
+	shield_damage = 0.75
+	hull_damage = 1.5
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_weapon_cost_pd
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_stones_upkeep_pd
+			mult = 256
+		}
+	}
+
+	point_defence_targets = { "missile" "strike_craft" }
+
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}

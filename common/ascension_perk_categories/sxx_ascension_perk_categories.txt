@@ -1,0 +1,20 @@
+ap_category_sxx_daofa = {
+	ascension_perks = {
+		"ap_sxx_pills_master"
+		"ap_sxx_weapon_master"
+		"ap_sxx_sword"
+ 		"ap_sxx_body"
+	}
+}
+
+ap_category_sxx_xianjing = {
+	ascension_perks = {
+		"ap_sxx_build_heaven"
+	}
+}
+
+ap_category_sxx_zhongtu = {
+	ascension_perks = {
+		"ap_sxx_worldupgrade"
+	}
+}

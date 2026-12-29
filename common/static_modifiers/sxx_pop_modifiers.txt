@@ -1,0 +1,7 @@
+sxx_shroud_god_3_pop_modidier = {
+	custom_tooltip = sxx_shroud_god_3_pop_modidier_tooltip
+	pop_category_sxx_xiuxianzhe_1_sxx_stones_upkeep_add = 0.5
+	pop_category_sxx_xiuxianzhe_2_sxx_stones_upkeep_add = 0.5
+	pop_category_sxx_xiuxianzhe_3_sxx_stones_upkeep_add = 0.5
+	pop_category_sxx_xiuxianzhe_4_sxx_stones_upkeep_add = 0.5
+}

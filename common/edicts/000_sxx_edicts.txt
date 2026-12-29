@@ -1,0 +1,882 @@
+sxx_manual = {
+	length = 1
+	icon = GFX_edict_type_sxx_xiuxian
+
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = effect_edict_sxx_manual
+	}
+
+	potential = {
+		always = no
+		sxx_country_can_cultivate = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			country_event = { id = sxx_event.2000 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_leader_select = {
+	length = 1
+	icon = GFX_edict_type_sxx_xiuxian
+
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = effect_edict_sxx_leader_select
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	allow = {
+		sxx_leader_selecting_trigger = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			country_event = { id = sxx_leaderselector.10 }
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_call_practice = {
+	length = 1
+	icon = GFX_edict_type_sxx_xiuxian
+
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = effect_edict_sxx_call_practice
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_sxx_special_practice = yes
+				}
+				country_event = { id = sxx_practice.1000 }
+			}
+			else = {
+				country_event = { id = sxx_practice.1001 }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_auto_set = {
+	length = 1
+	icon = GFX_edict_type_sxx_xiuxian
+
+	resources = {
+		category = edicts
+	}
+
+	modifier = {
+		custom_tooltip = effect_edict_sxx_auto_set
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	effect = {
+		country_event = { id = sxx_event.100 }
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_reset_policy = {
+	length = 1800
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		reset_policy_cooldowns = yes
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#sxx_kill_ruler = {
+#	length = 3600
+#	icon = GFX_edict_type_time
+#
+#	resources = {
+#		category = edicts
+#		cost = {
+#			unity = 1000
+#			multiplier = value:edict_size_effect
+#		}
+#	}
+#
+#	potential = {
+#		sxx_country_can_cultivate = yes
+#	}
+#
+#	allow = {
+#		always = yes
+#	}
+#
+#	effect = {
+#		ruler = {
+#			kill_leader = { show_notification = yes }
+#		}
+#	}
+#
+#	ai_weight = {
+#		weight = 0
+#	}
+#}
+#
+
+sxx_stones_recycling = {
+	length = -1
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = campaigns
+		cost = {
+			energy = 15
+			multiplier = value:edict_size_effect
+		}
+		produces = {
+			minerals = 0.2
+			multiplier = value:sxx_resource_expenses_value|RESOURCE|sxx_stones|
+		}
+		upkeep = {
+			energy = 15
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		has_technology = tech_planetary_unification
+	}
+
+	allow = {
+		always = yes
+	}
+
+	modifier = {
+		custom_tooltip = sxx_stones_recycling_tt
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_stones_machine_apply_1 = {
+	length = -1
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 10
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 10
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	prerequisites = { tech_sxx_stones_machine_1 }
+
+	potential = {
+		is_sxx_state_1_country = yes
+	}
+
+	allow = {
+		NOR = {
+			has_edict = sxx_stones_machine_apply_2
+			has_edict = sxx_stones_machine_apply_3
+			has_deficit = sxx_stones
+		}
+	}
+
+	modifier = {
+		planet_technician_energy_produces_add = 1
+		planet_miners_minerals_produces_add = 1
+		planet_farmers_food_produces_add = 1
+		planet_sxx_secular_farmer_disciples_food_produces_add = 3
+		planet_sxx_secular_stones_miners_sxx_stones_produces_add = 1.5
+		planet_sxx_secular_stones_miners_minerals_produces_add = 1
+		planet_technician_sxx_stones_upkeep_add = 0.2
+		planet_miners_sxx_stones_upkeep_add = 0.2
+		planet_sxx_secular_stones_miners_sxx_stones_upkeep_add = 0.2
+		planet_farmers_sxx_stones_upkeep_add = 0.2
+		planet_sxx_secular_farmer_disciples_sxx_stones_upkeep_add = 0.2
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			OR = {
+				has_technology = tech_sxx_stones_machine_2
+				has_technology = tech_sxx_stones_machine_3
+			}
+		}
+	}
+}
+
+sxx_stones_machine_apply_2 = {
+	length = -1
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 20
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 20
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	prerequisites = { tech_sxx_stones_machine_2 }
+
+	potential = {
+		is_sxx_state_2_country = yes
+	}
+
+	allow = {
+		NOR = {
+			has_edict = sxx_stones_machine_apply_1
+			has_edict = sxx_stones_machine_apply_3
+			has_deficit = sxx_stones
+		}
+	}
+
+	modifier = {
+		planet_technician_energy_produces_add = 2
+		planet_miners_minerals_produces_add = 2
+		planet_farmers_food_produces_add = 2
+		planet_sxx_secular_farmer_disciples_food_produces_add = 6
+		planet_sxx_secular_stones_miners_sxx_stones_produces_add = 3
+		planet_sxx_secular_stones_miners_minerals_produces_add = 2
+		planet_technician_sxx_stones_upkeep_add = 0.4
+		planet_miners_sxx_stones_upkeep_add = 0.4
+		planet_sxx_secular_stones_miners_sxx_stones_upkeep_add = 0.4
+		planet_farmers_sxx_stones_upkeep_add = 0.4
+		planet_sxx_secular_farmer_disciples_sxx_stones_upkeep_add = 0.4
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			has_technology = tech_sxx_stones_machine_3
+		}
+	}
+}
+
+sxx_stones_machine_apply_3 = {
+	length = -1
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 30
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 30
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	prerequisites = { tech_sxx_stones_machine_3 }
+
+	potential = {
+		is_sxx_state_3_country = yes
+	}
+
+	allow = {
+		NOR = {
+			has_edict = sxx_stones_machine_apply_1
+			has_edict = sxx_stones_machine_apply_2
+			has_deficit = sxx_stones
+		}
+	}
+
+	modifier = {
+		planet_technician_energy_produces_add = 3
+		planet_miners_minerals_produces_add = 3
+		planet_farmers_food_produces_add = 3
+		planet_sxx_secular_farmer_disciples_food_produces_add = 9
+		planet_sxx_secular_stones_miners_sxx_stones_produces_add = 4.5
+		planet_sxx_secular_stones_miners_minerals_produces_add = 3
+		planet_technician_sxx_stones_upkeep_add = 0.6
+		planet_miners_sxx_stones_upkeep_add = 0.6
+		planet_sxx_secular_stones_miners_sxx_stones_upkeep_add = 0.6
+		planet_farmers_sxx_stones_upkeep_add = 0.6
+		planet_sxx_secular_farmer_disciples_sxx_stones_upkeep_add = 0.6
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_xuedan = {
+	length = -1
+	icon = GFX_edict_type_sxx_xuesha
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		has_active_tradition = tr_sxx_rumo_xuedan
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_xuesha value > 0 }
+	}
+
+	effect = {
+		custom_tooltip = sxx_xuedan_tt
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_xuedan_xiuluo = {
+	length = -1
+	icon = GFX_edict_type_sxx_xuesha
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		has_active_tradition = tr_sxx_rumo_xuedan
+		has_modifier = artifact_sxx_precursor4_research_completed
+	}
+
+	allow = {
+		has_edict = sxx_xuedan
+		resource_stockpile_compare = { resource = sxx_xuesha value > 0 }
+	}
+
+	effect = {
+		custom_tooltip = sxx_xuedan_xiuluo_tt
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_qiyun_circulation = {
+	length = -1
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 10
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 10
+			mult = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		has_valid_civic = civic_sxx_fate
+	}
+
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = sxx_qiyun_circulation_tt
+	}
+
+	modifier = {
+		sxx_speed_extra_mult = -0.1
+		sxx_break_success_chance_mult = -0.1
+		sxx_normal_pd_chance_mult = 0.1
+		sxx_pd_breaking_chance_mult = -0.1
+		sxx_break_die_chance_mult = 0.1
+		sxx_lose_from_break_fail = 0.1
+		sxx_leader_age_max_monthly_change = -0.05
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_qiyun_lucky = {
+	length = -1
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		has_valid_civic = civic_sxx_fate
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	}
+
+	modifier = {
+		sxx_leader_qiyun_ration_add = 5
+		sxx_speed_extra_mult = 0.2
+		sxx_break_success_chance_mult = 0.2
+		sxx_normal_pd_chance_mult = -0.2
+		sxx_pd_breaking_chance_mult = 0.2
+		sxx_break_die_chance_mult = -0.2
+		sxx_lose_from_break_fail = -0.2
+		sxx_leader_age_max_monthly_change = 0.1
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_faster_speed = {
+	length = -1
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		sxx_can_use_qiyun = yes
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	}
+
+	modifier = {
+		sxx_leader_qiyun_ration_add = 2
+		sxx_speed_extra_mult = 0.25
+		sxx_break_success_chance_mult = 0.25
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			resource_stockpile_compare = { resource = sxx_qiyun value <= 2000 }
+		}
+	}
+}
+
+sxx_break_bottleneck = {
+	length = -1
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		sxx_can_use_qiyun = yes
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	}
+
+	modifier = {
+		sxx_leader_qiyun_ration_add = 1
+		sxx_normal_pd_chance_mult = -0.25
+		sxx_pd_breaking_chance_mult = 0.25
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			resource_stockpile_compare = { resource = sxx_qiyun value <= 20000 }
+		}
+	}
+}
+
+sxx_avoid_death = {
+	length = -1
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		sxx_can_use_qiyun = yes
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	}
+
+	modifier = {
+		sxx_leader_qiyun_ration_add = 1
+		sxx_break_die_chance_mult = -0.2
+		sxx_lose_from_break_fail = -0.2
+		sxx_leader_age_max_monthly_change = 0.1
+	}
+
+	ai_weight = {
+		weight = 500
+		modifier = {
+			factor = 0
+			resource_stockpile_compare = { resource = sxx_qiyun value <= 2000 }
+		}
+		modifier = {
+			factor = 0
+			is_sxx_state_5_country = no
+		}
+	}
+}
+
+sxx_more_cultivator = {
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			sxx_qiyun = 0.005
+			multiplier = value:sxx_mortal_pop_amount
+		}
+		upkeep = {
+			sxx_qiyun = 0.0005
+			multiplier = value:sxx_mortal_pop_amount
+		}
+	}
+
+	potential = {
+		sxx_can_use_qiyun = yes
+	}
+
+	allow = {
+		resource_stockpile_compare = { resource = sxx_qiyun value > 0 }
+	}
+
+	modifier = {
+		sxx_leader_initial_talent = 10
+		sxx_leader_initial_comp = 3
+		sxx_cultivator_spawn_chance_mult = 0.2
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+sxx_summon_lingmai = {
+	length = 1800
+	icon = GFX_edict_type_sxx_qiyun
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	modifier = {
+		custom_tooltip = effect_edict_sxx_summon_lingmai
+	}
+
+	potential = {
+		sxx_can_use_qiyun = yes
+	}
+
+	allow = {
+		OR = {
+			has_edict = sxx_summon_lingmai
+			resource_stockpile_compare = { resource = sxx_qiyun value >= 10 }
+			# AND = {
+			# 	resource_stockpile_compare = { resource = sxx_qiyun value >= 10 }
+			# 	any_owned_planet = {
+			# 		is_artificial = no
+			# 		NOR = {
+			# 			is_planet_class = pc_relic
+			# 			is_planet_class = pc_city
+			# 			is_planet_class = pc_sxx_battlefield
+			# 			has_deposit = d_sxx_seal
+			# 		}
+			# 	}
+			# }
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			country_event = { id = sxx_fairy.1020 }
+		}
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+sxx_cibei_shengxian = {
+	length = -1
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+		upkeep = {
+			trigger = { is_ai = yes }
+			unity = 1
+		}
+	}
+
+	potential = {
+		OR = {
+			has_valid_civic = civic_sxx_cibei
+			has_modifier = country_sxx_cibei
+		}
+	}
+
+	effect = {
+		custom_tooltip = sxx_cibei_shengxian_tt
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+######################## 虚境 ############################
+
+covenant_sxx_patron_7_1 = {
+	length = 1800
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		has_modifier = covenant_sxx_patron_7
+	}
+
+	allow = {
+		NOR = {
+			has_edict = covenant_sxx_patron_7_2
+			has_edict = covenant_sxx_patron_7_3
+		}
+	}
+
+	modifier = {
+		sxx_leader_initial_talent = 20
+		sxx_leader_initial_comp = 10
+		sxx_cultivator_spawn_chance_mult = 0.5
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+covenant_sxx_patron_7_2 = {
+	length = 1800
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		has_modifier = covenant_sxx_patron_7
+	}
+
+	allow = {
+		NOR = {
+			has_edict = covenant_sxx_patron_7_1
+			has_edict = covenant_sxx_patron_7_3
+		}
+	}
+
+	modifier = {
+		sxx_speed_extra_mult = 0.2
+		sxx_leader_law_exp_extra_gain = 0.2
+		sxx_pop_speed_mult = 0.2
+	}
+
+	ai_weight = {
+		weight = 500
+	}
+}
+
+covenant_sxx_patron_7_3 = {
+	length = 1800
+	icon = GFX_edict_type_time
+
+	resources = {
+		category = edicts
+		cost = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = 100
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		has_modifier = covenant_sxx_patron_7
+	}
+
+	allow = {
+		NOR = {
+			has_edict = covenant_sxx_patron_7_1
+			has_edict = covenant_sxx_patron_7_2
+		}
+	}
+
+	modifier = {
+		leaders_produces_mult = 0.5
+		planet_sxx_xiuxian_jobs_produces_mult = 0.5
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

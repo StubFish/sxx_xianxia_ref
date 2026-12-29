@@ -1,0 +1,593 @@
+leader_trait_sxx_weapon_wanhunfan = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.8
+        sxx_leader_shield_add = 400
+        sxx_speed_1_mult = 0.15
+        sxx_speed_3_mult = 0.15
+        sxx_break_die_chance_mult = -0.1
+        sxx_lose_from_break_fail = -0.1
+        sxx_leader_array_base_produces_mult = 0.1
+        mult = value:sxx_leader_weapon_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.8
+        sxx_leader_shield_add = 400
+        sxx_speed_1_mult = 0.15
+        sxx_speed_3_mult = 0.15
+        sxx_break_die_chance_mult = -0.1
+        sxx_lose_from_break_fail = -0.1
+        sxx_speed_1_rate = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_wanhunfan = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.8
+        sxx_leader_shield_add = 400
+        sxx_speed_1_mult = 0.15
+        sxx_speed_3_mult = 0.15
+        sxx_break_die_chance_mult = -0.1
+        sxx_lose_from_break_fail = -0.1
+        sxx_leader_array_base_produces_mult = 0.1
+        mult = value:sxx_leader_weapon2_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.8
+        sxx_leader_shield_add = 400
+        sxx_speed_1_mult = 0.15
+        sxx_speed_3_mult = 0.15
+        sxx_break_die_chance_mult = -0.1
+        sxx_lose_from_break_fail = -0.1
+        sxx_speed_1_rate = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_shihunjian = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.4
+        sxx_leader_shield_add = 300
+        sxx_leader_armor_add = 300
+        sxx_leader_ship_base_speed_mult = 0.2
+        sxx_speed_mult = 0.1
+        sxx_pd_breaking_chance_mult = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_shihunjian = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.4
+        sxx_leader_shield_add = 300
+        sxx_leader_armor_add = 300
+        sxx_leader_ship_base_speed_mult = 0.2
+        sxx_speed_mult = 0.1
+        sxx_pd_breaking_chance_mult = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_jian = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.5
+        sxx_pd_breaking_chance_mult = 0.3
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_jian = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.5
+        sxx_pd_breaking_chance_mult = 0.3
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_zhu = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_speed_1_mult = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_zhu = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_speed_1_mult = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_zhong = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_break_die_chance_mult = -0.15
+        sxx_normal_pd_chance_mult = -0.3
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_zhong = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_break_die_chance_mult = -0.15
+        sxx_normal_pd_chance_mult = -0.3
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_jing = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_leader_law_exp_extra_gain = 0.1
+        sxx_leader_gongfa_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_jing = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_leader_law_exp_extra_gain = 0.1
+        sxx_leader_gongfa_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_deng = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_speed_3_mult = 0.2
+        sxx_lose_from_break_fail = -0.25
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_deng = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_speed_3_mult = 0.2
+        sxx_lose_from_break_fail = -0.25
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_xia = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_speed_2_mult = 0.2
+        sxx_break_success_chance_mult = 0.1
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_xia = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_speed_2_mult = 0.2
+        sxx_break_success_chance_mult = 0.1
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_shan = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_leader_pills_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_speed_2_rate = 0.1
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_shan = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_leader_pills_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_leader_shield_add = 500
+        sxx_speed_2_rate = 0.1
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_chui = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_foundation_add = 15
+        sxx_leader_weapon_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_foundation_add = 15
+        sxx_speed_3_rate = 0.1
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_chui = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = no
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_foundation_add = 15
+        sxx_leader_weapon_base_produces_mult = 0.2
+        mult = value:sxx_leader_weapon2_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+            sxx_bd_leader = yes
+        }
+        sxx_leader_extra_attack_mult = 0.25
+        sxx_foundation_add = 15
+        sxx_speed_3_rate = 0.1
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_jia = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_leader_armor_add = 500
+        #sxx_leader_damage_reduction_mult = 0.1
+        mult = value:sxx_leader_weapon_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            always = yes
+        }
+        sxx_leader_damage_reduction_add = 0.04
+        mult = value:sxx_leader_weapon_value_10
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_jia = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_leader_armor_add = 500
+        #sxx_leader_damage_reduction_mult = 0.1
+        mult = value:sxx_leader_weapon2_value
+    }
+    triggered_self_modifier = {
+        potential = {
+            always = yes
+        }
+        sxx_leader_damage_reduction_add = 0.04
+        mult = value:sxx_leader_weapon2_value_10
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}
+
+leader_trait_sxx_weapon_pao = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_leader_ship_base_speed_mult = 0.25
+        sxx_speed_mult = 0.15
+        mult = value:sxx_leader_weapon_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon_traits
+}
+leader_trait_sxx_weapon2_pao = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_weapon
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_variable_set = sxx_leader_state
+        }
+        sxx_leader_shield_add = 500
+        sxx_leader_ship_base_speed_mult = 0.25
+        sxx_speed_mult = 0.15
+        mult = value:sxx_leader_weapon2_value
+    }
+    inline_script = sxx_leader_trait/sxx_weapon2_traits
+}

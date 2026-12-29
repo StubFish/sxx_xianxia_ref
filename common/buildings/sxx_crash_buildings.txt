@@ -1,0 +1,705 @@
+building_sxx_automation_city_1 = {
+    icon = building_sxx_automation_1
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+        uses_district_set = sxx_blessed_spot
+    }
+
+    upgrades = {
+        building_sxx_automation_city_2
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b2_minerals
+        }
+        upkeep = {
+            energy = @b4_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_city|
+        }
+    }
+
+    prerequisites = {
+        tech_assembly_pattern
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_city_tooltip
+    }
+}
+
+building_sxx_automation_city_2 = {
+    icon = building_sxx_automation_2
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        sxx_city
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+        uses_district_set = sxx_blessed_spot
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b3_minerals
+        }
+        upkeep = {
+            energy = @b5_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_city|
+        }
+    }
+
+    prerequisites = {
+        tech_construction_templates
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_city_2_tooltip
+    }
+}
+
+building_sxx_automation_dongfu_1 = {
+    icon = building_sxx_automation_1
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        sxx_dongfu
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_automation_dongfu_2
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b2_minerals
+        }
+        upkeep = {
+            energy = @b3_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_dongfu|
+        }
+    }
+
+    prerequisites = {
+        tech_assembly_pattern
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_tooltip
+    }
+}
+
+building_sxx_automation_dongfu_2 = {
+    icon = building_sxx_automation_2
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        sxx_dongfu
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b3_minerals
+        }
+        upkeep = {
+            energy = @b4_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_dongfu|
+        }
+    }
+
+    prerequisites = {
+        tech_construction_templates
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_2_tooltip
+    }
+}
+
+building_sxx_automation_stones_1 = {
+    icon = building_sxx_automation_1
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        sxx_stones
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_automation_stones_2
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b2_minerals
+        }
+        upkeep = {
+            energy = @b3_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_stones|
+        }
+    }
+
+    prerequisites = {
+        tech_assembly_pattern
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_tooltip
+    }
+}
+
+building_sxx_automation_stones_2 = {
+    icon = building_sxx_automation_2
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        sxx_stones
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b3_minerals
+        }
+        upkeep = {
+            energy = @b4_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_stones|
+        }
+    }
+
+    prerequisites = {
+        tech_construction_templates
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_2_tooltip
+    }
+}
+
+building_sxx_automation_lingyao_1 = {
+    icon = building_sxx_automation_1
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        sxx_lingyao
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_automation_lingyao_2
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b2_minerals
+        }
+        upkeep = {
+            energy = @b3_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_lingyao|
+        }
+    }
+
+    prerequisites = {
+        tech_assembly_pattern
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_tooltip
+    }
+}
+
+building_sxx_automation_lingyao_2 = {
+    icon = building_sxx_automation_2
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        sxx_lingyao
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b3_minerals
+        }
+        upkeep = {
+            energy = @b4_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_lingyao|
+        }
+    }
+
+    prerequisites = {
+        tech_construction_templates
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_2_tooltip
+    }
+}
+
+building_sxx_automation_pw_1 = {
+    icon = building_sxx_automation_1
+    base_buildtime = @b1_time
+    planet_limit = 1
+    category = pop_assembly
+
+    building_sets = {
+        sxx_pw
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    upgrades = {
+        building_sxx_automation_pw_2
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.25
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b2_minerals
+        }
+        upkeep = {
+            energy = @b3_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_pw|
+        }
+    }
+
+    prerequisites = {
+        tech_assembly_pattern
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_tooltip
+    }
+}
+
+building_sxx_automation_pw_2 = {
+    icon = building_sxx_automation_2
+    base_buildtime = @b2_time
+    planet_limit = 1
+    can_build = no
+    category = pop_assembly
+
+    building_sets = {
+        sxx_pw
+    }
+
+    potential = {
+        always = no
+        owner = { sxx_country_can_cultivate = yes }
+    }
+
+    allow = {
+        hidden_trigger = {
+            OR = {
+                owner = { is_ai = no }
+                NAND = {
+                    free_district_slots = 0
+                    free_building_slots <= 1
+                    free_housing <= 0
+                    free_jobs <= 0
+                }
+            }
+        }
+    }
+
+    destroy_trigger = {
+        owner = {
+            sxx_country_can_cultivate = no
+        }
+    }
+
+    planet_modifier = {
+        district_automated_workforce = 0.5
+    }
+
+    resources = {
+        category = planet_buildings
+        cost = {
+            minerals = @b3_minerals
+        }
+        upkeep = {
+            energy = @b4_upkeep
+            mult = value:sxx_num_districts_value|TYPE1|sxx_pw|
+        }
+    }
+
+    prerequisites = {
+        tech_construction_templates
+    }
+
+    show_tech_unlock_if = {
+        always = no
+    }
+
+    triggered_desc = {
+        text = sxx_automation_2_tooltip
+    }
+}
+
+#holding_sxx_shengxiantai = {
+#	base_buildtime = @b2_time
+#	owner_type = subject_holding
+#	icon = building_sxx_shengxiantai
+#	planet_limit = 1
+#
+#	category = government
+#
+#	potential = {
+#		always = yes
+#	}
+#
+#	allow = {
+#		planet.owner = {
+#			sxx_country_can_cultivate = no
+#			is_gestalt = no
+#		}
+#	}
+#
+#	destroy_trigger = {
+#		planet.owner = {
+#			OR = {
+#				sxx_country_can_cultivate = yes
+#				is_gestalt = yes
+#			}
+#		}
+#	}
+#
+#	planet_modifier = {
+#		monthly_loyalty = 0.5
+#		pop_happiness = 0.05
+#	}
+#
+#	resources = {
+#		category = planet_holdings
+#		cost = {
+#			minerals = @b1_minerals
+#		}
+#		upkeep = {
+#			energy = @b1_upkeep
+#			sxx_stones = 1
+#		}
+#	}
+#
+#	triggered_desc = {
+#		text = holding_sxx_shengxiantai_effect_desc
+#	}
+#}

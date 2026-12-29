@@ -1,0 +1,221 @@
+sxx_xiuxianzhe_3_unemployment = {
+    category = sxx_xiuxianzhe_3_unemployment
+    count_as_available_for_ai = yes
+    allow_only_same_rank_pops = yes
+
+    swappable_data = {
+        default = {
+            condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+            icon = unemployment
+            building_icon = building_capital
+        }
+    }
+
+    possible = {
+        hidden_trigger = { exists = owner }
+        #sxx_species_is_not_under_state_1 = yes
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_enslaved = no
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    resources = {
+        category = unemployment_resources
+        # Unemployment Benefits Crime event
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = unemployment_benefits
+                }
+            }
+            consumer_goods = 2
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = activity_program
+                }
+            }
+            unity = 1
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = standby_mode
+                }
+            }
+            energy = 2
+        }
+    }
+
+    weight = {
+        weight = 0
+    }
+
+    demotion = {
+        time = 180
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = sxx_xiuxianzhe_1
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+
+    is_capped_by_modifier = no
+    can_set_priority = no
+    contributes_to_diplo_weight = no
+}
+
+sxx_xiuxianzhe_2_unemployment = {
+    category = sxx_xiuxianzhe_2_unemployment
+    count_as_available_for_ai = yes
+    allow_only_same_rank_pops = yes
+
+    swappable_data = {
+        default = {
+            condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+            icon = unemployment
+            building_icon = building_capital
+        }
+    }
+
+    possible = {
+        hidden_trigger = { exists = owner }
+        #sxx_species_is_not_under_state_1 = yes
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_enslaved = no
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    resources = {
+        category = unemployment_resources
+        # Unemployment Benefits Crime event
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = unemployment_benefits
+                }
+            }
+            consumer_goods = 2
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = activity_program
+                }
+            }
+            unity = 1
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = standby_mode
+                }
+            }
+            energy = 2
+        }
+    }
+
+    weight = {
+        weight = 0
+    }
+
+    demotion = {
+        time = 90
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = sxx_xiuxianzhe_1
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+
+    is_capped_by_modifier = no
+    can_set_priority = no
+    contributes_to_diplo_weight = no
+}
+
+sxx_xiuxianzhe_1_unemployment = {
+    category = sxx_xiuxianzhe_1_unemployment
+    count_as_available_for_ai = yes
+    allow_only_same_rank_pops = yes
+
+    swappable_data = {
+        default = {
+            condition_string = SXX_NOT_MORTAL_JOB_TRIGGER
+            icon = unemployment
+            building_icon = building_capital
+        }
+    }
+
+    possible = {
+        hidden_trigger = { exists = owner }
+        #sxx_species_is_not_under_state_1 = yes
+    }
+
+    possible_pre_triggers = {
+        has_owner = yes
+        is_enslaved = no
+        is_being_purged = no
+        is_being_assimilated = no
+        is_sapient = yes
+    }
+
+    resources = {
+        category = unemployment_resources
+        # Unemployment Benefits Crime event
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = unemployment_benefits
+                }
+            }
+            consumer_goods = 2
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = activity_program
+                }
+            }
+            unity = 1
+        }
+        upkeep = {
+            trigger = {
+                planet = {
+                    has_modifier = standby_mode
+                }
+            }
+            energy = 2
+        }
+    }
+
+    weight = {
+        weight = 0
+    }
+
+    demotion = {
+        time = 30
+        effect = {
+            pop_amount_change_category = {
+                CATEGORY = civilian
+                AMOUNT = local_pop_amount
+            }
+        }
+    }
+
+    is_capped_by_modifier = no
+    can_set_priority = no
+    contributes_to_diplo_weight = no
+}

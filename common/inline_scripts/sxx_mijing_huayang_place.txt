@@ -1,0 +1,106 @@
+option = {
+    name = sxx_mijing.5005.1
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place1.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place1.went }
+        country_event = { id = sxx_mijing.5050 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.2
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place2.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place2.went }
+        country_event = { id = sxx_mijing.5100 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.3
+    trigger = {
+        event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.place3 }
+    }
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place3.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place3.went }
+        country_event = { id = sxx_mijing.5150 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.4
+    trigger = {
+        event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.place4 }
+    }
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place4.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place4.went }
+        country_event = { id = sxx_mijing.5200 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.5
+    trigger = {
+        event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.place5 }
+    }
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place5.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place5.went }
+        country_event = { id = sxx_mijing.5250 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.6
+    trigger = {
+        event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.place6 }
+    }
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place6.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place6.went }
+        country_event = { id = sxx_mijing.5300 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.7
+    trigger = {
+        event_target:sxx_mijing_explorer = { has_leader_flag = sxx_mijing.huayang.place7 }
+    }
+    allow = {
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.place7.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.place7.went }
+        country_event = { id = sxx_mijing.5350 days = 30 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.core
+    trigger = {
+        event_target:sxx_mijing_explorer = { check_variable = { which = sxx_mijing.huayang.core value >= 1 } }
+    }
+    allow = {
+        custom_tooltip = {
+            text = sxx_mijing.5005.core.tt
+            event_target:sxx_mijing_explorer = { check_variable = { which = sxx_mijing.huayang.core value >= 2 } }
+        }
+        hidden_trigger = { event_target:sxx_mijing_explorer = { NOT = { has_leader_flag = sxx_mijing.huayang.core.went } } }
+    }
+    hidden_effect = {
+        event_target:sxx_mijing_explorer = { set_leader_flag = sxx_mijing.huayang.core.went }
+        country_event = { id = sxx_mijing.5400 days = 60 }
+    }
+}
+option = {
+    name = sxx_mijing.5005.back
+    hidden_effect = { country_event = { id = sxx_mijing.5990 days = 30 } }
+}

@@ -1,0 +1,150 @@
+sxx_array_juling = {
+	sxx_speed_1_add = 0.1
+	sxx_lingqi_add = 0.1
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_juling.dds"
+	icon_frame = 2
+}
+
+sxx_array_juling_2 = {
+	sxx_speed_1_add = 0.1
+	sxx_lingqi_add = 0.1
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_juling.dds"
+	icon_frame = 2
+}
+
+sxx_array_huzong = {
+	planet_orbital_bombardment_damage = -0.05
+	planet_storm_devastation_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_huzong.dds"
+	icon_frame = 2
+}
+
+sxx_array_huzong_2 = {
+	planet_orbital_bombardment_damage = -0.05
+	planet_storm_devastation_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_huzong.dds"
+	icon_frame = 2
+}
+
+sxx_array_yangchun = {
+	logistic_growth_mult = 0.01
+	#sxx_cultivator_spawn_chance_mult = 0.01
+	pop_sxx_cult_farmer_disciple_bonus_workforce_mult = 0.01
+	pop_sxx_secular_farmer_disciple_bonus_workforce_mult = 0.01
+	pop_farmer_bonus_workforce_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_yangchun.dds"
+	icon_frame = 2
+}
+
+sxx_array_yangchun_2 = {
+	logistic_growth_mult = 0.01
+	#sxx_cultivator_spawn_chance_mult = 0.01
+	pop_sxx_cult_farmer_disciple_bonus_workforce_mult = 0.01
+	pop_sxx_secular_farmer_disciple_bonus_workforce_mult = 0.01
+	pop_farmer_bonus_workforce_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_yangchun.dds"
+	icon_frame = 2
+}
+
+sxx_array_ningshen = {
+	sxx_speed_extra_mult = 0.05
+	sxx_break_success_chance_mult = 0.05
+	sxx_break_die_chance_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_ningshen.dds"
+	icon_frame = 2
+}
+
+sxx_array_ningshen_2 = {
+	sxx_speed_extra_mult = 0.05
+	sxx_break_success_chance_mult = 0.05
+	sxx_break_die_chance_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_ningshen.dds"
+	icon_frame = 2
+}
+
+sxx_array_dihuo = {
+	pop_sxx_pills_maker_bonus_workforce_mult = 0.01
+	pop_sxx_weapon_maker_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_1_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_2_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_3_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_4_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_1_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_2_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_3_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_4_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_1_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_2_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_3_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_4_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_1_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_2_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_3_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_4_bonus_workforce_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_dihuo.dds"
+	icon_frame = 2
+}
+
+sxx_array_dihuo_2 = {
+	pop_sxx_pills_maker_bonus_workforce_mult = 0.01
+	pop_sxx_weapon_maker_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_1_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_2_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_3_bonus_workforce_mult = 0.01
+	pop_sxx_nc_dayu_4_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_1_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_2_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_3_bonus_workforce_mult = 0.01
+	pop_sxx_center_dayu_4_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_1_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_2_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_3_bonus_workforce_mult = 0.01
+	pop_sxx_nc_fennu_4_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_1_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_2_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_3_bonus_workforce_mult = 0.01
+	pop_sxx_center_fennu_4_bonus_workforce_mult = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_dihuo.dds"
+	icon_frame = 2
+}
+
+sxx_array_xueling = {
+	sxx_auto_xueji_efficiency = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_xueling.dds"
+	icon_frame = 2
+}
+
+sxx_array_xueling_2 = {
+	sxx_auto_xueji_efficiency = 0.01
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_xueling.dds"
+	icon_frame = 2
+}
+
+############ 改成消耗血煞？ #############
+sxx_array_huasheng = {
+	#sxx_leader_age_max_monthly_change = 0.1
+	#logistic_growth_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_huasheng.dds"
+	icon_frame = 2
+}
+
+sxx_array_huasheng_2 = {
+	#sxx_foundation_add = 0.1
+	#logistic_growth_mult = -0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_huasheng.dds"
+	icon_frame = 2
+}
+
+sxx_array_lianxin = {
+	sxx_normal_pd_chance_mult = -0.05
+	sxx_pd_breaking_chance_mult = 0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_lianxin.dds"
+	icon_frame = 2
+}
+
+sxx_array_lianxin_2 = {
+	sxx_normal_pd_chance_mult = -0.05
+	sxx_pd_breaking_chance_mult = 0.05
+	icon = "gfx/interface/icons/planet_modifiers/pm_sxx_array_lianxin.dds"
+	icon_frame = 2
+}

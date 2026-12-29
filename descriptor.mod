@@ -1,0 +1,13 @@
+version="4.0.*"
+tags={
+	"Balance"
+	"Events"
+	"Gameplay"
+	"Leaders"
+	"Military"
+	"Buildings"
+	"Economy"
+}
+name="群星修仙传"
+supported_version="v4.6.*"
+remote_file_id="2865408972"

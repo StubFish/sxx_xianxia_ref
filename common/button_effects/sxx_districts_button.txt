@@ -1,0 +1,80 @@
+sxx_leader_ui_btn = {
+    potential = { owner = { sxx_country_can_cultivate = yes } }
+    allow = {
+        owner = { sxx_leader_selecting_trigger = yes }
+    }
+    effect = {
+        custom_tooltip = effect_edict_sxx_leader_select
+        hidden_effect = {
+            owner = {
+                country_event = { id = sxx_leaderselector.10 }
+            }
+            if = {
+                limit = {
+                    exists = leader
+                    leader = {
+                        is_variable_set = sxx_leader_state
+                    }
+                }
+                if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_a } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_a }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_b } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_b }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_c } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_c }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_d } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_d }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_e } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_e }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_f } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_f }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_g } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_g }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_h } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_h }
+                }
+                else_if = {
+                    limit = { owner = { has_country_flag = sxx_player_leader_selecting_i } }
+                    leader = { save_global_event_target_as = sxx_leaderselector_Selected_i }
+                }
+            }
+        }
+    }
+}
+
+sxx_upgrade_lingmai_ui_btn = {
+    potential = {
+        owner = { sxx_country_can_cultivate = yes }
+    }
+    allow = {
+        custom_tooltip = {
+            fail_text = sxx_upgrade_lingmai_btn_trigger
+            sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+        }
+    }
+    effect = {
+        #custom_tooltip = sxx_lingmai_upgrading_modifier_desc
+        if = {
+            limit = { has_modifier = sxx_lingmai_upgrading_modifier }
+            remove_modifier = sxx_lingmai_upgrading_modifier
+        }
+        else = {
+            add_modifier = { modifier = sxx_lingmai_upgrading_modifier }
+        }
+    }
+}

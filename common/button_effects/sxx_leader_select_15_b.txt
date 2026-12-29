@@ -1,0 +1,3010 @@
+#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+# 这里是框架的button effect部分
+#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+# sxx_leaderselector_ui_b
+# sxx_ls_leader_tobe_view_b
+# sxx_leaderselector_Selected_b
+
+sxx_leaderselector_ui_b_BTN1_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN1_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_1
+			event_target:sxx_ls_leader_tobe_view_b_1 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 15 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_1 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN2_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_2
+			event_target:sxx_ls_leader_tobe_view_b_2 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 14 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_2 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN3_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_3
+			event_target:sxx_ls_leader_tobe_view_b_3 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 13 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_3 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN4_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_4
+			event_target:sxx_ls_leader_tobe_view_b_4 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 12 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_4 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN5_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_5
+			event_target:sxx_ls_leader_tobe_view_b_5 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 11 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_5 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN6_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_6
+			event_target:sxx_ls_leader_tobe_view_b_6 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 10 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_6 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN7_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_7
+			event_target:sxx_ls_leader_tobe_view_b_7 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 9 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_7 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN8_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_8
+			event_target:sxx_ls_leader_tobe_view_b_8 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 8 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_8 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from ={
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN9_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_9
+			event_target:sxx_ls_leader_tobe_view_b_9 = {
+				check_variable = { which = sxx_leader_talent  value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 7 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_9 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN10_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_10
+			event_target:sxx_ls_leader_tobe_view_b_10 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 6 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_10 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN11_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_11
+			event_target:sxx_ls_leader_tobe_view_b_11 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 5 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_11 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN12_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_12
+			event_target:sxx_ls_leader_tobe_view_b_12 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 4 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_12 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN13_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_13
+			event_target:sxx_ls_leader_tobe_view_b_13 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 3 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_13 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN14_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_14
+			event_target:sxx_ls_leader_tobe_view_b_14 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 2 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_14 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			check_variable = { which = sxx_ls_reminder value < 1 }
+			# check_variable = { which = sxx_leaderselector_ui_b_PageValue value >= sxx_leaderselector_ui_b_Page } #感觉在和空气斗智斗勇，于是保留作为耻辱柱
+		}
+	}
+	allow = {
+		always = yes
+	}
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_grey = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_white = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_1| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_green = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_2| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_blue = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_3| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_purple = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_4| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_yellow = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_5| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_orange = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_6| }
+				check_variable = { which = sxx_leader_talent value <= value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}
+sxx_leaderselector_ui_b_BTN15_effect_red = {
+	potential = {
+		from = {
+			exists = event_target:sxx_ls_leader_tobe_view_b_15
+			event_target:sxx_ls_leader_tobe_view_b_15 = {
+				owner = { is_same_value = from }
+				check_variable = { which = sxx_leader_talent value > value:sxx_leader_rarity_value|RARITY|@sxx_leader_rarity_value_7| }
+			}
+			check_variable = { which = sxx_ls_reminder value < 1 }
+		}
+	}
+	allow = { always = yes }
+	effect = {
+		from = {
+			hidden_effect = {
+				event_target:sxx_ls_leader_tobe_view_b_15 = {
+					save_global_event_target_as = sxx_leaderselector_Selected_b
+				}
+			}
+		}
+	}
+}

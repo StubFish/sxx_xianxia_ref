@@ -1,0 +1,31 @@
+sxx_other_world = {
+	name = astral_rift_sxx_other_world
+	event_weight = {
+		weight = 1
+		modifier = {
+			factor = 0.5
+			mid_game_years_passed < 0
+		}
+		modifier = {
+			factor = 2
+			end_game_years_passed >= 0
+		}
+		modifier = {
+			factor = 0.5
+			is_ai = yes
+		}
+		modifier = {
+			factor = 0
+			sxx_country_can_cultivate = no
+		}
+		modifier = {
+			factor = 0
+			has_global_flag = astral_rift_sxx_other_world_finished
+		}
+	}
+	flags = { sxx_other_world }
+	event = sxx_astral_rift.100
+	on_roll_failed = {
+		standard_astral_rift_on_roll_failed = yes
+	}
+}

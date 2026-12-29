@@ -1,0 +1,272 @@
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_1
+    }
+    sxx_pop_speed_2_add = 0.4
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_stones_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_1
+        owner = {
+            NOT = { has_valid_civic = civic_sxx_pills_master }
+        }
+    }
+    sxx_pop_speed_3_add = 4
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_1
+        owner = {
+            has_valid_civic = civic_sxx_pills_master
+        }
+    }
+    sxx_pop_speed_3_add = 6
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_1
+        owner = {
+            has_valid_civic = civic_sxx_lingyao
+            NOT = { has_deficit = food }
+        }
+    }
+    sxx_pop_speed_3_add = 0.2
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_food_upkeep_add
+}
+
+triggered_pop_group_modifier = {
+    potential = {
+        NOR = {
+            has_global_flag = sxx_resource_level_1
+            has_global_flag = sxx_resource_level_3
+        }
+    }
+    sxx_pop_speed_2_add = 0.2
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_stones_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        NOR = {
+            has_global_flag = sxx_resource_level_1
+            has_global_flag = sxx_resource_level_3
+        }
+        owner = {
+            NOT = { has_valid_civic = civic_sxx_pills_master }
+        }
+    }
+    sxx_pop_speed_3_add = 2
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        NOR = {
+            has_global_flag = sxx_resource_level_1
+            has_global_flag = sxx_resource_level_3
+        }
+        owner = {
+            has_valid_civic = civic_sxx_pills_master
+        }
+    }
+    sxx_pop_speed_3_add = 3
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        NOR = {
+            has_global_flag = sxx_resource_level_1
+            has_global_flag = sxx_resource_level_3
+        }
+        owner = {
+            has_valid_civic = civic_sxx_lingyao
+            NOT = { has_deficit = food }
+        }
+    }
+    sxx_pop_speed_3_add = 0.1
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_food_upkeep_add
+}
+
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_3
+    }
+    sxx_pop_speed_2_add = 0.1
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_stones_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_3
+        owner = {
+            NOT = { has_valid_civic = civic_sxx_pills_master }
+        }
+    }
+    sxx_pop_speed_3_add = 1
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_3
+        owner = {
+            has_valid_civic = civic_sxx_pills_master
+        }
+    }
+    sxx_pop_speed_3_add = 1.5
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_sxx_pills_upkeep_add
+}
+triggered_pop_group_modifier = {
+    potential = {
+        has_global_flag = sxx_resource_level_3
+        owner = {
+            has_valid_civic = civic_sxx_lingyao
+            NOT = { has_deficit = food }
+        }
+    }
+    sxx_pop_speed_3_add = 0.05
+    mult = modifier:pop_category_sxx_xiuxianzhe_$CAT$_food_upkeep_add
+}
+
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_1
+    }
+    sxx_other_1_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_1
+    }
+    sxx_other_1_die_add = 1
+    mult = value:sxx_pop_die_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_2
+    }
+    sxx_other_2_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_2
+    }
+    sxx_other_2_die_add = 1
+    mult = value:sxx_pop_die_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_3
+    }
+    sxx_other_3_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_3
+    }
+    sxx_other_3_die_add = 1
+    mult = value:sxx_pop_die_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_4
+    }
+    sxx_other_4_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_4
+    }
+    sxx_other_4_die_add = 1
+    mult = value:sxx_pop_die_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_5
+    }
+    sxx_other_5_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_5
+    }
+    sxx_other_5_die_add = 1
+    mult = value:sxx_pop_die_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_6
+    }
+    sxx_other_6_speed_add = 1
+    mult = value:sxx_pop_speed_value
+}
+triggered_pop_group_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_6
+    }
+    pop_category_sxx_xiuxianzhe_$CAT$_sxx_qiyun_produces_add = 0.05
+    mult = value:sxx_pop_speed_value
+}
+triggered_planet_modifier = {
+    potential = {
+        exists = owner
+        owner = {
+            sxx_country_can_cultivate = yes
+        }
+        has_trait = trait_sxx_state_6
+    }
+    sxx_other_6_die_add = 1
+    mult = value:sxx_pop_die_value
+}

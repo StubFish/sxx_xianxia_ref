@@ -1,0 +1,165 @@
+triggered_self_modifier = {
+    potential = { leader_class = commander sxx_leader_can_cultivate = yes }
+    leader_commanders_sxx_stones_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|stones|
+}
+triggered_self_modifier = {
+    potential = { leader_class = official sxx_leader_can_cultivate = yes }
+    leader_officials_sxx_stones_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|stones|
+}
+triggered_self_modifier = {
+    potential = { leader_class = scientist sxx_leader_can_cultivate = yes }
+    leader_scientists_sxx_stones_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|stones|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes }
+    sxx_speed_2_add = 0.25
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|stones|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes }
+    sxx_speed_2_rate = -0.05
+    mult = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_stones_ration_add|
+}
+
+triggered_self_modifier = {
+    potential = { leader_class = commander sxx_leader_can_cultivate = yes }
+    leader_commanders_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|pills|
+}
+triggered_self_modifier = {
+    potential = { leader_class = official sxx_leader_can_cultivate = yes }
+    leader_officials_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|pills|
+}
+triggered_self_modifier = {
+    potential = { leader_class = scientist sxx_leader_can_cultivate = yes }
+    leader_scientists_sxx_pills_upkeep_add = 0.2
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|pills|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes owner = { NOT = { has_valid_civic = civic_sxx_pills_master } } }
+    sxx_speed_3_add = 0.5
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|pills|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes owner = { has_valid_civic = civic_sxx_pills_master } }
+    sxx_speed_3_add = 0.75
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|pills|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes }
+    sxx_speed_3_rate = -0.1
+    sxx_foundation_add = -25
+    mult = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_pills_ration_add|
+}
+
+triggered_self_modifier = {
+    potential = { leader_class = commander sxx_leader_can_cultivate = yes }
+    leader_commanders_food_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|food|
+}
+triggered_self_modifier = {
+    potential = { leader_class = official sxx_leader_can_cultivate = yes }
+    leader_officials_food_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|food|
+}
+triggered_self_modifier = {
+    potential = { leader_class = scientist sxx_leader_can_cultivate = yes }
+    leader_scientists_food_upkeep_add = 1
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|food|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes }
+    sxx_speed_3_add = 0.1
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|food|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes }
+    sxx_foundation_add = 3
+    mult = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_food_ration_add|
+}
+
+triggered_self_modifier = {
+    potential = { leader_class = commander sxx_leader_can_cultivate = yes }
+    leader_commanders_sxx_xuesha_upkeep_add = 0.5
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|xuesha|
+}
+triggered_self_modifier = {
+    potential = { leader_class = official sxx_leader_can_cultivate = yes }
+    leader_officials_sxx_xuesha_upkeep_add = 0.5
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|xuesha|
+}
+triggered_self_modifier = {
+    potential = { leader_class = scientist sxx_leader_can_cultivate = yes }
+    leader_scientists_sxx_xuesha_upkeep_add = 0.5
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|xuesha|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes sxx_ghost_leader = no }
+    sxx_speed_1_add = 0.4
+    sxx_speed_3_add = 0.4
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|xuesha|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes sxx_ghost_leader = yes }
+    sxx_speed_1_add = 0.6
+    sxx_speed_3_add = 0.6
+    mult = value:sxx_leader_get_ration_mult|RESOURCE|xuesha|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes sxx_ghost_leader = no }
+    sxx_leader_age_max_monthly_change = 0.1
+    sxx_speed_3_rate = -0.04
+    sxx_foundation_add = -20
+    mult = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_xuesha_ration_add|
+}
+triggered_self_modifier = {
+    potential = { sxx_leader_can_cultivate = yes sxx_ghost_leader = yes }
+    sxx_leader_age_max_monthly_change = 0.15
+    sxx_speed_3_rate = -0.04
+    sxx_foundation_add = -20
+    mult = value:scripted_sxx_leader_modifier_add|MODIFIER|sxx_leader_xuesha_ration_add|
+}
+
+triggered_self_modifier = {
+    potential = {
+        leader_class = commander
+        owner = { has_edict = sxx_qiyun_circulation }
+    }
+    leader_commanders_sxx_qiyun_produces_add = 0.2
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = official
+        owner = { has_edict = sxx_qiyun_circulation }
+    }
+    leader_officials_sxx_qiyun_produces_add = 0.2
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = {
+        leader_class = scientist
+        owner = { has_edict = sxx_qiyun_circulation }
+    }
+    leader_scientists_sxx_qiyun_produces_add = 0.2
+    mult = value:sxx_leader_state_pow_time_factor
+}
+triggered_self_modifier = {
+    potential = { leader_class = commander }
+    leader_commanders_sxx_qiyun_upkeep_add = 0.05
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|qiyun|
+}
+triggered_self_modifier = {
+    potential = { leader_class = official }
+    leader_officials_sxx_qiyun_upkeep_add = 0.05
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|qiyun|
+}
+triggered_self_modifier = {
+    potential = { leader_class = scientist }
+    leader_scientists_sxx_qiyun_upkeep_add = 0.05
+    mult = value:sxx_leader_get_ration_mult_upkeep|RESOURCE|qiyun|
+}

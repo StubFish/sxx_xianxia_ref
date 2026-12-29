@@ -1,0 +1,366 @@
+sxx_button_practice_22_1_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 1 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_1_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_1_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_2_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 2 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_2_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_2_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_3_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 3 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_3_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_3_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_4_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 4 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_4_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_4_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_5_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 5 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_5_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_5_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_6_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 6 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_6_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_6_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_7_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 7 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_7_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_7_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_8_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 8 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_8_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_8_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_9_effect_0 = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value >= 9 } }
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			add_modifier = { modifier = sxx_practice_modifier_22_9_0 }
+			add_modifier = { modifier = sxx_practice_modifier_22_9_1 }
+		}
+	}
+}
+
+sxx_button_practice_22_1_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 1 } }
+	}
+	allow = {
+		from = {
+			custom_tooltip = {
+				fail_text = sxx_not_get_this_practice
+				has_country_flag = sxx_get_practice_22
+			}
+			sxx_get_practice_trigger = { NUM = 22 LEVEL = 0 STATE = 1 GONGFA = @sxx_practice_cost_t4_1 }
+		}
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 1 GONGFA = @sxx_practice_cost_t4_1 } }
+	}
+}
+
+sxx_button_practice_22_2_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 2 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 1 STATE = 1 GONGFA = @sxx_practice_cost_t4_2 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 2 GONGFA = @sxx_practice_cost_t4_2 } }
+	}
+}
+
+sxx_button_practice_22_3_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 3 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 2 STATE = 1 GONGFA = @sxx_practice_cost_t4_3 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 3 GONGFA = @sxx_practice_cost_t4_3 } }
+	}
+}
+
+sxx_button_practice_22_4_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 4 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 3 STATE = 2 GONGFA = @sxx_practice_cost_t4_4 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 4 GONGFA = @sxx_practice_cost_t4_4 } }
+	}
+}
+
+sxx_button_practice_22_5_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 5 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 4 STATE = 3 GONGFA = @sxx_practice_cost_t4_5 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 5 GONGFA = @sxx_practice_cost_t4_5 } }
+	}
+}
+
+sxx_button_practice_22_6_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 6 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 5 STATE = 4 GONGFA = @sxx_practice_cost_t4_6 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 6 GONGFA = @sxx_practice_cost_t4_6 } }
+	}
+}
+
+sxx_button_practice_22_7_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 7 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 6 STATE = 5 GONGFA = @sxx_practice_cost_t4_7 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 7 GONGFA = @sxx_practice_cost_t4_7 } }
+	}
+}
+
+sxx_button_practice_22_8_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 8 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 7 STATE = 6 GONGFA = @sxx_practice_cost_t4_8 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 8 GONGFA = @sxx_practice_cost_t4_8 } }
+	}
+}
+
+sxx_button_practice_22_9_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_practice_22 value < 9 } }
+	}
+	allow = {
+		from = { sxx_get_practice_trigger = { NUM = 22 LEVEL = 8 STATE = 7 GONGFA = @sxx_practice_cost_t4_9 } }
+	}
+
+	effect = {
+		from = { sxx_get_practice_effect = { NUM = 22 LEVEL = 9 GONGFA = @sxx_practice_cost_t4_9 } }
+	}
+}
+
+sxx_button_main_22_select_effect = {
+	potential = {
+		always = no
+		exists = event_target:sxx_leaderselector_Selected
+		event_target:sxx_leaderselector_Selected = {
+			owner = { is_same_value = from }
+			NOT = { has_trait = leader_trait_sxx_practice22 }
+		}
+	}
+	allow = {
+		event_target:sxx_leaderselector_Selected = {
+			NOT = { has_trait = leader_trait_sxx_practice_changing }
+		}
+	}
+
+	effect = {
+		event_target:sxx_leaderselector_Selected = {
+			if = {
+				limit = {
+					sxx_leader_has_practice = no
+				}
+				custom_tooltip = sxx_main_select_first_tooltip
+				sxx_leader_practice_select_effect = { NUM = 22 }
+			}
+			else = {
+				custom_tooltip = sxx_leader_change_practice_tooltip
+				add_trait = { trait = leader_trait_sxx_practice_changing }
+				hidden_effect = { leader_event = { id = sxx_practice.22 days = 1800 } }
+			}
+		}
+	}
+}
+
+sxx_button_main_22_selected_effect = {
+	potential = {
+		always = no
+		exists = event_target:sxx_leaderselector_Selected
+		event_target:sxx_leaderselector_Selected = {
+			owner = { is_same_value = from }
+			has_trait = leader_trait_sxx_practice22
+		}
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		tooltip = {
+			event_target:sxx_leaderselector_Selected = {
+				sxx_leader_practice_select_effect = { NUM = 22 }
+			}
+		}
+	}
+}
+
+sxx_button_22_all_select_effect = {
+	potential = {
+		from = { NOT = { check_variable = { which = sxx_main_select value = 22 } } }
+		NAND = {
+			exists = event_target:sxx_leaderselector_Selected
+			event_target:sxx_leaderselector_Selected = { owner = { is_same_value = from } }
+		}
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = sxx_main_select_tooltip
+		hidden_effect = {
+			from = {
+				every_owned_leader = {
+					limit = {
+						is_variable_set = sxx_leader_state
+						sxx_leader_has_practice = no
+					}
+					add_trait = { trait = leader_trait_sxx_practice22 }
+				}
+				set_variable = { which = sxx_main_select value = 22 }
+			}
+		}
+	}
+}
+
+sxx_button_22_all_selected_effect = {
+	potential = {
+		from = { check_variable = { which = sxx_main_select value = 22 } }
+		NAND = {
+			exists = event_target:sxx_leaderselector_Selected
+			event_target:sxx_leaderselector_Selected = { owner = { is_same_value = from } }
+		}
+	}
+	allow = {
+		always = yes
+	}
+
+	effect = {
+	}
+}

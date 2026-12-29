@@ -1,0 +1,8 @@
+resources = {
+    category = planet_sxx_$CENTER$_jielv_$LEVEL$s
+    produces = {
+        sxx_gongfa = 20
+        society_research = 200
+        inline_script = { script = sxx_jobs/sxx_bd/sxx_law/sxx_center/sxx_$CENTER$ }
+    }
+}

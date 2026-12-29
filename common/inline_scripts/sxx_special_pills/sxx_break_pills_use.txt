@@ -1,0 +1,23 @@
+name = sxx_leaderselector.pills.$PILLS$
+trigger = {
+    NOT = { is_variable_set = sxx_fairy_leader_state }
+    owner = { has_technology = tech_sxx_pill_$PILLS$ }
+    check_variable = { which = sxx_leader_state value = $STATE$ }
+}
+allow = {
+    owner = {
+        resource_stockpile_compare = { resource = sxx_pills value >= @sxx_pills_cost_t$STATE$_$RANK$ }
+    }
+    NOT = { has_trait = leader_trait_sxx_pill_$PILLS$ }
+    custom_tooltip = {
+        fail_text = sxx_leader_foundation_not_enough_tt
+        event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_after_pills|ADD|$FOUNDATION$| } }
+    }
+    hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+}
+owner = { add_resource = { sxx_pills = @sxx_pills_cost_t$STATE$_$RANK$ mult = -1 } }
+sxx_leader_change_value = { FOUNDATION = $FOUNDATION$ }
+add_trait = { trait = leader_trait_sxx_pill_$PILLS$ }
+hidden_effect = {
+    leader_event = { id = sxx_leaderselector.21 }
+}

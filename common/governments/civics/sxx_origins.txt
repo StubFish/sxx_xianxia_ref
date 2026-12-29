@@ -1,0 +1,448 @@
+origin_sxx_cultivator_family = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_cultivator_family.dds"
+	picture = GFX_origin_sxx_cultivator_family
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+		country_government_civic_points_add = 1
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_cultivator_family_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 150 #15
+	}
+}
+
+origin_sxx_taoyuan = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_taoyuan.dds"
+	picture = GFX_origin_sxx_taoyuan
+
+	starting_colony = pc_sxx_blessed_spot
+	habitability_preference = pc_sxx_blessed_spot
+	preferred_planet_class_neighbor = no
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_taoyuan_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 50
+	}
+}
+
+origin_sxx_yuhua = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_yuhua.dds"
+	picture = GFX_origin_sxx_yuhua
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		#civics = { NOT = { value = civic_fanatic_purifiers } }
+		# ethics = {
+		# 	NOR = {
+		# 		value = ethic_xenophobe
+		# 		value = ethic_fanatic_xenophobe
+		# 	}
+		# }
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_yuhua_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 50 #5
+	}
+}
+
+origin_sxx_abandoned_by_god = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_abandoned_by_god.dds"
+	picture = GFX_origin_sxx_abandoned_by_god
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_abandoned_by_god_effects"
+
+	traits = {
+		trait = trait_sxx_abg
+	}
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 50 #5
+	}
+}
+
+origin_sxx_heaven_fall = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_heaven_fall.dds"
+	picture = GFX_origin_sxx_heaven_fall
+
+	max_once_global = yes
+
+	playable = { always = no }
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_heaven_fall_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_system = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_system.dds"
+	picture = GFX_origin_sxx_system
+
+	playable = { always = no }
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_system_effects"
+
+	traits = {
+		trait = trait_sxx_zizhi1
+	}
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_scion = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_scion.dds"
+	picture = GFX_origin_sxx_scion
+
+	max_once_global = yes
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+		civics = {
+			NOT = {
+				value = civic_fanatic_purifiers
+			}
+		}
+		# ethics = {
+		# 	NOR = {
+		# 		value = ethic_egalitarian
+		# 		value = ethic_fanatic_egalitarian
+		# 	}
+		# }
+	}
+
+	modifier = {
+		#sxx_speed_base_mult = 2
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_scion_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 50
+	}
+}
+
+origin_sxx_bloodline = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_bloodline.dds"
+	picture = GFX_origin_sxx_bloodline
+
+	playable = { always = no }
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_bloodline_effects"
+
+	traits = {
+		trait = trait_sxx_bloodline
+	}
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 50
+	}
+}
+
+origin_sxx_wuxing = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_wuxing.dds"
+	picture = GFX_origin_sxx_wuxing
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_wuxing_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_mirror = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_mirror.dds"
+	picture = GFX_origin_sxx_mirror
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_mirror_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_time_lord = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_time_lord.dds"
+	picture = GFX_origin_sxx_time_lord
+
+	max_once_global = yes
+
+	initializers = { sxx_ancient_forbidden_area }
+
+	starting_colony = pc_gaia
+	habitability_preference = pc_gaia
+
+	possible = {
+		OR = {
+			authority = { value = auth_sxx_sect }
+			civics = { value = civic_sxx_sect }
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_time_lord_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_invincible = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_invincible.dds"
+	picture = GFX_origin_sxx_invincible
+
+	possible = {
+		OR = {
+			authority = {
+				OR = {
+					value = auth_sxx_sect
+					value = auth_sxx_buddhism
+				}
+			}
+			civics = {
+				OR = {
+					value = civic_sxx_sect
+					value = civic_sxx_buddhism
+				}
+			}
+		}
+	}
+
+	modifier = {
+	}
+
+	flags = { custom_start_screen }
+
+	description = "origin_tooltip_sxx_invincible_effects"
+
+	advanced_start = yes
+
+	random_weight = {
+		base = 0
+	}
+}
+
+origin_sxx_evil_invasion = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origin_sxx_evil_invasion.dds"
+
+	playable = {
+		always = no # Non-player origin
+	}
+
+	possible = {
+	}
+
+	modifier = {
+		pop_ethic_militarist_attraction_mult = 2
+		pop_ethic_xenophobe_attraction_mult = 2
+		pop_ethic_authoritarian_attraction_mult = 2
+	}
+
+	#description = origin_no_effect
+
+	random_weight = {
+		base = 0
+	}
+}

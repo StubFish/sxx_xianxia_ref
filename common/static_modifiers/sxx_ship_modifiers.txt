@@ -1,0 +1,378 @@
+sxx_ship_start_modifier = {
+	ship_damage_reduction_mult = 100
+	ship_target_weight_mult = -100
+}
+
+sxx_ship_xueseshilian_modifier = {
+	ship_fire_rate_mult = -100
+}
+
+sxx_ship_bodyman_modifier = {
+	ship_target_weight_mult = 0.5
+}
+
+sxx_cultivator_ship_modifier_3 = {
+	ship_shield_regen_add_static = 50 # 5%
+	ship_armor_regen_add_static = 20 # 2%
+	ship_hull_regen_add_static = 30 # 3%
+	immune_to_confuse = 1
+	immune_to_terrify = 1
+}
+
+sxx_cultivator_ship_modifier_3_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 2
+	ship_shield_mult = 2
+	ship_armor_mult = 2
+	ship_hull_mult = 2
+	ship_shield_regen_add_static = 100
+	ship_armor_regen_add_static = 40
+	ship_hull_regen_add_static = 60
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_4 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 9
+	ship_weapon_range_mult = 0.5
+	ship_shield_mult = 9
+	ship_armor_mult = 9
+	ship_hull_mult = 9
+	ship_shield_regen_add_static = 500 # 5%
+	ship_armor_regen_add_static = 200 # 2%
+	ship_hull_regen_add_static = 300 # 3%
+	ship_speed_mult = 1
+	ship_accuracy_add = 20
+	ship_tracking_add = 20
+	ship_evasion_add = 20
+	ship_hyperlane_range_add = 2
+	ship_sensor_range_add = 2
+	immune_to_confuse = 2
+	immune_to_terrify = 2
+}
+
+sxx_cultivator_ship_modifier_4_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 20
+	ship_shield_mult = 20
+	ship_armor_mult = 20
+	ship_hull_mult = 20
+	ship_shield_regen_add_static = 1000
+	ship_armor_regen_add_static = 400
+	ship_hull_regen_add_static = 600
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_5 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 99
+	ship_weapon_range_mult = 1.0
+	ship_shield_mult = 99
+	ship_armor_mult = 99
+	ship_hull_mult = 99
+	ship_shield_regen_add_static = 5000 # 5%
+	ship_armor_regen_add_static = 2000 # 2%
+	ship_hull_regen_add_static = 3000 # 3%
+	ship_speed_mult = 2
+	ship_interstellar_speed_mult = 0.5
+	ship_accuracy_add = 40
+	ship_tracking_add = 40
+	ship_evasion_add = 40
+	ship_hyperlane_range_add = 4
+	ship_sensor_range_add = 4
+	immune_to_confuse = 3
+	immune_to_terrify = 3
+}
+
+sxx_cultivator_ship_modifier_5_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 200
+	ship_shield_mult = 200
+	ship_armor_mult = 200
+	ship_hull_mult = 200
+	ship_shield_regen_add_static = 10000
+	ship_armor_regen_add_static = 4000
+	ship_hull_regen_add_static = 6000
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_6 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 999
+	ship_weapon_range_mult = 1.5
+	ship_shield_mult = 999
+	ship_armor_mult = 999
+	ship_hull_mult = 999
+	ship_shield_regen_add_static = 50000 # 5%
+	ship_armor_regen_add_static = 20000 # 2%
+	ship_hull_regen_add_static = 30000 # 3%
+	ship_speed_mult = 2
+	ship_interstellar_speed_mult = 1
+	ship_accuracy_add = 60
+	ship_tracking_add = 60
+	ship_evasion_add = 60
+	ship_windup_mult = -0.1
+	ship_ftl_jumpdrive_range_mult = 1.5
+	ship_jumpdrive_cooldown_mult = -0.5
+	ship_disengage_opportunities_add = 1
+	ship_hyperlane_range_add = 6
+	ship_sensor_range_add = 6
+	immune_to_confuse = 4
+	immune_to_terrify = 4
+}
+
+sxx_cultivator_ship_modifier_6_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 2000
+	ship_shield_mult = 2000
+	ship_armor_mult = 2000
+	ship_hull_mult = 2000
+	ship_shield_regen_add_static = 100000
+	ship_armor_regen_add_static = 40000
+	ship_hull_regen_add_static = 60000
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_7 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 9999
+	ship_weapon_range_mult = 2
+	ship_shield_mult = 9999
+	ship_armor_mult = 9999
+	ship_hull_mult = 9999
+	ship_shield_regen_add_static = 500000 # 5%
+	ship_armor_regen_add_static = 200000 # 2%
+	ship_hull_regen_add_static = 300000 # 3%
+	ship_speed_mult = 3
+	ship_interstellar_speed_mult = 2
+	ship_accuracy_add = 80
+	ship_tracking_add = 80
+	ship_evasion_add = 80
+	ship_windup_mult = -0.15
+	ship_ftl_jumpdrive_range_mult = 3
+	ship_jumpdrive_cooldown_mult = -0.75
+	ship_disengage_opportunities_add = 2
+	ship_hyperlane_range_add = 8
+	ship_sensor_range_add = 8
+	immune_to_confuse = 5
+	immune_to_terrify = 5
+}
+
+sxx_cultivator_ship_modifier_7_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 20000
+	ship_shield_mult = 20000
+	ship_armor_mult = 20000
+	ship_hull_mult = 20000
+	ship_shield_regen_add_static = 1000000
+	ship_armor_regen_add_static = 400000
+	ship_hull_regen_add_static = 600000
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_8 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 99999
+	ship_weapon_range_mult = 2.5
+	ship_shield_mult = 99999
+	ship_armor_mult = 99999
+	ship_hull_mult = 99999
+	ship_shield_regen_add_static = 5000000 # 5%
+	ship_armor_regen_add_static = 2000000 # 2%
+	ship_hull_regen_add_static = 3000000 # 3%
+	ship_speed_mult = 4
+	ship_interstellar_speed_mult = 4
+	ship_accuracy_add = 100
+	ship_tracking_add = 100
+	ship_evasion_add = 100
+	ship_windup_mult = -0.175
+	ship_ftl_jumpdrive_range_mult = 4.5
+	ship_jumpdrive_cooldown_mult = -0.875
+	ship_disengage_opportunities_add = 3
+	ship_hyperlane_range_add = 10
+	ship_sensor_range_add = 10
+	immune_to_confuse = 6
+	immune_to_terrify = 6
+}
+
+sxx_cultivator_ship_modifier_8_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 200000
+	ship_shield_mult = 200000
+	ship_armor_mult = 200000
+	ship_hull_mult = 200000
+	ship_shield_regen_add_static = 10000000
+	ship_armor_regen_add_static = 4000000
+	ship_hull_regen_add_static = 6000000
+	ship_speed_mult = 0.25
+}
+
+sxx_cultivator_ship_modifier_10 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 9999999
+	ship_weapon_range_mult = 3.5
+	ship_shield_mult = 9999999
+	ship_armor_mult = 9999999
+	ship_hull_mult = 9999999
+	ship_shield_regen_add_static = 500000000 # 5%
+	ship_armor_regen_add_static = 200000000 # 2%
+	ship_hull_regen_add_static = 300000000 # 3%
+	ship_speed_mult = 6
+	ship_interstellar_speed_mult = 16
+	ship_accuracy_add = 140
+	ship_tracking_add = 140
+	ship_evasion_add = 140
+	ship_windup_mult = -0.19375
+	ship_ftl_jumpdrive_range_mult = 7.5
+	ship_jumpdrive_cooldown_mult = -0.96875
+	ship_disengage_opportunities_add = 5
+	ship_hyperlane_range_add = 14
+	ship_sensor_range_add = 14
+	immune_to_confuse = 8
+	immune_to_terrify = 8
+}
+
+sxx_cultivator_ship_modifier_10_ex = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 20000000
+	ship_shield_mult = 20000000
+	ship_armor_mult = 20000000
+	ship_hull_mult = 20000000
+	ship_shield_regen_add_static = 1000000000
+	ship_armor_regen_add_static = 400000000
+	ship_hull_regen_add_static = 600000000
+	ship_speed_mult = 0.25
+}
+
+sxx_fairy_ship_ex_modifier = {
+	ship_fire_rate_mult = 18
+	ship_damage_reduction_mult = 100
+	ship_speed_reduction = -8
+	ship_interstellar_speed_mult = 9
+}
+
+sxx_fairy_ship_modifier_6 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 499
+	ship_weapon_range_mult = 1.5
+	ship_shield_mult = 499
+	ship_armor_mult = 499
+	ship_hull_mult = 499
+	ship_shield_regen_add_static = 25000 # 5%
+	ship_armor_regen_add_static = 10000 # 2%
+	ship_hull_regen_add_static = 15000 # 3%
+	ship_speed_mult = 3
+	ship_accuracy_add = 60
+	ship_tracking_add = 60
+	ship_evasion_add = 60
+	ship_hyperlane_range_add = 4
+	ship_sensor_range_add = 4
+}
+
+sxx_fairy_ship_modifier_7 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 1499
+	ship_weapon_range_mult = 1.75
+	ship_shield_mult = 1499
+	ship_armor_mult = 1499
+	ship_hull_mult = 1499
+	ship_shield_regen_add_static = 75000 # 5%
+	ship_armor_regen_add_static = 30000 # 2%
+	ship_hull_regen_add_static = 45000 # 3%
+	ship_speed_mult = 3.5
+	ship_accuracy_add = 70
+	ship_tracking_add = 70
+	ship_evasion_add = 70
+	ship_hyperlane_range_add = 5
+	ship_sensor_range_add = 5
+}
+
+sxx_fairy_ship_modifier_8 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 14999
+	ship_weapon_range_mult = 2.25
+	ship_shield_mult = 14999
+	ship_armor_mult = 14999
+	ship_hull_mult = 14999
+	ship_shield_regen_add_static = 750000 # 5%
+	ship_armor_regen_add_static = 300000 # 2%
+	ship_hull_regen_add_static = 450000 # 3%
+	ship_speed_mult = 4.5
+	ship_accuracy_add = 90
+	ship_tracking_add = 90
+	ship_evasion_add = 90
+	ship_hyperlane_range_add = 7
+	ship_sensor_range_add = 7
+}
+
+sxx_fairy_ship_modifier_9 = {
+	weapon_type_sxx_cultivator_weapon_damage_mult = 499999
+	ship_weapon_range_mult = 3
+	ship_shield_mult = 499999
+	ship_armor_mult = 499999
+	ship_hull_mult = 499999
+	ship_shield_regen_add_static = 25000000 # 5%
+	ship_armor_regen_add_static = 10000000 # 2%
+	ship_hull_regen_add_static = 15000000 # 3%
+	ship_speed_mult = 6
+	ship_accuracy_add = 120
+	ship_tracking_add = 120
+	ship_evasion_add = 120
+	ship_hyperlane_range_add = 10
+	ship_sensor_range_add = 10
+}
+
+sxx_leader_ship_modifier_attack = {
+	ship_weapon_damage = 1
+}
+sxx_leader_ship_modifier_fire_rate = {
+	ship_fire_rate_mult = 2 # 基础为200%
+}
+sxx_leader_ship_modifier_shield = {
+	ship_shield_add = 1
+}
+sxx_leader_ship_modifier_shield_regen = {
+	ship_shield_regen_add_perc = 100 # 100倍就是正确的每日了
+}
+sxx_leader_ship_modifier_armor = {
+	ship_armor_add = 1
+}
+sxx_leader_ship_modifier_armor_regen = {
+	ship_armor_regen_add_perc = 100
+}
+sxx_leader_ship_modifier_hull = {
+	ship_hull_add = 1
+}
+sxx_leader_ship_modifier_hull_regen = {
+	ship_hull_regen_add_perc = 100
+}
+sxx_leader_ship_modifier_damage_reduction_mult = {
+	ship_damage_reduction_mult = 1
+}
+sxx_leader_ship_modifier_damage_reduction_add = {
+	ship_damage_reduction_add = 1
+}
+sxx_leader_ship_modifier_base_speed = {
+	ship_base_speed_mult = 1
+}
+
+##################################################### 天灾 ####################################################################
+
+sxx_crisis_god_modifier_3 = {
+	ship_shield_regen_add_static = 10000000
+	ship_armor_regen_add_static = 10000000
+	ship_hull_regen_add_static = 10000000
+}
+
+sxx_crisis_god_modifier_4 = {
+	ship_shield_regen_add_static = 30000000
+	ship_armor_regen_add_static = 30000000
+	ship_hull_regen_add_static = 30000000
+}
+
+sxx_crisis_god_modifier_5 = {
+	ship_shield_regen_add_static = 100000000
+	ship_armor_regen_add_static = 100000000
+	ship_hull_regen_add_static = 100000000
+}
+
+sxx_taixuan_starbase_modifier = {
+	ship_shield_add = 8000
+	ship_armor_add = 8000
+	weapon_type_sxx_fairy_weapon_damage_mult = 100000
+	weapon_type_sxx_fairy_weapon_fire_rate_mult = 2.0
+	ship_weapon_range_mult = 10.0
+	ship_shield_mult = 100000
+	ship_armor_mult = 100000
+	ship_hull_mult = 100000
+	ship_shield_regen_add_perc = 0.10
+	ship_armor_regen_add_perc = 0.10
+	ship_hull_regen_add_perc = 0.10
+	ship_accuracy_add = 100
+	ship_tracking_add = 100
+	ship_evasion_add = 100
+}

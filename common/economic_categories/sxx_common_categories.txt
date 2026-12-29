@@ -1,0 +1,15 @@
+planet_sxx_keji_buildings = {
+	parent = planet_buildings
+
+	generate_mult_modifiers = {
+		produces
+		cost
+		upkeep
+	}
+	modifier_category = colony
+}
+
+decisions_sxx_lingmai = {
+	use_for_ai_budget = yes
+	parent = country
+}

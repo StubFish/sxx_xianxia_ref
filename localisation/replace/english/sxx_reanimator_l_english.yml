@@ -1,0 +1,5 @@
+﻿l_english:
+
+# civic_tooltip_reanimated_armies_effects: "§YMilitary Academy§! buildings will be replaced by §YFear Camp§!, providing £job_necromancer£ §YNecromancer§! positions and allowing recruitment of §YUndead Army§!. \n$job_necromancer_effect_desc$. \nKilled army has a chance to be resurrected as §YUndead Army§!. \nKilled organic star beast has a chance to be resurrected. \nMonks will become §YZombie§! after death."  #NT!
+#
+# civic_tooltip_permanent_employment_effects: "Can build £building£ §Y$building_posthumous_employment_center$§!\n$job_reassigner_effect_desc$\n\nAllows construction of £building£§Y$holding_reemployment_center$§! real estate\n\nDefeated organic star beasts have a chance to be resurrected. \nAfter a monk dies in training, he will become §YZombie§!."  #NT!

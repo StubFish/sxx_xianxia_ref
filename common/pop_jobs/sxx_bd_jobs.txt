@@ -1,0 +1,149 @@
+sxx_nc_kongwu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 1 CENTER = nc }
+}
+sxx_nc_kongwu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 2 CENTER = nc }
+}
+sxx_nc_kongwu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 3 CENTER = nc }
+}
+sxx_nc_kongwu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 4 CENTER = nc }
+}
+sxx_center_kongwu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 1 CENTER = center }
+}
+sxx_center_kongwu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 2 CENTER = center }
+}
+sxx_center_kongwu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 3 CENTER = center }
+}
+sxx_center_kongwu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = kongwu LEVEL = 4 CENTER = center }
+}
+
+sxx_nc_cibei_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 1 CENTER = nc }
+}
+sxx_nc_cibei_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 2 CENTER = nc }
+}
+sxx_nc_cibei_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 3 CENTER = nc }
+}
+sxx_nc_cibei_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 4 CENTER = nc }
+}
+sxx_center_cibei_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 1 CENTER = center }
+}
+sxx_center_cibei_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 2 CENTER = center }
+}
+sxx_center_cibei_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 3 CENTER = center }
+}
+sxx_center_cibei_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = cibei LEVEL = 4 CENTER = center }
+}
+
+sxx_nc_shanle_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 1 CENTER = nc }
+}
+sxx_nc_shanle_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 2 CENTER = nc }
+}
+sxx_nc_shanle_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 3 CENTER = nc }
+}
+sxx_nc_shanle_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 4 CENTER = nc }
+}
+sxx_center_shanle_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 1 CENTER = center }
+}
+sxx_center_shanle_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 2 CENTER = center }
+}
+sxx_center_shanle_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 3 CENTER = center }
+}
+sxx_center_shanle_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = shanle LEVEL = 4 CENTER = center }
+}
+
+sxx_nc_dayu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 1 CENTER = nc }
+}
+sxx_nc_dayu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 2 CENTER = nc }
+}
+sxx_nc_dayu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 3 CENTER = nc }
+}
+sxx_nc_dayu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 4 CENTER = nc }
+}
+sxx_center_dayu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 1 CENTER = center }
+}
+sxx_center_dayu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 2 CENTER = center }
+}
+sxx_center_dayu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 3 CENTER = center }
+}
+sxx_center_dayu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = dayu LEVEL = 4 CENTER = center }
+}
+
+sxx_nc_fennu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 1 CENTER = nc }
+}
+sxx_nc_fennu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 2 CENTER = nc }
+}
+sxx_nc_fennu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 3 CENTER = nc }
+}
+sxx_nc_fennu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 4 CENTER = nc }
+}
+sxx_center_fennu_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 1 CENTER = center }
+}
+sxx_center_fennu_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 2 CENTER = center }
+}
+sxx_center_fennu_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 3 CENTER = center }
+}
+sxx_center_fennu_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = fennu LEVEL = 4 CENTER = center }
+}
+
+sxx_nc_jielv_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 1 CENTER = nc }
+}
+sxx_nc_jielv_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 2 CENTER = nc }
+}
+sxx_nc_jielv_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 3 CENTER = nc }
+}
+sxx_nc_jielv_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 4 CENTER = nc }
+}
+sxx_center_jielv_1 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 1 CENTER = center }
+}
+sxx_center_jielv_2 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 2 CENTER = center }
+}
+sxx_center_jielv_3 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 3 CENTER = center }
+}
+sxx_center_jielv_4 = {
+    inline_script = { script = sxx_jobs/sxx_bd/sxx_bd_jobs LAW = jielv LEVEL = 4 CENTER = center }
+}

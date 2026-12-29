@@ -1,0 +1,2102 @@
+@sxx_t1_s_shield_armor = 100
+@sxx_t2_s_shield_armor = 200
+@sxx_t3_s_shield_armor = 400
+@sxx_t4_s_shield_armor = 800
+@sxx_t5_s_shield_armor = 1600
+@sxx_t6_s_shield_armor = 3200
+@sxx_t7_s_shield_armor = 6400
+@sxx_t8_s_shield_armor = 12800
+@sxx_t9_s_shield_armor = 25600
+
+@sxx_t1_s_shield_regen = 1
+@sxx_t2_s_shield_regen = 2
+@sxx_t3_s_shield_regen = 4
+@sxx_t4_s_shield_regen = 8
+@sxx_t5_s_shield_regen = 16
+@sxx_t6_s_shield_regen = 32
+@sxx_t7_s_shield_regen = 64
+@sxx_t8_s_shield_regen = 128
+@sxx_t9_s_shield_regen = 256
+
+@sxx_t1_s_hull = 20
+@sxx_t2_s_hull = 40
+@sxx_t3_s_hull = 80
+@sxx_t4_s_hull = 160
+@sxx_t5_s_hull = 320
+@sxx_t6_s_hull = 640
+@sxx_t7_s_hull = 1280
+@sxx_t8_s_hull = 2560
+@sxx_t9_s_hull = 5120
+
+@sxx_t1_m_shield_armor = 250
+@sxx_t2_m_shield_armor = 500
+@sxx_t3_m_shield_armor = 1000
+@sxx_t4_m_shield_armor = 2000
+@sxx_t5_m_shield_armor = 4000
+@sxx_t6_m_shield_armor = 8000
+@sxx_t7_m_shield_armor = 16000
+@sxx_t8_m_shield_armor = 32000
+@sxx_t9_m_shield_armor = 64000
+
+@sxx_t1_m_shield_regen = 2.5
+@sxx_t2_m_shield_regen = 5
+@sxx_t3_m_shield_regen = 10
+@sxx_t4_m_shield_regen = 20
+@sxx_t5_m_shield_regen = 40
+@sxx_t6_m_shield_regen = 80
+@sxx_t7_m_shield_regen = 160
+@sxx_t8_m_shield_regen = 320
+@sxx_t9_m_shield_regen = 640
+
+@sxx_t1_m_hull = 50
+@sxx_t2_m_hull = 100
+@sxx_t3_m_hull = 200
+@sxx_t4_m_hull = 400
+@sxx_t5_m_hull = 800
+@sxx_t6_m_hull = 1600
+@sxx_t7_m_hull = 3200
+@sxx_t8_m_hull = 6400
+@sxx_t9_m_hull = 12800
+
+@sxx_t1_l_shield_armor = 600
+@sxx_t2_l_shield_armor = 1200
+@sxx_t3_l_shield_armor = 2400
+@sxx_t4_l_shield_armor = 4800
+@sxx_t5_l_shield_armor = 9600
+@sxx_t6_l_shield_armor = 19200
+@sxx_t7_l_shield_armor = 38400
+@sxx_t8_l_shield_armor = 76800
+@sxx_t9_l_shield_armor = 153600
+
+@sxx_t1_l_shield_regen = 6
+@sxx_t2_l_shield_regen = 12
+@sxx_t3_l_shield_regen = 24
+@sxx_t4_l_shield_regen = 48
+@sxx_t5_l_shield_regen = 96
+@sxx_t6_l_shield_regen = 192
+@sxx_t7_l_shield_regen = 384
+@sxx_t8_l_shield_regen = 768
+@sxx_t9_l_shield_regen = 1536
+
+@sxx_t1_l_hull = 120
+@sxx_t2_l_hull = 240
+@sxx_t3_l_hull = 480
+@sxx_t4_l_hull = 960
+@sxx_t5_l_hull = 1920
+@sxx_t6_l_hull = 3840
+@sxx_t7_l_hull = 7680
+@sxx_t8_l_hull = 15360
+@sxx_t9_l_hull = 30720
+
+@sxx_armor_weapon_cost_s = 0.1
+@sxx_armor_stones_upkeep_s = 0.005
+
+@sxx_armor_weapon_cost_m = 0.2
+@sxx_armor_stones_upkeep_m = 0.01
+
+@sxx_armor_weapon_cost_l = 0.4
+@sxx_armor_stones_upkeep_l = 0.02
+
+@sxx_shield_weapon_cost_s = 0.05
+@sxx_shield_stones_upkeep_s = 0.0025
+
+@sxx_shield_weapon_cost_m = 0.1
+@sxx_shield_stones_upkeep_m = 0.005
+
+@sxx_shield_weapon_cost_l = 0.2
+@sxx_shield_stones_upkeep_l = 0.01
+
+@sxx_t1_weight = 10
+@sxx_t2_weight = 20
+@sxx_t3_weight = 40
+@sxx_t4_weight = 80
+@sxx_t5_weight = 160
+@sxx_t6_weight = 320
+@sxx_t7_weight = 640
+@sxx_t8_weight = 1280
+@sxx_t9_weight = 2560
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_1"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t1_s_shield_armor
+		ship_hull_add = @sxx_t1_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_ARMOR_1"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_1"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t1_m_shield_armor
+		ship_hull_add = @sxx_t1_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_ARMOR_1"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_1"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t1_l_shield_armor
+		ship_hull_add = @sxx_t1_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_ARMOR_1"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_2"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t2_s_shield_armor
+		ship_hull_add = @sxx_t2_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_ARMOR_2"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_2"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t2_m_shield_armor
+		ship_hull_add = @sxx_t2_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_ARMOR_2"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_2"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t2_l_shield_armor
+		ship_hull_add = @sxx_t2_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_ARMOR_2"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_3"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t3_s_shield_armor
+		ship_hull_add = @sxx_t3_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_ARMOR_3"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_3"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t3_m_shield_armor
+		ship_hull_add = @sxx_t3_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_ARMOR_3"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_3"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t3_l_shield_armor
+		ship_hull_add = @sxx_t3_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_ARMOR_3"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_4"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t4_s_shield_armor
+		ship_hull_add = @sxx_t4_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_ARMOR_4"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_4"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t4_m_shield_armor
+		ship_hull_add = @sxx_t4_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_ARMOR_4"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_4"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t4_l_shield_armor
+		ship_hull_add = @sxx_t4_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_ARMOR_4"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_5"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t5_s_shield_armor
+		ship_hull_add = @sxx_t5_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_ARMOR_5"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_5"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t5_m_shield_armor
+		ship_hull_add = @sxx_t5_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_ARMOR_5"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_5"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t5_l_shield_armor
+		ship_hull_add = @sxx_t5_l_hull
+	}
+
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_ARMOR_5"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_6"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t6_s_shield_armor
+		ship_hull_add = @sxx_t6_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_ARMOR_6"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_6"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t6_m_shield_armor
+		ship_hull_add = @sxx_t6_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_ARMOR_6"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_6"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t6_l_shield_armor
+		ship_hull_add = @sxx_t6_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_ARMOR_6"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_7"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t7_s_shield_armor
+		ship_hull_add = @sxx_t7_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_ARMOR_7"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_7"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t7_m_shield_armor
+		ship_hull_add = @sxx_t7_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_ARMOR_7"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_7"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t7_l_shield_armor
+		ship_hull_add = @sxx_t7_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_ARMOR_7"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_8"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t8_s_shield_armor
+		ship_hull_add = @sxx_t8_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_ARMOR_8"
+	upgrades_to = "SMALL_SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_8"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t8_m_shield_armor
+		ship_hull_add = @sxx_t8_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_ARMOR_8"
+	upgrades_to = "MEDIUM_SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_8"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t8_l_shield_armor
+		ship_hull_add = @sxx_t8_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_ARMOR_8"
+	upgrades_to = "LARGE_SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_ARMOR_9"
+	size = small
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t9_s_shield_armor
+		ship_hull_add = @sxx_t9_s_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_s
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_s
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_ARMOR_9"
+	size = medium
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t9_m_shield_armor
+		ship_hull_add = @sxx_t9_m_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_m
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_m
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_ARMOR_9"
+	size = large
+	icon = "GFX_ship_part_sxx_armor"
+	icon_frame = 1
+	power = 0
+	modifier = {
+		ship_armor_add = @sxx_t9_l_shield_armor
+		ship_hull_add = @sxx_t9_l_hull
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_ARMOR_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_armor_weapon_cost_l
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_armor_stones_upkeep_l
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_1"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -5
+	modifier = {
+		ship_shield_add = @sxx_t1_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t1_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SHIELD_1"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_1"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -10
+	modifier = {
+		ship_shield_add = @sxx_t1_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t1_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SHIELD_1"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_1"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -20
+	modifier = {
+		ship_shield_add = @sxx_t1_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t1_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_1" }
+	component_set = "SXX_SHIP_SHIELD_1"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_2"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 1
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 1
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t1_weight
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_2"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -10
+	modifier = {
+		ship_shield_add = @sxx_t2_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t2_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SHIELD_2"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_2"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -20
+	modifier = {
+		ship_shield_add = @sxx_t2_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t2_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SHIELD_2"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_2"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -40
+	modifier = {
+		ship_shield_add = @sxx_t2_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t2_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_2" }
+	component_set = "SXX_SHIP_SHIELD_2"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_3"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 2
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 2
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t2_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_3"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -15
+	modifier = {
+		ship_shield_add = @sxx_t3_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t3_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SHIELD_3"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_3"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -30
+	modifier = {
+		ship_shield_add = @sxx_t3_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t3_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SHIELD_3"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_3"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -60
+	modifier = {
+		ship_shield_add = @sxx_t3_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t3_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_3" }
+	component_set = "SXX_SHIP_SHIELD_3"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_4"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 4
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 4
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t3_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_4"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -20
+	modifier = {
+		ship_shield_add = @sxx_t4_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t4_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SHIELD_4"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_4"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -40
+	modifier = {
+		ship_shield_add = @sxx_t4_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t4_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SHIELD_4"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_4"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -80
+	modifier = {
+		ship_shield_add = @sxx_t4_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t4_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_4" }
+	component_set = "SXX_SHIP_SHIELD_4"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_5"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 8
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 8
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t4_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_5"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -25
+	modifier = {
+		ship_shield_add = @sxx_t5_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t5_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SHIELD_5"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_5"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -50
+	modifier = {
+		ship_shield_add = @sxx_t5_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t5_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SHIELD_5"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_5"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -100
+	modifier = {
+		ship_shield_add = @sxx_t5_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t5_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_5" }
+	component_set = "SXX_SHIP_SHIELD_5"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_6"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 16
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 16
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t5_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_6"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -30
+	modifier = {
+		ship_shield_add = @sxx_t6_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t6_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SHIELD_6"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_6"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -60
+	modifier = {
+		ship_shield_add = @sxx_t6_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t6_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SHIELD_6"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_6"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -120
+	modifier = {
+		ship_shield_add = @sxx_t6_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t6_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_6" }
+	component_set = "SXX_SHIP_SHIELD_6"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_7"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 32
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 32
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t6_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_7"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -35
+	modifier = {
+		ship_shield_add = @sxx_t7_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t7_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SHIELD_7"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_7"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -70
+	modifier = {
+		ship_shield_add = @sxx_t7_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t7_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SHIELD_7"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_7"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -140
+	modifier = {
+		ship_shield_add = @sxx_t7_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t7_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_7" }
+	component_set = "SXX_SHIP_SHIELD_7"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_8"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 64
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 64
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t7_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_8"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -40
+	modifier = {
+		ship_shield_add = @sxx_t8_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t8_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SHIELD_8"
+	upgrades_to = "SMALL_SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_8"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -80
+	modifier = {
+		ship_shield_add = @sxx_t8_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t8_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SHIELD_8"
+	upgrades_to = "MEDIUM_SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_8"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -160
+	modifier = {
+		ship_shield_add = @sxx_t8_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t8_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_8" }
+	component_set = "SXX_SHIP_SHIELD_8"
+	upgrades_to = "LARGE_SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 128
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 128
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t8_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "SMALL_SXX_SHIP_SHIELD_9"
+	size = small
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -45
+	modifier = {
+		ship_shield_add = @sxx_t9_s_shield_armor
+		ship_shield_regen_add_static = @sxx_t9_s_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_s
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_s
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "MEDIUM_SXX_SHIP_SHIELD_9"
+	size = medium
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -90
+	modifier = {
+		ship_shield_add = @sxx_t9_m_shield_armor
+		ship_shield_regen_add_static = @sxx_t9_m_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_m
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_m
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}
+
+utility_component_template = {
+	key = "LARGE_SXX_SHIP_SHIELD_9"
+	size = large
+	icon = "GFX_ship_part_sxx_shield"
+	icon_frame = 1
+	power = -180
+	modifier = {
+		ship_shield_add = @sxx_t9_l_shield_armor
+		ship_shield_regen_add_static = @sxx_t9_l_shield_regen
+	}
+
+	#size_restriction = { corvette destroyer cruiser battleship titan colossus juggernaut }
+	potential = {
+		from = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+	prerequisites = { "tech_sxx_lingshi_weapon_9" }
+	component_set = "SXX_SHIP_SHIELD_9"
+	resources = {
+		category = ship_components
+		cost = {
+			sxx_weapon = @sxx_shield_weapon_cost_l
+			mult = 256
+		}
+		upkeep = {
+			sxx_stones = @sxx_shield_stones_upkeep_l
+			mult = 256
+		}
+	}
+	ai_weight = {
+		weight = @sxx_t9_weight
+		
+	}
+}

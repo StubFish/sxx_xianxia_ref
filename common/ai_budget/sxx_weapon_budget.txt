@@ -1,0 +1,202 @@
+
+#################
+## Expenditure ##
+#################
+
+sxx_weapon_expenditure_buffer = { # Buffer, will not be spent
+    resource = sxx_weapon
+    type = expenditure
+    category = buffer
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 0.1
+    }
+}
+
+sxx_weapon_expenditure_megastructures = {
+    resource = sxx_weapon
+    type = expenditure
+    category = megastructures
+
+    potential = {
+        sxx_country_can_cultivate = yes
+        has_technology = tech_sxx_star_furnace
+    }
+
+    weight = {
+        weight = 0.2
+    }
+
+    desired_min = {
+        base = 1000
+    }
+    desired_max = {
+        base = 1200
+    }
+}
+
+sxx_weapon_expenditure_terraforming = {
+    resource = sxx_weapon
+    type = expenditure
+    category = terraforming
+
+    potential = {
+        sxx_country_can_cultivate = yes
+        has_technology = tech_sxx_blessed_spot
+    }
+
+    weight = {
+        weight = 0.2
+    }
+
+    desired_min = {
+        base = 250
+    }
+    desired_max = {
+        base = 500
+    }
+}
+
+sxx_weapon_expenditure_buildings = {
+    resource = sxx_weapon
+    type = expenditure
+    category = planets
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 0.2
+        modifier = {
+            factor = 2
+            years_passed <= 5
+        }
+        modifier = {
+            factor = 2
+            years_passed <= 10
+        }
+        modifier = {
+            factor = 2
+            years_passed <= 20
+        }
+    }
+
+    desired_min = {
+        base = 50
+    }
+    desired_max = {
+        base = 10000
+    }
+}
+
+sxx_weapon_expenditure_ships = {
+    resource = sxx_weapon
+    type = expenditure
+    category = ships
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 0.6
+
+        # spend more alloys building ships while at war
+        modifier = {
+            factor = 2
+            OR = {
+                recently_lost_war = yes
+                is_at_war = yes
+            }
+        }
+
+        # If we want to colonize and are at peace then prio that
+        modifier = {
+            factor = 0.25
+            AND = {
+                ai_colonize_plans > 0
+                is_at_war = no
+            }
+        }
+
+        # spend less alloys on ships if over capacity
+        modifier = {
+            factor = 0.5
+            used_naval_capacity_percent >= 1.0
+        }
+
+        modifier = {
+            factor = 5
+            used_naval_capacity_percent < 1.0
+            OR = {
+                any_neighbor_country = {
+                    has_ascension_perk = ap_become_the_crisis
+                }
+                any_country = {
+                    is_crisis_faction = yes
+                }
+            }
+        }
+    }
+}
+
+sxx_weapon_expenditure_ship_upgrades = {
+    resource = sxx_weapon
+    type = expenditure
+    category = ship_upgrades
+
+    potential = {
+        sxx_country_can_cultivate = yes
+        is_at_war = no
+        any_owned_fleet = {
+            controller = { is_same_value = root }
+            can_be_upgraded = yes
+        }
+    }
+
+    weight = {
+        weight = 0.2
+
+        # spend more on ship upgrades if at capacity
+        modifier = {
+            factor = 2.5
+            used_naval_capacity_percent >= 1.0
+        }
+    }
+}
+
+############
+## Upkeep ##
+############
+sxx_weapon_upkeep_buffer = {	# Buffer, will not be spent
+    resource = sxx_weapon
+    type = upkeep
+    category = buffer
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 0.01
+    }
+}
+
+sxx_weapon_upkeep_country = { # Covers most other things. Note: each category opts into using this pool via ai_use_parent_for_resources_upkeep in the category
+    resource = sxx_weapon
+    type = upkeep
+    category = country
+
+    potential = {
+        sxx_country_can_cultivate = yes
+    }
+
+    weight = {
+        weight = 0.5
+    }
+}

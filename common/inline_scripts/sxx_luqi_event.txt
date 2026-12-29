@@ -1,0 +1,35 @@
+option = {
+    name = sxx_luqi_$LEVEL$_$NUM$
+    trigger = {
+        has_trait = leader_trait_sxx_fuzhong
+        sxx_leader_has_luqi = no
+        owner = {
+            check_variable = { which = sxx_mirror_level value >= $MIRROR$ }
+            has_country_flag = sxx_country_can_use_luqi_$LEVEL$_$NUM$
+        }
+    }
+    allow = {
+        custom_tooltip = {
+            fail_text = sxx_luqi_not_enough_tt
+            owner = { check_variable = { which = sxx_luqi_amount value >= $AMOUNT$ } }
+        }
+        hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+    }
+    custom_tooltip = sxx_luqi_amount_tt
+    owner = { sxx_luqi_change_effect = { AMOUNT = -$AMOUNT$ } }
+    if = {
+        limit = {
+            sxx_bd_leader = yes
+        }
+        custom_tooltip = sxx_luqi_$LEVEL$_$NUM$_modifier_bd_tt
+    }
+    else = {
+        custom_tooltip = sxx_luqi_$LEVEL$_$NUM$_modifier_tt
+    }
+    hidden_effect = {
+        set_leader_flag = sxx_luqi_$LEVEL$_$NUM$
+        owner = {
+            remove_country_flag = sxx_country_can_use_luqi_$LEVEL$_$NUM$
+        }
+    }
+}

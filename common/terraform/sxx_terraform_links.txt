@@ -1,0 +1,275 @@
+terraform_link = {
+	from = pc_continental
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_ocean
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_tropical
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_arctic
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_alpine
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_tundra
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_desert
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_arid
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_savannah
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 7200
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_gaia
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 3600
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}
+
+terraform_link = {
+	from = pc_nuked
+	to = pc_sxx_blessed_spot
+
+	resources = {
+		category = terraforming
+
+		cost = {
+			energy = 5000
+			sxx_stones = 2500
+			sxx_weapon = 250
+		}
+	}
+
+	duration = 10800
+
+	condition = {
+		has_technology = tech_sxx_blessed_spot
+		has_technology = tech_climate_restoration
+	}
+
+	ai_weight = {
+		weight = 10000
+	}
+}

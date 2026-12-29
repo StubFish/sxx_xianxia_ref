@@ -1,0 +1,165 @@
+sxx_leader_is_potential_depletion = {
+	has_leader_flag = sxx_potential_depletion
+}
+
+is_sxx_fairy_leader = {
+	always = no
+	#custom_tooltip = {
+	#	text = text_sxx_pop_is_fairy
+	#	OR = {
+	#		has_pop_group_flag = sxx_zhenxian
+	#		has_pop_group_flag = sxx_xianwang
+	#		has_pop_group_flag = sxx_xiandi
+	#	}
+	#}
+}
+
+is_sxx_fairy_leader = {
+	custom_tooltip = {
+		text = text_sxx_pop_is_fairy
+		check_variable = { which = sxx_leader_state value >= 10 }
+		check_variable = { which = sxx_leader_state value <= 12 }
+	}
+}
+
+is_sxx_cultivable_cultivator = {
+	custom_tooltip = {
+		text = text_is_sxx_cultivable_cultivator
+		is_variable_set = sxx_leader_state
+		#NOR = {
+		#	has_trait = trait_hive_mind
+		#	AND = {
+		#		has_trait = trait_machine_unit
+		#		owner = {
+		#			#is_individual_machine = no#
+		#			NAND = {
+		#				founder_species = {
+		#					is_archetype = MACHINE
+		#				}
+		#				NOT = { has_ethic = ethic_gestalt_consciousness }
+		#			}
+		#		}
+		#	}
+		#	AND = {
+		#		has_trait = trait_mechanical
+		#		owner = {
+		#			NOT = { has_country_flag = synthetic_empire }
+		#			NAND = {
+		#				sxx_country_can_use_kuilei = yes
+		#				has_ascension_perk = ap_sxx_robot_cultivable
+		#				has_policy_flag = ai_full_rights
+		#			}
+		#		}
+		#	}
+		#}
+		#is_sapient = yes
+		#can_think = yes
+	}
+}
+
+#is_sxx_robot_not_cultivable = {
+#	has_trait = trait_mechanical
+#	owner = {
+#		NAND = {
+#			sxx_country_can_use_kuilei = yes
+#			has_ascension_perk = ap_sxx_robot_cultivable
+#			has_policy_flag = ai_full_rights
+#		}
+#		is_individual_machine = no
+#	}
+#}
+
+is_sxx_cultivable = {
+	custom_tooltip = {
+		text = text_is_sxx_cultivable
+		NOR = {
+			has_trait = trait_hive_mind
+			AND = {
+				OR = {
+					has_trait = trait_mechanical
+					has_trait = trait_machine_unit
+				}
+				owner = {
+					NAND = {
+						has_ascension_perk = ap_sxx_robot_cultivable
+						has_policy_flag = ai_full_rights
+					}
+					# NOR = {
+					# 	has_country_flag = synthetic_empire
+					# 	#is_individual_machine = yes#
+					# 	AND = {
+					# 		founder_species = {
+					# 			is_archetype = MACHINE
+					# 		}
+					# 		NOT = { has_ethic = ethic_gestalt_consciousness }
+					# 	}
+					# 	AND = {
+					# 		sxx_country_can_use_kuilei = yes
+					# 		has_ascension_perk = ap_sxx_robot_cultivable
+					# 		has_policy_flag = ai_full_rights
+					# 	}
+					# }
+				}
+			}
+		}
+		is_sapient = yes
+		can_think = yes
+	}
+}
+
+# prev.owner = country
+is_sxx_cultivable_species = {
+	custom_tooltip = {
+		text = text_is_sxx_cultivable
+		NOR = {
+			has_trait = trait_hive_mind
+			AND = {
+				OR = {
+					has_trait = trait_mechanical
+					has_trait = trait_machine_unit
+				}
+				prev.owner = {
+					NAND = {
+						has_ascension_perk = ap_sxx_robot_cultivable
+						has_policy_flag = ai_full_rights
+					}
+					# NOR = {
+					# 	has_country_flag = synthetic_empire
+					# 	#is_individual_machine = yes#
+					# 	AND = {
+					# 		founder_species = {
+					# 			is_archetype = MACHINE
+					# 		}
+					# 		NOT = { has_ethic = ethic_gestalt_consciousness }
+					# 	}
+					# 	AND = {
+					# 		sxx_country_can_use_kuilei = yes
+					# 		has_ascension_perk = ap_sxx_robot_cultivable
+					# 		has_policy_flag = ai_full_rights
+					# 	}
+					# }
+				}
+			}
+		}
+		is_sapient = yes
+		can_think = yes
+	}
+}
+
+is_sxx_cultivable_mortal = {
+	sxx_species_is_not_under_state_1 = no
+	is_sxx_cultivable = yes
+}
+
+sxx_leader_can_get_daolv = {
+	NOR = {
+		species = {
+			OR = {
+				has_trait = trait_mechanical
+				has_trait = trait_machine_unit
+			}
+		}
+		is_variable_set = sxx_daolv_months
+		has_trait = leader_trait_sxx_lost_daolv
+	}
+}

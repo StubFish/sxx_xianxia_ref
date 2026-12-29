@@ -1,0 +1,118 @@
+﻿l_english:
+
+ tech_sxx_array_juling:0"Spirit Gathering Formation"
+ tech_sxx_array_juling_desc:0"Array patterns that draw in ambient spirit energy from across the vast reaches of space."
+ unlock_sxx_planet_array:0"§HUnlocks planetary formation:§! Spirit Gathering Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_JULING_TITLE:0"§HUnlocks planetary formation:§! Spirit Gathering Formation"
+ TECH_UNLOCK_SXX_ARRAY_JULING_DESC:0"$sxx_array_juling_desc$"
+
+ sxx_array_juling:0"Planetary Formation: Spirit Gathering Formation"
+ sxx_array_juling_desc:0"A planetary formation that gathers the spirit energy of heaven and earth, raising the planet's spirit energy density and accelerating cultivation."
+ sxx_array_juling_2:0"$sxx_array_juling$"
+ sxx_array_juling_2_desc:0"$sxx_array_juling_desc$"
+
+ tech_sxx_array_huzong:0"Grand Sect Guardian Formation"
+ tech_sxx_array_huzong_desc:0"By simultaneously activating defensive array patterns across the globe, we can raise a planet-wide spiritual barrier."
+ unlock_sxx_array_huzong:0"§HUnlocks planetary formation:§! Grand Sect Guardian Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_HUZONG_TITLE:0"§HUnlocks planetary formation:§! Grand Sect Guardian Formation"
+ TECH_UNLOCK_SXX_ARRAY_HUZONG_DESC:0"$sxx_array_huzong_desc$"
+
+ sxx_array_huzong:0"Planetary Formation: Grand Sect Guardian Formation"
+ sxx_array_huzong_desc:0"A grand formation shrouding the planet's surface, isolating it from outside attacks."
+ sxx_array_huzong_2:0"$sxx_array_huzong$"
+ sxx_array_huzong_2_desc:0"$sxx_array_huzong_desc$"
+
+ tech_sxx_array_yangchun:0"Warm Spring Formation"
+ tech_sxx_array_yangchun_desc:0"By studying the mysteries of vitality in all living things, we can evoke the power of warm spring through a formation."
+ unlock_sxx_array_yangchun:0"§HUnlocks planetary formation:§! Warm Spring Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_YANGCHUN_TITLE:0"§HUnlocks planetary formation:§! Warm Spring Formation"
+ TECH_UNLOCK_SXX_ARRAY_YANGCHUN_DESC:0"$sxx_array_yangchun_desc$"
+
+ sxx_array_yangchun:0"Planetary Formation: Warm Spring Formation"
+ sxx_array_yangchun_desc:0"The formation radiates the power of warm spring, filling the planet with boundless vitality."
+ sxx_array_yangchun_2:0"$sxx_array_yangchun$"
+ sxx_array_yangchun_2_desc:0"$sxx_array_yangchun_desc$"
+
+ tech_sxx_array_ningshen:0"Spirit Condensation Formation"
+ tech_sxx_array_ningshen_desc:0"By studying the formation's effect on the sea of consciousness, we can use it to stimulate the mind and sharpen focus."
+ unlock_sxx_array_ningshen:0"§HUnlocks planetary formation:§! Spirit Condensation Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_NINGSHEN_TITLE:0"§HUnlocks planetary formation:§! Spirit Condensation Formation"
+ TECH_UNLOCK_SXX_ARRAY_NINGSHEN_DESC:0"$sxx_array_ningshen_desc$"
+
+ sxx_array_ningshen:0"Planetary Formation: Spirit Condensation Formation"
+ sxx_array_ningshen_desc:0"The formation's fluctuations wash over the sea of consciousness, sharpening focus."
+ sxx_array_ningshen_2:0"$sxx_array_ningshen$"
+ sxx_array_ningshen_2_desc:0"$sxx_array_ningshen_desc$"
+
+ tech_sxx_array_dihuo:0"Earth Fire Formation"
+ tech_sxx_array_dihuo_desc:0"We can use a grand formation to draw up the planet's subterranean fire."
+ unlock_sxx_array_dihuo:0"§HUnlocks planetary formation:§! Earth Fire Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_DIHUO_TITLE:0"§HUnlocks planetary formation:§! Earth Fire Formation"
+ TECH_UNLOCK_SXX_ARRAY_DIHUO_DESC:0"$sxx_array_dihuo_desc$"
+
+ sxx_array_dihuo:0"Planetary Formation: Earth Fire Formation"
+ sxx_array_dihuo_desc:0"The grand formation draws forth subterranean fire, improving alchemy and artificing efficiency."
+ sxx_array_dihuo_2:0"$sxx_array_dihuo$"
+ sxx_array_dihuo_2_desc:0"$sxx_array_dihuo_desc$"
+
+ tech_sxx_array_xueling:0"Blood Spirit Formation"
+ tech_sxx_array_xueling_desc:0"By studying how formations influence blood qi, we can sharply raise our efficiency in using blood qi."
+ unlock_sxx_array_xueling:0"§HUnlocks planetary formation:§! Blood Spirit Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_XUELING_TITLE:0"§HUnlocks planetary formation:§! Blood Spirit Formation"
+ TECH_UNLOCK_SXX_ARRAY_XUELING_DESC:0"$sxx_array_xueling_desc$"
+
+ sxx_array_xueling:0"Planetary Formation: Blood Spirit Formation"
+ sxx_array_xueling_desc:0"The Blood Spirit grand formation covering the entire planet constantly monitors its cultivators. The moment one dies, the formation converts them into rich blood qi, wasting nothing."
+ sxx_array_xueling_2:0"$sxx_array_xueling$"
+ sxx_array_xueling_2_desc:0"$sxx_array_xueling_desc$"
+
+ tech_sxx_array_huasheng:0"Heavenly Origin Transformation Formation"
+ tech_sxx_array_huasheng_desc:0"By studying how to draw others' vital essence through a formation and return it to oneself, we can extend our own lifespan."
+ unlock_sxx_array_huasheng:0"§HUnlocks planetary formation:§! Heavenly Origin Transformation Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_HUASHENG_TITLE:0"§HUnlocks planetary formation:§! Heavenly Origin Transformation Formation"
+ TECH_UNLOCK_SXX_ARRAY_HUASHENG_DESC:0"$sxx_array_huasheng_desc$"
+
+ sxx_array_huasheng:0"Planetary Formation: Heavenly Origin Transformation Formation"
+ sxx_array_huasheng_desc:0"The grand formation drains the life force of every mortal on the planet to nourish cultivators' foundations. The price—a few decades of mortal lifespan—is utterly trivial."
+ sxx_array_huasheng_2:0"$sxx_array_huasheng$"
+ sxx_array_huasheng_2_desc:0"$sxx_array_huasheng_desc$"
+
+ tech_sxx_array_lianxin:0"Cold Moon Heart-Tempering Formation"
+ tech_sxx_array_lianxin_desc:0"Having devised a way to build a cold-moon illusion through a formation, our cultivators can undergo the baptism of cold moon power at any time."
+ unlock_sxx_array_lianxin:0"§HUnlocks planetary formation:§! Cold Moon Heart-Tempering Formation"
+
+ TECH_UNLOCK_SXX_ARRAY_LIANXIN_TITLE:0"§HUnlocks planetary formation:§! Cold Moon Heart-Tempering Formation"
+ TECH_UNLOCK_SXX_ARRAY_LIANXIN_DESC:0"$sxx_array_lianxin_desc$"
+
+ sxx_array_lianxin:0"Planetary Formation: Cold Moon Heart-Tempering Formation"
+ sxx_array_lianxin_desc:0"Under the formation, cultivators may enter the frost-sky cold-moon illusion at will, tempering their souls with the power of the Taiyin cold moon until their Dao heart shines clear."
+ sxx_array_lianxin_2:0"$sxx_array_lianxin$"
+ sxx_array_lianxin_2_desc:0"$sxx_array_lianxin_desc$"
+
+ decision_sxx_array:0"Planetary Formation"
+ decision_sxx_array_desc:0"A formation covering the entire planet."
+ decision_sxx_array_2:0"Planetary Formation: Composite"
+ decision_sxx_array_2_desc:0"Layer another formation onto the existing planetary formation."
+ decision_sxx_array_tooltip:0"Set §Yplanetary formation§!"
+ sxx_planet_array_set_cd_tooltip:0"§RChanging the planetary formation requires a 1-year cooldown before it can be changed again§!"
+ sxx_planet_array_event_ongoing_tooltip:0"§RSetting planetary formation§!"
+ fail_text_sxx_planet_can_set_array:0"The planet needs £job_sxx_array_master£§Y$job_sxx_array_master_plural$§! or £building£§Y$building_sxx_keji_zhenfa$§!"
+
+ sxx_event.120.name:0"$decision_sxx_array$"
+ sxx_event.120.desc:0"We will reconfigure our planetary formation.\n\nA planetary formation's effect scales with §Y$mod_sxx_array_strength_add$§! on the planet, and some formations are less effective for high-realm leaders."
+ sxx_event.120.a:0"Spirit Gathering Formation"
+ sxx_event.120.b:0"Grand Sect Guardian Formation"
+ sxx_event.120.c:0"Warm Spring Formation"
+ sxx_event.120.d:0"Spirit Condensation Formation"
+ sxx_event.120.e:0"Earth Fire Formation"
+ sxx_event.120.f:0"Blood Spirit Formation"
+ sxx_event.120.1:0"Heavenly Origin Transformation Formation"
+ sxx_event.120.2:0"Cold Moon Heart-Tempering Formation"
+ sxx_event.120.close:0"Not now"

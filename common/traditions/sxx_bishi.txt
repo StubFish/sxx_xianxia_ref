@@ -1,0 +1,88 @@
+########################################### 避世 ##############################################
+
+tr_sxx_bishi_adopt = {
+    possible = {
+        sxx_country_can_cultivate = yes
+    }
+    on_enabled = {
+        hidden_effect = {
+        }
+    }
+    #unlocks_agenda = agenda_genetic_pursuit
+    modifier = {
+        leaders_produces_mult = 0.1
+    }
+}
+
+tr_sxx_bishi_finish = {
+    on_enabled = {
+        hidden_effect = {
+            set_country_flag = sxx_extra_daofa_pick
+        }
+    }
+    modifier = {
+        planet_sxx_xiuxian_jobs_produces_mult = 0.2
+        ascension_perks_add = 1
+    }
+    custom_tooltip_with_modifiers = tr_sxx_bishi_finish_desc
+
+    tradition_swap = {
+        inherit_icon = yes
+        inherit_name = yes
+        trigger = {
+            is_sxx_buddhism = yes
+        }
+        on_enabled = {
+            hidden_effect = { country_event = { id = sxx_event.26 } }
+        }
+        modifier = {
+            planet_sxx_xiuxian_jobs_produces_mult = 0.2
+            ascension_perks_add = 1
+        }
+        custom_tooltip_with_modifiers = tr_sxx_bishi_finish_desc_bd
+        weight = {
+            factor = 1
+        }
+    }
+}
+
+tr_sxx_bishi_qingxiu = {
+    modifier = {
+        sxx_speed_mult = 0.1
+        sxx_pop_speed_mult = 0.1
+        sxx_pop_die_chance_mult = -0.2
+    }
+}
+
+tr_sxx_bishi_yuanzhe = {
+    modifier = {
+        sxx_leader_initial_talent = 6
+        sxx_leader_initial_comp = 3
+    }
+    custom_tooltip_with_modifiers = tr_sxx_bishi_yuanzhe_desc
+}
+
+tr_sxx_bishi_hongchen = {
+    possible = {
+        has_tradition = tr_sxx_bishi_qingxiu
+    }
+    modifier = {
+        sxx_pd_breaking_chance_mult = 0.3
+        sxx_leader_law_exp_extra_gain = 0.1
+    }
+}
+
+tr_sxx_bishi_lundao = {
+    possible = {
+        has_tradition = tr_sxx_bishi_qingxiu
+    }
+    custom_tooltip = tr_sxx_bishi_lundao_desc
+}
+
+tr_sxx_bishi_lingmai = {
+    possible = {
+        has_tradition = tr_sxx_bishi_yuanzhe
+    }
+    # Improved Organic Pop Assembly from Clone Vats
+    custom_tooltip_with_modifiers = tr_sxx_bishi_lingmai_desc
+}

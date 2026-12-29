@@ -1,0 +1,1002 @@
+@high = 16
+@med = 8
+@low = 4
+
+@high_rare = 0.5
+@mid_rare = 0.25
+@low_rare = 0.1
+
+@sxx_high = 4
+@sxx_med = 2
+@sxx_low = 1
+
+@sxx_high_rare = 0.4
+@sxx_med_rare = 0.2
+@sxx_low_rare = 0.1
+
+@planet_type_bonus = 1.5
+@blessed_factor = 0
+@gaia_factor = 2
+@nuked_factor = 0.5
+
+###########################################################################################################################################
+
+#d_sxx_quanyan = {
+#	icon = d_forceful_winds
+#	is_for_colonizable = yes
+#
+#	category = deposit_cat_rare
+#	use_weights_for_terraforming_swap_types = no
+#	should_swap_deposit_on_terraforming = no
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	planet_modifier = {
+#		sxx_speed_1_add = 0.5
+#		sxx_break_success_chance_mult = 0.01
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_high_rare
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#}
+#
+#d_sxx_honglu = {
+#	icon = d_sxx_honglu
+#	is_for_colonizable = yes
+#
+#	category = deposit_cat_rare
+#	use_weights_for_terraforming_swap_types = no
+#	should_swap_deposit_on_terraforming = no
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = owner
+#			owner = {
+#				sxx_country_can_cultivate = yes
+#			}
+#		}
+#		modifier = {
+#			job_sxx_pills_maker_add = 1
+#			job_sxx_weapon_maker_add = 1
+#		}
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_high_rare
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#}
+
+d_sxx_yuelan = {
+	icon = d_venomous_insects_blocker
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+	use_weights_for_terraforming_swap_types = no
+	should_swap_deposit_on_terraforming = no
+
+	potential = {
+		can_generate_lingmai = yes
+	}
+
+	planet_modifier = {
+		sxx_cultivator_spawn_chance_mult = 0.2
+	}
+
+	drop_weight = {
+		weight = @sxx_high_rare
+		modifier = {
+			factor = @gaia_factor
+			is_planet_class = pc_gaia
+		}
+		modifier = {
+			factor = @nuked_factor
+			is_planet_class = pc_nuked
+		}
+		modifier = {
+			factor = @blessed_factor
+			is_planet_class = pc_sxx_blessed_spot
+		}
+	}
+}
+
+d_sxx_guzhen = {
+	icon = default_blocker
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+	use_weights_for_terraforming_swap_types = no
+	should_swap_deposit_on_terraforming = no
+
+	potential = {
+		can_generate_lingmai = yes
+	}
+
+	planet_modifier = {
+		sxx_array_strength_mult = 0.1
+	}
+
+	drop_weight = {
+		weight = @sxx_high_rare
+		modifier = {
+			factor = @gaia_factor
+			is_planet_class = pc_gaia
+		}
+		modifier = {
+			factor = @nuked_factor
+			is_planet_class = pc_nuked
+		}
+		modifier = {
+			factor = @blessed_factor
+			is_planet_class = pc_sxx_blessed_spot
+		}
+	}
+}
+
+#d_sxx_yaoshou = {
+#	icon = d_titanic_life_blocker
+#	is_for_colonizable = yes
+#
+#	category = deposit_cat_rare
+#	use_weights_for_terraforming_swap_types = no
+#	should_swap_deposit_on_terraforming = no
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	planet_modifier = {
+#		planet_max_districts_add = -1
+#		sxx_speed_extra_mult = 0.05
+#		sxx_normal_die_chance_mult = 0.05
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_high_rare
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#}
+
+d_sxx_tianlei = {
+	icon = d_tempestous_mountain
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+	use_weights_for_terraforming_swap_types = no
+	should_swap_deposit_on_terraforming = no
+
+	potential = {
+		can_generate_lingmai = yes
+	}
+
+	planet_modifier = {
+		planet_max_districts_add = -1
+		sxx_pd_breaking_chance_mult = 0.1
+	}
+
+	drop_weight = {
+		weight = @sxx_high_rare
+		modifier = {
+			factor = @gaia_factor
+			is_planet_class = pc_gaia
+		}
+		modifier = {
+			factor = @nuked_factor
+			is_planet_class = pc_nuked
+		}
+		modifier = {
+			factor = @blessed_factor
+			is_planet_class = pc_sxx_blessed_spot
+		}
+	}
+}
+
+#d_sxx_daoyuanshan = {
+#	icon = d_prosperous_mesa
+#	is_for_colonizable = yes
+#
+#	category = deposit_cat_rare
+#	use_weights_for_terraforming_swap_types = no
+#	should_swap_deposit_on_terraforming = no
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	planet_modifier = {
+#		pop_category_sxx_xiuxianzhe_sxx_gongfa_produces_mult = 0.2
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_high_rare
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#}
+
+#d_sxx_tuntian = {
+#	icon = d_sxx_tuntian
+#	is_for_colonizable = yes
+#
+#	category = deposit_cat_rare
+#	use_weights_for_terraforming_swap_types = no
+#	should_swap_deposit_on_terraforming = no
+#
+#	potential = {
+#		can_generate_lingmai = yes
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = owner
+#			owner = {
+#				sxx_country_can_cultivate = yes
+#			}
+#		}
+#		modifier = {
+#			building_sxx_stones_mine_4_max = 1
+#		}
+#	}
+#
+#	planet_modifier = {
+#		sxx_speed_1_add = -0.5
+#		sxx_break_success_chance_mult = -0.01
+#	}
+#
+#	drop_weight = {
+#		weight = @sxx_low_rare
+#		modifier = {
+#			factor = @gaia_factor
+#			is_planet_class = pc_gaia
+#		}
+#		modifier = {
+#			factor = @nuked_factor
+#			is_planet_class = pc_nuked
+#		}
+#		modifier = {
+#			factor = @blessed_factor
+#			is_planet_class = pc_sxx_blessed_spot
+#		}
+#	}
+#}
+
+d_sxx_zimuhe = {
+	icon = d_great_river
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+	use_weights_for_terraforming_swap_types = no
+	should_swap_deposit_on_terraforming = no
+
+	potential = {
+		can_generate_lingmai = yes
+	}
+
+	planet_modifier = {
+		logistic_growth_mult = 0.2
+		sxx_cultivator_spawn_chance_mult = 0.1
+	}
+
+	drop_weight = {
+		weight = @sxx_med_rare
+		modifier = {
+			factor = @gaia_factor
+			is_planet_class = pc_gaia
+		}
+		modifier = {
+			factor = @nuked_factor
+			is_planet_class = pc_nuked
+		}
+		modifier = {
+			factor = @blessed_factor
+			is_planet_class = pc_sxx_blessed_spot
+		}
+	}
+}
+
+###############################################################################
+
+d_sxx_lingtian = {
+	icon = d_sxx_lingtian
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			food = 20
+		}
+	}
+}
+
+d_sxx_zhenfa = {
+	icon = default_blocker
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			energy = 20
+		}
+	}
+}
+
+d_sxx_mijing = {
+	icon = d_sxx_mijing
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			consumer_goods = 10
+			sxx_weapon = 0.5
+		}
+		produces = {
+			trigger = { owner = { is_ai = yes } }
+			sxx_weapon = 0.5
+		}
+	}
+}
+
+d_sxx_wuxing_chuancheng = {
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			food = 12.5
+			sxx_stones = 12.5
+			sxx_pills = 1.25
+			sxx_weapon = 1.25
+			sxx_lingyun = 1.25
+			sxx_gongfa = 12.5
+			mult = owner.value:sxx_country_state_pow
+		}
+	}
+}
+
+d_sxx_time_lord_mijing = {
+	icon = d_sxx_wuxing_chuancheng
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			astral_threads = 10
+			sxx_weapon = 1
+			sxx_lingyun = 1
+		}
+	}
+}
+
+d_sxx_cangqiong_tree_0 = {
+	icon = d_sxx_cangqiong_tree
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+	}
+
+	planet_modifier = {
+		sxx_lingqi_add = 1.25
+		job_sxx_tree_disciple_add = 25
+	}
+}
+
+d_sxx_cangqiong_tree_1 = {
+	icon = d_sxx_cangqiong_tree
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			sxx_gongfa = 25
+		}
+	}
+
+	planet_modifier = {
+		sxx_lingqi_add = 2.5
+		job_sxx_tree_disciple_add = 50
+	}
+}
+
+d_sxx_cangqiong_tree_2 = {
+	icon = d_sxx_cangqiong_tree
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			sxx_gongfa = 50
+			sxx_stones = 250
+		}
+	}
+
+	planet_modifier = {
+		sxx_lingqi_add = 5
+		job_sxx_tree_disciple_add = 100
+	}
+}
+
+d_sxx_cangqiong_tree_3 = {
+	icon = d_sxx_cangqiong_tree
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			sxx_gongfa = 100
+			sxx_stones = 500
+			food = 500
+			sxx_pills = 50
+		}
+	}
+
+	planet_modifier = {
+		sxx_lingqi_add = 10
+		job_sxx_tree_disciple_add = 200
+	}
+}
+
+d_sxx_cangqiong_tree_4 = {
+	icon = d_sxx_cangqiong_tree
+	is_for_colonizable = yes
+
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	resources = {
+		category = planet_deposits
+		produces = {
+			sxx_gongfa = 200
+			sxx_stones = 1000
+			food = 1000
+			sxx_pills = 100
+		}
+	}
+
+	planet_modifier = {
+		sxx_lingqi_add = 20
+		planet_max_districts_add = 20
+		job_sxx_tree_disciple_add = 400
+	}
+}
+
+d_sxx_seal = {
+	icon = d_sxx_seal
+
+	category = deposit_cat_rare
+
+	potential = {
+		always = no
+	}
+
+	planet_modifier = {
+		job_sxx_seal_watcher_add = 500
+		pop_housing_usage_mult = -10
+		sxx_speed_extra_mult = -0.5
+		sxx_pop_speed_mult = -0.5
+		planet_jobs_upkeep_mult = 10
+		habitability_ceil_add = -100
+		logistic_growth_mult = -100
+		planet_resettlement_unemployed_destination_mult = -100
+	}
+
+	drop_weight = {
+		weight = 0
+	}
+}
+
+#d_sxx_sleep_fairy = {
+#	icon = d_sxx_sleep_fairy
+#
+#	category = deposit_cat_rare
+#
+#	potential = {
+#		always = no
+#	}
+#
+#	resources = {
+#		category = planet_sxx_sleep_fairies
+#		produces = {
+#			trigger = {
+#				owner = { is_sxx_heaven_country = yes }
+#			}
+#			sxx_qiyun = 0.1
+#			mult = sxx_sleep_fairy_count
+#		}
+#	}
+#
+#	drop_weight = {
+#		weight = 0
+#	}
+#}
+
+####################################### 障碍类 ###########################################
+
+d_sxx_yuhua_blocker = {
+	time = 300
+	icon = d_sxx_yuhua_blocker
+
+	is_for_colonizable = yes
+	category = deposit_cat_rare_blocker
+
+	potential = { always = no }
+
+	planet_modifier = {
+		planet_max_districts_add = -1
+	}
+
+	use_weights_for_blocker_swap_types = no
+
+	blocker_swap_types = {
+		d_sxx_lingmai_3
+	}
+
+	resources = {
+		category = deposit_blockers
+		cost = {
+			energy = 5000
+		}
+	}
+}
+
+####################################### 野矿类 ###########################################
+
+d_sxx_stones_2 = {
+	icon = d_sxx_blocker_lingmai
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			minerals = 1
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_stones = 2
+		}
+	}
+	station = shipclass_mining_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.25
+	}
+}
+
+d_sxx_stones_4 = {
+	icon = d_sxx_blocker_lingmai
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			minerals = 2
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_stones = 4
+		}
+	}
+	station = shipclass_mining_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.2
+	}
+}
+
+d_sxx_stones_6 = {
+	icon = d_sxx_lingmai
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			minerals = 3
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_stones = 6
+		}
+	}
+	station = shipclass_mining_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.15
+	}
+}
+
+d_sxx_stones_8 = {
+	icon = d_sxx_lingmai
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			minerals = 4
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_stones = 8
+		}
+	}
+	station = shipclass_mining_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.1
+	}
+}
+
+d_sxx_stones_10 = {
+	icon = d_sxx_lingmai
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+	
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			minerals = 5
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_stones = 10
+		}
+	}
+	station = shipclass_mining_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.05
+	}
+}
+
+
+d_sxx_gongfa_1 = {
+	icon = d_sxx_mijing
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_research_deposits
+		produces = {
+			physics_research = 1
+			society_research = 1
+			engineering_research = 1
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_gongfa = 1
+		}
+	}
+	station = shipclass_research_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.05
+	}
+}
+
+d_sxx_gongfa_2 = {
+	icon = d_sxx_mijing
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_research_deposits
+		produces = {
+			physics_research = 2
+			society_research = 2
+			engineering_research = 2
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_gongfa = 2
+		}
+	}
+	station = shipclass_research_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.04
+	}
+}
+
+d_sxx_gongfa_3 = {
+	icon = d_sxx_mijing
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_research_deposits
+		produces = {
+			physics_research = 3
+			society_research = 3
+			engineering_research = 3
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_gongfa = 3
+		}
+	}
+	station = shipclass_research_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.03
+	}
+}
+
+d_sxx_gongfa_4 = {
+	icon = d_sxx_mijing
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_research_deposits
+		produces = {
+			physics_research = 4
+			society_research = 4
+			engineering_research = 4
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_gongfa = 4
+		}
+	}
+	station = shipclass_research_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.02
+	}
+}
+
+d_sxx_gongfa_5 = {
+	icon = d_sxx_mijing
+
+	potential = {
+		can_have_mineral_deposits = yes
+	}
+
+	resources = {
+		category = orbital_research_deposits
+		produces = {
+			physics_research = 5
+			society_research = 5
+			engineering_research = 5
+		}
+		produces = {
+			trigger = {
+				OR = {
+					AND = {
+						exists = space_owner
+						space_owner = { sxx_country_can_cultivate = yes }
+					}
+					AND = {
+						exists = owner
+						owner = { sxx_country_can_cultivate = yes }
+					}
+				}
+			}
+			sxx_gongfa = 5
+		}
+	}
+	station = shipclass_research_station
+	is_for_colonizable = no
+
+	drop_weight = {
+		weight = 0.01
+	}
+}

@@ -1,0 +1,97 @@
+pop_category_sxx_xiuxianzhes = {
+    parent = planet_pops
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_xiuxianzhe_1 = {
+    parent = pop_category_sxx_xiuxianzhes
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_xiuxianzhe_2 = {
+    parent = pop_category_sxx_xiuxianzhes
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_xiuxianzhe_3 = {
+    parent = pop_category_sxx_xiuxianzhes
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_bd = {
+    parent = pop_category_sxx_xiuxianzhes
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_xiuxianzhe_bd_center = {
+    parent = pop_category_sxx_bd
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}
+
+pop_category_sxx_xiuxianzhe_bd_nc = {
+    parent = pop_category_sxx_bd
+
+    generate_mult_modifiers = {
+        produces
+        upkeep
+    }
+    generate_add_modifiers = {
+        upkeep
+        produces
+    }
+    modifier_category = pop_group
+}

@@ -1,0 +1,91 @@
+################# 千机玉寰金章 ######################
+
+sxx_practice_modifier_27_1_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_1_gongfa_mult = 0.25
+	sxx_speed_2_gongfa_mult = 0.25
+	sxx_speed_3_gongfa_mult = 0.25
+	sxx_speed_gongfa_mult = 1.25
+}
+
+sxx_practice_modifier_27_2_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+	
+sxx_practice_modifier_27_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2.5
+}
+
+sxx_practice_modifier_27_3_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 5
+}
+
+sxx_practice_modifier_27_4_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_4_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 10
+}
+
+sxx_practice_modifier_27_5_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_5_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 20
+}
+
+sxx_practice_modifier_27_6_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 40
+}
+
+sxx_practice_modifier_27_7_0 = {
+	hide_from_country_list = yes
+	sxx_break_success_chance_mult = 0.02
+}
+
+sxx_practice_modifier_27_7_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 80
+}
+
+sxx_practice_modifier_27_8_0 = {
+	hide_from_country_list = yes
+}
+	
+sxx_practice_modifier_27_8_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 160
+}
+
+sxx_practice_modifier_27_9_0 = {
+	hide_from_country_list = yes
+}
+
+sxx_practice_modifier_27_9_1 = {
+    hide_from_country_list = yes
+}

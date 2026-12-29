@@ -1,0 +1,57 @@
+tradition_sxx_rumo = {
+	tree_template = "tree_12_11"
+	adoption_bonus = "tr_sxx_rumo_adopt"
+	finish_bonus = "tr_sxx_rumo_finish"
+
+	potential = {
+		sxx_country_can_cultivate = yes
+		NOR = {
+			has_tradition = tr_sxx_linfan_adopt
+			has_tradition = tr_sxx_bishi_adopt
+		}
+	}
+
+	traditions = {
+		"tr_sxx_rumo_xueji"
+		"tr_sxx_rumo_sharen"
+		"tr_sxx_rumo_moqi"
+		"tr_sxx_rumo_xuedan"
+		"tr_sxx_rumo_shilian"
+	}
+
+	ai_weight = {
+		factor = 100
+		modifier = {
+			factor = 1.25
+			has_ethic = ethic_xenophobe
+		}
+		modifier = {
+			factor = 1.5
+			is_fanatic_xenophobe = yes
+		}
+		modifier = {
+			factor = 1.5
+			has_ethic = ethic_militarist
+		}
+		modifier = {
+			factor = 2
+			is_fanatic_militarist = yes
+		}
+		modifier = {
+			factor = 0.75
+			has_ethic = ethic_pacifist
+		}
+		modifier = {
+			factor = 0.5
+			is_fanatic_pacifist = yes
+		}
+		modifier = {
+			factor = 0.75
+			has_ethic = ethic_egalitarian
+		}
+		modifier = {
+			factor = 0.5
+			is_fanatic_egalitarian = yes
+		}
+	}
+}

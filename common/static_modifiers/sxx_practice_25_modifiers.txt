@@ -1,0 +1,95 @@
+################# 龙象吞海诀 ######################
+
+sxx_practice_modifier_25_1_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_1_gongfa_mult = 0.25
+	sxx_speed_2_gongfa_mult = 0.25
+	sxx_speed_3_gongfa_mult = 0.25
+	sxx_speed_gongfa_mult = 1
+	leaders_upkeep_mult = 0.25
+}
+
+sxx_practice_modifier_25_2_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+	
+sxx_practice_modifier_25_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2
+}
+
+sxx_practice_modifier_25_3_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 4
+}
+
+sxx_practice_modifier_25_4_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_4_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 8
+}
+
+sxx_practice_modifier_25_5_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+	
+sxx_practice_modifier_25_5_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 16
+}
+
+sxx_practice_modifier_25_6_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 32
+}
+
+sxx_practice_modifier_25_7_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_7_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 64
+}
+
+sxx_practice_modifier_25_8_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.02
+}
+
+sxx_practice_modifier_25_8_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 128
+}
+
+sxx_practice_modifier_25_9_0 = {
+	hide_from_country_list = yes
+	sxx_array_strength_mult = 0.04
+}
+
+sxx_practice_modifier_25_9_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 256
+}

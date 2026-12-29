@@ -1,0 +1,158 @@
+leader_trait_sxx_state1 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_1.dds"
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state2 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_2.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 1
+		#species_leader_exp_gain = 0.1
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state3 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_3.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 3
+		#species_leader_exp_gain = 0.15
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state4 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_4.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 7
+		#species_leader_exp_gain = 0.2
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state5 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_5.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 15
+		#species_leader_exp_gain = 0.25
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state6 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_6.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 31
+		#species_leader_exp_gain = 0.3
+	}
+	inline_script = {
+		script = sxx_leader_trait/sxx_leader_resource_produces_fixed
+		RESOURCE = sxx_qiyun
+		AMOUNT = 2.5
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state7 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_7.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 63
+		#species_leader_exp_gain = 0.35
+	}
+	inline_script = {
+		script = sxx_leader_trait/sxx_leader_resource_produces_fixed
+		RESOURCE = sxx_qiyun
+		AMOUNT = 5
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state10 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_10.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 511
+		#species_leader_exp_gain = 0.4
+	}
+	inline_script = {
+		script = sxx_leader_trait/sxx_leader_resource_produces_fixed
+		RESOURCE = sxx_qiyun
+		AMOUNT = 40
+	}
+	inline_script = sxx_leader_trait/sxx_state_trait
+}
+
+leader_trait_sxx_state13 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_13.dds"
+	custom_subtitle = sxx_state_leader_trait
+
+	leader_trait_rarity = common
+	sorting_priority = 1000
+
+	hide_age = yes
+	leader_class = { commander scientist official }
+	initial = no
+	randomized = no
+}
+
+leader_trait_sxx_bd_state1 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_1.dds"
+	self_modifier = {
+		#species_leader_exp_gain = 0.05
+	}
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}
+
+leader_trait_sxx_bd_state3 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_3.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 3
+		#species_leader_exp_gain = 0.15
+	}
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}
+
+leader_trait_sxx_bd_state4 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_4.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 7
+		#species_leader_exp_gain = 0.2
+	}
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}
+
+leader_trait_sxx_bd_state5 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_5.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 15
+		#species_leader_exp_gain = 0.25
+	}
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}
+
+leader_trait_sxx_bd_state8 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_8.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 127
+		#species_leader_exp_gain = 0.3
+	}
+	# inline_script = {
+	# 	script = sxx_leader_trait/sxx_leader_resource_produces_fixed
+	# 	RESOURCE = sxx_qiyun
+	# 	AMOUNT = 10
+	# }
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}
+
+leader_trait_sxx_bd_state10 = {
+	icon = "gfx/interface/icons/traits/trait_sxx_bd_10.dds"
+	self_modifier = {
+		sxx_speed_base_mult = 511
+		#species_leader_exp_gain = 0.4
+	}
+	# inline_script = {
+	# 	script = sxx_leader_trait/sxx_leader_resource_produces_fixed
+	# 	RESOURCE = sxx_qiyun
+	# 	AMOUNT = 40
+	# }
+	inline_script = sxx_leader_trait/sxx_bd_state_trait
+}

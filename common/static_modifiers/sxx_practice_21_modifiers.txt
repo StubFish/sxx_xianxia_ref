@@ -1,0 +1,104 @@
+################# 万劫不灭体 ######################
+
+sxx_practice_modifier_21_1_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_3_gongfa_mult = 0.3
+	sxx_speed_gongfa_mult = 1
+	sxx_break_die_chance_mult = -0.2
+	sxx_lose_from_break_fail = -0.3
+	sxx_leader_hull_practice_age_add = 5
+}
+
+sxx_practice_modifier_21_2_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2
+}
+
+sxx_practice_modifier_21_3_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 4
+}
+
+sxx_practice_modifier_21_4_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_4_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 8
+}
+
+sxx_practice_modifier_21_5_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+	
+sxx_practice_modifier_21_5_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 16
+}
+
+sxx_practice_modifier_21_6_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 32
+}
+
+sxx_practice_modifier_21_7_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+
+sxx_practice_modifier_21_7_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 64
+}
+
+sxx_practice_modifier_21_8_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.02
+	sxx_leader_jielv_exp_extra_gain = 0.02
+}
+	
+sxx_practice_modifier_21_8_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 128
+}
+
+sxx_practice_modifier_21_9_0 = {
+	hide_from_country_list = yes
+	sxx_leader_body_exp_extra_gain = 0.04
+	sxx_leader_jielv_exp_extra_gain = 0.04
+}
+
+sxx_practice_modifier_21_9_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 256
+}

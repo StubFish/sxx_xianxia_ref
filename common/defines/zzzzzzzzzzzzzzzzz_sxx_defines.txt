@@ -1,0 +1,16 @@
+NArmy = {
+	ARMY_MILITARY_POWER_SCALE		= 1980.50625 # 0.25
+	ARMY_MILITARY_POWER_EXPONENT	= 0.65 # 0.65	# math: power = ( ( effective_health * damage_per_day ) ^ exponent ) * scale
+	ARMY_MILITARY_POWER_DAMAGE_MULT	= 0.001 # 1
+	ARMY_MILITARY_POWER_MORALE_DAMAGE_MULT	= 0.0005 # 0.5
+	ARMY_MILITARY_POWER_HEALTH_MULT	= 0.001 # 1
+	ARMY_MILITARY_POWER_MORALE_MULT = 0.0005 # 0.5
+	ARMY_MILITARY_POWER_NO_MORALE_FACTOR	= 3
+}
+
+NGameplay = {
+	GOVERNMENT_CIVIC_POINTS_BASE = 4		# 原版 2，允许多选两个理念
+	COUNCIL_RESEARCH_POSITIONS = { "councilor_gestalt_cognitive" "councilor_research" "councilor_sxx_chuangongzhanglao" }
+	COUNCIL_NAVAL_POSITIONS = { "councilor_gestalt_legion" "councilor_defense" "councilor_sxx_zhifazhanglao" }
+	COUNCIL_DIPLOMACY_POSITIONS = { "councilor_gestalt_regulatory" "councilor_state" "councilor_sxx_shouxidizi" }
+}

@@ -1,0 +1,1772 @@
+namespace = sxx_worldup
+
+country_event = {
+    id = sxx_worldup.1
+    title = sxx_worldup.1.name
+    desc = sxx_worldup.1.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.1.a
+    }
+}
+
+fleet_event = {
+    id = sxx_worldup.10
+    title = sxx_worldup.10.name
+    desc = sxx_worldup.10.desc
+    picture = GFX_evt_situation_the_seal
+    #show_sound = event_mind_over_matter
+    location = event_target:sxx_sphere_astral_scar
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        from = {
+            is_same_value = event_target:sxx_sphere_astral_scar
+        }
+        owner = {
+            has_point_of_interest = { poi = sxx_worldup_holy_vessel_poi.10 }
+        }
+        leader = { check_variable = { which = sxx_leader_state value >= 6 } }
+    }
+
+    immediate = {
+        fleet_event = { id = sxx_worldup.11 days = 180 random = 180 }
+        set_event_locked = yes
+    }
+
+    option = {
+        name = sxx_worldup.10.a
+    }
+}
+
+fleet_event = {
+    id = sxx_worldup.11
+    title = sxx_worldup.11.name
+    desc = sxx_worldup.11.desc
+    picture = GFX_evt_situation_the_seal
+    #show_sound = event_mind_over_matter
+    location = event_target:sxx_sphere_astral_scar
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_event_locked = no
+    }
+
+    option = {
+        name = sxx_worldup.11.a
+        owner = {
+            remove_point_of_interest = sxx_worldup_holy_vessel_poi.10
+            create_point_of_interest = {
+                id = sxx_worldup_holy_vessel_poi.11
+                name = sxx_worldup_holy_vessel_poi_title
+                desc = sxx_worldup_holy_vessel_poi11_desc
+                event_chain = sxx_worldup_holy_vessel_poi_chain
+                location = event_target:sxx_sphere_astral_scar
+            }
+            custom_tooltip = sxx_worldup.11.a.tt
+            set_country_flag = sxx_mijing_shengluo_access
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.20
+    title = sxx_worldup.20.name
+    desc = sxx_worldup.20.desc
+    picture = GFX_evt_analyzing_artifacts
+    location = from
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.20.a
+        add_relic = r_sxx_crystal
+        if = {
+            limit = { has_point_of_interest = { poi = sxx_outer_demon_crystal_poi.1 } }
+            remove_point_of_interest = sxx_outer_demon_crystal_poi.1
+            end_event_chain = sxx_outer_demon_crystal_poi_chain
+        }
+        hidden_effect = {
+            remove_point_of_interest = sxx_worldup_holy_vessel_poi.20
+        }
+    }
+}
+
+fleet_event = {
+    id = sxx_worldup.30
+    hide_window = yes
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        owner = {
+            has_point_of_interest = { poi = sxx_worldup_holy_vessel_poi.30 }
+        }
+        is_ship_class = shipclass_science_ship
+        from = {
+            is_same_value = event_target:sxx_cube_system
+        }
+    }
+
+    immediate = {
+        owner = {
+            country_event = { id = sxx_worldup.31 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.31
+    title = sxx_worldup.31.name
+    desc = {
+        trigger = {
+            exists = event_target:sxx_wanjiechamber_country
+        }
+        text = sxx_worldup.31.desc1
+    }
+    desc = {
+        trigger = {
+            NOT = {  exists = event_target:sxx_wanjiechamber_country }
+        }
+        text = sxx_worldup.31.desc2
+    }
+    picture = GFX_evt_caravaneers
+    location = event_target:sxx_cube_system
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    after = {
+        hidden_effect = {
+            country_event = { id = sxx_worldup.32 }
+        }
+    }
+
+    option = {
+        name = sxx_worldup.31.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.32
+    title = sxx_worldup.32.name
+    desc = sxx_worldup.32.desc
+
+    is_triggered_only = yes
+    diplomatic = yes
+    custom_gui = "enclave_trader_window"
+    custom_gui_option = "enclave_trader_option"
+    picture_event_data = {
+        portrait = event_target:sxx_wanjiechamber_country
+        room = enclave_trader_room
+    }
+    location = event_target:sxx_cube_system
+
+    fire_only_once = yes
+
+    option = { # Strategic Resource
+        name = sxx_worldup.32.a
+        response_text = sxx_worldup.32.a.response
+        is_dialog_only = yes
+    }
+    option = { # Strategic Resource
+        name = sxx_worldup.32.b1
+        allow = {
+            resource_stockpile_compare = { resource = sxx_stones value >= 2000000 }
+        }
+        response_text = sxx_worldup.32.b.response
+        add_resource = { sxx_stones = -2000000 }
+        add_relic = r_sxx_cube
+        hidden_effect = {
+            remove_point_of_interest = sxx_worldup_holy_vessel_poi.30
+        }
+    }
+    option = { # Strategic Resource
+        name = sxx_worldup.32.b2
+        response_text = sxx_worldup.32.b.response
+        add_modifier = { modifier = sxx_enclave_trade_cube days = 9000 }
+        add_relic = r_sxx_cube
+        hidden_effect = {
+            remove_point_of_interest = sxx_worldup_holy_vessel_poi.30
+        }
+        default_hide_option = yes
+    }
+}
+
+country_event = {
+    id = sxx_worldup.100
+    title = sxx_worldup.100.name
+    desc = sxx_worldup.100.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.100.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.105
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_crisis_level = crisis_sxx_worldupgrade_level_2
+    }
+
+    immediate = {
+        export_resource_income_to_variable = {
+            resource = sxx_world_power
+            variable = sxx_battlefield_world_power_produced
+        }
+        complete_crisis_objective = crisobj_sxx_battlefield
+        add_resource = { sxx_world_power = -1 mult = sxx_battlefield_world_power_produced } # 完成目标会重复计算
+    }
+}
+
+# country_event = {
+#     id = sxx_worldup.110
+#     hide_window = yes
+#
+#     is_triggered_only = yes
+#
+#     trigger = {
+#         has_crisis_level = crisis_sxx_worldupgrade_level_2
+#     }
+#
+#     immediate = {
+#         every_owned_planet = {
+#             limit = {
+#                 is_planet_class = pc_sxx_battlefield
+#             }
+#             if = {
+#                 limit = {
+#                     has_active_building = building_sxx_battlefield_pub
+#                 }
+#                 every_owned_pop_group = {
+#                     limit = {
+#                         OR = {
+#                             has_job = sxx_battlefield_commander
+#                             has_job = sxx_battlefield_warrior
+#                             has_job = sxx_battlefield_soldier
+#                         }
+#                     }
+#                     random_list = {
+#                         1 = { kill_single_pop = yes }
+#                         99 = {}
+#                     }
+#                 }
+#             }
+#             else = {
+#                 every_owned_pop_group = {
+#                     limit = {
+#                         OR = {
+#                             has_job = sxx_battlefield_commander
+#                             has_job = sxx_battlefield_warrior
+#                             has_job = sxx_battlefield_soldier
+#                         }
+#                     }
+#                     random_list = {
+#                         2 = { kill_single_pop = yes }
+#                         98 = {}
+#                     }
+#                 }
+#             }
+#         }
+#     }
+# }
+
+country_event = {
+    id = sxx_worldup.200
+    title = sxx_worldup.200.name
+    desc = sxx_worldup.200.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                is_ai = no
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_worldup.205 }
+        }
+        set_global_flag = sxx_worldup_level_1
+        every_galaxy_planet = {
+            limit = {
+                OR = {
+                    is_variable_set = sxx_pop_xp_1
+                    is_variable_set = sxx_pop_xp_2
+                    is_variable_set = sxx_pop_xp_3
+                    is_variable_set = sxx_pop_xp_4
+                    is_variable_set = sxx_pop_xp_5
+                    is_variable_set = sxx_pop_xp_6
+                }
+            }
+            multiply_variable = { which = sxx_pop_xp_1 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_2 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_3 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_4 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_5 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_6 value = 0.9 }
+        }
+        every_country = {
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_xp
+                }
+                multiply_variable = { which = sxx_leader_xp value = 0.9 }
+                multiply_variable = { which = sxx_leader_pills_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_weapon_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_array_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_lingmai_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_sword_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_body_law_exp value = 0.9 }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_worldup.200.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.205
+    title = sxx_worldup.205.name
+    desc = sxx_worldup.205.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.205.a
+        custom_tooltip = sxx_worldup.205.a.tt
+    }
+}
+
+country_event = {
+    id = sxx_worldup.300
+    title = sxx_worldup.300.name
+    desc = sxx_worldup.300.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                is_ai = no
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_worldup.305 }
+        }
+        remove_global_flag = sxx_worldup_level_1
+        set_global_flag = sxx_worldup_level_2
+        every_galaxy_planet = {
+            limit = {
+                OR = {
+                    is_variable_set = sxx_pop_xp_1
+                    is_variable_set = sxx_pop_xp_2
+                    is_variable_set = sxx_pop_xp_3
+                    is_variable_set = sxx_pop_xp_4
+                    is_variable_set = sxx_pop_xp_5
+                    is_variable_set = sxx_pop_xp_6
+                }
+            }
+            divide_variable = { which = sxx_pop_xp_1 value = 0.9 }
+            divide_variable = { which = sxx_pop_xp_2 value = 0.9 }
+            divide_variable = { which = sxx_pop_xp_3 value = 0.9 }
+            divide_variable = { which = sxx_pop_xp_4 value = 0.9 }
+            divide_variable = { which = sxx_pop_xp_5 value = 0.9 }
+            divide_variable = { which = sxx_pop_xp_6 value = 0.9 }
+            multiply_variable = { which = sxx_pop_xp_1 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_2 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_3 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_4 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_5 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_6 value = 0.75 }
+        }
+        every_country = {
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_xp
+                }
+                divide_variable = { which = sxx_leader_xp value = 0.9 }
+                multiply_variable = { which = sxx_leader_xp value = 0.75 }
+                divide_variable = { which = sxx_leader_pills_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_pills_law_exp value = 0.75 }
+                divide_variable = { which = sxx_leader_weapon_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_weapon_law_exp value = 0.75 }
+                divide_variable = { which = sxx_leader_array_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_array_law_exp value = 0.75 }
+                divide_variable = { which = sxx_leader_lingmai_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_lingmai_law_exp value = 0.75 }
+                divide_variable = { which = sxx_leader_sword_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_sword_law_exp value = 0.75 }
+                divide_variable = { which = sxx_leader_body_law_exp value = 0.9 }
+                multiply_variable = { which = sxx_leader_body_law_exp value = 0.75 }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_worldup.300.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.305
+    title = sxx_worldup.305.name
+    desc = sxx_worldup.305.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.305.a
+        custom_tooltip = sxx_worldup.305.a.tt
+    }
+}
+
+country_event = {
+    id = sxx_worldup.400
+    title = sxx_worldup.400.name
+    desc = sxx_worldup.400.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_country = {
+            limit = {
+                is_ai = no
+                sxx_country_can_cultivate = yes
+                NOT = { is_same_value = root }
+            }
+            country_event = { id = sxx_worldup.405 }
+        }
+        remove_global_flag = sxx_worldup_level_2
+        set_global_flag = sxx_worldup_level_3
+        every_galaxy_planet = {
+            limit = {
+                OR = {
+                    is_variable_set = sxx_pop_xp_1
+                    is_variable_set = sxx_pop_xp_2
+                    is_variable_set = sxx_pop_xp_3
+                    is_variable_set = sxx_pop_xp_4
+                    is_variable_set = sxx_pop_xp_5
+                    is_variable_set = sxx_pop_xp_6
+                }
+            }
+            divide_variable = { which = sxx_pop_xp_1 value = 0.75 }
+            divide_variable = { which = sxx_pop_xp_2 value = 0.75 }
+            divide_variable = { which = sxx_pop_xp_3 value = 0.75 }
+            divide_variable = { which = sxx_pop_xp_4 value = 0.75 }
+            divide_variable = { which = sxx_pop_xp_5 value = 0.75 }
+            divide_variable = { which = sxx_pop_xp_6 value = 0.75 }
+            multiply_variable = { which = sxx_pop_xp_1 value = 0.5 }
+            multiply_variable = { which = sxx_pop_xp_2 value = 0.5 }
+            multiply_variable = { which = sxx_pop_xp_3 value = 0.5 }
+            multiply_variable = { which = sxx_pop_xp_4 value = 0.5 }
+            multiply_variable = { which = sxx_pop_xp_5 value = 0.5 }
+            multiply_variable = { which = sxx_pop_xp_6 value = 0.5 }
+        }
+        every_country = {
+            every_owned_leader = {
+                limit = {
+                    is_variable_set = sxx_leader_xp
+                }
+                divide_variable = { which = sxx_leader_xp value = 0.75 }
+                multiply_variable = { which = sxx_leader_xp value = 0.5 }
+                divide_variable = { which = sxx_leader_pills_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_pills_law_exp value = 0.5 }
+                divide_variable = { which = sxx_leader_weapon_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_weapon_law_exp value = 0.5 }
+                divide_variable = { which = sxx_leader_array_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_array_law_exp value = 0.5 }
+                divide_variable = { which = sxx_leader_lingmai_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_lingmai_law_exp value = 0.5 }
+                divide_variable = { which = sxx_leader_sword_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_sword_law_exp value = 0.5 }
+                divide_variable = { which = sxx_leader_body_law_exp value = 0.75 }
+                multiply_variable = { which = sxx_leader_body_law_exp value = 0.5 }
+            }
+        }
+    }
+
+    option = {
+        name = sxx_worldup.400.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.405
+    title = sxx_worldup.405.name
+    desc = sxx_worldup.405.desc
+    picture = GFX_evt_astral_rift_whiteout_2
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.405.a
+        custom_tooltip = sxx_worldup.405.a.tt
+    }
+}
+
+country_event = {
+    id = sxx_worldup.500
+    title = sxx_worldup.500.name
+    desc = sxx_worldup.500.desc
+    picture = GFX_evt_astral_rift_vortex
+    show_sound = event_super_explosion
+    location = fromfrom
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.500.a
+        custom_tooltip = sxx_worldup.500.a.tt
+    }
+}
+
+country_event = {
+    id = sxx_worldup.501
+    title = sxx_worldup.500.name
+    desc = sxx_worldup.501.desc
+    picture = GFX_evt_astral_rift_vortex
+    show_sound = event_super_explosion
+    location = fromfrom
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.501.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1000
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                any_country = {
+                    is_sxx_state_10_country = yes
+                }
+            }
+            set_global_flag = sxx_taixuan_descended
+            every_country = {
+                limit = {
+                    OR = {
+                        is_country_type = default
+                        is_country_type = fallen_empire
+                        is_country_type = awakened_fallen_empire
+                        is_sxx_fallen_1 = yes
+                    }
+                }
+                country_event = { id = sxx_worldup.1005 }
+                country_event = { id = sxx_worldup.1006 days = 690 random = 60 }
+                country_event = { id = sxx_worldup.1007 days = 1410 random = 60 }
+                country_event = { id = sxx_worldup.1008 days = 2130 random = 60 }
+            }
+            event_target:sxx_pool_country = {
+                country_event = { id = sxx_worldup.1010 days = 2850 random = 60 }
+            }
+        }
+        else = {
+            country_event = { id = sxx_worldup.1000 days = 360 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1005
+    title = sxx_worldup.1005.name
+    desc = sxx_worldup.1005.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1005.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1006
+    title = sxx_worldup.1006.name
+    desc = sxx_worldup.1006.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1006.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1007
+    title = sxx_worldup.1007.name
+    desc = sxx_worldup.1007.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1007.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1008
+    title = sxx_worldup.1008.name
+    desc = sxx_worldup.1008.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1008.a
+    }
+}
+
+# 生成太玄星系 & 生成入场通讯
+country_event = {
+    id = sxx_worldup.1010
+    hide_window = yes
+    fire_only_once = yes
+    is_triggered_only = yes
+
+    immediate = {
+        random_system = {
+            limit = {
+                NOT = {
+                    has_star_flag = sxx_forbidden_area
+                }
+            }
+            weights = {
+                base = 1
+                modifier = {
+                    NOT = { exists = space_owner }
+                    add = 99
+                }
+                modifier = {
+                    exists = space_owner
+                    space_owner = {
+                        is_ai = yes
+                    }
+                    add = 9
+                }
+            }
+            spawn_system = {
+                min_distance >= 10
+                max_distance <= 15
+                initializer = sxx_taixuan_system
+            }
+            if = {
+                limit = { last_created_system = { NOT = { has_hyperlane_to = prev } } }
+                add_hyperlane = {
+                    from = this
+                    to = last_created_system
+                }
+            }
+            else = {
+                add_extra_hyperlane_to_spawned_system_effect = yes
+            }
+        }
+        country_event = { id = sxx_worldup.1500 days = 3600 } #太上降临
+        create_sxx_taixuan_fleet_2 = yes
+        create_sxx_taixuan_fleet_1 = yes
+        create_sxx_taixuan_fleet_1 = yes
+        create_sxx_taixuan_fleet_1 = yes
+        create_sxx_taixuan_fleet_1 = yes
+
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                }
+            }
+            country_event = { id = sxx_worldup.1015 }
+            country_event = { id = sxx_worldup.1016 days = 2 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1015
+    title = sxx_worldup.1015.name
+    desc = sxx_worldup.1015.desc
+    picture = GFX_evt_sxx_guiyi_you
+    show_sound = event_super_explosion
+    location = event_target:sxx_taixuan_system
+
+    is_triggered_only = yes
+
+    after = {
+        begin_event_chain = { event_chain = sxx_taixuan_descended_chain }
+        create_point_of_interest = {
+            id = sxx_taixuan_main_starbase_poi.1
+            name = sxx_taixuan_main_starbase_poi_title
+            desc = sxx_taixuan_main_starbase_poi_desc
+            event_chain = sxx_taixuan_descended_chain
+            location = event_target:sxx_taixuan_main_starbase
+        }
+    }
+
+    option = {
+        name = sxx_worldup.1015.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1016
+    title = sxx_worldup.1016.name
+    desc = sxx_worldup.1016.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1016.a
+    }
+    option = {
+        name = sxx_worldup.1016.b
+    }
+}
+
+# 每月刷兵
+event = {
+    id = sxx_worldup.1020
+    is_triggered_only = yes
+    hide_window = yes
+
+    trigger = {
+        exists = event_target:sxx_taixuan_country
+        exists = event_target:sxx_taixuan_main_starbase
+    }
+
+    immediate = {
+        event_target:sxx_taixuan_country = {
+            random_list = {
+                79 = {}
+                15 = { create_sxx_taixuan_fleet_1 = yes }
+                5 = { create_sxx_taixuan_fleet_2 = yes }
+                1 = { create_sxx_taixuan_fleet_3 = yes }
+            }
+        }
+    }
+}
+
+# 轰炸炸球
+fleet_event = {
+    id = sxx_worldup.1030
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        owner = { is_country_type = sxx_taixuan }
+        from = {
+            is_scope_type = planet
+            is_colony = yes
+        }
+    }
+
+    immediate = {
+        # fire_on_action = {
+        #     on_action = on_destroy_planet_with_PLANET_KILLER_CRACKER
+        #     scopes = { from = root }
+        # }
+        # from = {
+        #     every_owned_pop_group = { kill_single_pop = yes }
+        # }
+        from = {
+            change_pc = pc_nuked
+            set_owner = root.owner
+        }
+
+        every_country = {
+            limit = {
+                has_event_chain = sxx_taixuan_descended_chain
+            }
+            add_event_chain_counter = {
+                event_chain = sxx_taixuan_descended_chain
+                counter = sxx_taixuan_destroyed_planets
+                amount = 1
+            }
+        }
+
+        solar_system = { save_event_target_as = starbase_system }
+        owner = {
+            country_event = { id = sxx_worldup.1055 days = 5 } # Delay so that destroyed starbase is properly cleared out
+        }
+    }
+}
+
+# 每年减少诡异人口
+event = {
+    id = sxx_worldup.1035
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        exists = event_target:sxx_taixuan_country
+    }
+
+    immediate = {
+        event_target:sxx_taixuan_country = {
+            every_owned_pop_group = {
+                kill_pop_group = {
+                    pop_group = this
+                    percentage = 0.5
+                }
+            }
+            every_owned_pop_group = {
+                kill_pop_group = {
+                    pop_group = this
+                    amount = 100
+                }
+            }
+        }
+    }
+}
+
+# 没使用，有空看看
+# 摧毁恒星基地并生成恒星基地
+starbase_event = {
+    id = sxx_worldup.1040
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        from.owner = { is_country_type = sxx_taixuan }
+        NOT = {
+            solar_system = {
+                any_system_planet = { is_colony = yes } # For populated systems, they need to invade first
+            }
+        }
+    }
+
+    immediate = {
+        solar_system = { save_event_target_as = starbase_system }
+        from.owner = {
+            country_event = { id = sxx_worldup.1055 days = 5 } # Delay so that destroyed starbase is properly cleared out
+        }
+    }
+}
+
+# 摧毁舰船并生成恒星基地
+country_event = {
+    id = sxx_worldup.1045
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = sxx_taixuan
+        fromfrom.solar_system = {
+            NOT = { any_system_planet = { is_colony = yes } } # For populated systems, they need to invade first
+        }
+    }
+
+    immediate = {
+        fromfrom.solar_system = { save_event_target_as = starbase_system }
+        country_event = { id = sxx_worldup.1055 days = 5 }
+    }
+}
+
+# 进入星系生成恒星基地 & 始祖感染星系
+fleet_event = {
+    id = sxx_worldup.1050
+
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = {
+        owner = { is_country_type = sxx_taixuan }
+        from = {
+            NOR = {
+                any_fleet_in_system = {
+                    controller = {
+                        is_hostile = root
+                    }
+                }
+                any_system_planet = { is_colony = yes }
+            }
+        }
+    }
+
+    immediate = {
+        solar_system = { save_event_target_as = starbase_system }
+        owner = {
+            country_event = { id = sxx_worldup.1055 days = 5 } # Delay so that destroyed starbase is properly cleared out
+        }
+        if = {
+            limit = {
+                OR = {
+                    has_fleet_flag = sxx_taixuan_supreme_fleet
+                    has_fleet_flag = sxx_taixuan_supreme_fleet_fire
+                    has_fleet_flag = sxx_taixuan_supreme_fleet_water
+                    has_fleet_flag = sxx_taixuan_supreme_fleet_wind
+                }
+                from = {
+                    NOR = {
+                        has_star_flag = sxx_forbidden_area
+                        has_star_flag = sxx_taixuan_system
+                    }
+                }
+            }
+            from = {
+                every_system_planet = {
+                    limit = {
+                        is_colonizable = yes
+                        is_artificial = no
+                        NOT = { is_planet_class = pc_sxx_battlefield }
+                    }
+                    change_pc = pc_nuked
+                }
+                # every_fleet_in_system = {
+                #     limit = {
+                #         NOT = { any_owned_ship = { check_variable = { which = sxx_ship_state value >= 6 } } }
+                #     }
+                #     set_owner = root.owner
+                # }
+            }
+        }
+    }
+}
+
+# 生成恒星基地
+country_event = {
+    id = sxx_worldup.1055
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        event_target:starbase_system = {
+            NOR = {
+                any_fleet_in_system = {
+                    controller = {
+                        is_hostile = root
+                    }
+                }
+                any_system_planet = { is_colony = yes }
+            }
+        }
+    }
+
+    immediate = {
+        event_target:starbase_system = {
+            solar_system = {
+                create_starbase = {
+                    size = starbase_sxx_taixuan
+                    owner = event_target:sxx_taixuan_country
+                    #effect = {
+                    #    last_created_ship = { add_modifier = { modifier = sxx_taixuan_starbase_modifier } }
+                    #}
+                }
+                every_system_planet = {
+                    limit = { has_orbital_station = yes }
+                    orbital_station = { dismantle = yes }
+                }
+            }
+        }
+    }
+}
+
+# on_ship_destroyed_victim
+country_event = {
+    id = sxx_worldup.1200
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = sxx_taixuan
+        exists = from
+    }
+
+    immediate = {
+        fromfrom = {
+            if = {
+                limit = { check_variable = { which = sxx_ship_state value = 6 } }
+                sxx_kills_taixuan_count = { LEVEL = 1 }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_state value = 7 } }
+                sxx_kills_taixuan_count = { LEVEL = 2 }
+            }
+            else_if = {
+                limit = { check_variable = { which = sxx_ship_state value = 10 } }
+                sxx_kills_taixuan_count = { LEVEL = 3 }
+            }
+        }
+    }
+}
+
+# 灭亡
+country_event = {
+    id = sxx_worldup.1300
+
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        is_country_type = sxx_taixuan
+        NOT = { has_country_flag = sxx_taixuan_supreme_country }
+    }
+
+    immediate = {
+        random_country = {
+            limit = {
+                is_country_type = global_event
+            }
+            country_event = { id = sxx_worldup.1500 days = 30 random = 30 }
+        }
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                }
+            }
+            country_event = { id = sxx_worldup.1301 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1301
+    title = sxx_worldup.1301.name
+    desc = sxx_worldup.1301.desc
+    picture = GFX_evt_crisis_defeated
+    show_sound = event_celebration
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.1301.a
+        add_monthly_resource_mult = {
+            resource = unity
+            value = @tier5unityreward
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1500
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    fire_only_once = yes
+
+    immediate = {
+        create_sxx_taixuan_supreme_fleet = yes
+        set_global_flag = sxx_taixuan_supreme_descended
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                }
+            }
+            country_event = { id = sxx_worldup.1501 }
+            country_event = { id = sxx_worldup.1502 days = 5 }
+            country_event = { id = sxx_worldup.1503 days = 10 }
+            country_event = { id = sxx_origin.340 days = 60 }
+        }
+        country_event = { id = sxx_worldup.1504 days = 11 }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1501
+    title = sxx_worldup.1501.name
+    desc = sxx_worldup.1501.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    after = {
+        create_point_of_interest = {
+            id = sxx_taixuan_supreme_poi.1
+            name = sxx_taixuan_supreme_poi1_title
+            desc = sxx_taixuan_supreme_poi1_desc
+            event_chain = sxx_taixuan_descended_chain
+            location = event_target:sxx_taixuan_supreme_fleet
+        }
+    }
+
+    option = {
+        name = sxx_worldup.1501.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1502
+    title = sxx_worldup.1502.name
+    desc = sxx_worldup.1502.desc
+    picture = GFX_evt_astral_rift_vortex
+    show_sound = event_super_explosion
+    location = event_target:sxx_taixuan_supreme_fleet
+
+    is_triggered_only = yes
+
+    option = {
+        name = sxx_worldup.1502.a
+        add_modifier = { modifier = sxx_no_lingqi days = 360 }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1503
+    title = sxx_worldup.1503.name
+    desc = sxx_worldup.1503.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    option = {
+        name = sxx_worldup.1503.a
+    }
+}
+
+# 太上出手
+country_event = {
+    id = sxx_worldup.1504
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        every_system = {
+            limit = {
+                OR = {
+                    NOT = { exists = space_owner }
+                    space_owner = {
+                        is_ai = yes
+                        is_sxx_state_10_country = no
+                        OR = {
+                            NOT = { exists = overlord }
+                            overlord = { is_sxx_state_10_country = no }
+                        }
+                    }
+                }
+            }
+            every_system_planet_colony = {
+                limit = {
+                    owner = {
+                        is_ai = yes
+                        is_sxx_state_10_country = no
+                        OR = {
+                            NOT = { exists = overlord }
+                            overlord = { is_sxx_state_10_country = no }
+                        }
+                    }
+                }
+                set_owner = event_target:sxx_taixuan_country
+                set_controller = event_target:sxx_taixuan_country
+                if = {
+                    limit = {
+                        is_colonizable = yes
+                        is_artificial = no
+                        NOT = { is_planet_class = pc_sxx_battlefield }
+                    }
+                    change_pc = pc_nuked
+                }
+            }
+            every_system_planet = {
+                limit = {
+                    NOT = { exists = owner }
+                    is_colonizable = yes
+                    is_artificial = no
+                    NOT = { is_planet_class = pc_sxx_battlefield }
+                }
+                change_pc = pc_nuked
+            }
+            every_fleet_in_system = {
+                limit = {
+                    owner = {
+                        is_ai = yes
+                        is_sxx_state_10_country = no
+                        OR = {
+                            NOT = { exists = overlord }
+                            overlord = { is_sxx_state_10_country = no }
+                        }
+                    }
+                }
+                set_owner = event_target:sxx_taixuan_country
+                set_controller = event_target:sxx_taixuan_country
+            }
+        }
+    }
+}
+
+# on_ship_destroyed_victim
+# 初始身被击杀
+country_event = {
+    id = sxx_worldup.1510
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        fromfrom = {
+            has_ship_flag = sxx_taixuan_supreme
+        }
+    }
+
+    immediate = {
+        set_global_flag = sxx_taixuan_supreme_fleet_defeated
+        create_sxx_taixuan_supreme_fire = yes
+        create_sxx_taixuan_supreme_water = yes
+        create_sxx_taixuan_supreme_wind = yes
+        set_global_flag = sxx_taixuan_supreme_sanzai
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                }
+            }
+            country_event = { id = sxx_worldup.1512 }
+        }
+    }
+}
+
+# 每月debug初始身死亡
+event = {
+    id = sxx_worldup.1511
+
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        has_global_flag = sxx_taixuan_supreme_descended
+        NOT = { has_global_flag = sxx_taixuan_supreme_fleet_defeated }
+        NOT = {
+            exists = event_target:sxx_taixuan_supreme_fleet
+        }
+    }
+
+    immediate = {
+        set_global_flag = sxx_taixuan_supreme_fleet_defeated
+        create_sxx_taixuan_supreme_fire = yes
+        create_sxx_taixuan_supreme_water = yes
+        create_sxx_taixuan_supreme_wind = yes
+        set_global_flag = sxx_taixuan_supreme_sanzai
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                }
+            }
+            country_event = { id = sxx_worldup.1512 }
+        }
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1512
+    title = sxx_worldup.1512.name
+    desc = sxx_worldup.1512.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    after = {
+        create_point_of_interest = {
+            id = sxx_taixuan_supreme_poi.11
+            name = sxx_taixuan_supreme_poi11_title
+            desc = sxx_taixuan_supreme_poi11_desc
+            event_chain = sxx_taixuan_descended_chain
+            location = event_target:sxx_taixuan_supreme_fleet_fire
+        }
+        create_point_of_interest = {
+            id = sxx_taixuan_supreme_poi.12
+            name = sxx_taixuan_supreme_poi12_title
+            desc = sxx_taixuan_supreme_poi12_desc
+            event_chain = sxx_taixuan_descended_chain
+            location = event_target:sxx_taixuan_supreme_fleet_water
+        }
+        create_point_of_interest = {
+            id = sxx_taixuan_supreme_poi.13
+            name = sxx_taixuan_supreme_poi13_title
+            desc = sxx_taixuan_supreme_poi13_desc
+            event_chain = sxx_taixuan_descended_chain
+            location = event_target:sxx_taixuan_supreme_fleet_wind
+        }
+    }
+
+    option = {
+        name = sxx_worldup.1512.a
+    }
+}
+
+# on_ship_destroyed_victim
+# 火灾被击杀
+country_event = {
+    id = sxx_worldup.1550
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        fromfrom = {
+            has_ship_flag = sxx_taixuan_supreme_fire
+        }
+    }
+
+    immediate = {
+        fromfrom = {
+            save_event_target_as = sxx_ship_attacker
+        }
+        fromfromfrom = {
+            switch = {
+                trigger = has_global_flag
+                sxx_outer_demon_level_1 = { damage_ship = { amount = 2000000000 attacker = event_target:sxx_ship_attacker } }
+                sxx_outer_demon_level_2 = { damage_ship = { amount = 4000000000 attacker = event_target:sxx_ship_attacker } }
+                sxx_outer_demon_level_3 = { damage_ship = { amount = 6000000000 attacker = event_target:sxx_ship_attacker } }
+                sxx_outer_demon_level_4 = { damage_ship = { amount = 8000000000 attacker = event_target:sxx_ship_attacker } }
+                sxx_outer_demon_level_5 = { damage_ship = { amount = 10000000000 attacker = event_target:sxx_ship_attacker } }
+                default = { damage_ship = { amount = 4000000000 attacker = event_target:sxx_ship_attacker } }
+            }
+        }
+    }
+}
+
+# on_ship_destroyed_victim
+# 水灾被击杀
+country_event = {
+    id = sxx_worldup.1551
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    trigger = {
+        fromfrom = {
+            has_ship_flag = sxx_taixuan_supreme_water
+            check_variable = { which = sxx_taixuan_supreme_water_value value < 3 }
+        }
+    }
+
+    immediate = {
+        fromfrom = { save_event_target_as = sxx_taixuan_supreme_water_deatroyed }
+        fromfrom = {
+            fleet = {
+                while = {
+                    count = 2
+                    create_ship = {
+                        name = "NAME_SXX_Taixuan_Supreme_Ship_Water"
+                        design = "NAME_SXX_Taixuan_Supreme"
+                        effect = {
+                            set_ship_flag = sxx_taixuan_supreme_water
+                            set_variable = { which = sxx_taixuan_supreme_water_value value = event_target:sxx_taixuan_supreme_water_deatroyed.sxx_taixuan_supreme_water_value } # 有问题，不能用prevprev
+                            change_variable = { which = sxx_taixuan_supreme_water_value value = 1 }
+                            create_sxx_taixuan_supreme_ship_effect = yes
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+# 风灾增殖
+fleet_event = {
+    id = sxx_worldup.1552
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = { count_owned_ship = { count < 128 } }
+            create_ship = {
+                name = "NAME_SXX_Taixuan_Supreme_Ship_Wind"
+                design = "NAME_SXX_Taixuan_Supreme"
+                effect = {
+                    set_ship_flag = sxx_taixuan_supreme_wind
+                    create_sxx_taixuan_supreme_ship_effect = yes
+                }
+            }
+        }
+        fleet_event = { id = sxx_worldup.1552 days = 30 }
+    }
+}
+
+# on_ship_destroyed_perp
+# 风灾击杀
+# country_event = {
+#     id = sxx_worldup.1552
+#     hide_window = yes
+#
+#     is_triggered_only = yes
+#
+#     trigger = {
+#         fromfrom = {
+#             has_ship_flag = sxx_taixuan_supreme_wind
+#         }
+#         fromfrom.fleet = {
+#             count_owned_ship = { count < 128 }
+#         }
+#     }
+#
+#     immediate = {
+#         fromfrom.fleet = {
+#             create_ship = {
+#                 name = "NAME_SXX_Taixuan_Supreme_Ship_Wind"
+#                 design = "NAME_SXX_Taixuan_Supreme"
+#                 effect = {
+#                     set_ship_flag = sxx_taixuan_supreme_wind
+#                     create_sxx_taixuan_supreme_ship_effect = yes
+#                 }
+#             }
+#         }
+#     }
+# }
+
+# 三灾打完直接灭国
+event = {
+    id = sxx_worldup.1600
+    hide_window = yes
+
+    is_triggered_only = yes
+
+    fire_only_once = yes
+
+    trigger = {
+        has_global_flag = sxx_taixuan_supreme_sanzai
+        NOR = {
+            exists = event_target:sxx_taixuan_supreme_fleet_fire
+            exists = event_target:sxx_taixuan_supreme_fleet_water
+            exists = event_target:sxx_taixuan_supreme_fleet_wind
+        }
+    }
+
+    immediate = {
+        remove_global_flag = sxx_taixuan_supreme_sanzai
+        if = {
+            limit = {
+                exists = event_target:sxx_taixuan_country
+            }
+            event_target:sxx_taixuan_country = { destroy_country = yes }
+        }
+        every_country = {
+            limit = {
+                OR = {
+                    is_country_type = default
+                    is_country_type = fallen_empire
+                    is_country_type = awakened_fallen_empire
+                    is_sxx_fallen_1 = yes
+                    is_ai = no
+                }
+            }
+            country_event = { id = sxx_worldup.1601 }
+        }
+        every_country = {
+            limit = {
+                sxx_country_can_cultivate = yes
+            }
+            country_event = { id = sxx_worldup.2000 days = 90 }
+        }
+    }
+}
+
+# 彻底灭亡
+#country_event = {
+#    id = sxx_worldup.1600
+#
+#    hide_window = yes
+#
+#    is_triggered_only = yes
+#
+#    trigger = {
+#        is_country_type = sxx_taixuan
+#        has_country_flag = sxx_taixuan_supreme_country
+#    }
+#
+#    immediate = {
+#        every_country = {
+#            limit = {
+#                OR = {
+#                    is_country_type = default
+#                    is_country_type = fallen_empire
+#                    is_country_type = awakened_fallen_empire
+#                    is_sxx_fallen_1 = yes
+#                }
+#            }
+#            country_event = { id = sxx_worldup.1605 }
+#        }
+#        every_country = {
+#            limit = {
+#                sxx_country_can_cultivate = yes
+#            }
+#            country_event = { id = sxx_worldup.2000 days = 30 }
+#        }
+#    }
+#}
+
+country_event = {
+    id = sxx_worldup.1601
+    title = sxx_worldup.1601.name
+    desc = sxx_worldup.1601.desc
+    diplomatic = yes
+
+    is_triggered_only = yes
+
+    picture_event_data = {
+        room = no_video_feed_room
+    }
+
+    immediate = {
+        country_event = { id = sxx_worldup.1605 days = 30 }
+    }
+
+    option = {
+        name = sxx_worldup.1601.a
+    }
+}
+
+country_event = {
+    id = sxx_worldup.1605
+    title = sxx_worldup.1605.name
+    desc = sxx_worldup.1605.desc
+    picture = GFX_evt_crisis_defeated
+    show_sound = event_celebration
+
+    is_triggered_only = yes
+
+    immediate = {
+        if = { # TE
+            limit = {
+                OR = {
+                    any_owned_leader = {
+                        sxx_te_leader = yes
+                    }
+                    any_country = {
+                        has_country_flag = sxx_space_leader_pool_of_country@prev
+                        any_owned_leader = {
+                            sxx_te_leader = yes
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    any_owned_leader = {
+                        sxx_te_leader = yes
+                    }
+                }
+                random_owned_leader = {
+                    limit = {
+                        sxx_te_leader = yes
+                    }
+                    save_global_event_target_as = sxx_te_leader
+                }
+            }
+            else = {
+                random_country = {
+                    limit = { has_country_flag = sxx_space_leader_pool_of_country@prev }
+                    random_owned_leader = {
+                        limit = { sxx_te_leader = yes }
+                        save_global_event_target_as = sxx_te_leader
+                    }
+                }
+            }
+            country_event = { id = sxx_worldup.2001 days = 30 }
+        }
+    }
+
+    option = {
+        name = sxx_worldup.1605.a
+        add_modifier = { modifier = sxx_taixuan_defeated days = 3600 }
+        add_monthly_resource_mult = {
+            resource = unity
+            value = @tier5unityreward
+        }
+        end_event_chain = sxx_taixuan_descended_chain
+    }
+}
+
+# 登仙之时
+country_event = {
+    id = sxx_worldup.2000
+    title = sxx_worldup.2000.name
+    desc = {
+        trigger = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_5
+            NOT = { has_global_flag = sxx_te }
+        }
+        text = sxx_worldup.2000.desc
+    }
+    desc = {
+        trigger = {
+            NOT = { has_crisis_level = crisis_sxx_worldupgrade_level_5 }
+            NOT = { has_global_flag = sxx_te }
+        }
+        text = sxx_worldup.2000.desc.other
+    }
+    desc = {
+        trigger = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_5
+            has_global_flag = sxx_te
+        }
+        text = sxx_worldup.2000.desc.te
+    }
+    desc = {
+        trigger = {
+            NOT = { has_crisis_level = crisis_sxx_worldupgrade_level_5 }
+            has_global_flag = sxx_te
+        }
+        text = sxx_worldup.2000.desc.other.te
+    }
+
+    picture = GFX_evt_vortex
+    show_sound = event_default
+
+    is_triggered_only = yes
+
+    immediate = {
+        random_country = {
+            limit = {
+                has_crisis_level = crisis_sxx_worldupgrade_level_5
+            }
+            save_event_target_as = sxx_worlduper
+        }
+    }
+
+    option = {
+        name = sxx_worldup.2000.a
+        trigger = {
+            has_crisis_level = crisis_sxx_worldupgrade_level_5
+        }
+        win = yes
+        hidden_effect = {
+            if = {
+                limit = { NOT = { has_global_flag = sxx_te } }
+                every_country = {
+                    destroy_country = yes
+                }
+            }
+        }
+    }
+    option = {
+        name = sxx_worldup.2000.b
+        trigger = {
+            NOT = { has_crisis_level = crisis_sxx_worldupgrade_level_5 }
+        }
+        custom_tooltip = sxx_worldup.2000.b.tt
+    }
+}
+
+# 真结局
+country_event = {
+    id = sxx_worldup.2001
+    title = sxx_worldup.2001.name
+    desc = {
+        text = sxx_worldup.2001.desc.eye
+        trigger = { event_target:sxx_te_leader = { has_trait = leader_trait_sxx_seen_by_abyss } }
+    }
+    desc = {
+        text = sxx_worldup.2001.desc.xuanjun
+        trigger = { event_target:sxx_te_leader = { has_trait = leader_trait_sxx_practice23 } }
+    }
+    picture = GFX_evt_vortex
+    show_sound = event_mind_over_matter
+
+    is_triggered_only = yes
+
+    immediate = {
+        set_global_flag = sxx_te
+        event_target:sxx_te_leader = {
+            sxx_leader_break_to_state_13 = yes
+            exile_leader_as = sxx_te_leader
+        }
+        remove_country_flag = sxx_mijing_huayang_access
+    }
+
+    option = {
+        name = sxx_worldup.2001.a
+    }
+    option = {
+        name = sxx_worldup.2001.b
+    }
+}

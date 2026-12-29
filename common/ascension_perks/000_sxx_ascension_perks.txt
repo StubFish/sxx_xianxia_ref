@@ -1,0 +1,347 @@
+ap_sxx_ascend_to_fairyland = {
+	potential = {
+		always = no
+		NOT = {
+			has_ascension_perk = ap_sxx_ascend_to_fairyland
+		}
+		sxx_country_can_cultivate = yes
+	}
+
+	possible = {
+		NOT = {
+			has_ascension_perk = ap_sxx_build_heaven
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			is_sxx_state_5_country = yes
+		}
+		custom_tooltip = {
+			fail_text = "requires_ascension_perks_3"
+			num_ascension_perks > 2
+		}
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_sxx_ascend_to_fairyland
+		hidden_effect = {
+			country_event = { id = sxx_fairy.200 }
+			set_variable = { which = sxx_fairy_6_count value = 0 }
+			set_variable = { which = sxx_fairy_6_1_count value = 0 }
+			set_variable = { which = sxx_fairy_6_2_count value = 0 }
+			set_variable = { which = sxx_fairy_6_3_count value = 0 }
+			set_variable = { which = sxx_fairy_6_summon_count value = 0 }
+		}
+	}
+
+	ai_weight = {
+		factor = 100000
+	}
+}
+
+ap_sxx_build_heaven = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_build_heaven
+		}
+		sxx_country_can_cultivate = yes
+	}
+
+	possible = {
+		NOT = {
+			has_ascension_perk = ap_sxx_ascend_to_fairyland
+		}
+		if = {
+			limit = {
+				is_ai = no
+			}
+			is_sxx_state_5_country = yes
+		}
+		custom_tooltip = {
+			fail_text = "requires_ascension_perks_3"
+			num_ascension_perks > 2
+		}
+	}
+
+	on_enabled = {
+		if = {
+			limit = { is_sxx_sect = yes }
+			custom_tooltip = enable_sxx_build_heaven
+		}
+		else_if = {
+			limit = { is_sxx_buddhism = yes }
+			custom_tooltip = enable_sxx_build_heaven_bd
+		}
+		hidden_effect = {
+			country_event = { id = sxx_fairy.100 }
+		}
+	}
+
+	ai_weight = {
+		factor = 100000
+	}
+}
+
+ap_sxx_worldupgrade = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_worldupgrade
+		}
+		sxx_country_can_cultivate = yes
+	}
+
+	possible = {
+		is_player_crisis = no
+		custom_tooltip = {
+			fail_text = "sxx_worldupgrade_picked_tt"
+			NOT = { has_global_flag = sxx_worldupgrade_picked }
+		}
+		has_ascension_perk = ap_sxx_build_heaven
+		is_sxx_state_7_country = yes
+		custom_tooltip = {
+			fail_text = "sxx_worldupgrade_need_holy_vessel_tt"
+			OR = {
+				has_relic = r_sxx_sphere
+				has_relic = r_sxx_crystal
+				has_relic = r_sxx_cube
+			}
+		}
+		custom_tooltip = {
+			fail_text = "requires_ascension_perks_3"
+			num_ascension_perks > 2
+		}
+	}
+
+	on_enabled = {
+		activate_crisis_progression = sxx_worldupgrade_path
+		custom_tooltip = sxx_worldupgrade_picking_tt
+		hidden_effect = {
+			set_global_flag = sxx_worldupgrade_picked
+			set_country_flag = is_player_crisis
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+ap_sxx_pills_master = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_pills_master
+		}
+	}
+
+	possible = {
+		if = {
+			limit = {
+				has_tradition = tr_sxx_bishi_finish
+			}
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt2
+				NOT = { has_country_flag = sxx_daofa_pick2 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt1
+				NOT = { has_country_flag = sxx_daofa_pick1 }
+			}
+		}
+		has_valid_civic = civic_sxx_pills_master
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_ap_sxx_pills_master_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = sxx_daofa_pick1
+				}
+				remove_country_flag = sxx_daofa_pick1
+				set_country_flag = sxx_daofa_pick2
+			}
+			else = {
+				set_country_flag = sxx_daofa_pick1
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+ap_sxx_weapon_master = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_weapon_master
+		}
+	}
+
+	possible = {
+		if = {
+			limit = {
+				has_tradition = tr_sxx_bishi_finish
+			}
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt2
+				NOT = { has_country_flag = sxx_daofa_pick2 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt1
+				NOT = { has_country_flag = sxx_daofa_pick1 }
+			}
+		}
+		has_valid_civic = civic_sxx_weapon_master
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_ap_sxx_weapon_master_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = sxx_daofa_pick1
+				}
+				remove_country_flag = sxx_daofa_pick1
+				set_country_flag = sxx_daofa_pick2
+			}
+			else = {
+				set_country_flag = sxx_daofa_pick1
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+ap_sxx_sword = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_sword
+		}
+	}
+
+	possible = {
+		if = {
+			limit = {
+				has_tradition = tr_sxx_bishi_finish
+			}
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt2
+				NOT = { has_country_flag = sxx_daofa_pick2 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt1
+				NOT = { has_country_flag = sxx_daofa_pick1 }
+			}
+		}
+		has_valid_civic = civic_sxx_sword
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_ap_sxx_sword_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = sxx_daofa_pick1
+				}
+				remove_country_flag = sxx_daofa_pick1
+				set_country_flag = sxx_daofa_pick2
+			}
+			else = {
+				set_country_flag = sxx_daofa_pick1
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+ap_sxx_body = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_body
+		}
+	}
+
+	possible = {
+		if = {
+			limit = {
+				has_tradition = tr_sxx_bishi_finish
+			}
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt2
+				NOT = { has_country_flag = sxx_daofa_pick2 }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = ap_sxx_daofa_tt1
+				NOT = { has_country_flag = sxx_daofa_pick1 }
+			}
+		}
+		has_valid_civic = civic_sxx_body
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_ap_sxx_body_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = sxx_daofa_pick1
+				}
+				remove_country_flag = sxx_daofa_pick1
+				set_country_flag = sxx_daofa_pick2
+			}
+			else = {
+				set_country_flag = sxx_daofa_pick1
+			}
+		}
+	}
+
+	ai_weight = {
+		factor = 0
+	}
+}
+
+ap_sxx_robot_cultivable = {
+	potential = {
+		NOT = {
+			has_ascension_perk = ap_sxx_robot_cultivable
+		}
+		# NOT = { has_country_flag = synthetic_empire }
+		# is_individual_machine = no
+		sxx_country_can_cultivate = yes
+	}
+
+	possible = {
+		#has_valid_civic = civic_sxx_kuilei
+		has_technology = tech_synthetic_leaders
+	}
+
+	on_enabled = {
+		custom_tooltip = enable_sxx_robot_cultivable
+		hidden_effect = {
+			country_event = { id = sxx_event.135 }
+		}
+	}
+
+	ai_weight = {
+		factor = 10000
+		modifier = {
+			factor = 10
+			has_ascension_perk = ap_synthetic_evolution
+		}
+	}
+}

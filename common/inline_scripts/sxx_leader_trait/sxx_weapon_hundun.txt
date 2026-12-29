@@ -1,0 +1,39 @@
+option = {
+    name = sxx_leaderselector.30.b.hundun.$FRAGMENT$
+    trigger = {
+        owner = { has_country_flag = sxx_fragment_$FRAGMENT$ }
+        NOT = { has_trait = leader_trait_sxx_second_soul_avatar }
+        sxx_leader_has_weapon_trait = yes
+        sxx_leader_can_get_hundun_weapon = yes
+    }
+    allow = {
+        if = {
+            limit = {
+                root = {
+                    sxx_leader_has_moqi_weapon_trait = yes
+                }
+            }
+            sxx_leader_weapon_upgrade_resource_trigger_wanhunfan = yes
+        }
+        else = {
+            sxx_leader_weapon_upgrade_resource_trigger = yes
+        }
+        hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+    }
+    custom_tooltip = sxx_leaderselector.30.b.hundun.$FRAGMENT$.tt
+    if = {
+        limit = {
+            root = {
+                sxx_leader_has_moqi_weapon_trait = yes
+            }
+        }
+        sxx_leader_weapon_upgrade_wanhunfan = yes
+    }
+    else = {
+        sxx_leader_weapon_upgrade = yes
+    }
+    hidden_effect = { set_leader_flag = sxx_hundun_weapon_$FRAGMENT$ owner = { remove_country_flag = sxx_fragment_$FRAGMENT$ } }
+    hidden_effect = {
+        leader_event = { id = sxx_leaderselector.30 }
+    }
+}

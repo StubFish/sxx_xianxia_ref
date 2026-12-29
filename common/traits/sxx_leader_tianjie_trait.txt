@@ -1,0 +1,355 @@
+############################################### 一次性突破 ###########################################
+
+leader_trait_sxx_tianjie1 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_mult = -0.25
+        sxx_lose_from_break_fail = 1.5
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie2 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_lose_from_break_fail = 2
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie3 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_lose_from_break_fail = 1
+        sxx_break_die_chance_mult = 1
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie4 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_normal_pd_chance_mult = 2
+        sxx_lose_from_break_fail = 1
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie5 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_speed_1_mult = -100
+        sxx_lose_from_break_fail = 1.5
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie6 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = 0.5
+        sxx_break_die_chance_mult = 0.5
+        sxx_lose_from_break_fail = 2
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie7 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_speed_extra_mult = 0.5
+        sxx_pd_breaking_chance_mult = 0.5
+        sxx_lose_from_break_fail = 3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie8 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_speed_1_add = 16
+        sxx_speed_2_add = 16
+        sxx_speed_3_add = 16
+        sxx_lose_from_break_fail = 3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjie9 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = -0.5
+        sxx_lose_from_break_fail = 4
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+
+leader_trait_sxx_highbreak61 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = 0.25
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak62 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_mult = 0.5
+        sxx_lose_from_break_fail = 1
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak63 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_add = 10000
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_highbreak71 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_lose_from_break_fail = 0.5
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak72 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = -0.25
+        sxx_lose_from_break_fail = 2
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak73 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = -0.25
+        sxx_lose_from_break_fail = 1
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak74 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_mult = 1
+        sxx_lose_from_break_fail = 5
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_highbreak75 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_mult = 2
+        sxx_lose_from_break_fail = 5
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_bd_tianjie1 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = 0.25
+        sxx_lose_from_break_fail = 2
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_bd_tianjie2 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_lose_from_break_fail = 3
+        sxx_normal_pd_chance_mult = 1
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_bd_tianjie3 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_die_chance_mult = 2
+        sxx_lose_from_break_fail = 5
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_bd_tianjie4 = {
+    cost = 0
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjie.dds"
+    custom_subtitle = sxx_tianjie_leader_trait
+    leader_trait_rarity = common
+    sorting_priority = 800
+
+    self_modifier = {
+        sxx_break_success_chance_mult = -0.5
+        sxx_lose_from_break_fail = 3
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}

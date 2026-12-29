@@ -1,0 +1,747 @@
+namespace = sxx_ai
+
+# ai领袖和人口回归
+ship_event = {
+	id = sxx_ai.5
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_ship_flag = sxx_leader_ship
+			has_ship_flag = sxx_pop_ship
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				owner = { is_ai = yes }
+				is_in_combat = no
+			}
+			owner = {
+				fire_on_action = {
+					on_action = on_ship_disbanded
+					scopes = { from = root }
+				}
+			}
+			delete_ship = this
+		}
+		else = {
+			ship_event = { id = sxx_ai.5 days = 90 }
+		}
+	}
+}
+
+# ai星球领袖和人口防御升空（进入星系）
+fleet_event = {
+	id = sxx_ai.10
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		from = {
+			any_system_planet_colony = {
+				owner = {
+					sxx_country_can_cultivate = yes
+					is_same_value = prev.controller
+					is_hostile = root.controller
+					is_ai = yes
+				}
+			}
+			NOT = {
+				has_star_flag = sxx_call_cultivator_cooldown
+			}
+		}
+	}
+
+	immediate = {
+		from = {
+			set_timed_star_flag = {
+				flag = sxx_call_cultivator_cooldown
+				days = 7
+			}
+			every_system_planet_colony = {
+				limit = {
+					owner = {
+						sxx_country_can_cultivate = yes
+						is_same_value = prev.controller
+						is_hostile = root.controller
+						is_ai = yes
+					}
+				}
+				if = {
+					limit = {
+						exists = leader
+						leader = {
+							check_variable = { which = sxx_leader_state value >= 3 }
+							sxx_leader_not_in_tianjie_or_highbreak = yes
+							NOR = {
+								has_leader_flag = sxx_leader_cannot_to_space
+								has_leader_flag = sxx_ai_leader_donnot_to_space
+							}
+						}
+						solar_system = {
+							any_fleet_in_system = {
+								controller = {
+									is_hostile = prevprevprev.owner
+								}
+								NOT = {
+									any_owned_ship = {
+										check_variable = { which = sxx_ship_state value > prevprevprev.leader.sxx_leader_state }
+									}
+								}
+							}
+						}
+					}
+					leader = {
+						sxx_leader_battle_effect = yes
+					}
+				}
+
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 days = 1 }
+				planet_event = { id = sxx_event.60 days = 1 }
+				planet_event = { id = sxx_event.60 days = 1 }
+			}
+		}
+	}
+}
+
+# ai星球修士防御升空（进入殖民地轨道）
+#From = Planet/Starbase/Megastructure scope
+#This = Fleet scope
+fleet_event = {
+	id = sxx_ai.11
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		from = {
+			is_scope_type = planet
+			solar_system = {
+				any_system_planet_colony = {
+					owner = {
+						sxx_country_can_cultivate = yes
+						is_same_value = prev.controller
+						is_hostile = root.controller
+						is_ai = yes
+					}
+				}
+				NOT = {
+					has_star_flag = sxx_call_cultivator_cooldown
+				}
+			}
+		}
+	}
+
+	immediate = {
+		from.solar_system = {
+			set_timed_star_flag = {
+				flag = sxx_call_cultivator_cooldown
+				days = 7
+			}
+			every_system_planet_colony = {
+				limit = {
+					owner = {
+						sxx_country_can_cultivate = yes
+						is_same_value = prev.controller
+						is_hostile = root.controller
+						is_ai = yes
+					}
+				}
+				if = {
+					limit = {
+						exists = leader
+						leader = {
+							check_variable = { which = sxx_leader_state value >= 3 }
+							sxx_leader_not_in_tianjie_or_highbreak = yes
+							NOR = {
+								has_leader_flag = sxx_leader_cannot_to_space
+								has_leader_flag = sxx_ai_leader_donnot_to_space
+							}
+						}
+						solar_system = {
+							any_fleet_in_system = {
+								controller = {
+									is_hostile = prevprevprev.owner
+								}
+								NOT = {
+									any_owned_ship = {
+										check_variable = { which = sxx_ship_state value > prevprevprev.leader.sxx_leader_state }
+									}
+								}
+							}
+						}
+					}
+					leader = {
+						sxx_leader_battle_effect = yes
+					}
+				}
+
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 }
+				planet_event = { id = sxx_event.60 days = 1 }
+				planet_event = { id = sxx_event.60 days = 1 }
+				planet_event = { id = sxx_event.60 days = 1 }
+			}
+		}
+	}
+}
+
+# 领袖出战
+# This = owner of fleet 1
+# From = owner of fleet 2
+# FromFrom = fleet 1
+# FromFromFrom = fleet 2
+# on_entering_battle
+country_event = {
+	id = sxx_ai.20
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+	}
+
+	immediate = {
+		fromfrom = {
+			if = {
+				limit = {
+					exists = leader
+					leader = {
+						check_variable = { which = sxx_leader_state value >= 4 }
+						sxx_leader_not_in_tianjie_or_highbreak = yes
+						NOT = { has_leader_flag = sxx_leader_cannot_to_space }
+					}
+					solar_system = {
+						any_fleet_in_system = {
+							controller = {
+								is_hostile = prevprevprev.owner
+							}
+							NOT = {
+								any_owned_ship = {
+									check_variable = { which = sxx_ship_state value > prevprevprev.leader.sxx_leader_state }
+								}
+							}
+						}
+					}
+				}
+				leader = {
+					sxx_leader_battle_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# on_yearly_pulse_country
+# ai创建修士舰船
+country_event = {
+	id = sxx_ai.25
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+	}
+
+	immediate = {
+		every_owned_planet = {
+			if = {
+				limit = {
+					count_owned_pop_amount = {
+						limit = { has_trait = trait_sxx_state_6 }
+						count > 10
+					}
+				}
+				random_owned_pop_group = {
+					limit = { has_trait = trait_sxx_state_6 }
+					species = { save_event_target_as = sxx_ship_species }
+					sxx_pop_create_state_ship = { STATE = 6 AI_DAYS = 3600 }
+					kill_pop_group = { pop_group = this amount = 1 }
+				}
+			}
+			else_if = {
+				limit = {
+					count_owned_pop_amount = {
+						limit = { has_trait = trait_sxx_state_5 }
+						count > 10
+					}
+				}
+				random_owned_pop_group = {
+					limit = { has_trait = trait_sxx_state_5 }
+					species = { save_event_target_as = sxx_ship_species }
+					sxx_pop_create_state_ship = { STATE = 5 AI_DAYS = 3600 }
+					kill_pop_group = { pop_group = this amount = 1 }
+				}
+			}
+			else_if = {
+				limit = {
+					count_owned_pop_amount = {
+						limit = { has_trait = trait_sxx_state_4 }
+						count > 10
+					}
+				}
+				random_owned_pop_group = {
+					limit = { has_trait = trait_sxx_state_4 }
+					species = { save_event_target_as = sxx_ship_species }
+					sxx_pop_create_state_ship = { STATE = 4 AI_DAYS = 3600 }
+					kill_pop_group = { pop_group = this amount = 1 }
+				}
+			}
+		}
+	}
+}
+
+# 魔道ai每年血祭设置 & 血色试炼
+country_event = {
+	id = sxx_ai.32
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_ai = yes
+		has_active_tradition = tr_sxx_rumo_xueji
+	}
+
+	immediate = {
+		every_owned_planet = {
+			set_planet_flag = sxx_xueji_civilian
+			set_planet_flag = sxx_xueji_per10
+			set_planet_flag = sxx_xueji_auto
+		}
+
+		if = {
+			limit = {
+				is_sxx_state_4_country = yes
+				any_owned_leader = {
+					check_variable = { which = sxx_leader_state value = 3 }
+					NOT = { has_trait = leader_trait_sxx_xuelian1 }
+				}
+			}
+			random_list = {
+				10 = {
+					random_owned_leader = {
+						limit = {
+							check_variable = { which = sxx_leader_state value = 3 }
+							NOT = { has_trait = leader_trait_sxx_xuelian1 }
+						}
+						add_trait = { trait = leader_trait_sxx_xuelian1 show_message = no }
+					}
+				}
+				90 = {}
+			}
+		}
+	}
+}
+
+# ai 自动托管设置 & 初始默认法宝 & 重置政策 & 保底法宝 & 蕴灵
+country_event = {
+	id = sxx_ai.80
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_ai = yes
+	}
+
+	immediate = {
+		set_variable = { which = sxx_weapon_auto_state value = 2 }
+		set_variable = { which = sxx_pills_auto_foundation value = 8000 }
+		switch = {
+			trigger = has_modifier
+			sxx_state_1_country = { set_variable = { which = sxx_pills_auto_remain value = 30 } }
+			sxx_bd_state_1_country = { set_variable = { which = sxx_pills_auto_remain value = 30 } }
+			sxx_state_2_country = { set_variable = { which = sxx_pills_auto_remain value = 30 } }
+			sxx_state_3_country = { set_variable = { which = sxx_pills_auto_remain value = 100 } }
+			sxx_bd_state_3_country = { set_variable = { which = sxx_pills_auto_remain value = 100 } }
+			sxx_state_4_country = { set_variable = { which = sxx_pills_auto_remain value = 100 } }
+			sxx_bd_state_4_country = { set_variable = { which = sxx_pills_auto_remain value = 100 } }
+			sxx_state_5_country = { set_variable = { which = sxx_pills_auto_remain value = 300 } }
+			sxx_bd_state_5_country = { set_variable = { which = sxx_pills_auto_remain value = 300 } }
+			sxx_state_6_country = { set_variable = { which = sxx_pills_auto_remain value = 1000 } }
+			sxx_state_7_country = { set_variable = { which = sxx_pills_auto_remain value = 2000 } }
+			sxx_bd_state_8_country = { set_variable = { which = sxx_pills_auto_remain value = 3000 } }
+			sxx_state_10_country = { set_variable = { which = sxx_pills_auto_remain value = 10000 } }
+			sxx_bd_state_10_country = { set_variable = { which = sxx_pills_auto_remain value = 10000 } }
+		}
+		switch = {
+			trigger = has_modifier
+			sxx_state_1_country = { set_variable = { which = sxx_weapon_auto_remain value = 30 } }
+			sxx_bd_state_1_country = { set_variable = { which = sxx_weapon_auto_remain value = 30 } }
+			sxx_state_2_country = { set_variable = { which = sxx_weapon_auto_remain value = 30 } }
+			sxx_state_3_country = { set_variable = { which = sxx_weapon_auto_remain value = 100 } }
+			sxx_bd_state_3_country = { set_variable = { which = sxx_weapon_auto_remain value = 100 } }
+			sxx_state_4_country = { set_variable = { which = sxx_weapon_auto_remain value = 100 } }
+			sxx_bd_state_4_country = { set_variable = { which = sxx_weapon_auto_remain value = 100 } }
+			sxx_state_5_country = { set_variable = { which = sxx_weapon_auto_remain value = 300 } }
+			sxx_bd_state_5_country = { set_variable = { which = sxx_weapon_auto_remain value = 300 } }
+			sxx_state_6_country = { set_variable = { which = sxx_weapon_auto_remain value = 1000 } }
+			sxx_state_7_country = { set_variable = { which = sxx_weapon_auto_remain value = 2000 } }
+			sxx_bd_state_8_country = { set_variable = { which = sxx_weapon_auto_remain value = 3000 } }
+			sxx_state_10_country = { set_variable = { which = sxx_weapon_auto_remain value = 10000 } }
+			sxx_bd_state_10_country = { set_variable = { which = sxx_weapon_auto_remain value = 10000 } }
+		}
+		every_owned_leader = {
+			limit = {
+				is_variable_set = sxx_leader_state
+				sxx_leader_has_weapon_trait = no
+			}
+			owner = { add_resource = { sxx_weapon = @sxx_leader_weapon_level_1_1_cost mult = -1 } }
+			add_trait = { trait = leader_trait_sxx_weapon_xia }
+			set_variable = { which = sxx_leader_weapon_level value = @sxx_leader_weapon_level_1_1 }
+		}
+		reset_policy_cooldowns = yes
+
+		every_owned_design = { prev = { remove_ship_design = prev } } # 强制删除舰船设计，使其更新
+
+		if = {
+			limit = { has_deficit = sxx_weapon }
+			add_resource = { sxx_weapon = 10 mult = value:sxx_country_state_pow }
+		}
+
+		every_owned_planet = {
+			if = {
+				limit = {
+					NOT = { is_planet_class = pc_sxx_battlefield }
+					sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+					NOT = { has_modifier = sxx_lingmai_upgrading_modifier }
+				}
+				add_modifier = { modifier = sxx_lingmai_upgrading_modifier }
+			}
+		}
+	}
+}
+
+# ai青元诀（主修）
+country_event = {
+	id = sxx_ai.100
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_8 value < 9 } # 没点完9重青元诀
+	}
+
+	immediate = {
+		# ai主修青元诀
+		set_variable = { which = sxx_main_select value = 8 }
+		every_owned_leader = {
+			limit = {
+				is_variable_set = sxx_leader_state
+				NOT = { has_trait = leader_trait_sxx_practice8 }
+			}
+			if = {
+				limit = {
+					sxx_leader_has_practice = no
+				}
+				add_trait = { trait = leader_trait_sxx_practice8 }
+			}
+			else = {
+				add_trait = { trait = leader_trait_sxx_practice_changing }
+				hidden_effect = { leader_event = { id = sxx_practice.8 days = 1800 } }
+			}
+		}
+
+		# ai点青元诀
+		sxx_ai_get_practice_effect = { NUM = 8 TIER = 2 }
+	}
+}
+
+# ai地煞诀（辅修）
+country_event = {
+	id = sxx_ai.150
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_7 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		# ai点地煞诀
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 7 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_7 }
+				modifier = { mult = 8 }
+			}
+		}
+	}
+}
+
+# ai天丹诀（辅修）
+country_event = {
+	id = sxx_ai.155
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_3 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		# ai点九转天丹诀
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 3 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_3 }
+				modifier = { mult = 8 }
+			}
+		}
+	}
+}
+
+# ai青鸾幻妖典（辅修）
+country_event = {
+	id = sxx_ai.165
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_2 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		# ai点青鸾幻妖典
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 2 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_2 }
+				modifier = { mult = 16 }
+			}
+		}
+	}
+}
+
+# ai天罡经（辅修）
+country_event = {
+	id = sxx_ai.170
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_6 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 6 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_6 }
+				modifier = { mult = 16 }
+			}
+		}
+	}
+}
+
+# ai三阳（辅修）
+country_event = {
+	id = sxx_ai.175
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = sxx_get_practice_26
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_26 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 26 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_26 }
+				modifier = { mult = 8 }
+			}
+		}
+	}
+}
+
+# ai百巧书（辅修）
+country_event = {
+	id = sxx_ai.200
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_9 value < sxx_practice_8 } # 小于青元
+		#sxx_ai_finished_main_practice_at_present_state = yes
+	}
+
+	immediate = {
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 9 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_9 }
+				modifier = { mult = 8 }
+			}
+		}
+	}
+}
+
+# ai龙象（辅修）
+country_event = {
+	id = sxx_ai.210
+
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = sxx_get_practice_25
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_ai = yes
+		check_variable = { which = sxx_practice_25 value < sxx_practice_8 } # 小于青元
+	}
+
+	immediate = {
+		random_list = {
+			2 = {
+				sxx_ai_get_practice_effect = { NUM = 25 TIER = 3 }
+				modifier = { pow = sxx_practice_8 }
+			}
+			2 = {
+				modifier = { pow = sxx_practice_25 }
+				modifier = { mult = 8 }
+			}
+		}
+	}
+}
+
+# ai天书
+country_event = {
+	id = sxx_ai.300
+
+	hide_window = yes
+	is_triggered_only = yes
+	
+	trigger = {
+		always = no
+		sxx_country_can_cultivate = yes
+		is_sxx_fallen_1 = no
+		is_sxx_state_final_country = yes
+		is_ai = yes
+		check_variable = { which = sxx_practice_30 value < 9 } # 没点完9重
+		check_variable = { which = sxx_practice_8 value = 9 }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 0 STATE = final GONGFA = 1000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 1 GONGFA = -1000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 1 STATE = final GONGFA = 2000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 2 GONGFA = -2000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 2 STATE = final GONGFA = 3000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 3 GONGFA = -3000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 3 STATE = final GONGFA = 4000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 4 GONGFA = -4000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 4 STATE = final GONGFA = 5000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 5 GONGFA = -5000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 5 STATE = final GONGFA = 6000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 6 GONGFA = -6000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 6 STATE = final GONGFA = 7000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 7 GONGFA = -7000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 7 STATE = final GONGFA = 8000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 8 GONGFA = -8000000 }
+		}
+		else_if = {
+			limit = {
+				sxx_get_practice_trigger = { NUM = 30 LEVEL = 8 STATE = final GONGFA = 9000000 }
+			}
+			sxx_get_practice_effect = { NUM = 30 LEVEL = 9 GONGFA = -9000000 }
+		}
+	}
+}

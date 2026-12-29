@@ -1,0 +1,242 @@
+utility_component_template = {
+    key = "LARGE_SXX_YAOSHOU_ARMOR"
+    size = large
+    icon = "GFX_ship_part_dragon_armor"
+    icon_frame = 1
+    power = 0
+
+    modifier = {
+        ship_armor_add = 1000
+    }
+
+    resources = {
+        category = ship_components
+    }
+
+    hidden = yes
+}
+
+weapon_component_template = {
+    key = "SXX_DRAGON_WEAPON" # T
+    size = titanic
+    type = instant
+
+    icon = "GFX_ship_part_energy_lance_2"
+    icon_frame = 1
+
+    projectile_gfx = "dragon_weapon"
+    tags = { weapon_type_sxx_cultivator }
+
+    firing_arc = 15.0
+    min_range = 30.0
+
+    damage = {
+        min = 250
+        max = 500
+    }
+    windup = {
+        min = 20
+        max = 40
+    }
+    total_fire_time = 200
+    range = 160
+    accuracy = 1
+    tracking = 1
+
+    resources = {
+        category = ship_components
+    }
+
+    target_weights = {
+        sxx_cultivator = 5
+        titan = 3
+        battleship = 2
+    }
+
+    hidden = yes
+}
+
+weapon_component_template = {
+    key = "SXX_DRAGON_SECONDARY_WEAPON" # L
+    size = medium
+    entity = "invisible_turret_entity"
+    type = instant
+
+    icon = "GFX_ship_part_energy_lance_2"
+    icon_frame = 1
+
+    projectile_gfx = "dragon_wing_weapon"
+    tags = { weapon_type_sxx_cultivator }
+    ai_tags = { weapon_role_artillery gunship }
+    ai_tag_weight = 0
+    damage = {
+        min = 50
+        max = 75
+    }
+    windup = {
+        min = 5
+        max = 10
+    }
+    total_fire_time = 80
+    range = 100
+    accuracy = 1
+    tracking = 0.8
+
+    resources = {
+        category = ship_components
+    }
+
+    hidden = yes
+}
+
+weapon_component_template = {
+    key = "SXX_DRAGON_TERTIARY_WEAPON" # PD
+    size = point_defence
+    entity = "invisible_turret_entity"
+    type = point_defence
+
+    icon = "GFX_ship_part_energy_lance_2"
+    icon_frame = 1
+
+    projectile_gfx = "arc_emitter"
+    tags = { weapon_type_sxx_cultivator }
+    ai_tags = { weapon_role_point_defense screen }
+    damage = {
+        min = 1
+        max = 2
+    }
+    windup = {
+        min = 0.2
+        max = 0.3
+    }
+    total_fire_time = 2
+    range = 40
+    accuracy = 1
+    tracking = 0.5
+
+    resources = {
+        category = ship_components
+    }
+
+    point_defence_targets = { "missile" "strike_craft" }
+
+    hidden = yes
+}
+
+###################################################
+
+weapon_component_template = {
+    key = "SXX_ELDER_SPACE_WHALE_WEAPON" # T
+    size = titanic
+    type = instant
+
+    icon = "GFX_ship_part_space_whale_weapon_1"
+    icon_frame = 1
+
+    projectile_gfx = "elder_tiyanki_weapon"
+    tags = { weapon_type_sxx_cultivator }
+
+    firing_arc = 15.0
+    min_range = 30.0
+
+    damage = {
+        min = 250
+        max = 500
+    }
+    windup = {
+        min = 20
+        max = 40
+    }
+    total_fire_time = 200
+    range = 160
+    accuracy = 1
+    tracking = 1
+
+    resources = {
+        category = ship_components
+    }
+
+    target_weights = {
+        sxx_cultivator = 5
+        titan = 3
+        battleship = 2
+    }
+
+    hidden = yes
+}
+
+weapon_component_template = {
+    key = "SXX_ELDER_SPACE_WHALE_SPIKE" # L
+    size = large
+    type = instant
+
+    icon = "GFX_ship_part_space_whale_weapon_1"
+    icon_frame = 1
+
+    projectile_gfx = "elder_tiyanki_secondary_weapon"
+    tags = { weapon_type_sxx_cultivator }
+    ai_tags = { weapon_role_artillery artillery }
+    ai_tag_weight = 0
+    damage = {
+        min = 50
+        max = 75
+    }
+    windup = {
+        min = 5
+        max = 10
+    }
+    total_fire_time = 80
+    range = 100
+    accuracy = 1
+    tracking = 0.8
+
+    resources = {
+        category = ship_components
+    }
+
+    target_weights = {
+        sxx_cultivator = 5
+        titan = 3
+        battleship = 2
+    }
+
+    hidden = yes
+}
+
+weapon_component_template = {
+    key = "SXX_SPACE_WHALE_WEAPON" # M
+    size = medium
+    type = instant
+
+    icon = "GFX_ship_part_space_whale_weapon_1"
+    icon_frame = 1
+
+    projectile_gfx = "space_whale_weapon"
+    tags = { weapon_type_sxx_cultivator }
+    ai_tags = { weapon_role_artillery artillery }
+    ai_tag_weight = 0
+    damage = {
+        min = 20
+        max = 30
+    }
+    windup = {
+        min = 2
+        max = 3
+    }
+    total_fire_time = 60
+    range = 80
+    accuracy = 1
+    tracking = 0.7
+
+    resources = {
+        category = ship_components
+    }
+
+    target_weights = {
+        sxx_cultivator = 5
+        titan = 3
+        battleship = 2
+    }
+
+    hidden = yes
+}

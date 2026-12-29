@@ -1,0 +1,41 @@
+name = sxx_leaderselector.pills.$PILLS$
+trigger = {
+    if = {
+        limit = { owner = { check_variable = { which = sxx_pills_$PILLS$_count value >= 1 } } }
+        always = yes
+    }
+    else = {
+        owner = {
+            has_valid_civic = civic_sxx_pills_master
+            has_ascension_perk = ap_sxx_pills_master
+            has_country_flag = sxx_pills_$PILLS$_recipe
+        }
+    }
+}
+allow = {
+    custom_tooltip = {
+        fail_text = sxx_leader_pills_used_full_tt
+        check_variable = { which = sxx_pills_$PILLS$_used value < 2 }
+    }
+    custom_tooltip = {
+        fail_text = sxx_leader_foundation_not_enough_tt
+        event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value <= prev.value:sxx_leader_foundation_after_pills|ADD|$FOUNDATION$| } }
+    }
+    if = {
+        limit = { owner = { check_variable = { which = sxx_pills_$PILLS$_count value < 1 } } }
+        owner = { resource_stockpile_compare = { resource = sxx_pills value >= @sxx_pills_cost_t$STATE$_$RANK$ } }
+    }
+    hidden_trigger = { owner = { is_same_value = event_target:sxx_owner } }
+}
+custom_tooltip = sxx_pills_$PILLS$_remain_tt
+if = {
+    limit = { owner = { check_variable = { which = sxx_pills_$PILLS$_count value < 1 } } }
+    owner = { add_resource = { sxx_pills = @sxx_pills_cost_t$STATE$_$RANK$ mult = -1 } }
+}
+else = {
+    hidden_effect = { owner = { subtract_variable = { which = sxx_pills_$PILLS$_count value = 1 } } }
+}
+hidden_effect = {
+    change_variable = { which = sxx_pills_$PILLS$_used value = 1 }
+    leader_event = { id = sxx_leaderselector.$EVT$ }
+}

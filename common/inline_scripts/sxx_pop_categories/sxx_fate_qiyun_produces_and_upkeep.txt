@@ -1,0 +1,18 @@
+produces = {
+	trigger = {
+		owner = {
+			has_edict = sxx_qiyun_circulation_0
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	sxx_qiyun = 0.05
+}
+upkeep = {
+	trigger = {
+		owner = {
+			has_edict = sxx_qiyun_circulation_1
+		}
+		is_sxx_cultivable_cultivator = yes
+	}
+	sxx_qiyun = 0.05
+}

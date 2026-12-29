@@ -1,0 +1,57 @@
+﻿l_english:
+
+ NAME_SXX_Xueshagong:0"Bloodslaughter Plain"
+ NAME_SXX_Xueshayuan:0"Bloodslaughter Plain"
+ NAME_SXX_Xuejiange:0"Blood Sword Pavilion"
+ NAME_SXX_Xueshifang:0"Bloodstone Workshop"
+
+ origin_sxx_evil_invasion:0"Mountain of Corpses and Sea of Blood"
+ origin_sxx_evil_invasion_desc:0"This sect was born from a mountain of corpses and a sea of blood; its path of cultivation is paved with white bone."
+
+ sxx_evil_invasion_modifier_1:0"Endless Shadowed Strife"
+ sxx_evil_invasion_modifier_2:0"$sxx_evil_invasion_modifier_1$"
+ sxx_evil_invasion_modifier_3:0"$sxx_evil_invasion_modifier_1$"
+ sxx_evil_invasion_modifier_4:0"$sxx_evil_invasion_modifier_1$"
+ sxx_evil_invasion_modifier_5:0"$sxx_evil_invasion_modifier_1$"
+
+ sxx_evil_invasion.10.name:0"Nation of the Mountain of Corpses and Sea of Blood"
+ sxx_evil_invasion.10.desc_not_sect:0"After contact with §H[From.GetName]§!, we found a nation soaked in blood.\n\nTo strengthen themselves by some method, its people constantly turn their blades on the weak, kin and stranger alike. The nation struggles openly and secretly over resources, endlessly forming factions, purging dissent, then betraying one another.\n\nThis nation is strong; they have likely sustained this shadowed strife for centuries. Fortunately, because the whole nation is in chaos, they seem thoroughly uninterested in foreign affairs, devoting themselves to internal struggle—for now they should not threaten us."
+ sxx_evil_invasion.10.desc_sect:0"After contact with §H[From.GetName]§!, we found this to be a Demonic Path sect soaked in blood.\n\nTo practice blood-sacrifice secret arts, its cultivators kill mortals and weak cultivators in batches, kin and stranger alike. The sect struggles openly and secretly over resources, endlessly forming factions, purging dissent, then betraying one another.\n\nThis sect is strong; they have likely sustained this shadowed strife for centuries. Fortunately, because the whole sect is in chaos, they seem thoroughly uninterested in outside affairs, devoting themselves to internal struggle—for now they should not threaten us."
+ sxx_evil_invasion.10.a:0"A terrifying nation."
+ sxx_evil_invasion.10.b:0"Thankfully we have already achieved unification."
+
+ sxx_evil_invasion.20.name:0"Stirrings in the Blood Sea"
+ sxx_evil_invasion.20.desc:0"A slight stir in §H[From.GetName]§! was the beginning of everything. We received scattered reports that, after a long struggle, one of the nation's three great interest groups slowly overcame the other two and finally unified the nation by bloody means.\n\nThey were once busy with internal strife, but now we must consider whether they will turn their evil gaze on the galaxy's other nations.\n\nThe neighboring nations are already trembling; the image of their envoy of submission being reduced to flesh paste was broadcast across the galaxy. So who will become their first prey?"
+ sxx_evil_invasion.20.a:0"The galaxy has entered a blood-colored age..."
+ sxx_evil_invasion.20.b:0"A pack of barbarians."
+
+ sxx_evil_invasion.30.desc:0"Hehehe... now that we have completed our great unification, it is time to turn the whole star sea into our nourishment.\n\nAs fellow cultivators of the Demonic Path, we give you one chance: join us, or perish."
+ sxx_evil_invasion.30.a:0"We are willing to join."
+ sxx_evil_invasion.30.b:0"Ridiculous ravings!"
+
+ sxx_evil_invasion.45.desc.a:0"Hehehe... little brats of the galaxy, our resources are about to run out. Would you kindly offer up your flesh and blood?\n\n...What do we intend to do? Why, kill every one of you and leave none alive."
+ sxx_evil_invasion.45.desc.b:0"Hehehe... little brats of the galaxy, our resources are about to run out. Would you kindly offer up your flesh and blood?\n\n...Oh, sorry, wrong message. I meant to tell you to prepare at once for war with those flesh-cultivation subjects."
+ sxx_evil_invasion.45.a:0"A pack of madmen."
+ sxx_evil_invasion.45.b:0"And you think you are worthy?"
+ sxx_evil_invasion.45.c:0"Gods."
+ sxx_evil_invasion.45.d:0"Excellent. We can hardly wait to carve up the galaxy."
+
+ opinion_sxx_join_the_evil_invasion:0"Bloodslaughter Ally"
+ opinion_sxx_reject_the_evil_invasion:0"Refused to Join"
+
+ Name_SXX_Right_Evil_War:0"War of Righteousness and Demons"
+
+ sxx_evil_invasion.60.name:0"War of Righteousness and Demons"
+ sxx_evil_invasion.60.desc.a:0"After §H[From.GetName]§! declared war on the whole galaxy, the entire galactic community spontaneously united into a front against the Demonic Path. We volunteered and became the leader of the wartime alliance.\n\nNow §H[From.GetName]§! has formally attacked our members; in a million years, the galaxy's largest war of Righteousness and Demons has begun."
+ sxx_evil_invasion.60.desc.b:0"After §H[From.GetName]§! declared war on the whole galaxy, the entire galactic community spontaneously united into a front against the Demonic Path. §H[community_war_leader.GetName]§! was elected leader of the wartime alliance.\n\nNow §H[From.GetName]§! has formally attacked our members; in a million years, the galaxy's largest war of Righteousness and Demons has begun."
+ sxx_evil_invasion.60.a:0"Take up arms and defend our homes!"
+ sxx_evil_invasion.60.b:0"Though we walk the Demonic Path, we still have a righteous heart (guiltily)."
+
+ sxx_evil_invasion.65.name:0"War of Righteousness and Demons"
+ sxx_evil_invasion.65.desc:0"After §H[From.GetName]§! declared war on the whole galaxy, the entire galactic community spontaneously united into a front against the Demonic Path. §H[community_war_leader.GetName]§! was elected leader of the wartime alliance.\n\nNow §H[From.GetName]§! has formally attacked their members, and we have joined the war in accordance with the treaty. In a million years, the galaxy's largest war of Righteousness and Demons has begun."
+ sxx_evil_invasion.65.a:0"Spread our demonic might and carve up the star sea!"
+
+ sxx_evil_invasion.110.name:0"Punishment"
+ sxx_evil_invasion.110.desc:0"§H[sxx_evil_invasion_country.GetName]§!'s ravaging of the galaxy seems to have finally alerted §H[From.GetName]§!. After brief intelligence gathering, streaks of escape light carrying terrifying auras repeatedly crossed [From.GetName]'s border, and vast ancient spirit arks roared to life, tearing through the void toward [sxx_evil_invasion_country.GetName].\n\nFor the first time in a million years, this ancient giant intervened in a war between lesser nations."
+ sxx_evil_invasion.110.a:0"Strike hard at [sxx_evil_invasion_country.GetName]'s arrogance!"
+ sxx_evil_invasion.110.b:0"I hope these old relics do not interfere with us later."

@@ -1,0 +1,493 @@
+﻿l_simp_chinese:
+
+ sxx_xinxipingbi_category:0"信息屏蔽"
+ sxx_xinxipingbi_category_desc:0"传感器的回波显示，该星球某一区域的信息被未知事物屏蔽了。"
+
+ sxx_other_event.10.name:0"阵法禁制"
+ sxx_other_event.10.sect_desc:0"[Root.GetName]调查发现，信息被屏蔽的区域内有着一个阵法禁制，隔绝了内部的一切信息。\n\n好在该禁制建立年代十分久远，现在已经残破不堪了，破解起来应该不难。"
+ sxx_other_event.10.a:0"开始破解。"
+
+ SXX_XINXIPINGBIN_PROJECT_SECT:0 "破解禁制"
+ SXX_XINXIPINGBIN_PROJECT_SECT_DESC:0 "该星球上存在着一个阵法禁制，我们应该着手破解。"
+
+ sxx_other_event.15.name:0"废弃洞府"
+ sxx_other_event.15.desc:0"禁制解开了，我们发现笼罩在其下的是一个洞府，也许曾经有哪位修士在这里闭关，但很明显现在这里已经废弃了。"
+ sxx_other_event.15.a:0"派出调查人员探查。"
+ sxx_other_event.15.b:0"派出无人机探查。"
+
+ sxx_other_event.10.not_sect_desc:0"[Root.GetName]调查发现，信息被屏蔽的区域内有着某种神秘的装置，它释放出的神秘力场隔绝了内部的一切信息。\n\n好在该装置建立年代十分久远，现在力场已经残破不堪了，我们可以用强大的武器直接将其轰碎。"
+ sxx_other_event.10.b:0"派出舰队轰炸。"
+
+ SXX_XINXIPINGBIN_PROJECT_NOT_SECT:0 "暴力破解"
+ SXX_XINXIPINGBIN_PROJECT_NOT_SECT_DESC:0 "该星球上存在着一个神秘装置释放出的力场，我们准备用武器将其轰碎。"
+
+ sxx_other_event.20.name:0"废弃宫殿"
+ sxx_other_event.20.desc:0"随着我们的狂轰滥炸，神秘力场终于在今天被彻底撕碎，我们发现笼罩在其下的是一个类似宫殿的场所，也许曾经有人在这里居住，但很明显现在这里已经废弃了。"
+
+ NAME_SXX_Event_Zombie:0"复苏尸骸"
+ NAME_SXX_Event_Zombie_Fleet:0"尸煞"
+ NAME_SXX_Event_Zombie_state_4:0"$sxx_state_4$尸煞"
+ NAME_SXX_Event_Zombie_state_5:0"$sxx_state_5$尸煞"
+
+ NAME_SXX_Shisha:0"尸煞"
+ sxx_create_shisha_pop_tooltip:0"创建一个§Y$NAME_SXX_Shisha$§!人口"
+
+ sxx_other_event.35.name:0"尸体复苏"
+ sxx_other_event.35.sect_desc:0"在我们的调查人员靠近洞府中心时，一个黑影闪过，调查人员们瞬间被撕成了碎片。\n\n随后，黑影冲天而起，对我们发起了攻击。\n\n探测器显示，黑影是一只尸煞，显然是我们的生命气息惊动了他。"
+ sxx_other_event.35.not_sect_desc:0"在我们的调查人员靠近宫殿中心时，一个黑影闪过，调查人员们瞬间被撕成了碎片。\n\n随后，黑影冲天而起，对我们发起了攻击。\n\n探测器显示，黑影是一具尸体，就在之前还没有任何的能量波动。"
+ sxx_other_event.35.a:0"制服他！"
+ sxx_other_event.35.b:0"哎哟卧槽那他妈的是什么鬼！？"
+
+ sxx_other_event.40.name:0"遗物"
+ sxx_other_event.40.sect_desc:0"我们的调查人员在洞府外围发现了许多的修炼物资，虽然很多已经在漫长的时间中失效，但仍有一部分可以为我们所用。\n\n随后，他们在洞府中心发现了一具披着黑袍的白骨，白骨面前还有着许多珍贵的灵石和丹药，另外还有着一部功法。\n\n修炼资源被调查人员们带了回去，但功法却在触碰的一瞬间触发了某种禁制，化为了飞灰，所幸调查人员在此之前已经记下了其中的不少玄奥。"
+ sxx_other_event.40.not_sect_desc:0"我们的调查人员在洞府外围发现了许多不知道用处的古文物。\n\n随后，他们在洞府中心发现了一具披着黑袍的白骨，白骨面前还有着许多珍贵的宝石和药丸，另外还有着一本古书。\n\n有价值的物品被调查人员们带了回去，但古书却在触碰的一瞬间莫名其妙地化为了飞灰。"
+ sxx_other_event.40.a:0"收获颇丰。"
+ sxx_other_event.40.b:0"这地方总感觉怪怪的。"
+
+ sxx_other_event.45.name:0"尸体"
+ sxx_other_event.45.sect_desc:0"我们的无人机在洞府外围发现了许多的修炼物资，虽然很多已经在漫长的时间中失效，但仍有一部分可以为我们所用。\n\n随后，无人机在洞府中心发现了一具披着黑袍的尸体，尸体已然发生了某种异变，化为了尸煞，只是目前还没有苏醒。尸体面前还有着许多珍贵的灵石和丹药，另外还有着一部功法。\n\n修炼资源被无人机带了回去，但功法却在触碰的一瞬间触发了某种禁制，化为了飞灰。\n\n不过如何处置这具尸煞执事们还没有讨论出结果。"
+ sxx_other_event.45.not_sect_desc:0"我们的无人机在洞府外围发现了许多不知道用处的古文物。\n\n随后，无人机在洞府中心发现了一具披着黑袍的尸体，一开始我们没注意，但之后我们发现尸体中有着微弱的能量波动。尸体面前还有着许多珍贵的宝石和药丸，另外还有着一本古书。\n\n有价值的物品被无人机带了回去，但古书却在触碰的一瞬间莫名其妙地化为了飞灰。\n\n不过如何处置这具尸体科学家们还没有讨论出结果。"
+ sxx_other_event.45.a:0"让死去的前辈安息吧。"
+ sxx_other_event.45.b:0"这具尸煞将为我们所用。"
+ sxx_other_event.45.c:0"不要管这个邪门的尸体！"
+ sxx_other_event.45.d:0"小心地把这具尸体带回去研究。"
+
+ sxx_other_event.50.name:0"遗物"
+ sxx_other_event.50.sect_desc:0"我们的无人机在洞府外围发现了许多的修炼物资，虽然很多已经在漫长的时间中失效，但仍有一部分可以为我们所用。\n\n随后，无人机在洞府中心发现了一具披着黑袍的白骨，白骨面前还有着许多珍贵的灵石和丹药，另外还有着一部功法。\n\n修炼资源被无人机带了回去，但功法却在触碰的一瞬间触发了某种禁制，化为了飞灰。"
+ sxx_other_event.50.not_sect_desc:0"我们的无人机在洞府外围发现了许多不知道用处的古文物。\n\n随后，无人机在洞府中心发现了一具披着黑袍的白骨，白骨面前还有着许多珍贵的宝石和药丸，另外还有着一本古书。\n\n有价值的物品被无人机带了回去，但古书却在触碰的一瞬间莫名其妙地化为了飞灰。"
+ sxx_other_event.50.a:0"收获颇丰。"
+ sxx_other_event.50.b:0"我的上古功法！"
+ sxx_other_event.50.c:0"这地方总感觉怪怪的。"
+
+ sxx_other_event.60.name:0"尸体被击败"
+ sxx_other_event.60.released_sect_desc:0"我们击败了尸煞，现在可以尽情地搜刮洞府的物资了。\n\n不过这具尸煞的身体十分的坚硬，仍具备活动能力，如何处置这具尸煞执事们还没有讨论出结果。"
+ sxx_other_event.60.unreleased_sect_desc:0"我们击败了一具奇怪的尸煞，不过这具尸煞的身体十分的坚硬，仍具备活动能力，如何处置这具尸体执事们还没有讨论出结果。"
+ sxx_other_event.60.released_not_sect_desc:0"我们击败了这具奇怪的尸体，现在可以尽情地搜刮宫殿了。\n\n不过这具尸体的身体十分的坚硬，仍具备活动能力，如何处置这具尸体科学家们还没有讨论出结果。"
+ sxx_other_event.60.unreleased_not_sect_desc:0"我们击败了一具奇怪的尸体，不过这具尸体的身体十分的坚硬，仍具备活动能力，如何处置这具尸体科学家们还没有讨论出结果。"
+
+
+ NAME_Douluo:0"德罗"
+ NAME_Douluo_Plural:0"德罗"
+ NAME_Douluo_Star:0"德罗"
+ sxx_douluo_planet_modifier:0"脆弱星球"
+ sxx_douluo_planet_modifier_desc:0"该星球密度极低，周围空间极为脆弱，$sxx_state_1$修士一拳挥出即可破碎虚空。"
+
+ sxx_other_event.105.desc:0"大胆狂徒，竟敢入侵德罗星！（先试探他一下，青金缠绕！）"
+ sxx_other_event.105.a:0"啥？"
+ sxx_other_event.106.desc:0"……"
+ sxx_other_event.106.a:0"……？"
+ sxx_other_event.107.desc:0"(……跑！)"
+ sxx_other_event.107.a:0"抓住他！"
+ sxx_other_event.107.b:0"干掉他！"
+ sxx_other_event.107.c:0"不管他。"
+
+ sxx_other_event.110.name:0"$NAME_Sxx_Tangsan$"
+ sxx_other_event.110.desc:0"对我们施展出青金缠绕的人试图逃跑，可惜他是在是太慢了，被我们的一位低阶弟子一伸手就抓住了。幸亏这位弟子及时收了力，不然他恐怕就被捏散架了。\n\n现在他战战兢兢地向我们表示投降，并请求我们饶他一命，他愿意为我们做任何事。"
+
+ sxx_other_event.110.a:0"你是谁？"
+ sxx_other_event.110.a.response:0"我是海神与修罗神双神位神王，德罗神界委员会五大神王之一，大神圈的掌管者。"
+ sxx_other_event.110.b:0"你为何这么弱？"
+ sxx_other_event.110.b.response:0"我可不弱，是前辈太强了，想必前辈一定是诸天万界的幕后最强者吧。"
+ sxx_other_event.110.c:0"你有什么用？"
+ sxx_other_event.110.c.response:0"我拥有强大的魂环，可以通过猎杀魂兽获得。放心，我所猎杀的魂兽，一定是极为凶恶……"
+
+
+ SXX_ZHUMO_PROJECT_SECT:0 "破解煞气阵法"
+ SXX_ZHUMO_PROJECT_SECT_DESC:0 "该星球地心存在着一个封印煞气的阵法，我们准备将其破解。"
+
+ sxx_other_event.120.name:0"诛魔剑"
+ sxx_other_event.120.desc:0"终于，我们破解了阵法，得以进入宫殿。\n\n宫殿内，一把让人心悸的灵剑插在中央，剑身铭刻“诛魔”二字。我们发现这把剑就是煞气的源头。"
+ sxx_other_event.120.a:0"小心，使用神念探查。"
+
+ sxx_other_event.130.name:0"声音"
+ sxx_other_event.130.desc:0"我们的神念刚一触碰到剑身，剑就发出一声轻吟，仿佛活过来了一般。\n\n同时，一道低沉苍老的声音在我们所有人心中响起。"
+ sxx_other_event.130.a:0"倾听。"
+
+ SXX_ZHUMO_PROJECT_NOT_SECT:0 "轰炸宫殿"
+ SXX_ZHUMO_PROJECT_NOT_SECT_DESC:0 "该星球地心存在着一个放出力场的宫殿，我们准备用武器将其轰碎。"
+
+ sxx_other_event.125.name:0"诛魔剑"
+ sxx_other_event.125.desc:0"经过两年的持续轰炸，宫殿外墙被我们的舰队主炮炸得稀巴烂，我们得以进入宫殿。\n\n宫殿内，一把让人心悸的宝剑插在中央，剑身铭刻“诛魔”二字。除此之外我们只发现了一些历史及其久远的文物。"
+ sxx_other_event.125.a:0"把剑带走。"
+
+ sxx_other_event.135.name:0"声音"
+ sxx_other_event.135.desc:0"我们的一位考古学家刚一触碰到剑柄，剑就发出一声轻吟，仿佛活过来了一般。\n\n同时，一道低沉苍老的声音在我们所有人心中响起。"
+ sxx_other_event.135.a:0"倾听。"
+
+ sxx_other_event.140.name:0"苍老的声音"
+ sxx_other_event.140.desc:0"我……这是……我想起来了……\n\n（短暂的停顿，你们感受到一股神念横扫过整片星系。）\n\n大战已经结束了吗……居然已经过了这么长时间，真是沧海桑田啊。"
+ sxx_other_event.140.a:0"敢问前辈是？"
+ sxx_other_event.140.a.response:0"我是上古的真仙，在与域外天魔的大战中被毁去了肉身，寄魂于剑中。"
+ sxx_other_event.140.b:0"前辈为何会在此处？"
+ sxx_other_event.140.b.response:0"……我哪怕寄魂于剑，也没有停止与域外天魔的战斗。而在战斗中，它们的混沌气息侵染了剑，也侵染了我的神魂，让我灵魂迷失，充满了煞气，变成了只知道杀戮的疯子……\n\n看来后来有人发现了我，将我封印于此。亿万年下来，我灵魂中的煞气被阵法清除了大半，域外天魔的混沌气息也被我同化，我恢复了神智，在沉睡中修补灵魂本源，直到你们将我唤醒。"
+ sxx_other_event.140.c:0"前辈可愿加入我宗？"
+ sxx_other_event.140.c.response:0"罢了，故人皆已逝去，我就陪你们玩玩吧。"
+
+ sxx_other_event.145.name:0"苍老的声音"
+ sxx_other_event.145.desc:0"我……这是……我想起来了……\n\n（短暂的停顿。）\n\n大战已经结束了吗……居然已经过了这么长时间，真是沧海桑田啊。"
+ sxx_other_event.145.a:0"您是？"
+ sxx_other_event.145.a.response:0"我是上古的真仙，在与域外天魔的大战中被毁去了肉身，寄魂于剑中。"
+ sxx_other_event.145.b:0"您为何会在此处？"
+ sxx_other_event.145.b.response:0"……我哪怕寄魂于剑，也没有停止与域外天魔的战斗。而在战斗中，它们的混沌气息侵染了剑，也侵染了我的神魂，让我灵魂迷失，充满了煞气，变成了只知道杀戮的疯子……\n\n看来后来有人发现了我，将我封印于此。亿万年下来，我灵魂中的煞气被阵法清除了大半，域外天魔的混沌气息也被我同化，我恢复了神智，在沉睡中修补灵魂本源，直到你们将我唤醒。"
+ sxx_other_event.145.c:0"前辈可愿传授我等修仙之法？"
+ sxx_other_event.145.c.response:0"你等凡人既然能够找到我，也算与我有缘，我就答应你们吧。"
+ sxx_other_event.145.d:0"前辈可愿前往我国游历一番？"
+ sxx_other_event.145.d.response:0"你等凡人既然能够找到我，也算与我有缘，我就答应你们吧。"
+
+ r_sxx_zhumo_sword:0"诛魔剑"
+ r_sxx_zhumo_sword_desc:0"曾因沾染了域外天魔的混沌魔气而被污染的灵剑，其中寄宿着一个真仙的灵魂。"
+ relic_sxx_zhumo_sword_active:0"唤醒真仙剑魂，寻求帮助。"
+
+ r_sxx_zhumo_sword_no_soul:0"$r_sxx_zhumo_sword$"
+ r_sxx_zhumo_sword_no_soul_desc:0"曾因沾染了域外天魔的混沌魔气而被污染的灵剑，看起来好像没什么变化。不过你知道有些东西再也回不来了。"
+ relic_sxx_zhumo_sword_no_soul_active:0"无。"
+
+ sxx_other_event.150.name:0"剑魂指引"
+ sxx_other_event.150.desc:0"当我们将神念注入诛魔剑，一个淡青色的虚幻身影从剑身上缓缓浮现，依稀能看出来是一个仙风道骨的白发老人。\n\n他目光和蔼地看着我们，“怎么，来找我帮忙了？”"
+ sxx_other_event.150.1:0"敢问前辈怎么称呼？"
+ sxx_other_event.150.1.response:0"名字？早已记不清了，他们都叫我无名剑仙，你们就叫我无名吧。"
+ sxx_other_event.150.2:0"说说前辈的经历？"
+ sxx_other_event.150.2.response:0"我师从天剑门，乃宗主亲传弟子。师尊乃是炼虚修为，其余宗内长老也尽是化神。虽在这方宇宙内不是顶尖，但也勉强算是一流势力了。\n\n后来天剑门因宝物招惹到了魔门血剑门，那血剑门虽也是炼虚宗门，但宗内有近十位炼虚长老。他们举宗来袭，唉……我天剑门一朝覆灭。师尊临死前将那宝物与宗门传承托付与我，后使用禁术与追杀我们的血剑长老同归于尽，我得以逃出生天……"
+ sxx_other_event.150.3:0"继续说说前辈的经历？"
+ sxx_other_event.150.3.response:0"我逃出血剑门的追杀后，隐姓埋名，九死一生穿梭于各种秘境之中，配合那宝物与宗门的传承，我从金丹修炼到化神。\n\n然而化神修为无法与血剑门抗衡，若是飞升则不知是否还有机会下界，于是我放弃飞升，选择在下界炼虚。\n\n成就炼虚巅峰境界后，我一人杀上血剑门，将他们全宗上下尽皆斩杀，终于报得大仇，那宝物也被我命名为诛魔剑……对，就是这把剑。"
+ sxx_other_event.150.4:0"关于那场大战，前辈知道些什么？"
+ sxx_other_event.150.4.response:0"域外天魔入侵时，我已是半步真仙，除了那八位真正的在世仙人，我谁也不惧。\n\n可就算我这等实力，面对那无尽疯狂的混沌天魔也是力不从心。我看到无数化神之下的弱小宗门在顷刻间覆灭，化神宗门无法自保，炼虚圣地也摇摇欲坠。我一人一剑与域外天魔拼杀，杀了数不尽的魔王魔将，到最后，我对上了那恐怖的魔帝。肉体碎裂，我在极致的压力下临阵突破，凭意志力将神魂注入此剑，斩杀了魔帝……后面我就记不清了，大概是被域外天魔的混沌气息侵入了神魂——对了，那气息绝不是下界能存在的东西，否则不可能侵入我的神魂我却毫无察觉。"
+
+ sxx_other_event.150.5:0"前辈可有上古功法传授我等？"
+ sxx_other_event.150.5.response:0"哼，算你们走运，我这主修功法乃是我从太古飞升大能洞府中冒着十死无生风险夺得的天大机缘，要不是现在那些夺宝者都已消逝，我可不敢传给你们。\n\n听好了，它的名字叫§H《玄清天衍录》§!……"
+
+ sxx_other_event.150.11:0"前辈可愿传授我等修仙之法？"
+ sxx_other_event.150.11.response:0"我与你们也算有缘，就答应你们吧。"
+ sxx_other_event.150.12:0"前辈再见。"
+ sxx_other_event.150.12.response:0"再见。"
+
+ sxx_other_event.150.a:0"我们想要您帮我们解决一些功法上的困惑。"
+ sxx_other_event.150.a.response:0"好，你们运转功法，说说哪些地方有疑问。"
+ sxx_other_event.150.b:0"我们想要您指点我们的修炼。"
+ sxx_other_event.150.b.response:0"可以，不过我神魂恢复的力量有限，只能指点你们5年左右。"
+ sxx_other_event.150.c:0"我们想要您传授我们突破的技巧。"
+ sxx_other_event.150.c.response:0"每个人的修炼之路都略有不同，没有什么固定的突破技巧。\n\n不过你们有人要突破时可以来找我，我可以根据你们的个人情况指点你们一二。但我神魂恢复的力量有限，只能指点你们5年左右。"
+
+ sxx_zhumo_modifier_1:0"修炼指引"
+ sxx_zhumo_modifier_1_desc:0"无名剑魂正在指点这颗星球上的修士的修炼。"
+ sxx_zhumo_modifier_2:0"突破指引"
+ sxx_zhumo_modifier_2_desc:0"无名剑魂正在指点这颗星球上的修士的突破。"
+
+ sxx_other_event.200.name:0"怪物"
+ sxx_other_event.200.desc:0"§H[sxx_monster.GetName]§!登上返回的飞船后，对着镜子整理衣装。\n\n突然，他盯着镜子中的自己，喃喃自语：“原来……我就是那个怪物……”\n\n……\n\n怪物§H[sxx_monster.GetName]§!被飞船防御系统击杀后，一本古书从其尸体中掉落出来。"
+ sxx_other_event.200.a:0"烧了它！！！"
+ sxx_other_event.200.b:0"让我们研究一下它的秘密……"
+ sxx_get_practice_23_tooltip:0"获得功法：§H《玄君七章秘经》§!"
+
+
+ sxx_hanli_modifier:0"神秘机缘"
+ sxx_hanli_modifier_tooltip:0"不会转世重修\n$mod_sxx_speed_3_add$：§G+4000%§!\n$mod_sxx_break_success_chance_mult$：§G+80%§!\n$mod_sxx_normal_pd_chance_mult$：§R+1600%§!\n$mod_sxx_break_pd_chance_mult$：§R+80%§!\n$mod_sxx_pd_breaking_chance_mult$：§R-10000%§!"
+
+ sxx_other_event.260.name:0"不正常的突破"
+ sxx_other_event.260.desc:0"[Root.GetRulerTitle] [Root.GetRulerName]接到[Root.GetName]宗门的一名执事汇报，当地有名早已在练气初中期就陷入瓶颈的弟子，低调到几乎没人记得的他近日竟神不知鬼不觉地成功筑基。\n\n这让当地宗门颇为惊讶，认为其中有蹊跷，特派人来汇报。"
+ sxx_other_event.260.a:0"遮遮掩掩的，一定是其他宗门派过来的奸细，杀了他。"
+ sxx_other_event.260.b:0"他身上一定有大机缘，偷偷干掉他伪装成意外，然后将他的所有东西带过来给我，尸体也不放过。"
+ sxx_other_event.260.c:0"此人是天命之子，不可怠慢，将他提拔为领袖。"
+ sxx_other_event.260.d:0"有什么大不了的，反正是好事，不用管他。"
+
+ sxx_other_event.261.name:0"奸细已被击杀"
+ sxx_other_event.261.desc:0"虽然这名奸细很狡猾，各种意想不到的手段层出不穷，但在绝对的实力压制面前还是不够看，我们派去的执法队很快就击杀了这名奸细。"
+ sxx_other_event.261.a:0"很好，向全宗通报这件事。"
+
+ sxx_other_event.262.name:0"反杀"
+ sxx_other_event.262.desc.state_2:0"我们派出击杀奸细的一名老牌$sxx_state_2$强者居然被这个初入筑基的小子反杀了！\n\n旁观者表示这个奸细招式奇特，威力极大，竟与我们的老牌$sxx_state_2$修士打的不相上下，最终我们的筑基修士一个不小心，被某种刁钻的招式击杀，之后这个奸细逃之夭夭，我们完全失去了其踪迹。"
+ sxx_other_event.262.desc.state_3:0"我们派出击杀奸细的一名$sxx_state_3$强者居然被这个初入筑基的小子反杀了！\n\n旁观者表示这个奸细有着某种威力强大的底牌，我们的$sxx_state_3$修士大意之下一个照面就身死当场，之后这个奸细逃之夭夭，我们完全失去了其踪迹。"
+ sxx_other_event.262.a:0"难以置信！"
+ sxx_other_event.262.b:0"这怎么可能！！！"
+
+ sxx_other_event.263.name:0"小绿瓶"
+ sxx_other_event.263.desc:0"虽然这名弟子很难缠，各种意想不到的手段层出不穷，但在绝对的实力压制面前还是不够看，我们派去的刺客很快就击杀了他。\n\n最终，我们发现他的洞府中有一个小绿瓶，这是一件能够催熟灵药的异宝。"
+ sxx_other_event.263.a:0"很好。"
+
+ sxx_other_event.264.name:0"失踪"
+ sxx_other_event.264.desc.state_2:0"我们派出暗杀这名弟子的一名老牌$sxx_state_2$强者居然失踪了！虽然很难相信，但我们的修士应该是被其反杀了。\n\n现在这名弟子已经不知所踪。"
+ sxx_other_event.264.desc.state_3:0"我们派出暗杀这名弟子的一名$sxx_state_3$强者居然失踪了！虽然很难相信，但我们的修士应该是被其反杀了。\n\n现在这名弟子已经不知所踪。"
+
+ r_sxx_zhangtian_bottle:0"掌天瓶"
+ r_sxx_zhangtian_bottle_desc:0"墨绿色小瓶，可以吸收月光，凝聚绿液，有催熟灵药的能力。似乎还蕴藏着时间的奥秘……"
+ sxx_zhangtian_bottle_passive_effect:0"£job_sxx_cult_farmer_disciple£$job_sxx_cult_farmer_disciple_plural$基础£food£$food$产出：§G+40§!\n£job_sxx_secular_farmer_disciple£$job_sxx_secular_farmer_disciple_plural$基础£food£$food$产出：§G+20§!"
+ relic_sxx_zhangtian_bottle_active:0"若宗门等级满足要求，§H《$sxx_practice_4_name$》§!重数：§G+1§!"
+
+ sxx_other_event.270.name:0"$NAME_Sxx_Hanli$"
+ sxx_other_event.270.desc:0"这名$sxx_state_2$弟子被带到你面前，他显得有些谨慎，见到你后，他眉头微皱，旋即恢复，神色如常。“弟子韩立，见过宗主，不知宗主有何吩咐?”"
+
+ sxx_other_event.270.a:0"听闻你资质不佳，卡在$sxx_state_1$已久，如今为何能成功筑基?"
+ sxx_other_event.270.a.response:0"弟子确实天资愚钝，困顿在练气已久不得突破。实不相瞒，数月前弟子下山路过一荒地，发现荒地生出一野果，鲜红欲滴。那野果有莫名的吸引力，弟子还未来得及思考就已将其吞入腹中，顿时全身血液沸腾，疼痛欲死，醒来时就发现到筑基的瓶颈已经全部打通，资质也得到了提高。"
+ sxx_other_event.270.b:0"你可曾发现其他这种果子?"
+ sxx_other_event.270.b.response:0"弟子惭愧，弟子醒来时也曾寻找过，可惜未能发现其他这种果实。"
+ sxx_other_event.270.c:0"那果实根茎可还在?"
+ sxx_other_event.270.c.response:0"禀告宗主，弟子摘下果实后，那果实根茎就瞬间枯萎，化为了泥土。"
+
+ decision_sxx_zaohua_1:0"吞噬下品灵脉"
+ decision_sxx_zaohua_1_desc:0"将一座下品灵脉交给$r_sxx_zaohua$吞噬。"
+ decision_sxx_zaohua_2:0"吞噬中品灵脉"
+ decision_sxx_zaohua_2_desc:0"将一座中品灵脉交给$r_sxx_zaohua$吞噬。"
+ decision_sxx_zaohua_3:0"吞噬上品灵脉"
+ decision_sxx_zaohua_3_desc:0"将一座上品灵脉交给$r_sxx_zaohua$吞噬。"
+ decision_sxx_zaohua_4:0"吞噬极品灵脉"
+ decision_sxx_zaohua_4_desc:0"将一座极品灵脉交给$r_sxx_zaohua$吞噬。"
+ sxx_zaohua_unseal_progress_add_10:0"$r_sxx_zaohua$解封度增加§G10%§!"
+ sxx_zaohua_unseal_progress_add_20:0"$r_sxx_zaohua$解封度增加§G20%§!"
+ sxx_zaohua_unseal_progress_add_40:0"$r_sxx_zaohua$解封度增加§G40%§!"
+ sxx_zaohua_unseal_progress_add_80:0"$r_sxx_zaohua$解封度增加§G80%§!"
+
+ sxx_other_event.360.name:0"天珠解封"
+ sxx_other_event.360.desc1:0"如往常一样，造化天珠光芒大放，我们选择的这座灵脉在瞬间就就支离破碎，庞大的灵脉碎片不成比例地没入天珠之中。\n\n但是这次不同，吞噬灵脉之后，天珠表面亮起了我们完全无法理解的玄奥秘纹，秘纹闪烁几次后破碎，我们感到天珠的气息猛然上涨了一大截。\n\n神识探查天珠，我们发现了其内部存在的无比广阔的空间，还有一些非常高阶的丹药和法宝以及能量浓度比极品灵石还要高数十倍的超高品质灵石。\n\n这次异变过后，我们感知天珠似乎仍然对灵脉有着某种需求。"
+ sxx_other_event.360.1:0"这难道是一件储物宝物？"
+ sxx_other_event.360.desc2:0"造化天珠光芒大放，我们选择的这座灵脉在瞬间就就支离破碎，庞大的灵脉碎片不成比例地没入天珠之中。\n\n吞噬灵脉之后，天珠表面再次亮起了那异常玄奥的秘纹，秘纹闪烁几次后破碎，我们感到天珠的气息猛然又上涨了一大截。\n\n神识探查天珠，我们发现了其内部的广阔空间再次扩展，并似乎蕴含了某种特殊的力量。\n\n这次异变过后，我们感知天珠似乎仍然对灵脉有着某种需求。"
+ sxx_other_event.360.2:0"让我看看这股力量有什么作用。"
+ sxx_other_event.360.desc3:0"造化天珠光芒大放，我们选择的这座灵脉在瞬间就就支离破碎，庞大的灵脉碎片不成比例地没入天珠之中。\n\n吞噬灵脉之后，天珠表面再次亮起了那异常玄奥的秘纹，秘纹闪烁几次后破碎，我们感到天珠的气息猛然再次上涨了一大截。\n\n神识探查天珠，我们发现了其内部的广阔空间再次扩展，蕴含了某种改变时间流速的力量，并且能将内部空间在外界映照出来。\n\n这次异变过后，天珠似乎并不再对灵脉有所需求，这难道意味着造化天珠的完全解封？"
+ sxx_other_event.360.3:0"时间运转……这可是仙之领域。"
+ sxx_zaohua_unseal_tt:0"造化天珠力量解封，有了新的变化"
+
+ sxx_other_event.365.name:0"造化天珠"
+ sxx_other_event.365.desc2:0"我们的意识进入了造化天珠内部的神秘空间，可以调动这片空间的特殊力量。\n\n§Y资源升华：§!将资源投入造化天珠的内部空间，运用天珠伟力将资源升华，提升它们的品级。从§H$sxx_stones$§!/§H$sxx_pills$§!/§H$sxx_weapon$§!中选择一项，使你的库存资源§G翻倍§!。"
+ sxx_other_event.365.desc3:0"我们的意识进入了造化天珠内部的神秘空间，可以调动这片空间的特殊力量。\n\n§Y资源升华：§!将资源投入造化天珠的内部空间，运用天珠伟力将资源升华，提升它们的品级。从§H$sxx_stones$§!/§H$sxx_pills$§!/§H$sxx_weapon$§!中选择一项，使你的库存资源§G翻倍§!。\n\n§Y时间加速：§!运用天珠伟力，将其内部空间投影覆盖我们的国境，并加速时间流动。获得§G10个月§!的§H资源变化§!与§H修炼进度§!。"
+ sxx_other_event.365.a.stones:0"资源升华：$sxx_stones$"
+ sxx_other_event.365.a.stones.tt:0"由于天珠内部空间的限制，我们一次最多升华§G10M§!£sxx_stones£§Y$sxx_stones$§!"
+ sxx_other_event.365.a.pills:0"资源升华：$sxx_pills$"
+ sxx_other_event.365.a.pills.tt:0"由于天珠内部空间的限制，我们一次最多升华§G1M§!£sxx_pills£§Y$sxx_pills$§!"
+ sxx_other_event.365.a.weapon:0"资源升华：$sxx_weapon$"
+ sxx_other_event.365.a.weapon.tt:0"由于天珠内部空间的限制，我们一次最多升华§G1M§!£sxx_weapon£§Y$sxx_weapon$§!"
+ sxx_other_event.365.a.fail:0"使用后需要充能§R10年§!才能再次调动该力量"
+ sxx_other_event.365.b:0"时间加速"
+ sxx_other_event.365.b.fail:0"使用后需要充能§R10年§!才能再次调动该力量"
+
+ sxx_other_event.370.name:0"陨石坑道"
+ sxx_other_event.370.desc:0"根据一支科考队的报告，他们在[Root.GetName]上发现了一处古老的陨石坑。与常规的陨石坑不同的是，这个陨石似乎没有在撞击星球表面后迅速停下，而是保持了很久的动能深入地壳，贯穿出了一道坑道。虽然现在坑道随着地质变化而变得几乎不可见，但精密的仪器仍可以分析出其地质组成的不同。\n\n由于陨石落点位于地壳深处，他们想要动用重型挖掘设备进行大面积地壳钻孔，而有些人认为没有必要为了一块陨石而如此兴师动众，这会严重干扰殖民地正常发展。"
+ sxx_other_event.370.a:0"立刻开挖。"
+ sxx_other_event.370.b:0"没必要，让他们停止科考工作。"
+
+ sxx_other_event.371.name:0"离家"
+ sxx_other_event.371.desc:0"[Root.GetName]上挖掘陨石的科考队遇到了些奇异的事情。\n\n他们在沿着陨石坑道的轨迹挖掘的时候经常出现同一个幻觉，画面聚焦在一个村落中，一个面容模糊但能依稀看出俊朗面容的青年，从疑似是他的母亲的人手中接过一个装饰精美的宝珠作为护身符。\n\n幻觉的干扰已经让凡人科考队无法继续工作，他们请求我们宗门的仙师出手，为他们抵挡幻觉。"
+ sxx_other_event.371.a:0"有趣，准了。"
+
+ sxx_other_event.372.name:0"登天"
+ sxx_other_event.372.desc:0"我们派去[Root.GetName]上帮助挖掘陨石的科考队抵挡幻觉的修士自己也中招了，不过有了修仙者的帮助，挖掘工作还算勉强能够开展。\n\n他们在沿着陨石坑道的轨迹更加深入的时候出现了新的幻觉，画面背景是那个面容模糊的俊朗青年，他的周围也有着许多年轻人，很多穿着华丽，与他一身布衣格格不入，他们一同沿着耸立在云端的无尽阶梯迅速向上攀登。"
+ sxx_other_event.372.a:0"有趣，继续挖。"
+
+ sxx_other_event.373.name:0"拜师"
+ sxx_other_event.373.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n俊朗青年在一处金碧辉煌的宽敞大厅内，向一个气息深不可测的道装老人叩首，旁边与他一同叩首的还有一个同样看不起面容的女子。"
+ sxx_other_event.373.a:0"有趣，继续挖。"
+
+ sxx_other_event.374.name:0"遇险"
+ sxx_other_event.374.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n俊朗青年在一处黑暗的森林中猎杀妖兽，一只气息与周边妖兽格格不入的凶兽突然闯入，一爪将青年拍飞，鲜血四溅，染红了护身宝珠。"
+ sxx_other_event.374.a:0"有趣，继续挖。"
+
+ sxx_other_event.375.name:0"机缘"
+ sxx_other_event.375.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n俊朗青年在一座宏伟的藏书阁飞快地翻阅书籍，一边翻一边拿着自己的护身宝珠看，似乎想要找到什么关于它的记载。"
+ sxx_other_event.375.a:0"有趣，继续挖。"
+
+ sxx_other_event.376.name:0"秘密"
+ sxx_other_event.376.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n在一处洞府中，俊朗青年拿着自己的护身宝珠，光华一闪，瞬间消失，唯独宝珠漂浮在原处。接着，俊朗青年再次出现，气息却暴涨了一截。"
+ sxx_other_event.376.a:0"有趣，继续挖。"
+
+ sxx_other_event.377.name:0"反目"
+ sxx_other_event.377.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n之前与俊朗青年一同向道装老人叩首的女子邀请那位老人来到俊朗青年的洞府，女子发现俊朗青年不在，瞬间抄起一旁青年常用的灵剑刺向老人，老人躲避不及，一脸不可置信地倒下。\n\n接着，杂物堆里的宝珠光华一闪，俊朗青年出现在了女子眼前，能够看出明显的震惊情绪，接着是愤怒。"
+ sxx_other_event.377.a:0"有趣，继续挖。"
+
+ sxx_other_event.378.name:0"片尾"
+ sxx_other_event.378.desc:0"随着[Root.GetName]上挖掘陨石的科考队的深入，幻象又有了变化。\n\n这段幻象似乎比起之前的幻象，过去的时间要长的多。面容明显沧桑了很多的青年看着自己手中的宝珠，手中光华不断闪烁，宝珠气息也随之不断跌落，接着毅然将其投入了眼前漫天的星辰状光点之中。\n\n幻象结束，科考队也达到了目的地。那颗“陨石”——青年的护身宝珠，就掩埋在他们面前的层岩之中。"
+ sxx_other_event.378.a:0"故事……结束了。"
+
+ r_sxx_zaohua:0"造化天珠"
+ r_sxx_zaohua_desc:0"一颗经过重重封印的神秘宝珠，内部自成空间，似乎有着种种神奇的效用。"
+ sxx_zaohua_unseal_progress_tt:0"可以通过星球决议§R吞噬灵脉§!进行解封\n§H解封度：§!§G[Root.sxx_zaohua_unseal_progress]%§!"
+ sxx_zaohua_unseal_1_tt:0"造化天珠已解封：§Y一层§!"
+ sxx_zaohua_unseal_2_tt:0"造化天珠已解封：§Y二层§!"
+ sxx_zaohua_unseal_3_tt:0"造化天珠已解封：§Y三层§!"
+ relic_sxx_zaohua_active:0"调动造化天珠的力量"
+ relic_sxx_zaohua_active_fail:0"£trigger_no£造化天珠的力量被封印了，我们现在无法调动"
+
+ sxx_cat_monster_category:0"生命信号"
+ sxx_cat_monster_category_desc:0"我们在这颗星球的建筑废墟上检测到了一道并不微弱的生命信号。"
+ sxx_other_event.300.name:0"猫妖"
+ sxx_other_event.300.desc:0"我们的调查人员一进入废墟就发现了一只硕大的猫妖，它正在啃着从一瓶丹瓶中露出来的丹药。看来是某位修士遗留的洞府被这只猫妖找到了。\n\n看来这只猫妖才成精不久，我们可以轻易将其拿下。"
+ sxx_other_event.300.a:0"搜刮物资，猫妖就不用管了。"
+ sxx_other_event.300.b:0"搜刮物资，把这猫妖也带回去研究。"
+ sxx_other_event.300.c:0"我看这大猫吃了不少丹药，想必是上好的炼药材料……"
+ sxx_other_event.300.d:0"如此稀奇的大猫，将它带到动物园展览。"
+
+ sxx_damao:0"硕大猫妖"
+ sxx_damao_desc:0"“这只猫会吃丹药哎。”“但是我更关心这只猫为什么会这么大。”"
+
+ sxx_other_event.305.name:0"丹房失窃"
+ sxx_other_event.305.desc:0"这只猫妖居然趁着我们的研究人员不注意偷溜了出来，进了丹房。它在里面大吃特吃，把整个丹房的丹药全吃光了！"
+ sxx_other_event.305.a:0"蠢猫，纳命来！"
+ sxx_other_event.305.b:0"我看这大猫吃了不少丹药……想必是上好的炼药材料！！！"
+ sxx_other_event.305.c:0"猫猫，大猫猫。"
+ sxx_other_event.305.c.tooltip:0"抓回去就行。\n一只大猫而已，又能出什么问题呢？"
+ sxx_other_event.305.d:0"不能再这样下去了！把它移交给动物园吧。"
+
+ sxx_longly_cultivator_category:0"奇特的建筑群"
+ sxx_longly_cultivator_category_desc:0"我们的科研船发现了一颗奇怪的行星，从太空俯瞰，它的表面分布着大量绵延的高耸建筑，规模宏大，风格古朴，几乎整个星球表面都经历过人工改造。\n\n奇怪的是，如此宏伟的建筑群却没用任何可用于生命生活的必要设施，或者说，没有人迹，仿佛只是一件仅有观赏价值的艺术品。"
+ sxx_other_event.320.name:0"孤独的练气士"
+ sxx_other_event.320.desc:0"经过仔细的搜索调查，我们最终找到了一个修士的洞府，在墙壁上我们找到了整个星球被改造却没有人迹的原因：这是一人所为！\n\n这位修士出身自上古大宗，资质卓绝，却在步入道途后走上歧路，立志要把修炼门槛$sxx_state_1$推演到极致。在成功突破练气十层后，他证实了心中想法，念头愈发坚定，且产生了传道之心。\n\n然而门内长老不愿弟子们被这歪门邪道带入歧途，于是将他流放至一个灵气稀薄没有生灵的星球。\n\n在这里，他缺少高深的法门无法离开星球表面，因此继续推演练气法，闲暇之余便发挥兴趣，凭借练气打磨的深厚法力，挪动山川河流建造城池宫殿。在将练气法修至前无古人后无来者的三千三百层时，他于营建一道已经炉火纯青，同时自感大限将至，于是留下遗言和自己的建设心得。"
+ sxx_other_event.320.a:0"我们可以把他的建设经验用于我们的建筑。"
+ sxx_other_event.320.b:0"我想到了一种全新的环境改造方法。"
+ sxx_other_event.320.c:0"奇怪，为什么他没有留下自己练气法门呢？"
+
+ sxx_longly_cultivator_building_exp:0"练气士的心得"
+ sxx_longly_cultivator_terraforming_exp:0"练气士的心得"
+
+
+ sxx_kunwu_category:0"异常空间波动"
+ sxx_kunwu_category_desc:0"这颗星球的某处位置传来了异常的空间波动，虽然范围非常小，但是没有逃过我们的感应。\n\n我们的科学家想要去一探究竟。"
+ sxx_other_event.325.name:0"上古传送阵"
+ sxx_other_event.325.desc:0"通过阵盘进行了一系列空间定位，我们终于找到了空间波动的位置。\n\n这是一座超大型传送阵，看年代已经非常久远，已经部分损坏，在不断外泄空间波动。\n\n经过仔细分析调查，这座传送阵只能再承受两次单人传送就会崩毁，由于其布阵手法与我们大相径庭。我们也无法进行修复。\n\n同时我们也发现了这里残留的一行说明——金丹期及以下修士无法承受空间撕扯之力，禁止使用该传送阵。不过这传送阵都已经这么破了，真的还能再承受远超金丹境界修士的传送吗……"
+ sxx_other_event.325.a:0"或许可以找个机会派我们的一位领袖来使用它。"
+ sxx_other_event.325.a.tt:0"§H解锁秘境：§!$sxx_leaderselector.60.4.kunwu$"
+
+ sxx_wanjie_category:0"微弱传音"
+ sxx_wanjie_category_desc:0"这颗星球的某处位置传来了微弱的神识传音。\n\n我们的科学家想要过去看看。"
+ sxx_other_event.330.name:0"广告牌"
+ sxx_other_event.330.desc:0"顺着神识感应，科学家很快就找到了神识传音的位置——实际上在还没靠近就以及听清了传音内容。\n\n那是一块廉价的广告法宝，唯一的作用就是不断向周围发出传音，内容大致是一家修仙商会新开张，欢迎各位道友光临。\n\n那个商会名为万界商会，广告牌里标注了其大致位置。"
+ sxx_other_event.330.a:0"联系他们。"
+
+ sxx_other_event.331.name:0"无人回应"
+ sxx_other_event.331.desc:0"我们对所谓万界商会的联络如同石沉大海，无人回应。"
+ sxx_other_event.331.a:0"看来他们已经不在了"
+
+
+ sxx_black_hole_edge_category:0"视界边缘"
+ sxx_black_hole_edge_category_desc:0"这颗黑洞的周围有一条白色的发光丝线，紧紧地贴着其视界边缘。\n\n我们的科学家想要申请对其进行调查。"
+
+ sxx_other_event.340.name:0"近乎光速"
+ sxx_other_event.340.desc:0"这不是什么发光丝线，这是一个物体紧贴着黑洞的视界边缘以近乎光速绕其旋转！\n\n我们的科学家废了很大的功夫才分辨出这究竟是什么，我们想不到有什么物体能在这个状态下保持形态的稳定。如果我们能近距离研究那个物体，一定能有极大的收获。\n\n不过，在这种情况下，使其摆脱黑洞引力场所需的能量——接近无穷大。"
+ sxx_other_event.340.a:0"发挥你们的聪明才智，总能找到办法的。"
+ sxx_other_event.340.b:0"我们有$sxx_state_6$的无上强者。"
+
+ SXX_GET_OBJECT_NEAR_BLACK_HOLE:0"取得物体"
+ SXX_GET_OBJECT_NEAR_BLACK_HOLE_DESC:0"我们将想尽一切办法获取那黑洞边缘接近光速的物体。"
+
+ sxx_other_event.345.name:0"黑洞炼体"
+ sxx_other_event.345.desc:0"通过全国相关领域知名科学家们艰苦卓绝的努力，他们凭借一套除了他们谁也听不懂的理论，成功以一种——据他们所说非常非常巧妙——的方法将那个接近光速的物体成功停了下来并带到了我们帝国内。\n\n这居然是一座修士的洞府。我们在洞府内发现了一本功法和一段留言。\n\n“本人百里尊者，在这里用不灭庚金修建洞府，借助这混洞的恐怖重力修炼这偶然从域外得来的炼体功法《万劫不灭体》。随着修炼的进展，我的肉身愈发强大，那些号称同阶无敌的同阶天才，全都撑不过我三拳。我也操纵着洞府越来越靠近这混洞，以求更大的压力。\n\n终于，我抵达了这最边界，我的实力也足以叫板那些仙人以下最古老的$sxx_state_5$老怪物。但我并不满足于此，听闻若是跌入混洞内部，哪怕是传说中的散仙也得脱层皮。我却是不服，我之肉身如此强横，这小小混洞岂能阻我？\n\n虽说我有信心，但终究还是放心不下这功法，万一我真的迷失在这混洞中，这炼体界的无上功法可就断了传承了。\n\n哼，你要是看到了这些留言，就代表我真的失败了吧，我也没什么遗愿，你就代我好好保存这功法吧。不过我觉得你没这个机会的，哈哈哈！”"
+ sxx_other_event.346.desc:0"我们的$sxx_state_6$大能以其无上伟力将该物体从黑洞视界边缘取了过来。\n\n这居然是一座修士的洞府。我们在洞府内发现了一本功法和一段留言。\n\n“本人百里尊者，在这里用不灭庚金修建洞府，借助这混洞的恐怖重力修炼这偶然从域外得来的炼体功法《万劫不灭体》。随着修炼的进展，我的肉身愈发强大，那些号称同阶无敌的同阶天才，全都撑不过我三拳。我也操纵着洞府越来越靠近这混洞，以求更大的压力。\n\n终于，我抵达了这最边界，我的实力也足以叫板那些仙人以下最古老的$sxx_state_5$老怪物。但我并不满足于此，听闻若是跌入混洞内部，哪怕是传说中的散仙也得脱层皮。我却是不服，我之肉身如此强横，这小小混洞岂能阻我？\n\n虽说我有信心，但终究还是放心不下这功法，万一我真的迷失在这混洞中，这炼体界的无上功法可就断了传承了。\n\n哼，你要是看到了这些留言，就代表我真的失败了吧，我也没什么遗愿，你就代我好好保存这功法吧。不过我觉得你没这个机会的，哈哈哈！”"
+ sxx_other_event.345.a:0"……那我就不客气了"
+ sxx_other_event.345.b:0"唉……你不懂得空间法则，肉身再强也是无用啊。"
+ sxx_get_practice_21_tooltip:0"获得功法：§H《万劫不灭体》§!"
+
+ sxx_other_event.401.name:0"裂隙异动"
+ sxx_other_event.401.desc:0"十几年来，尽管与空间裂隙共存，但殖民地上的人们花费一些代价仍能抵御。但是最近，我们的修士发现[Root.GetName]上的空间裂隙喷出的灵气越发狂暴了，灵气变得更加浓郁且伴随着狂暴的空间乱流，有一些凡人扛不住空间乱流而死，而且空间裂隙变得越发神出鬼没，有些细小的裂隙不用神识探查根本难以发觉。\n\n有的修士推测裂隙后可能有至宝正在孕育，所以才散发出浓郁的天地灵气。也有修士担忧空间乱流的不断涌出会导致低境修士的修炼受到影响。"
+ sxx_other_event.401.tt:0"[Root.GetName]上的一个凡人人口：§R死亡§!"
+ sxx_other_event.401.a:0"想办法将裂隙封印。"
+ sxx_other_event.401.b:0"派出强者进入裂隙探查。"
+ sxx_other_event.401.c:0"我们无能为力。"
+ sxx_other_event.401.b.tt:0"星球上§Y修为最高的非领袖修士§!将进入空间裂隙探查情况"
+
+ SXX_FENGYIN_LIEXI:0"封印裂隙"
+ SXX_FENGYIN_LIEXI_DESC:0"我们将试图对[Root.GetName]上的空间裂隙进行封印，将其危害控制在一个可以接受的程度内。"
+
+ sxx_other_event.402.name:0"封印裂隙"
+ sxx_other_event.402.desc:0"成功了！经过我们顶尖科学家和阵法师团队的不懈努力，我们终于在[Root.GetName]上对各个空间裂隙布下了禁锢封印，终止了它们难以预测的移动以及喷涌而出的空间乱流。\n\n并且我们还在封印阵法上开了一个口子，使裂隙对面的浓郁灵气能够流通过来。"
+ sxx_other_event.402.a:0"干得漂亮。"
+
+ sxx_other_event.405.name:0"命牌破碎"
+ sxx_other_event.405.desc:0"[Root.GetName]上进入空间裂隙的修士的命牌在今天破碎了，这代表着他的陨落。这我们不得不重新考虑探索裂隙的危险性。"
+ sxx_other_event.405.a:0"重新考虑裂隙封印计划。"
+ sxx_other_event.405.b:0"继续派人探索。"
+
+ sxx_liexi_pop_back.tt:0"探索空间裂隙的修士安全回到了星球"
+
+ sxx_other_event.406.name:0"黑暗虚空"
+ sxx_other_event.406.desc:0"[Root.GetName]上进入空间裂隙的修士如今回来了。他汇报说裂隙对面的空间内充斥着浓郁而狂暴的灵气，却不存在任何物质，只有无尽的黑暗虚空，而因为未知的原因开启的空间裂隙使灵气找到了宣泄口。"
+ sxx_other_event.406.a:0"一无所获……"
+ sxx_other_event.406.b:0"稳定空间裂隙，在裂隙对面搭建阵法，将灵气全都给我抽过来！"
+
+ SXX_LINGQICHOUQUDAZHEN:0"灵气抽取大阵"
+ SXX_LINGQICHOUQUDAZHEN_DESC:0"我们将试图搭建大阵把[Root.GetName]上的空间裂隙对面的浓郁灵气全都抽取过来，并稳定空间裂隙将其变为灵气输送枢纽。"
+
+ sxx_other_event.407.name:0"灵气大阵"
+ sxx_other_event.407.desc:0"成功了！经过我们顶尖科学家和阵法师团队的不懈努力，我们终于在[Root.GetName]上对各个空间裂隙布下了禁锢封印，终止了它们难以预测的移动以及喷涌而出的空间乱流，并在裂隙对面的虚空中搭建了庞大的法阵，将裂隙对面的浓郁灵气源源不断地通过裂隙抽取过来。"
+ sxx_other_event.407.a:0"棒极了。"
+
+ sxx_other_event.408.name:0"宗门遗址"
+ sxx_other_event.408.desc:0"[Root.GetName]上进入空间裂隙的修士如今回来了，他汇报说裂隙对面的空间内有着一座上古宗门的遗址！\n\n之后据考察，这座宗门名为太上宗，似乎是上古$sxx_state_6$宗门，为了躲避一场浩劫躲入空间碎片之中，最终却仍然因未知原因消亡。虽然受空间乱流破坏严重，但太上宗遗址中仍然有许多有价值的东西，我们还在其中发现了他们的镇派绝学。"
+ sxx_other_event.408.a:0"大丰收！"
+ sxx_get_practice_28_tooltip:0"获得功法：§H《$sxx_practice_28_name$》§!"
+
+ sxx_other_event.409.name:0"七彩流光"
+ sxx_other_event.409.desc:0"[Root.GetName]上进入空间裂隙的修士如今回来了！他身披七彩流光，从裂隙入口冲入云霄，深入太空，在深空中留下一道久久不灭的七彩光华。\n\n之后他告知宗门，他深入裂隙后，在虚空深处发现了一团七彩华光，他伸手触碰，却只见华光瞬息间没入他的体内，他随之获得了匪夷所思的大神通。\n\n七彩华光被取走后，空间裂隙也渐渐平复了下来。"
+ sxx_other_event.409.a:0"被他得了大机缘。"
+
+ sxx_qicai:0"§R七§!§H彩§!§Y玉§!§G虚§!§B鎏§!§M光§!"
+
+ sxx_other_event.505.name:0"补天"
+ sxx_other_event.505.desc:0"补天石放射出七彩的光芒，化为一道耀眼的流光冲向了位面通道。\n\n破碎的空间迅速愈合，眨眼间就只剩下了蛛网般的裂缝。不知当初是什么导致的该处空间的严重破损，连补天石也不能将其完全修复。现在外界的域外天魔正在奋力冲击该处刚修补后的薄弱空间，根据估算大概10年之后位面通道就会再次打开。"
+ sxx_other_event.505.a:0"至少赢得了喘息之机。"
+
+ sxx_other_event.506.name:0"流光"
+ sxx_other_event.506.desc:0"[From.GetName]境内某处放射出七彩的光芒，化为一道耀眼的流光冲向了位面通道。\n\n破碎的空间迅速愈合，眨眼间就只剩下了蛛网般的裂缝。现在外界的域外天魔正在奋力冲击该处刚修补后的薄弱空间，根据估算大概10年之后位面通道就会再次打开。"
+ sxx_other_event.506.a:0"至少赢得了喘息之机。"
+
+ sxx_other_event.511.name:0"$d_sxx_cangqiong_tree_1$"
+ sxx_other_event.511.desc:0"[Root.GetName]上的建木神树树种在我们弟子的辛勤培育下终于发芽了，幼嫩的茎干上法则纹路不断交织变幻。"
+ sxx_other_event.511.a:0"美丽无比。"
+
+ sxx_other_event.512.name:0"$d_sxx_cangqiong_tree_2$"
+ sxx_other_event.512.desc:0"[Root.GetName]上的建木神树幼芽在我们弟子的辛勤培育下长成了树苗，虽说是树苗，却也已经能与摩天大楼比肩，树根周围的土壤不断凝结为灵石。"
+ sxx_other_event.512.a:0"天地间竟有如此神奇之树。"
+
+ sxx_other_event.513.name:0"$d_sxx_cangqiong_tree_3$"
+ sxx_other_event.513.desc:0"[Root.GetName]上的建木神树树苗在我们弟子的辛勤培育下终于成年，数座城市被笼罩在它的阴影之下，树枝上挂满了果实，散发着浓郁的果香。"
+ sxx_other_event.513.a:0"真是壮观。"
+
+ sxx_other_event.514.name:0"$d_sxx_cangqiong_tree_4$"
+ sxx_other_event.514.desc:0"[Root.GetName]上的建木神树树苗在我们弟子的辛勤培育下成长为了完全体，整颗星球都被它笼罩，巨大的树叶内部形成了一座座小世界。\n\n现在，这些弟子们不用再照料神树了，他们纷纷投身于神树内部形成的各种秘境，搜寻各种天材地宝。"
+ sxx_other_event.514.a:0"此树当真不是仙界之物？"
+ sxx_other_event.514.b:0"随他们去把，别忘了把带出来的东西上交宗门。"
+
+ sxx_other_event.520.name:0"九龙拉棺"
+ sxx_other_event.520.desc:0"九龙拉棺，为我们从平行世界带来了一位新的年轻天才。"
+ sxx_other_event.520.a:0"很好。"
+ Name_Sxx_Huanggu_1:"王凡"
+ Name_Sxx_Huanggu_2:"李凡"
+ Name_Sxx_Huanggu_3:"萧凡"
+ Name_Sxx_Huanggu_4:"周凡"
+ Name_Sxx_Huanggu_5:"杨凡"
+
+ sxx_other_event.550.name:0"上古妖皇血脉"
+ sxx_other_event.550.desc:0"没有想到，我们今天居然还能见到上古妖皇之血。\n\n妖皇精血出现在拍卖会的瞬间，我们整个宗门都沸腾了起来，终于，我们不负众望拿下了它。\n\n上古妖皇之血哪里是其他孱弱的种族可以驾驭的，只有我们有能力完全融合其血脉。不过也有声音说上古妖皇精血怕是仅存这一份了，把他保存在我们的精血宝库中供人解析参悟是更好的选择。"
+ sxx_other_event.550.a:0"让一位妖王借此进阶血脉。"
+ sxx_other_event.550.b:0"将它存入宝库供人解析参悟。"
+ sxx_other_event.550.b.tt:0"首都的宗门大殿保存的['concept_sxx_blood_lv5']精华：§G+5§!"
+
+ sxx_other_event.600.name:0"再入仙界"
+ sxx_other_event.600.desc:0"先前飞升通道中所见的仙界景象始终如混沌巨石般压在我们[GetSxxAuthName]高层胸口——仙界究竟发生了什么？\n\n如今，我们已经拥有了[GetSxxState10Name]坐镇，也许可以再入仙界，一探究竟了。"
+ sxx_other_event.600.a:0"是时候了"
+ sxx_other_event.600.a.tt:0"§H解锁秘境：§!$sxx_leaderselector.60.10.huayang$"
+
+ sxx_other_event.1001.name:0"灵脉异常"
+ sxx_other_event.1001.desc:0"我们在[Root.GetName]上开采灵脉的一位修士挖到了灵脉深处，却发现深处的灵石品质都很低劣。\n\n这是不正常的，因为灵脉的核心会自然吸收天地灵气转化为灵石，越靠近核心灵石应该品质越高。如果这座灵脉内部的灵石品质都怎么低劣的话，我们对它的品级评定怕是要更改了。"
+ sxx_other_event.1001.a:0"给我调查清楚。"
+
+ sxx_other_event.1002.name:0"灵脉降阶"
+ sxx_other_event.1002.desc:0"经过仔细的调查，我们发现这座灵脉确实越靠近内部灵石品质越低，那么经过综合指标判断，它实际上只能相当于一座五阶灵脉了。\n\n但是我们仍未找到原因，如果还有哪里没调查的话，那就是灵脉核心了。但是灵脉核心非常脆弱，一旦调查，那整座灵脉就毁了。"
+ sxx_other_event.1002.a:0"一定要调查清楚！"
+ sxx_other_event.1002.b:0"那还是算了吧。"
+
+ sxx_other_event.1003.name:0"神秘晶体"
+ sxx_other_event.1003.desc:0"破坏了整座灵脉，我们终于找到了罪魁祸首——一颗紫色的晶体。它会吞噬靠近的一切灵气，特别是灵气密度极高的灵石，一靠近能量就被吸了九成九。\n\n没有任何一本典籍上记载过它，各种手段也不能损伤它一丝一毫，我们只能慢慢研究它的作用。"
+ sxx_other_event.1003.a:0"神奇的物品。"
+ sxx_other_event.1003.b:0"希望能弥补我们的损失。"
+
+ sxx_other_event.1005.desc:0"我们的灵脉师破坏了整座灵脉，随后惊奇地在其核心发现了一颗紫色的晶体。它会吞噬靠近的一切灵气，特别是灵气密度极高的灵石，一靠近能量就被吸了九成九。\n\n没有任何一本典籍上记载过它，各种手段也不能损伤它一丝一毫，我们只能慢慢研究它的作用。"
+
+ sxx_other_event.1010.name:0"天魔残骸"
+ sxx_other_event.1010.desc:0"域外天魔被击败后，我们留下观察其遗留的残骸的科学家惊异地发现，残骸中的异质混沌能量正在以及其微小的速度逸散并流向宇宙中的某个方位。\n\n那个方位究竟有着什么？我们的科学家想要申请前往调查。"
+ sxx_other_event.1010.a:0"迅速定位"
+ sxx_other_event.1010.b:0"无人在意"
+
+ sxx_outer_demon_crystal_poi_chain_title:0"神秘方位"
+ sxx_outer_demon_crystal_poi_chain_desc:0"域外天魔的残骸能量流向了这个方向，这里或许隐藏着什么东西。"
+ sxx_outer_demon_crystal_poi_title:0"神秘方位"
+ sxx_outer_demon_crystal_poi_desc:0"域外天魔的残骸能量流向最终指向了这个星球，然而因为该星球地表环境的影响，那及其微弱的能量流已经无法继续追踪了，或许我们可以通过殖民开发这颗星球慢慢寻找。"
+
+ sxx_other_event.1101.name:0"神秘魔方"
+ sxx_other_event.1101.desc:0"在摧毁[From.GetName]时，我们发现了一个完全没有受到损伤的正方体。\n\n它有着古朴的气息，从表面上完全看不出作用，我们只能带回去慢慢研究。"
+ sxx_other_event.1101.a:0"感觉它并不简单……"

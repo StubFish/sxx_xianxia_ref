@@ -1,0 +1,170 @@
+
+guiTypes = {
+	@Leader_BTN_x1 = 21
+	@Leader_BTN_x2 = 206
+	@Leader_BTN_x3 = 391
+	@Leader_BTN_y1 = 78
+	@Leader_BTN_y2 = 138
+	@Leader_BTN_y3 = 198
+	@Leader_BTN_y4 = 258
+	@Leader_BTN_y5 = 318
+
+	containerWindowType = {
+		name = "sxx_leaderselector_ui_option_hide"
+		position = { x = 0 y = 0 }
+		size = { width = 180 height = 30 }
+		moveable = no
+
+		buttonType = {
+			name = "option_button"
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_BTN4"
+			position = { x = -598 y = -302 }
+			font = "cg_16b"
+			text = "OPTION_TEXT"
+			clicksound = "confirm_click"
+		}
+
+		OverlappingElementsBoxType = {
+			name = "trigger_icons"
+			position = { x = 0  y = 10 }
+			size = { x=170 y= 50 }
+		}
+	}
+
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+	# UI面板窗口
+	#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+	containerWindowType = {
+		name = "sxx_leaderselector_ui_Window_hide"
+		size = { width = 95 height = 73 }
+		moveable = yes
+		orientation = center
+		origo = center
+
+		background = {
+			name = "background"
+			quadTextureSprite ="GFX_button_sxx_leaderselector_ui_BG_SMALL"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+		background = {#标题
+			name = "title_background"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_sxx_leaderselector_ui_TBG_SMALL"
+		}
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 肖像
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		containerWindowType = {
+			name = "portrait"
+			position = { x = 6080 y = 12000 }
+			size = { width = 187 height = 268 }
+			clipping = yes
+
+			iconType = {
+				name = "portrait"
+				position = { x = -180 y = 5 }
+				spriteType = "GFX_portrait_mask_SUM"
+				alwaysTransparent = yes
+				scale = 0.7
+			}
+			iconType = { name = "black_frame" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_portrait_shadow_frame" } # hidden
+			iconType = { name = "stripes_1" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_stripes_2" } # hidden
+			iconType = { name = "city_frame" position = { x = 9999 y = 9999 } spriteType = "GFX_diplomacy_portrait_frame" } # hidden
+		}
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 其他组件
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+		instantTextBoxType = {#DESC#隐藏了
+			name = "alien_message"
+			font = "malgun_goth_24"
+			format = "LEFT"
+			orientation = "UPPER_LEFT"
+			position = { x = 9999 y = 9999 }
+			maxWidth = 1120
+			maxHeight = 220
+			alwaysTransparent = yes
+			scrollbartype = "standardtext_slider"
+		}
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 外交窗口相关 别删
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+		containerWindowType = {
+			name = "EVENT_DIPLO"
+			position = { x = 0 y = 0 }
+			size = { width=820 height = 388 }
+			moveable = no
+
+			instantTextBoxType={#标题
+				name = "action_title"
+				font = "malgun_goth_24"
+				position = { x = 30 y = 27 }
+				maxWidth = 270
+				maxHeight = 37
+				format = CENTER_LEFT
+				fixedSize = yes
+				alwaysTransparent = yes
+			}
+			instantTextBoxType={ name = "action_desc" font = "malgun_goth_24" position = { x = -1453 y = -12450 } } # hidden
+
+			listboxType = {
+				name = "option_list"
+				position = { x = 613 y = 312 }
+				backGround=""
+				size = { x = 180 y = 70 }
+				scrollbartype = "standardlistbox_slider"
+				spacing = 20
+				borderSize = { x = 0 y = 0 }
+				Orientation = "UPPER_LEFT"
+			}
+		}
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 部分需要显示在较上图层的按钮。一般来说，除了背景等固定在底层的，其他的按钮基本上都是越靠后显示的图层越往上。
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+
+
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		# 以下的均不需要，隐藏了
+		#———————————————————————————————————————————————————————————————————————————————————————————————————————————————#
+		instantTextBoxType = { name = "heading" font = "malgun_goth_24" position = { x = -1453 y = -12450 }} # hidden
+		iconType = { name = "empire_header_line" quadTextureSprite = "GFX_line_long_caravaneer" position = { x = -1453 y = -12450 } }
+		buttonType = { name = "alien_message_background" size = { x = 0 y = 0 } position = { x = -1453 y = -12450 } spriteType = "GFX_tiles_dark_area_cut_8" } # hidden
+		buttonType = { name = "confirm_button" quadTextureSprite = "GFX_standard_button_142_34_button" } # hidden
+		buttonType = { name = "tts_button" position = { x = -1466 y = -1639 } spriteType = "GFX_button_tts_start" } # hidden
+		containerWindowType = {
+			name = "portrait_background"
+			position = { x = 9999 y = 9999 }
+			size = { width = 0 height = 0 } 	# hide portrait window
+			iconType = { name = "event_picture" spriteType = "GFX_diplomacy_portrait_frame" } # hidden
+			iconType = { name = "portrait" spriteType = "GFX_portrait_character" } # hidden
+		}
+
+		iconType = { name = "empire_info_bg" spriteType = "GFX_diplomacy_dark_fade_bg" } # hidden
+		instantTextBoxType={ name = "empire_name" font = "malgun_goth_24" } # hidden
+		instantTextBoxType={ name = "empire_government_type" font = "cg_16b" } # hidden
+		instantTextBoxType={ name = "empire_personality_type" font = "cg_16b" } # hidden
+		OverlappingElementsBoxType = { name = "empire_ethics_icons" position = { x = -1453 y = -12450 } } # hidden
+		buttonType = { name = "empire_flag" spriteType = "GFX_empire_flag_128" position = { x = -1453 y = -12450 } } # hidden
+		containerWindowType = {
+			name = "leader_details"
+			position = { x = -1453 y = -12450 }
+			containerWindowType = { name = "empire_traits_box" } # hidden
+			instantTextBoxType = { name = "empire_traits_label" font = "cg_16b" } # hidden
+			overlappingElementsBoxType = { name = "leader_traits" } # hidden
+			instantTextBoxType = { name = "leader_name" font = "cg_16b" } # hidden
+			instantTextBoxType = { name = "leader_species" font = "cg_16b" } # hidden
+		}
+		containerWindowType = {
+			name = "opinion_window"
+			position = { x = -1453 y = -12450 }
+			size = { width = 94 height = 30 }
+			iconType = { name = "their_opinion_icon" spriteType = "GFX_diplomacy_opinion" } # hidden
+			instantTextBoxType = { name = "their_opinion" font = "cg_16b" }
+		}
+	}
+}

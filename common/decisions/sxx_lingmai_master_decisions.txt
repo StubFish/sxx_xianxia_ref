@@ -1,0 +1,104 @@
+decision_sxx_get_lingmu_1 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 1 MULT = 1
+    }
+}
+decision_sxx_get_lingmu_2 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 2 MULT = 2
+    }
+}
+decision_sxx_get_lingmu_3 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 3 MULT = 4
+    }
+}
+decision_sxx_get_lingmu_4 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 4 MULT = 8
+    }
+}
+decision_sxx_get_lingmu_5 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 5 MULT = 16
+    }
+}
+decision_sxx_get_lingmu_6 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 6 MULT = 32
+    }
+}
+decision_sxx_get_lingmu_7 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 7 MULT = 64
+    }
+}
+decision_sxx_get_lingmu_8 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 8 MULT = 128
+    }
+}
+decision_sxx_get_lingmu_9 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 9 MULT = 256
+    }
+}
+decision_sxx_get_lingmu_10 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 10 MULT = 512
+    }
+}
+decision_sxx_get_lingmu_11 = {
+    inline_script = {
+        script = sxx_decisions/sxx_get_lingmu
+        LEVEL = 11 MULT = 1024
+    }
+}
+
+# decision_sxx_upgrade_lingmai = {
+#     icon = decision_sxx_lingmai
+#     owned_planets_only = yes
+#
+#     resources = {
+#         category = decisions
+#     }
+#
+#     potential = {
+#         owner = { sxx_country_can_cultivate = yes }
+#         NOT = { is_planet_class = pc_sxx_battlefield }
+#         #has_deposit = d_sxx_lingmai_$LEVEL$
+#         sxx_planet_leader_lingmai_common_law_state_trigger = { STATE = 1 }
+#     }
+#
+#     allow = {
+#         always = yes
+#     }
+#
+#     effect = {
+#         if = {
+#             limit = { has_modifier = sxx_lingmai_upgrading_modifier }
+#             remove_modifier = sxx_lingmai_upgrading_modifier
+#         }
+#         else = {
+#             add_modifier = { modifier = sxx_lingmai_upgrading_modifier }
+#         }
+#     }
+#
+#     ai_weight = {
+#         weight = 200
+#         modifier = {
+#             has_modifier = sxx_lingmai_upgrading_modifier
+#             factor = 0
+#         }
+#     }
+# }

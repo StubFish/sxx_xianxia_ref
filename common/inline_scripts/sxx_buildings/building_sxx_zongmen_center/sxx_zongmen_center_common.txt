@@ -1,0 +1,32 @@
+planet_limit = 1
+
+building_sets = {
+    government
+    sxx_dongfu
+}
+
+potential = {
+    exists = owner
+    owner = { is_sxx_sect = yes }
+}
+
+allow = {
+    is_capital = yes
+    sxx_planet_center_deposit_level_trigger = { CLASS = zhumai LEVEL = $STATE$ }
+}
+
+destroy_trigger = {
+    exists = owner
+    OR = {
+        owner = { is_sxx_sect = no }
+        is_capital = no
+    }
+}
+
+inline_script = { script = sxx_buildings/sxx_high_resources MULT = $MULT$ }
+
+triggered_desc = {
+    text = building_sxx_zongmen_center_tt
+}
+
+inline_script = { script = sxx_buildings/sxx_ai_resource_production_important MULT = $STATE$ }

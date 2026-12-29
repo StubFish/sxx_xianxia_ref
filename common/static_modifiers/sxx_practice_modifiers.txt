@@ -1,0 +1,10 @@
+sxx_change_practice_first_modifier = {
+}
+
+sxx_change_practice_modifier = {
+	sxx_speed_extra_mult = -0.25
+}
+
+sxx_wuxing_change_practice_modifier = {
+	sxx_speed_extra_mult = 0.5
+}

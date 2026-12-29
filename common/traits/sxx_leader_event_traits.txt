@@ -1,0 +1,968 @@
+# custom_subtitle = paragon_$CLASS$_trait
+# icon = {
+#     layer = {
+#         icon = "GFX_trait_bg"
+#         color = "trait_bg_default"
+#     }
+#     layer = {
+#         icon = "GFX_trait_glow_destiny"
+#         color = "trait_rarity_destiny"
+#     }
+#     layer = {
+#         icon = "GFX_trait_frame_destiny"
+#         color = "trait_rarity_destiny"
+#     }
+#     layer = {
+#         icon = $ICON$
+#         color = "trait_icon_default"
+#     }
+#     layer = {
+#         icon = "GFX_trait_councilor"
+#     }
+#     layer = {
+#         icon = "GFX_trait_disabled"
+#         visible = {
+#             AND = {
+#                 is_councilor = no
+#                 is_pool_leader = no
+#                 NOT = { has_leader_flag = is_in_recruit_window }
+#             }
+#         }
+#     }
+#
+#     layer = {
+#         icon = "GFX_trait_tier_1"
+#     }
+# }
+# leader_trait_rarity = $RARITY$
+# sorting_priority = @trait_sorting_priority_$RARITY$_$COUNCIL$_$TIER$
+
+leader_trait_sxx_hedao = {
+    inline_script = {
+        script = trait/icon
+        CLASS = leader
+        ICON = GFX_leader_trait_sxx_hedao
+        RARITY = paragon
+        COUNCIL = no
+        TIER = none
+    }
+    custom_subtitle = sxx_jiyuan_leader_trait
+    # self_modifier = {
+    # 	sxx_speed_mult = 0.5
+    # 	sxx_normal_pd_chance_mult = -0.5
+    # }
+    triggered_desc = {
+        text = leader_trait_sxx_hedao_tt
+    }
+    triggered_desc = {
+        trigger = { check_variable = { which = sxx_leader_law_state_hedao value = 7 } }
+        text = leader_trait_sxx_hedao_tt_7
+    }
+    triggered_desc = {
+        trigger = { check_variable = { which = sxx_leader_law_state_hedao value = 8 } }
+        text = leader_trait_sxx_hedao_tt_8
+    }
+    triggered_desc = {
+        trigger = { check_variable = { which = sxx_leader_law_state_hedao value = 9 } }
+        text = leader_trait_sxx_hedao_tt_9
+    }
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_second_soul = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = {
+        layer = {
+            icon = "GFX_trait_bg"
+            color = "trait_bg_default"
+        }
+        layer = {
+            icon = "GFX_trait_glow_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = "GFX_trait_frame_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = GFX_leader_trait_sxx_second_soul
+            color = "trait_icon_default"
+        }
+    }
+    leader_trait_rarity = paragon
+    sorting_priority = 501
+
+    triggered_self_modifier = {
+        potential = {
+            NOT = { has_leader_flag = sxx_second_soul_separated }
+            has_leader_flag = sxx_get_clone_ss
+        }
+        species_leader_exp_gain = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            NOT = { has_leader_flag = sxx_second_soul_separated }
+            has_leader_flag = sxx_get_tongxin_ss
+        }
+        sxx_leader_damage_reduction_mult = 0.1
+        sxx_leader_attack_mult = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            NOT = { has_leader_flag = sxx_second_soul_separated }
+            has_leader_flag = sxx_get_shadow_ss
+        }
+        sxx_leader_law_exp_extra_gain = 0.2
+    }
+
+    triggered_desc = {
+        trigger = { NOT = { has_leader_flag = sxx_second_soul_separated } }
+        text = leader_trait_sxx_second_soul_tt1
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_second_soul_separated }
+        text = leader_trait_sxx_second_soul_tt2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_second_soul_avatar = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = {
+        layer = {
+            icon = "GFX_trait_bg"
+            color = "trait_bg_default"
+        }
+        layer = {
+            icon = "GFX_trait_glow_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = "GFX_trait_frame_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = GFX_leader_trait_sxx_second_soul_avatar
+            color = "trait_icon_default"
+        }
+    }
+    leader_trait_rarity = paragon
+    sorting_priority = 501
+
+    self_modifier = {
+        sxx_leader_law_exp_gain = -100
+        species_leader_exp_gain = -100
+    }
+
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_get_clone_ss
+        }
+        species_leader_exp_gain = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_get_tongxin_ss
+        }
+        sxx_leader_damage_reduction_mult = 0.1
+        sxx_leader_attack_mult = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_get_shadow_ss
+        }
+        sxx_leader_law_exp_extra_gain = 0.2
+    }
+
+    triggered_desc = {
+        text = leader_trait_sxx_second_soul_avatar_tt
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_second_soul_died = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = {
+        layer = {
+            icon = "GFX_trait_bg"
+            color = "trait_bg_default"
+        }
+        layer = {
+            icon = "GFX_trait_glow_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = "GFX_trait_frame_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = GFX_leader_trait_sxx_second_soul
+            color = "trait_icon_default"
+        }
+        layer = {
+            icon = "GFX_trait_disabled"
+        }
+    }
+    leader_trait_rarity = paragon
+    sorting_priority = 501
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_second_soul_avatar_alone = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = {
+        layer = {
+            icon = "GFX_trait_bg"
+            color = "trait_bg_default"
+        }
+        layer = {
+            icon = "GFX_trait_glow_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = "GFX_trait_frame_destiny"
+            color = "trait_rarity_destiny"
+        }
+        layer = {
+            icon = GFX_leader_trait_sxx_second_soul_avatar
+            color = "trait_icon_default"
+        }
+        layer = {
+            icon = "GFX_trait_disabled"
+        }
+    }
+    leader_trait_rarity = paragon
+    sorting_priority = 501
+
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_get_clone_ss
+        }
+        species_leader_exp_gain = 0.1
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_get_tongxin_ss
+        }
+        sxx_leader_damage_reduction_mult = 0.1
+        sxx_leader_attack_mult = 0.1
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_sword_up = {
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_sword_up.dds"
+    custom_subtitle = sxx_jiyuan_leader_trait
+
+    leader_trait_rarity = common
+
+    self_modifier = {
+        sxx_normal_pd_chance_mult = -100
+    }
+
+    triggered_self_modifier = {
+        sxx_speed_base_mult = 1
+        mult = value:sxx_leader_law_state_pow|LAW|sword|
+    }
+
+    on_gained_effect = {
+        sxx_leader_remove_pd = yes
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_lost_daolv = {
+    inline_script = {
+        script = trait/icon_negative_no_tiers
+        ICON = GFX_leader_trait_sxx_lost_connection_with_body
+        COUNCIL = no
+    }
+
+    triggered_self_modifier = {
+        potential = {
+            always = yes
+        }
+        sxx_normal_pd_chance_mult = 0.2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_fuzhong = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_fuzhong.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 510
+
+    self_modifier = {
+        sxx_leader_talent_after_add = 25
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_1_1 }
+        sxx_leader_age_max_monthly_change = 0.3
+        sxx_break_die_chance_mult = -0.3
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_1_2 }
+        sxx_leader_ship_base_speed_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_2_1 }
+        leaders_produces_mult = 0.3
+        sxx_break_die_chance_mult = -0.15
+        sxx_normal_pd_chance_mult = -0.3
+        sxx_lose_from_break_fail = -0.3
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_2_3 }
+        sxx_speed_mult = 0.15
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_2_2 }
+        sxx_leader_talent_after_add = 10
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_2_4 }
+        leaders_produces_mult = 1
+        sxx_leader_attack_mult = 2
+        sxx_leader_damage_reduction_mult = -1
+        sxx_leader_age_max_monthly_change = -2
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_1 }
+        sxx_speed_1_rate = 0.2
+        sxx_leader_damage_reduction_mult = 0.2
+        sxx_foundation_add = 20
+        sxx_leader_ship_base_speed_mult = -0.25
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_2 sxx_bd_leader = no }
+        leaders_sxx_pills_produces_mult = 0.5
+        leaders_sxx_weapon_produces_mult = 0.5
+        sxx_leader_pills_exp_extra_gain = 0.25
+        sxx_leader_weapon_exp_extra_gain = 0.25
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_2 sxx_bd_leader = yes }
+        sxx_leader_dayu_exp_extra_gain = 0.25
+        sxx_leader_fennu_exp_extra_gain = 0.25
+    }
+    triggered_planet_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_2 sxx_bd_leader = no }
+        planet_sxx_xiuxian_jobs_sxx_pills_produces_mult = 0.5
+        planet_sxx_xiuxian_jobs_sxx_weapon_produces_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_3 sxx_bd_leader = no }
+        sxx_leader_attack_mult = 0.5
+        sxx_leader_body_exp_extra_gain = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_3 sxx_bd_leader = yes }
+        sxx_leader_attack_mult = 0.5
+        sxx_leader_hull_add = 1000
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_4 sxx_bd_leader = no }
+        leaders_sxx_lingyun_produces_mult = 0.5
+        sxx_leader_lingmai_exp_extra_gain = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_4 sxx_bd_leader = yes }
+        sxx_leader_shanle_exp_extra_gain = 0.5
+    }
+    triggered_planet_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_4 sxx_bd_leader = yes }
+        planet_sxx_xiuxian_jobs_sxx_lingyun_produces_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_5 sxx_bd_leader = no }
+        leaders_sxx_gongfa_produces_mult = 0.5
+        leaders_sxx_qiyun_produces_mult = 0.5
+        sxx_leader_sword_exp_extra_gain = 0.5
+        sxx_leader_comp_after_add = 10
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_5 sxx_bd_leader = yes }
+        sxx_leader_jielv_exp_extra_gain = 0.25
+        sxx_leader_cibei_exp_extra_gain = 0.25
+    }
+    triggered_planet_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_5 sxx_bd_leader = yes }
+        planet_sxx_xiuxian_jobs_sxx_gongfa_produces_mult = 0.5
+        planet_sxx_xiuxian_jobs_sxx_qiyun_produces_mult = 0.5
+    }
+    triggered_planet_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_6 }
+        sxx_array_strength_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_6 sxx_bd_leader = no }
+        sxx_leader_array_exp_extra_gain = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_3_6 sxx_bd_leader = yes }
+        sxx_leader_kongwu_exp_extra_gain = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_4_1 }
+        sxx_leader_attack_mult = 1
+        sxx_leader_damage_reduction_mult = 0.25
+        sxx_leader_law_exp_extra_gain = 0.5
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = sxx_luqi_4_2 }
+        sxx_speed_1_rate = 0.2
+        sxx_speed_2_rate = 0.1
+        sxx_speed_3_rate = 0.1
+        sxx_leader_talent_after_add = 20
+        sxx_leader_comp_after_add = 10
+    }
+
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_1_1 }
+        text = sxx_luqi_1_1
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_1_2 }
+        text = sxx_luqi_1_2
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_2_1 }
+        text = sxx_luqi_2_1
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_2_2 }
+        text = sxx_luqi_2_2
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_2_3 }
+        text = sxx_luqi_2_3
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_2_4 }
+        text = sxx_luqi_2_4
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_1 }
+        text = sxx_luqi_3_1
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_2 }
+        text = sxx_luqi_3_2
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_3 }
+        text = sxx_luqi_3_3
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_4 }
+        text = sxx_luqi_3_4
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_5 }
+        text = sxx_luqi_3_5
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_3_6 }
+        text = sxx_luqi_3_6
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_4_1 }
+        text = sxx_luqi_4_1
+    }
+    triggered_desc = {
+        trigger = { has_leader_flag = sxx_luqi_4_2 }
+        text = sxx_luqi_4_2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_gumo = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/trait_sxx_gumo.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 504
+
+    self_modifier = {
+        sxx_speed_base_mult = 4
+        sxx_leader_age_max_mult = 0.2
+        sxx_normal_pd_chance_mult = 0.2
+        sxx_leader_body_exp_extra_gain = 0.2
+        sxx_leader_dayu_exp_extra_gain = 0.2
+        sxx_leader_attack_mult = 0.2
+        sxx_leader_hull_add = 250
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_tianjiao = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_tianjiao.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 503
+
+    self_modifier = {
+        sxx_break_success_chance_mult = 0.1
+        sxx_pd_breaking_chance_mult = 0.25
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_huanggu = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_huanggu.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 502
+
+    self_modifier = {
+        sxx_speed_mult = -0.2
+        sxx_leader_attack_mult = 0.5
+        sxx_leader_hull_add = 1000
+        sxx_leader_damage_reduction_mult = 0.15
+        sxx_leader_talent_before_add = 30
+    }
+    on_gained_effect = {
+        sxx_leader_change_value = { TALENT = 30 }
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_jinhong = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_jinhong.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 511
+
+    triggered_self_modifier = {
+        potential = { sxx_bd_leader = yes }
+        sxx_leader_fennu_exp_extra_gain = 0.3
+    }
+    triggered_self_modifier = {
+        potential = { sxx_bd_leader = no }
+        sxx_leader_sword_exp_extra_gain = 0.3
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_guiyi_you = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_guiyi_you.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 510
+
+    self_modifier = {
+        sxx_pd_breaking_chance_mult = -0.1
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_guiyi_ming = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_guiyi_ming.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 510
+
+    self_modifier = {
+        sxx_break_success_chance_mult = -0.1
+    }
+    triggered_self_modifier = {
+        potential = { NOT = { has_leader_flag = leader_trait_sxx_guiyi_ming_advance } }
+        sxx_speed_2_add = 0.5
+        mult = value:sxx_leader_state_pow
+    }
+    triggered_self_modifier = {
+        potential = { has_leader_flag = leader_trait_sxx_guiyi_ming_advance }
+        sxx_speed_2_add = 1
+        mult = value:sxx_leader_state_pow
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_guiyi_zhou = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_guiyi_zhou.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 510
+
+    self_modifier = {
+        sxx_break_die_chance_mult = 0.1
+        sxx_leader_law_exp_extra_gain = 0.25
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+leader_trait_sxx_guiyi_xie = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_guiyi_xie.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 510
+
+    self_modifier = {
+        sxx_normal_pd_chance_mult = 0.1
+        sxx_speed_3_rate = 0.05
+        sxx_leader_damage_reduction_mult = 0.05
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_guiyi_ming_sword = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_guiyi_ming_sword.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 511
+
+    self_modifier = {
+        sxx_leader_extra_attack_mult = 0.3
+        sxx_leader_armor_add = 1000
+        sxx_speed_mult = -0.1
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_wanling = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_wanling.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 511
+
+    self_modifier = {
+        sxx_leader_talent_before_max_add = 50
+        sxx_leader_talent_before_add = 25
+    }
+
+    on_gained_effect = {
+        sxx_leader_change_value = { TALENT = 25 OVER = yes }
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_maimed = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = {
+        layer = {
+            icon = "GFX_trait_bg"
+            color = "trait_bg_negative"
+        }
+        layer = {
+            icon = GFX_leader_trait_sxx_maimed
+            color = "trait_icon_default"
+        }
+    }
+    leader_trait_rarity = paragon
+    sorting_priority = 515
+
+    self_modifier = {
+        sxx_leader_attack_mult = -0.5
+        sxx_leader_damage_reduction_mult = -0.5
+        sxx_speed_mult = -0.2
+    }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+leader_trait_sxx_time_lord = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/leader_trait_sxx_time_lord.dds"
+    leader_trait_rarity = paragon
+    sorting_priority = 500
+
+    triggered_councilor_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+        }
+        sxx_time_pass_mult = 0.25
+    }
+    triggered_councilor_modifier = {
+        potential = {
+            NOT = { has_leader_flag = sxx_time_lord_injury }
+        }
+        sxx_time_pass_mult = 0.5
+    }
+    triggered_self_modifier = {
+        potential = {
+            is_councilor = no
+            NOT = { has_leader_flag = sxx_time_lord_injury }
+        }
+        sxx_time_pass_mult = 1
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+            owner = {
+                any_situation = {
+                    is_situation_type = situation_sxx_time_lord
+                    current_stage = sxx_situation_sxx_time_lord_stage_5
+                }
+            }
+        }
+        species_leader_exp_gain = -1
+        leaders_produces_mult = -1
+        sxx_leader_attack_mult = -1
+        sxx_leader_shield_add = -1000
+        sxx_leader_hull_add = -1000
+        sxx_leader_ship_base_speed_mult = -1
+        sxx_leader_law_exp_extra_gain = -1
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+            owner = {
+                any_situation = {
+                    is_situation_type = situation_sxx_time_lord
+                    current_stage = sxx_situation_sxx_time_lord_stage_4
+                }
+            }
+        }
+        species_leader_exp_gain = -0.8
+        leaders_produces_mult = -0.8
+        sxx_leader_attack_mult = -0.8
+        sxx_leader_shield_add = -800
+        sxx_leader_hull_add = -800
+        sxx_leader_ship_base_speed_mult = -0.8
+        sxx_leader_law_exp_extra_gain = -0.8
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+            owner = {
+                any_situation = {
+                    is_situation_type = situation_sxx_time_lord
+                    current_stage = sxx_situation_sxx_time_lord_stage_3
+                }
+            }
+        }
+        species_leader_exp_gain = -0.6
+        leaders_produces_mult = -0.6
+        sxx_leader_attack_mult = -0.6
+        sxx_leader_shield_add = -600
+        sxx_leader_hull_add = -600
+        sxx_leader_ship_base_speed_mult = -0.6
+        sxx_leader_law_exp_extra_gain = -0.6
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+            owner = {
+                any_situation = {
+                    is_situation_type = situation_sxx_time_lord
+                    current_stage = sxx_situation_sxx_time_lord_stage_2
+                }
+            }
+        }
+        species_leader_exp_gain = -0.4
+        leaders_produces_mult = -0.4
+        sxx_leader_attack_mult = -0.4
+        sxx_leader_shield_add = -400
+        sxx_leader_hull_add = -400
+        sxx_leader_ship_base_speed_mult = -0.4
+        sxx_leader_law_exp_extra_gain = -0.4
+    }
+    triggered_self_modifier = {
+        potential = {
+            has_leader_flag = sxx_time_lord_injury
+            owner = {
+                any_situation = {
+                    is_situation_type = situation_sxx_time_lord
+                    current_stage = sxx_situation_sxx_time_lord_stage_1
+                }
+            }
+        }
+        species_leader_exp_gain = -0.2
+        leaders_produces_mult = -0.2
+        sxx_leader_attack_mult = -0.2
+        sxx_leader_shield_add = -200
+        sxx_leader_hull_add = -200
+        sxx_leader_ship_base_speed_mult = -0.2
+        sxx_leader_law_exp_extra_gain = -0.2
+    }
+
+    # triggered_desc = {
+    #     text = leader_trait_sxx_time_lord_tt # 跟内阁效果挨在一起看着有歧义
+    # }
+
+    leader_class = { official commander scientist }
+
+    initial = no
+    randomized = no
+}
+
+# leader_trait_sxx_lost_connection_with_body = {
+#     inline_script = {
+#         script = trait/icon_negative_no_tiers
+#         ICON = GFX_leader_trait_sxx_lost_connection_with_body
+#         COUNCIL = triggered
+#     }
+#
+#     triggered_self_modifier = {
+#         potential = {
+#             always = yes
+#         }
+#         species_leader_exp_gain = -0.25
+#     }
+#     # triggered_councilor_modifier = {
+#     # 	potential = {
+#     # 		is_ruler = yes
+#     # 	}
+#     # 	planet_stability_add = -5
+#     # 	country_unity_produces_mult = -0.1
+#     # 	country_base_influence_produces_add = -1
+#     # }
+#     triggered_desc = {
+#         text = leader_trait_sxx_lost_connection_with_body_tt
+#     }
+#
+#     leader_class = { official commander scientist }
+#
+#     initial = no
+#     randomized = no
+# }
+
+################################################## 深渊一瞥 ####################################################
+
+leader_trait_sxx_seen_by_abyss = {
+    custom_subtitle = sxx_jiyuan_leader_trait
+    icon = "gfx/interface/icons/traits/trait_sxx_seen_by_abyss.dds"
+
+    custom_subtitle = triggered_trait
+    leader_trait_rarity = common
+    sorting_priority = 500
+
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|251|MOD2|39|ADD|-19| } }
+        }
+        sxx_speed_1_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|317|MOD2|73|ADD|-36|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|314|MOD2|53|ADD|-26| } }
+        }
+        sxx_speed_2_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|372|MOD2|73|ADD|-36|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|297|MOD2|43|ADD|-21| } }
+        }
+        sxx_speed_3_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|436|MOD2|73|ADD|-36|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|257|MOD2|45|ADD|-22| } }
+        }
+        sxx_break_success_chance_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|411|MOD2|79|ADD|-39|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|331|MOD2|37|ADD|-18| } }
+        }
+        sxx_break_die_chance_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|319|MOD2|79|ADD|-39|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|373|MOD2|31|ADD|-15| } }
+        }
+        sxx_pd_breaking_chance_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|795|MOD2|115|ADD|-57|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|433|MOD2|49|ADD|-24| } }
+        }
+        sxx_normal_pd_chance_mult = 0.05
+        mult = value:sxx_seen_by_abyss_random|MOD1|492|MOD2|115|ADD|-57|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|306|MOD2|29|ADD|-14| } }
+        }
+        sxx_foundation_add = 1
+        mult = value:sxx_seen_by_abyss_random|MOD1|553|MOD2|103|ADD|-51|
+    }
+    triggered_self_modifier = {
+        potential = {
+            event_target:sxx_pool_country = { check_variable = { which = sxx_pool_var_0 value > prev.value:sxx_seen_by_abyss_random|MOD1|429|MOD2|31|ADD|-15| } }
+        }
+        sxx_leader_age_max_monthly_change = 1
+        mult = value:sxx_seen_by_abyss_random|MOD1|463|MOD2|7|ADD|-3|
+    }
+
+    leader_class = { official scientist commander }
+
+    initial = no
+    randomized = no
+}

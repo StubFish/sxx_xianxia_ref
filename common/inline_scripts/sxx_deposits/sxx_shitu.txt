@@ -1,0 +1,38 @@
+icon = d_sxx_$LAW$
+is_for_colonizable = yes
+
+category = deposit_cat_rare
+use_weights_for_terraforming_swap_types = no
+should_swap_deposit_on_terraforming = no
+
+potential = {
+    always = no
+}
+
+resources = {
+    category = planet_deposits
+    produces = {
+        trigger = { owner = { has_active_tradition = tr_sxx_bishi_lingmai } }
+        sxx_lingyun = 0.2
+        sxx_qiyun = 0.01
+        mult = $MULT$
+    }
+}
+
+triggered_planet_modifier = {
+    potential = { exists = leader }
+    job_sxx_nc_$LAW$_1_add = $AMOUNT1$
+    job_sxx_nc_$LAW$_2_add = $AMOUNT2$
+    job_sxx_nc_$LAW$_3_add = $AMOUNT3$
+    job_sxx_nc_$LAW$_4_add = $AMOUNT4$
+    #mult = leader.value:sxx_leader_main_law_value|LAW|$LAW$|
+}
+
+triggered_planet_modifier = {
+    sxx_speed_1_add = 0.5
+    mult = $MULT$
+}
+
+drop_weight = {
+    weight = 0
+}

@@ -1,0 +1,93 @@
+#################################################### 朱雀禁神录 ###############################################################
+
+sxx_practice_modifier_1_1_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+
+sxx_practice_modifier_1_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_1_gongfa_mult = 0.2
+	sxx_speed_2_gongfa_mult = 0.2
+	sxx_speed_gongfa_mult = 1
+}
+
+sxx_practice_modifier_1_2_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+	
+sxx_practice_modifier_1_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2
+}
+
+sxx_practice_modifier_1_3_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 4
+}
+
+sxx_practice_modifier_1_4_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_4_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 8
+}
+
+sxx_practice_modifier_1_5_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_5_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 16
+}
+
+sxx_practice_modifier_1_6_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 32
+}
+
+sxx_practice_modifier_1_7_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_7_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 64
+}
+
+sxx_practice_modifier_1_8_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.05
+}
+		
+sxx_practice_modifier_1_8_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 128
+}
+
+sxx_practice_modifier_1_9_0 = {
+	hide_from_country_list = yes
+	planet_jobs_alloys_produces_mult = 0.1
+}
+		
+sxx_practice_modifier_1_9_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 256
+}

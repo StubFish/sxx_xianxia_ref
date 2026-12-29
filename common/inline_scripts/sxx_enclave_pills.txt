@@ -1,0 +1,23 @@
+name = sxx_leaderselector.pills.$PILLS$
+trigger = {
+    is_variable_set = sxx_enclave_pills_$PILLS$
+}
+allow = {
+    hidden_trigger = { check_variable = { which = sxx_enclave_pills_$PILLS$ value >= 1 } }
+    resource_stockpile_compare = { resource = sxx_stones value >= $PRICE$ }
+}
+custom_tooltip = sxx_enclave_pills_$PILLS$_remain_tt
+add_resource = { sxx_stones = -$PRICE$ }
+custom_tooltip = opinion$TRUST$
+hidden_effect = {
+    change_variable = { which = sxx_pills_$PILLS$_count value = 1 }
+    event_target:sxx_wanjiechamber_country = {
+        add_trust = {
+            who = root
+            amount = $TRUST$
+        }
+    }
+    subtract_variable = { which = sxx_enclave_pills_$PILLS$ value = 1 }
+    country_event = { id = sxx_enclave.1200 } #Post-sales
+}
+custom_tooltip = sxx_pills_effect

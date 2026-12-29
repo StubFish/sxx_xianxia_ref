@@ -1,0 +1,489 @@
+﻿l_english:
+
+ sxx_xinxipingbi_category:0"Information Suppression"
+ sxx_xinxipingbi_category_desc:0"Sensor echoes show that information in a region of this planet is being shielded by something unknown."
+
+ sxx_other_event.10.name:0"Formation Restriction"
+ sxx_other_event.10.sect_desc:0"[Root.GetName]'s investigation found a formation restriction within the information-shielded region, isolating all information inside.\n\nFortunately, the restriction is very old and now badly broken; breaking it should not be difficult."
+ sxx_other_event.10.a:0"Begin breaking it."
+
+ SXX_XINXIPINGBIN_PROJECT_SECT:0 "Break the Restriction"
+ SXX_XINXIPINGBIN_PROJECT_SECT_DESC:0 "A formation restriction exists on this planet. We should set about breaking it."
+
+ sxx_other_event.15.name:0"Abandoned Cave Dwelling"
+ sxx_other_event.15.desc:0"The restriction is broken. Beneath it we found a cave dwelling—perhaps some cultivator once secluded themselves here, but it has clearly long been abandoned."
+ sxx_other_event.15.a:0"Send investigators to explore."
+ sxx_other_event.15.b:0"Send drones to explore."
+
+ sxx_other_event.10.not_sect_desc:0"[Root.GetName]'s investigation found some mysterious device within the information-shielded region; the mysterious force field it emits isolates all information inside.\n\nFortunately, the device is very old and the field is now badly broken. We can simply blast it apart with powerful weapons."
+ sxx_other_event.10.b:0"Send a fleet to bombard it."
+
+ SXX_XINXIPINGBIN_PROJECT_NOT_SECT:0 "Violent Breach"
+ SXX_XINXIPINGBIN_PROJECT_NOT_SECT_DESC:0 "A mysterious device on this planet emits a force field. We intend to blast it apart with weapons."
+
+ sxx_other_event.20.name:0"Abandoned Palace"
+ sxx_other_event.20.desc:0"After our prolonged bombardment, the mysterious force field was finally torn apart today. Beneath it we found a palace-like place—perhaps someone once lived here, but it has clearly long been abandoned."
+
+ NAME_SXX_Event_Zombie:0"Reanimated Corpse"
+ NAME_SXX_Event_Zombie_Fleet:0"Corpse Fiends"
+ NAME_SXX_Event_Zombie_state_4:0"$sxx_state_4$ Corpse Fiend"
+ NAME_SXX_Event_Zombie_state_5:0"$sxx_state_5$ Corpse Fiend"
+
+ NAME_SXX_Shisha:0"Corpse Fiend"
+ sxx_create_shisha_pop_tooltip:0"Create a §Y$NAME_SXX_Shisha$§! pop"
+
+ sxx_other_event.35.name:0"Corpse Revives"
+ sxx_other_event.35.sect_desc:0"As our investigators approached the cave dwelling's center, a black shadow flashed past, and the investigators were torn to shreds in an instant.\n\nThen the shadow soared skyward and attacked us.\n\nScanner readings show the shadow is a Corpse Fiend. Clearly our life force disturbed it."
+ sxx_other_event.35.not_sect_desc:0"As our investigators approached the palace's center, a black shadow flashed past, and the investigators were torn to shreds in an instant.\n\nThen the shadow soared skyward and attacked us.\n\nScanner readings show the shadow is a corpse that had shown no energy fluctuations at all before."
+ sxx_other_event.35.a:0"Subdue it!"
+ sxx_other_event.35.b:0"What the hell is that thing!?"
+
+ sxx_other_event.40.name:0"Relics"
+ sxx_other_event.40.sect_desc:0"Our investigators found many cultivation supplies around the cave dwelling's outer area. Much had lost effect over the long ages, but some remained usable.\n\nThen, at the cave's center, they found a skeleton draped in a black robe. Before it lay many precious spirit stones and elixirs, along with a cultivation method.\n\nThe cultivation resources were brought back, but the method triggered some restriction the instant it was touched and turned to flying ash. Fortunately, the investigators had already memorized much of its profound mystery beforehand."
+ sxx_other_event.40.not_sect_desc:0"Our investigators found many ancient artifacts of unknown purpose around the cave dwelling's outer area.\n\nThen, at the cave's center, they found a skeleton draped in a black robe. Before it lay many precious gems and pills, along with an ancient book.\n\nThe valuable items were brought back, but the ancient book inexplicably turned to flying ash the instant it was touched."
+ sxx_other_event.40.a:0"A rich harvest."
+ sxx_other_event.40.b:0"This place always felt strange."
+
+ sxx_other_event.45.name:0"Corpse"
+ sxx_other_event.45.sect_desc:0"Our drones found many cultivation supplies around the cave dwelling's outer area. Much had lost effect over the long ages, but some remained usable.\n\nThen, at the cave's center, the drones found a corpse draped in a black robe. The corpse had undergone some strange mutation and become a Corpse Fiend, though it had not yet awakened. Before it lay many precious spirit stones and elixirs, along with a cultivation method.\n\nThe cultivation resources were brought back, but the method triggered some restriction the instant it was touched and turned to flying ash.\n\nHowever, the stewards have not yet agreed on how to dispose of this Corpse Fiend."
+ sxx_other_event.45.not_sect_desc:0"Our drones found many ancient artifacts of unknown purpose around the cave dwelling's outer area.\n\nThen, at the cave's center, the drones found a corpse draped in a black robe. We did not notice at first, but later found faint energy fluctuations within the corpse. Before it lay many precious gems and pills, along with an ancient book.\n\nThe valuable items were brought back, but the ancient book inexplicably turned to flying ash the instant it was touched.\n\nHowever, the scientists have not yet agreed on how to dispose of this corpse."
+ sxx_other_event.45.a:0"Let the dead senior rest."
+ sxx_other_event.45.b:0"This Corpse Fiend will serve us."
+ sxx_other_event.45.c:0"Leave this eerie corpse alone!"
+ sxx_other_event.45.d:0"Carefully bring this corpse back for study."
+
+ sxx_other_event.50.name:0"Relics"
+ sxx_other_event.50.sect_desc:0"Our drones found many cultivation supplies around the cave dwelling's outer area. Much had lost effect over the long ages, but some remained usable.\n\nThen, at the cave's center, the drones found a skeleton draped in a black robe. Before it lay many precious spirit stones and elixirs, along with a cultivation method.\n\nThe cultivation resources were brought back, but the method triggered some restriction the instant it was touched and turned to flying ash."
+ sxx_other_event.50.not_sect_desc:0"Our drones found many ancient artifacts of unknown purpose around the cave dwelling's outer area.\n\nThen, at the cave's center, the drones found a skeleton draped in a black robe. Before it lay many precious gems and pills, along with an ancient book.\n\nThe valuable items were brought back, but the ancient book inexplicably turned to flying ash the instant it was touched."
+ sxx_other_event.50.a:0"A rich harvest."
+ sxx_other_event.50.b:0"My ancient method!"
+ sxx_other_event.50.c:0"This place always felt strange."
+
+ sxx_other_event.60.name:0"Corpse Defeated"
+ sxx_other_event.60.released_sect_desc:0"We defeated the Corpse Fiend, and now we can freely plunder the cave dwelling's supplies.\n\nBut this Corpse Fiend's body is extremely hard and still capable of movement. The stewards have not yet agreed on how to dispose of it."
+ sxx_other_event.60.unreleased_sect_desc:0"We defeated a strange Corpse Fiend, but its body is extremely hard and still capable of movement. The stewards have not yet agreed on how to dispose of it."
+ sxx_other_event.60.released_not_sect_desc:0"We defeated this strange corpse, and now we can freely plunder the palace.\n\nBut the corpse's body is extremely hard and still capable of movement. The scientists have not yet agreed on how to dispose of it."
+ sxx_other_event.60.unreleased_not_sect_desc:0"We defeated a strange corpse, but its body is extremely hard and still capable of movement. The scientists have not yet agreed on how to dispose of it."
+
+
+ NAME_Douluo:0"Douluo"
+ NAME_Douluo_Plural:0"Douluo"
+ NAME_Douluo_Star:0"Douluo"
+ sxx_douluo_planet_modifier:0"Fragile Planet"
+ sxx_douluo_planet_modifier_desc:0"This planet's density is extremely low and the surrounding space is extremely fragile; a $sxx_state_1$ cultivator can shatter the void with a single punch."
+
+ sxx_other_event.105.desc:0"Reckless fool, how dare you invade Planet Douluo! (Let me test him first—Azure-Gold Binding!)"
+ sxx_other_event.105.a:0"Huh?"
+ sxx_other_event.106.desc:0"…"
+ sxx_other_event.106.a:0"…?"
+ sxx_other_event.107.desc:0"(…Run!)"
+ sxx_other_event.107.a:0"Catch him!"
+ sxx_other_event.107.b:0"Kill him!"
+ sxx_other_event.107.c:0"Ignore him."
+
+ sxx_other_event.110.name:0"$NAME_Sxx_Tangsan$"
+ sxx_other_event.110.desc:0"The man who used Azure-Gold Binding on us tried to flee, but he was far too slow; one of our low-ranked disciples caught him with a single reach. Fortunately the disciple held back in time, or he would have been crushed to pieces.\n\nNow he tremblingly surrenders and begs us to spare his life; he will do anything for us."
+ sxx_other_event.110.a:0"Who are you?"
+ sxx_other_event.110.a.response:0"I am the God King of the dual thrones of the Sea God and the Asura God, one of the five God Kings of the Douluo Divine Realm Committee, and the master of the Great Divine Circle."
+ sxx_other_event.110.b:0"Why are you so weak?"
+ sxx_other_event.110.b.response:0"I am not weak; it is the senior who is too strong. Surely the senior must be the hidden strongest being behind all the heavens and worlds."
+ sxx_other_event.110.c:0"What use are you?"
+ sxx_other_event.110.c.response:0"I possess powerful soul rings, which can be obtained by hunting soul beasts. Rest assured, the soul beasts I hunt are surely extremely vicious…"
+
+
+ SXX_ZHUMO_PROJECT_SECT:0 "Break the Baleful Formation"
+ SXX_ZHUMO_PROJECT_SECT_DESC:0 "A formation sealing baleful qi exists at this planet's core. We intend to break it."
+
+ sxx_other_event.120.name:0"Demon-Slaying Sword"
+ sxx_other_event.120.desc:0"At last we broke the formation and entered the palace.\n\nInside, a spirit sword that made the heart tremble was planted at the center, the characters “Demon-Slaying” engraved on its blade. We found that this sword was the source of the baleful qi."
+ sxx_other_event.120.a:0"Careful. Probe it with spiritual sense."
+
+ sxx_other_event.130.name:0"Voice"
+ sxx_other_event.130.desc:0"The instant our spiritual sense touched the blade, the sword gave a soft hum, as if it had come alive.\n\nAt the same time, a low, aged voice sounded in all our minds."
+ sxx_other_event.130.a:0"Listen."
+
+ SXX_ZHUMO_PROJECT_NOT_SECT:0 "Bombard the Palace"
+ SXX_ZHUMO_PROJECT_NOT_SECT_DESC:0 "A palace emitting a force field exists at this planet's core. We intend to blast it apart with weapons."
+
+ sxx_other_event.125.name:0"Demon-Slaying Sword"
+ sxx_other_event.125.desc:0"After two years of sustained bombardment, the palace's outer walls were smashed to pieces by our fleet's main guns, and we entered the palace.\n\nInside, a sword that made the heart tremble was planted at the center, the characters “Demon-Slaying” engraved on its blade. Apart from it, we found only some artifacts of immense age."
+ sxx_other_event.125.a:0"Take the sword."
+
+ sxx_other_event.135.name:0"Voice"
+ sxx_other_event.135.desc:0"The instant one of our archaeologists touched the hilt, the sword gave a soft hum, as if it had come alive.\n\nAt the same time, a low, aged voice sounded in all our minds."
+ sxx_other_event.135.a:0"Listen."
+
+ sxx_other_event.140.name:0"The Aged Voice"
+ sxx_other_event.140.desc:0"I… this is… I remember now…\n\n(A brief pause. You feel a spiritual sense sweep across the entire star system.)\n\nHas the great war already ended… so much time has passed. The world has truly changed beyond recognition."
+ sxx_other_event.140.a:0"Might I ask who you are, senior?"
+ sxx_other_event.140.a.response:0"I am a True Immortal of ancient times. In the great war against the Outer Realm Heavenly Demons my physical body was destroyed, and I lodged my soul in the sword."
+ sxx_other_event.140.b:0"Why are you here, senior?"
+ sxx_other_event.140.b.response:0"…Even with my soul lodged in the sword, I never stopped fighting the Outer Realm Heavenly Demons. In battle their chaotic aura infected the sword and my soul, making my spirit lose its way and fill with baleful qi, until I became a madman who knew only killing…\n\nIt seems someone later found me and sealed me here. Over ages, the formation cleared most of the baleful qi from my soul, and I assimilated the Outer Realm Heavenly Demons' chaotic aura. I regained my sanity and slept while repairing my soul's source, until you woke me."
+ sxx_other_event.140.c:0"Would you join our sect, senior?"
+ sxx_other_event.140.c.response:0"Enough. All my old friends are gone; I will keep you company for a while."
+
+ sxx_other_event.145.name:0"The Aged Voice"
+ sxx_other_event.145.desc:0"I… this is… I remember now…\n\n(A brief pause.)\n\nHas the great war already ended… so much time has passed. The world has truly changed beyond recognition."
+ sxx_other_event.145.a:0"Who are you?"
+ sxx_other_event.145.a.response:0"I am a True Immortal of ancient times. In the great war against the Outer Realm Heavenly Demons my physical body was destroyed, and I lodged my soul in the sword."
+ sxx_other_event.145.b:0"Why are you here?"
+ sxx_other_event.145.b.response:0"…Even with my soul lodged in the sword, I never stopped fighting the Outer Realm Heavenly Demons. In battle their chaotic aura infected the sword and my soul, making my spirit lose its way and fill with baleful qi, until I became a madman who knew only killing…\n\nIt seems someone later found me and sealed me here. Over ages, the formation cleared most of the baleful qi from my soul, and I assimilated the Outer Realm Heavenly Demons' chaotic aura. I regained my sanity and slept while repairing my soul's source, until you woke me."
+ sxx_other_event.145.c:0"Would you teach us the way of cultivation, senior?"
+ sxx_other_event.145.c.response:0"Since you mortals could find me, it must be fate. I will agree."
+ sxx_other_event.145.d:0"Would you travel through our nation, senior?"
+ sxx_other_event.145.d.response:0"Since you mortals could find me, it must be fate. I will agree."
+
+ r_sxx_zhumo_sword:0"Demon-Slaying Sword"
+ r_sxx_zhumo_sword_desc:0"A spirit sword once polluted by the chaotic demonic qi of the Outer Realm Heavenly Demons. The soul of a True Immortal dwells within."
+ relic_sxx_zhumo_sword_active:0"Awaken the True Immortal sword soul and ask for aid."
+
+ r_sxx_zhumo_sword_no_soul:0"$r_sxx_zhumo_sword$"
+ r_sxx_zhumo_sword_no_soul_desc:0"A spirit sword once polluted by the chaotic demonic qi of the Outer Realm Heavenly Demons. It looks unchanged, but you know some things can never come back."
+ relic_sxx_zhumo_sword_no_soul_active:0"None."
+
+ sxx_other_event.150.name:0"Sword Soul's Guidance"
+ sxx_other_event.150.desc:0"When we poured our spiritual sense into the Demon-Slaying Sword, a pale azure illusory figure slowly surfaced from the blade; faintly, one could make out a white-haired elder with an immortal's bearing.\n\nHe looked at us kindly. “What, come to ask for my help?”"
+ sxx_other_event.150.1:0"Might I ask your name, senior?"
+ sxx_other_event.150.1.response:0"A name? I lost track of it long ago. They all called me the Nameless Sword Immortal; you may call me Nameless."
+ sxx_other_event.150.2:0"Tell us of your experiences, senior?"
+ sxx_other_event.150.2.response:0"I studied under the Heavenly Sword Gate and was the sect master's direct disciple. My master was at Void Refining, and the other elders were all Spirit Transformation. Though not top-tier in this universe, we barely counted as a first-rate power.\n\nLater the Heavenly Sword Gate drew the Blood Sword Gate's attention because of a treasure. Though the Blood Sword Gate was also a Void Refining sect, it had nearly ten Void Refining elders. They attacked with the whole sect, and alas… my Heavenly Sword Gate was destroyed in a single day. Before dying, my master entrusted the treasure and the sect's legacy to me, then used a forbidden art to perish together with the Blood Sword elders pursuing us. I escaped…"
+ sxx_other_event.150.3:0"Continue, senior?"
+ sxx_other_event.150.3.response:0"After escaping the Blood Sword Gate's pursuit, I hid my name and survived nine deaths while moving through various secret realms. With that treasure and the sect's legacy, I cultivated from Golden Core to Spirit Transformation.\n\nBut Spirit Transformation was not enough to contend with the Blood Sword Gate, and if I ascended I might never have a chance to return to the lower realm. So I gave up ascension and chose to reach Void Refining in the lower realm.\n\nAfter reaching the peak of Void Refining, I went alone to the Blood Sword Gate and killed everyone from top to bottom, finally avenging my sect. I named that treasure the Demon-Slaying Sword… yes, this sword."
+ sxx_other_event.150.4:0"What do you know of that great war, senior?"
+ sxx_other_event.150.4.response:0"When the Outer Realm Heavenly Demons invaded, I was already a half-step True Immortal; apart from the eight true living immortals, I feared no one.\n\nYet even at my strength, I was powerless against the endless mad chaos demons. I saw countless weaker sects below Spirit Transformation wiped out in moments, Spirit Transformation sects unable to protect themselves, and Void Refining holy lands tottering. I fought the Outer Realm Heavenly Demons alone, sword in hand, killing countless Demon Kings and Demon Generals. In the end I faced that terrifying Demon Emperor. My body shattered; under extreme pressure I broke through on the spot, poured my soul into this sword by willpower, and killed the Demon Emperor… After that I cannot remember clearly. I was probably invaded by the chaotic aura of the Outer Realm Heavenly Demons—yes, that aura could not possibly exist in the lower realm; otherwise it could never have invaded my soul without my noticing."
+ sxx_other_event.150.5:0"Do you have an ancient method to teach us, senior?"
+ sxx_other_event.150.5.response:0"Hmph, lucky for you. My main cultivation method is a heaven-sent opportunity I seized at the risk of certain death from the cave dwelling of a primeval ascended great power. If all those treasure rivals had not long since passed, I would not dare teach it to you.\n\nListen well—its name is §H“Mystic Clarity Heavenly Derivation Record”§!…"
+ sxx_other_event.150.11:0"Would you teach us the way of cultivation, senior?"
+ sxx_other_event.150.11.response:0"Since we have met, it must be fate. I will agree."
+ sxx_other_event.150.12:0"Goodbye, senior."
+ sxx_other_event.150.12.response:0"Goodbye."
+ sxx_other_event.150.a:0"We would like your help with some questions about our cultivation methods."
+ sxx_other_event.150.a.response:0"Very well. Circulate your methods and tell me where the doubts lie."
+ sxx_other_event.150.b:0"We would like your guidance in cultivation."
+ sxx_other_event.150.b.response:0"Fine, but the power my soul has recovered is limited; I can guide you for only about five years."
+ sxx_other_event.150.c:0"We would like you to teach us the techniques of breakthrough."
+ sxx_other_event.150.c.response:0"Everyone's path of cultivation differs slightly; there is no fixed breakthrough technique.\n\nBut when one of you is about to break through, come to me, and I can advise according to your individual circumstances. However, the power my soul has recovered is limited; I can guide you for only about five years."
+
+ sxx_zhumo_modifier_1:0"Cultivation Guidance"
+ sxx_zhumo_modifier_1_desc:0"The Nameless Sword Soul is guiding the cultivators of this planet in their cultivation."
+ sxx_zhumo_modifier_2:0"Breakthrough Guidance"
+ sxx_zhumo_modifier_2_desc:0"The Nameless Sword Soul is guiding the cultivators of this planet in their breakthroughs."
+
+ sxx_other_event.200.name:0"Monster"
+ sxx_other_event.200.desc:0"After boarding the returning ship, §H[sxx_monster.GetName]§! straightened their clothes before a mirror.\n\nSuddenly, staring at their own reflection, they murmured: “So… I am that monster…”\n\n…\n\nAfter the monster §H[sxx_monster.GetName]§! was killed by the ship's defense system, an ancient book fell from its corpse."
+ sxx_other_event.200.a:0"Burn it!!!"
+ sxx_other_event.200.b:0"Let us study its secrets…"
+ sxx_get_practice_23_tooltip:0"Cultivation method gained: §H“Secret Scripture of the Mystic Lord: Seven Chapters”§!"
+
+
+ sxx_hanli_modifier:0"Mysterious Opportunity"
+ sxx_hanli_modifier_tooltip:0"No reincarnation and re-cultivation\n$mod_sxx_speed_3_add$: §G+4000%§!\n$mod_sxx_break_success_chance_mult$: §G+80%§!\n$mod_sxx_normal_pd_chance_mult$: §R+1600%§!\n$mod_sxx_break_pd_chance_mult$: §R+80%§!\n$mod_sxx_pd_breaking_chance_mult$: §R-10000%§!"
+
+ sxx_other_event.260.name:0"Abnormal Breakthrough"
+ sxx_other_event.260.desc:0"[Root.GetRulerTitle] [Root.GetRulerName] received a report from a steward of the [Root.GetName] sect. A local disciple who had long been stuck at the early-to-mid Qi Refining bottleneck, so low-profile that almost no one remembered him, had recently and unnoticed succeeded in Foundation Establishment.\n\nThe local sect was quite surprised and believed something was amiss, so they sent someone to report it."
+ sxx_other_event.260.a:0"He is hiding something—surely a spy from another sect. Kill him."
+ sxx_other_event.260.b:0"He must carry great opportunity. Secretly dispose of him and make it look like an accident, then bring me everything he owned—the corpse too."
+ sxx_other_event.260.c:0"This man is a child of destiny. Do not neglect him; promote him to leader."
+ sxx_other_event.260.d:0"What is the big deal? It is good news anyway; leave him alone."
+
+ sxx_other_event.261.name:0"Spy Killed"
+ sxx_other_event.261.desc:0"Though this spy was cunning and produced endless unexpected tricks, before absolute power it was still insufficient; the enforcement team we sent soon killed him."
+ sxx_other_event.261.a:0"Good. Announce this to the whole sect."
+
+ sxx_other_event.262.name:0"Counter-Kill"
+ sxx_other_event.262.desc.state_2:0"The veteran $sxx_state_2$ powerhouse we sent to kill the spy was actually counter-killed by this boy who had just entered Foundation Establishment!\n\nBystanders say the spy's moves were strange and immensely powerful, enough to fight our veteran $sxx_state_2$ cultivator to a standstill. In the end our Foundation Establishment cultivator was caught off guard and killed by some tricky move; the spy then fled, and we lost all trace of him."
+ sxx_other_event.262.desc.state_3:0"The $sxx_state_3$ powerhouse we sent to kill the spy was actually counter-killed by this boy who had just entered Foundation Establishment!\n\nBystanders say the spy possessed some immensely powerful trump card; our $sxx_state_3$ cultivator was careless and died on the spot in a single exchange. The spy then fled, and we lost all trace of him."
+ sxx_other_event.262.a:0"Unbelievable!"
+ sxx_other_event.262.b:0"How is that possible!!!"
+
+ sxx_other_event.263.name:0"Little Green Bottle"
+ sxx_other_event.263.desc:0"Though this disciple was troublesome and produced endless unexpected tricks, before absolute power it was still insufficient; the assassin we sent soon killed him.\n\nIn the end we found a little green bottle in his cave dwelling—an exotic treasure capable of ripening spirit herbs."
+ sxx_other_event.263.a:0"Good."
+
+ sxx_other_event.264.name:0"Disappearance"
+ sxx_other_event.264.desc.state_2:0"The veteran $sxx_state_2$ powerhouse we sent to assassinate this disciple has actually disappeared! Hard as it is to believe, our cultivator was probably counter-killed by him.\n\nNow this disciple is nowhere to be found."
+ sxx_other_event.264.desc.state_3:0"The $sxx_state_3$ powerhouse we sent to assassinate this disciple has actually disappeared! Hard as it is to believe, our cultivator was probably counter-killed by him.\n\nNow this disciple is nowhere to be found."
+
+ r_sxx_zhangtian_bottle:0"Heaven-Holding Bottle"
+ r_sxx_zhangtian_bottle_desc:0"A small dark-green bottle that absorbs moonlight and condenses green liquid, with the power to ripen spirit herbs. It seems to hold the mystery of time as well…"
+ sxx_zhangtian_bottle_passive_effect:0"£job_sxx_cult_farmer_disciple£$job_sxx_cult_farmer_disciple_plural$ basic £food£$food$ output: §G+40§!\n£job_sxx_secular_farmer_disciple£$job_sxx_secular_farmer_disciple_plural$ basic £food£$food$ output: §G+20§!"
+ relic_sxx_zhangtian_bottle_active:0"If the sect level meets the requirement, §H“$sxx_practice_4_name$”§! layers: §G+1§!"
+
+ sxx_other_event.270.name:0"$NAME_Sxx_Hanli$"
+ sxx_other_event.270.desc:0"The $sxx_state_2$ disciple was brought before you. He seemed cautious; on seeing you, his brows knitted slightly, then smoothed, and his expression returned to normal. “Disciple Han Li greets the sect master. What instructions does the sect master have?”"
+
+ sxx_other_event.270.a:0"I hear your aptitude is poor and you were stuck at $sxx_state_1$ for a long time. How did you manage Foundation Establishment now?"
+ sxx_other_event.270.a.response:0"This disciple is indeed dull of talent and was long trapped in Qi Refining without breakthrough. To be honest, months ago I went down the mountain and passed a wasteland, where I found a wild fruit growing, bright red and dripping. The fruit had an inexplicable attraction; before I could think I had swallowed it, and at once my blood boiled and I ached as if dying. When I woke, the Foundation Establishment bottleneck had been fully cleared and my aptitude improved."
+ sxx_other_event.270.b:0"Have you found any other fruit of that kind?"
+ sxx_other_event.270.b.response:0"This disciple is ashamed. When I woke I searched, but found no other such fruit."
+ sxx_other_event.270.c:0"Is the fruit's root still there?"
+ sxx_other_event.270.c.response:0"Reporting to the sect master, after I picked the fruit its root withered instantly and became soil."
+
+ decision_sxx_zaohua_1:0"Devour a Low-Grade Spirit Vein"
+ decision_sxx_zaohua_1_desc:0"Give a low-grade spirit vein to the $r_sxx_zaohua$ to devour."
+ decision_sxx_zaohua_2:0"Devour a Mid-Grade Spirit Vein"
+ decision_sxx_zaohua_2_desc:0"Give a mid-grade spirit vein to the $r_sxx_zaohua$ to devour."
+ decision_sxx_zaohua_3:0"Devour a High-Grade Spirit Vein"
+ decision_sxx_zaohua_3_desc:0"Give a high-grade spirit vein to the $r_sxx_zaohua$ to devour."
+ decision_sxx_zaohua_4:0"Devour a Top-Grade Spirit Vein"
+ decision_sxx_zaohua_4_desc:0"Give a top-grade spirit vein to the $r_sxx_zaohua$ to devour."
+ sxx_zaohua_unseal_progress_add_10:0"$r_sxx_zaohua$ unsealing progress increases by §G10%§!"
+ sxx_zaohua_unseal_progress_add_20:0"$r_sxx_zaohua$ unsealing progress increases by §G20%§!"
+ sxx_zaohua_unseal_progress_add_40:0"$r_sxx_zaohua$ unsealing progress increases by §G40%§!"
+ sxx_zaohua_unseal_progress_add_80:0"$r_sxx_zaohua$ unsealing progress increases by §G80%§!"
+
+ sxx_other_event.360.name:0"Creation Pearl Unsealed"
+ sxx_other_event.360.desc1:0"As always, the Creation Heavenly Pearl blazed with light, and the spirit vein we chose shattered instantly; its vast fragments vanished into the pearl out of all proportion.\n\nBut this time was different. After devouring the vein, mysterious patterns we could not begin to understand lit up on the pearl's surface. The patterns flickered several times and broke, and we felt the pearl's aura suddenly surge.\n\nProbing the pearl with spiritual sense, we found an incomparably vast space within, along with some very high-grade elixirs and artifacts, and ultra-high-quality spirit stones whose energy density was dozens of times that of top-grade spirit stones.\n\nAfter this transformation, we sensed that the pearl still seemed to require spirit veins."
+ sxx_other_event.360.1:0"Could this be a storage treasure?"
+ sxx_other_event.360.desc2:0"The Creation Heavenly Pearl blazed with light, and the spirit vein we chose shattered instantly; its vast fragments vanished into the pearl out of all proportion.\n\nAfter devouring the vein, those extraordinarily profound patterns lit up again on the pearl's surface. They flickered several times and broke, and we felt the pearl's aura surge once more.\n\nProbing the pearl with spiritual sense, we found its inner space had expanded again and seemed to contain some special power.\n\nAfter this transformation, we sensed that the pearl still seemed to require spirit veins."
+ sxx_other_event.360.2:0"Let me see what this power does."
+ sxx_other_event.360.desc3:0"The Creation Heavenly Pearl blazed with light, and the spirit vein we chose shattered instantly; its vast fragments vanished into the pearl out of all proportion.\n\nAfter devouring the vein, those extraordinarily profound patterns lit up once more on the pearl's surface. They flickered several times and broke, and we felt the pearl's aura surge yet again.\n\nProbing the pearl with spiritual sense, we found its inner space had expanded again and now contained a power to alter the flow of time, able to project that inner space onto the outside world.\n\nAfter this transformation, the pearl no longer seemed to require spirit veins. Could this mean the Creation Heavenly Pearl is fully unsealed?"
+ sxx_other_event.360.3:0"The flow of time… that is the domain of immortals."
+ sxx_zaohua_unseal_tt:0"The Creation Heavenly Pearl's power is unsealed, bringing new changes"
+
+ sxx_other_event.365.name:0"Creation Heavenly Pearl"
+ sxx_other_event.365.desc2:0"Our consciousness entered the mysterious space within the Creation Heavenly Pearl, where we can wield this space's special power.\n\n§YResource Sublimation:§! Put resources into the pearl's inner space and use its mighty power to sublimate them, raising their grade. Choose one of §H$sxx_stones$§!/§H$sxx_pills$§!/§H$sxx_weapon$§! to §Gdouble§! your stockpiled resource."
+ sxx_other_event.365.desc3:0"Our consciousness entered the mysterious space within the Creation Heavenly Pearl, where we can wield this space's special power.\n\n§YResource Sublimation:§! Put resources into the pearl's inner space and use its mighty power to sublimate them, raising their grade. Choose one of §H$sxx_stones$§!/§H$sxx_pills$§!/§H$sxx_weapon$§! to §Gdouble§! your stockpiled resource.\n\n§YTime Acceleration:§! Use the pearl's mighty power to project its inner space over our realm and accelerate the flow of time. Gain §G10 months§! of §Hresource changes§! and §Hcultivation progress§!."
+ sxx_other_event.365.a.stones:0"Resource Sublimation: $sxx_stones$"
+ sxx_other_event.365.a.stones.tt:0"Due to the inner space's limits, we can sublimate at most §G10M§! £sxx_stones£§Y$sxx_stones$§! at a time"
+ sxx_other_event.365.a.pills:0"Resource Sublimation: $sxx_pills$"
+ sxx_other_event.365.a.pills.tt:0"Due to the inner space's limits, we can sublimate at most §G1M§! £sxx_pills£§Y$sxx_pills$§! at a time"
+ sxx_other_event.365.a.weapon:0"Resource Sublimation: $sxx_weapon$"
+ sxx_other_event.365.a.weapon.tt:0"Due to the inner space's limits, we can sublimate at most §G1M§! £sxx_weapon£§Y$sxx_weapon$§! at a time"
+ sxx_other_event.365.a.fail:0"After use, §R10 years§! of recharging are required before this power can be invoked again"
+ sxx_other_event.365.b:0"Time Acceleration"
+ sxx_other_event.365.b.fail:0"After use, §R10 years§! of recharging are required before this power can be invoked again"
+
+ sxx_other_event.370.name:0"Meteor Tunnel"
+ sxx_other_event.370.desc:0"According to a survey team's report, they found an ancient impact crater on [Root.GetName]. Unlike a normal crater, this meteor apparently did not stop quickly after striking the surface but retained its kinetic energy deep into the crust, boring a tunnel. Though geological change has made the tunnel almost invisible now, precision instruments can still analyze the differences in its geological composition.\n\nBecause the impact point lies deep in the crust, they want to use heavy excavation equipment for large-scale crust drilling. Some argue it is not worth mobilizing so much for a single meteor, as it would seriously disrupt the colony's normal development."
+ sxx_other_event.370.a:0"Start digging at once."
+ sxx_other_event.370.b:0"Unnecessary. Tell them to stop the survey."
+
+ sxx_other_event.371.name:0"Leaving Home"
+ sxx_other_event.371.desc:0"The survey team excavating the meteor on [Root.GetName] encountered something strange.\n\nWhile digging along the meteor tunnel, they repeatedly saw the same illusion: the scene focused on a village, where a young man whose face was blurred but faintly handsome received an exquisitely decorated pearl from the hands of a woman who seemed to be his mother, as a protective charm.\n\nThe interference has made it impossible for the mortal survey team to continue. They request that cultivators from our sect come and shield them from the illusion."
+ sxx_other_event.371.a:0"Interesting. Approved."
+
+ sxx_other_event.372.name:0"Climbing to Heaven"
+ sxx_other_event.372.desc:0"The cultivator we sent to [Root.GetName] to shield the survey team from the illusion was affected as well, but with a cultivator's help the excavation could barely continue.\n\nAs they went deeper along the meteor tunnel, a new illusion appeared. Its background was that handsome young man, surrounded by many other youths, many in splendid dress that clashed with his plain cloth. Together they climbed swiftly up an endless stairway rising into the clouds."
+ sxx_other_event.372.a:0"Interesting. Keep digging."
+
+ sxx_other_event.373.name:0"Taking a Master"
+ sxx_other_event.373.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nThe handsome young man was in a spacious, splendid hall, kowtowing to an old man in Daoist robes whose aura was unfathomable. Beside him, kowtowing as well, was a woman whose face was equally hard to see."
+ sxx_other_event.373.a:0"Interesting. Keep digging."
+
+ sxx_other_event.374.name:0"In Peril"
+ sxx_other_event.374.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nThe handsome young man was hunting yao beasts in a dark forest when a vicious beast whose aura clashed with the surrounding yao beasts suddenly burst in. One claw sent the youth flying, blood spraying and staining the protective pearl red."
+ sxx_other_event.374.a:0"Interesting. Keep digging."
+
+ sxx_other_event.375.name:0"Opportunity"
+ sxx_other_event.375.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nThe handsome young man was rapidly flipping through books in a magnificent library, glancing at his protective pearl as he read, as if searching for some record of it."
+ sxx_other_event.375.a:0"Interesting. Keep digging."
+
+ sxx_other_event.376.name:0"Secret"
+ sxx_other_event.376.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nIn a cave dwelling, the handsome young man held his protective pearl; light flashed and he vanished instantly, leaving only the pearl floating in place. Then the young man reappeared, his aura having surged."
+ sxx_other_event.376.a:0"Interesting. Keep digging."
+
+ sxx_other_event.377.name:0"Falling Out"
+ sxx_other_event.377.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nThe woman who had once kowtowed alongside the handsome young man to the Daoist-robed elder invited the old man to the young man's cave dwelling. Finding the young man absent, she instantly seized the spirit sword he commonly used and stabbed the old man, who could not dodge and fell with an expression of disbelief.\n\nThen the pearl in the clutter flashed, and the handsome young man appeared before the woman. Plain shock was visible, then fury."
+ sxx_other_event.377.a:0"Interesting. Keep digging."
+
+ sxx_other_event.378.name:0"End Credits"
+ sxx_other_event.378.desc:0"As the survey team on [Root.GetName] dug deeper, the illusion changed again.\n\nThis segment seemed to span far more time than the earlier ones. The young man, his face now clearly weathered, looked at the pearl in his hand. Light flickered ceaselessly from his palm and the pearl's aura fell steadily, until he resolutely cast it into the star-like points of light filling the sky before him.\n\nThe illusion ended, and the survey team reached their destination. That “meteor”—the young man's protective pearl—lay buried in the layered rock before them."
+ sxx_other_event.378.a:0"The story… is over."
+
+ r_sxx_zaohua:0"Creation Heavenly Pearl"
+ r_sxx_zaohua_desc:0"A mysterious pearl sealed behind layer upon layer of restrictions, containing its own space within and seemingly possessing many wondrous uses."
+ sxx_zaohua_unseal_progress_tt:0"It can be unsealed through the planetary decision §RDevour Spirit Vein§!\n§HUnsealing progress:§! §G[Root.sxx_zaohua_unseal_progress]%§!"
+ sxx_zaohua_unseal_1_tt:0"The Creation Heavenly Pearl has been unsealed: §YFirst Layer§!"
+ sxx_zaohua_unseal_2_tt:0"The Creation Heavenly Pearl has been unsealed: §YSecond Layer§!"
+ sxx_zaohua_unseal_3_tt:0"The Creation Heavenly Pearl has been unsealed: §YThird Layer§!"
+ relic_sxx_zaohua_active:0"Invoke the power of the Creation Heavenly Pearl"
+ relic_sxx_zaohua_active_fail:0"£trigger_no£The Creation Heavenly Pearl's power is sealed; we cannot invoke it now"
+
+ sxx_cat_monster_category:0"Life Signal"
+ sxx_cat_monster_category_desc:0"We detected a not-weak life signal among the building ruins on this planet."
+ sxx_other_event.300.name:0"Cat Yao"
+ sxx_other_event.300.desc:0"Our investigators had barely entered the ruins when they found a huge cat yao gnawing on elixirs spilling from a pill bottle. Evidently this cat yao had found some cultivator's abandoned cave dwelling.\n\nIt seems this cat yao only recently gained its spirit; we can easily take it."
+ sxx_other_event.300.a:0"Plunder the supplies; leave the cat yao alone."
+ sxx_other_event.300.b:0"Plunder the supplies and bring this cat yao back for study."
+ sxx_other_event.300.c:0"This big cat has eaten a lot of elixirs; it must be excellent elixir-making material…"
+ sxx_other_event.300.d:0"Such a rare big cat—put it on display in a zoo."
+
+ sxx_damao:0"Huge Cat Yao"
+ sxx_damao_desc:0"“This cat eats elixirs.” “But I am more concerned with why this cat is so big.”"
+
+ sxx_other_event.305.name:0"Elixir Room Theft"
+ sxx_other_event.305.desc:0"This cat yao actually slipped out while our researchers were not looking and got into the elixir room. It ate and ate, consuming every elixir in the entire room!"
+ sxx_other_event.305.a:0"Stupid cat, your life is forfeit!"
+ sxx_other_event.305.b:0"This big cat has eaten a lot of elixirs… it must be excellent elixir-making material!!!"
+ sxx_other_event.305.c:0"Kitty, big kitty."
+ sxx_other_event.305.c.tooltip:0"Just catch it and bring it back.\nIt is only a big cat; what trouble could it cause?"
+ sxx_other_event.305.d:0"This cannot continue! Hand it over to the zoo."
+
+ sxx_longly_cultivator_category:0"Strange Building Complex"
+ sxx_longly_cultivator_category_desc:0"Our science ship found a strange planet. Viewed from space, its surface is covered with vast stretches of towering structures, grand in scale and archaic in style; almost the entire surface has undergone artificial modification.\n\nStrangely, this magnificent complex has none of the facilities necessary for life, or rather, no trace of people—as if it were merely a work of art with value only for viewing."
+ sxx_other_event.320.name:0"The Lonely Qi Refiner"
+ sxx_other_event.320.desc:0"After a careful search, we finally found a cultivator's cave dwelling. On its walls we found the reason the whole planet had been remodeled yet held no trace of people: one man did it!\n\nThis cultivator came from an ancient great sect and had outstanding aptitude, yet after setting foot on the Dao he took a wrong path, resolving to push the threshold of $sxx_state_1$ cultivation to its utmost. After successfully breaking through to the tenth layer of Qi Refining, he confirmed his theory, his conviction hardened, and he conceived the desire to spread his Dao.\n\nBut the sect elders did not want their disciples led astray by such unorthodox ways, so they exiled him to a planet with thin spirit energy and no living things.\n\nThere, lacking profound methods, he could not leave the planet's surface. So he continued to deduce and refine his Qi Refining art, and in his spare time indulged his interest: with the deep mana polished by Qi Refining, he moved mountains and rivers to build cities and palaces. When he had cultivated his Qi Refining art to an unprecedented three thousand three hundred layers, his mastery of construction had reached perfection. Sensing his end approaching, he left a final message and his insights on building."
+ sxx_other_event.320.a:0"We can apply his construction experience to our buildings."
+ sxx_other_event.320.b:0"I have thought of a whole new method of environmental modification."
+ sxx_other_event.320.c:0"Strange—why did he not leave behind his Qi Refining method?"
+
+ sxx_longly_cultivator_building_exp:0"A Qi Refiner's Insights"
+ sxx_longly_cultivator_terraforming_exp:0"A Qi Refiner's Insights"
+
+
+ sxx_kunwu_category:0"Anomalous Spatial Fluctuation"
+ sxx_kunwu_category_desc:0"An anomalous spatial fluctuation came from somewhere on this planet. Though very small in range, it did not escape our senses.\n\nOur scientists want to investigate."
+ sxx_other_event.325.name:0"Ancient Teleportation Formation"
+ sxx_other_event.325.desc:0"Using the formation disk for a series of spatial fixes, we finally located the source of the fluctuation.\n\nIt is an oversized teleportation formation, clearly very ancient, partly damaged, and constantly leaking spatial fluctuations.\n\nAfter careful analysis, this formation can withstand only two more single-person teleports before collapsing. Its formation technique is vastly different from ours, so we cannot repair it.\n\nWe also found a line of instructions left here—cultivators at Golden Core and below cannot withstand the tearing force of space and are forbidden to use this formation. But the formation is already so broken; can it really withstand teleporting a cultivator far above Golden Core…?"
+ sxx_other_event.325.a:0"Perhaps we can find a chance to send one of our leaders to use it."
+ sxx_other_event.325.a.tt:0"§HSecret realm unlocked:§!$sxx_leaderselector.60.4.kunwu$"
+
+ sxx_wanjie_category:0"Faint Transmission"
+ sxx_wanjie_category_desc:0"A faint spiritual-sense transmission came from somewhere on this planet.\n\nOur scientists want to go and look."
+ sxx_other_event.330.name:0"Billboard"
+ sxx_other_event.330.desc:0"Following the spiritual-sense trace, the scientists soon found the source—in fact, they could make out the message before even getting close.\n\nIt was a cheap advertising artifact whose only function was to transmit continuously to its surroundings. The message was roughly that a cultivation trade guild had newly opened and welcomed all fellow Daoists.\n\nThe guild was called the Myriad Realms Trade Guild, and the billboard marked its approximate location."
+ sxx_other_event.330.a:0"Contact them."
+
+ sxx_other_event.331.name:0"No Response"
+ sxx_other_event.331.desc:0"Our attempts to contact the so-called Myriad Realms Trade Guild vanished like a stone into the sea; no one responded."
+ sxx_other_event.331.a:0"It seems they are no longer there"
+
+
+ sxx_black_hole_edge_category:0"Edge of the Horizon"
+ sxx_black_hole_edge_category_desc:0"A white thread of light circles this black hole, clinging tightly to its event horizon.\n\nOur scientists want to request permission to investigate."
+
+ sxx_other_event.340.name:0"Nearly Light-Speed"
+ sxx_other_event.340.desc:0"That is no thread of light—it is an object orbiting the black hole's event horizon at nearly the speed of light!\n\nIt took our scientists great effort to determine what it is, and we cannot imagine what object could remain stable in that state. If we could study it up close, the gains would surely be immense.\n\nBut in that situation, the energy needed to free it from the black hole's gravity is—close to infinite."
+ sxx_other_event.340.a:0"Use your cleverness; you will find a way."
+ sxx_other_event.340.b:0"We have a supreme $sxx_state_6$ powerhouse."
+
+ SXX_GET_OBJECT_NEAR_BLACK_HOLE:0"Obtain the Object"
+ SXX_GET_OBJECT_NEAR_BLACK_HOLE_DESC:0"We will try every means to obtain the object moving at near light-speed at the black hole's edge."
+
+ sxx_other_event.345.name:0"Black Hole Body Refining"
+ sxx_other_event.345.desc:0"Through the tireless efforts of renowned scientists across the nation, using a theory no one but they could understand, they succeeded—by a method they called very, very ingenious—in stopping the near-light-speed object and bringing it into our empire.\n\nIt was actually a cultivator's cave dwelling. Inside we found a cultivation method and a message.\n\n“I, Venerable Baili, built this cave dwelling here from indestructible metal, using this chaos void's terrifying gravity to cultivate a body-refining art I obtained by chance from beyond the realm, the ‘Ten Thousand Tribulations Immortal Body.’ As my cultivation progressed, my body grew stronger and stronger; those peerless geniuses who claimed to be invincible among their peers could not withstand three of my punches. I also steered the cave dwelling ever closer to this chaos void in search of greater pressure.\n\nAt last I reached this outermost boundary, and my strength was enough to challenge the oldest $sxx_state_5$ old monsters below the immortals. But I was not satisfied. I heard that falling into the chaos void would flay even a legendary Rogue Immortal. I refused to accept it—my body is so strong, how could this tiny chaos void stop me?\n\nI was confident, but I could not stop worrying about this art. If I truly lost myself in the chaos void, this supreme body-refining art would lose its lineage.\n\nHmph. If you are reading this, then I really did fail. I have no last wishes; just preserve this art for me. Though I doubt you will get the chance, haha!”"
+ sxx_other_event.346.desc:0"Our $sxx_state_6$ great power took the object from the black hole's event horizon with their supreme might.\n\nIt was actually a cultivator's cave dwelling. Inside we found a cultivation method and a message.\n\n“I, Venerable Baili, built this cave dwelling here from indestructible metal, using this chaos void's terrifying gravity to cultivate a body-refining art I obtained by chance from beyond the realm, the ‘Ten Thousand Tribulations Immortal Body.’ As my cultivation progressed, my body grew stronger and stronger; those peerless geniuses who claimed to be invincible among their peers could not withstand three of my punches. I also steered the cave dwelling ever closer to this chaos void in search of greater pressure.\n\nAt last I reached this outermost boundary, and my strength was enough to challenge the oldest $sxx_state_5$ old monsters below the immortals. But I was not satisfied. I heard that falling into the chaos void would flay even a legendary Rogue Immortal. I refused to accept it—my body is so strong, how could this tiny chaos void stop me?\n\nI was confident, but I could not stop worrying about this art. If I truly lost myself in the chaos void, this supreme body-refining art would lose its lineage.\n\nHmph. If you are reading this, then I really did fail. I have no last wishes; just preserve this art for me. Though I doubt you will get the chance, haha!”"
+ sxx_other_event.345.a:0"…Then I will not hold back"
+ sxx_other_event.345.b:0"Alas… you never understood the law of space. However strong the body, it is useless."
+ sxx_get_practice_21_tooltip:0"Cultivation method gained: §H“Ten Thousand Tribulations Immortal Body”§!"
+
+ sxx_other_event.401.name:0"Rift Disturbance"
+ sxx_other_event.401.desc:0"For over a decade the colonists coexisted with the spatial rift, paying a price but holding out. Recently, however, our cultivators found that the spirit energy spewing from the rift on [Root.GetName] has grown more violent—denser and accompanied by savage spatial turbulence. Some mortals could not withstand the turbulence and died, and the rift has become more erratic; some tiny rifts cannot be found without spiritual sense.\n\nSome cultivators speculate that a supreme treasure may be gestating beyond the rift, hence the dense heaven-and-earth spirit energy. Others worry that the constant turbulence will affect lower-realm cultivators' training."
+ sxx_other_event.401.tt:0"One mortal pop on [Root.GetName]: §Rdies§!"
+ sxx_other_event.401.a:0"Find a way to seal the rift."
+ sxx_other_event.401.b:0"Send a powerhouse into the rift to investigate."
+ sxx_other_event.401.c:0"There is nothing we can do."
+ sxx_other_event.401.b.tt:0"The planet's §Yhighest-cultivation non-leader cultivator§! will enter the spatial rift to investigate"
+
+ SXX_FENGYIN_LIEXI:0"Seal the Rift"
+ SXX_FENGYIN_LIEXI_DESC:0"We will attempt to seal the spatial rift on [Root.GetName], reducing its danger to an acceptable level."
+
+ sxx_other_event.402.name:0"Rift Sealed"
+ sxx_other_event.402.desc:0"Success! Through the tireless efforts of our top scientists and formation masters, we have finally laid binding seals on the various spatial rifts on [Root.GetName], ending their unpredictable movement and the spatial turbulence spewing forth.\n\nWe also left an opening in the sealing formation so the dense spirit energy beyond the rift can flow through."
+ sxx_other_event.402.a:0"Beautifully done."
+
+ sxx_other_event.405.name:0"Life Tablet Shatters"
+ sxx_other_event.405.desc:0"The life tablet of the cultivator who entered the spatial rift on [Root.GetName] shattered today, signifying their fall. We must reconsider the danger of exploring the rift."
+ sxx_other_event.405.a:0"Reconsider the rift-sealing plan."
+ sxx_other_event.405.b:0"Continue sending people to explore."
+
+ sxx_liexi_pop_back.tt:0"The cultivator exploring the spatial rift returned safely to the planet"
+
+ sxx_other_event.406.name:0"Dark Void"
+ sxx_other_event.406.desc:0"The cultivator who entered the spatial rift on [Root.GetName] has returned. They report that the space beyond the rift is filled with dense, savage spirit energy but contains no matter at all—only an endless dark void. The rift, opened for unknown reasons, gave the spirit energy an outlet."
+ sxx_other_event.406.a:0"Nothing gained…"
+ sxx_other_event.406.b:0"Stabilize the rift, build a formation on the other side, and draw all that spirit energy to me!"
+
+ SXX_LINGQICHOUQUDAZHEN:0"Grand Spirit Extraction Formation"
+ SXX_LINGQICHOUQUDAZHEN_DESC:0"We will attempt to build a grand formation to draw all the dense spirit energy from beyond the spatial rift on [Root.GetName], and stabilize the rift into a spirit energy transfer hub."
+
+ sxx_other_event.407.name:0"Grand Spirit Formation"
+ sxx_other_event.407.desc:0"Success! Through the tireless efforts of our top scientists and formation masters, we have finally laid binding seals on the various spatial rifts on [Root.GetName], ending their unpredictable movement and the spatial turbulence spewing forth. We also built a vast formation in the void beyond the rift, drawing the dense spirit energy there through the rift in an endless stream."
+ sxx_other_event.407.a:0"Excellent."
+
+ sxx_other_event.408.name:0"Sect Ruins"
+ sxx_other_event.408.desc:0"The cultivator who entered the spatial rift on [Root.GetName] has returned. They report that beyond the rift lies the ruin of an ancient sect!\n\nLater surveys showed the sect was called the Supreme Ultimate Sect, apparently an ancient $sxx_state_6$ sect that hid within a spatial fragment to escape a great calamity, but ultimately perished for unknown reasons. Though severely damaged by spatial turbulence, the ruins still hold many valuable things, and we even found their sect-defining ultimate art."
+ sxx_other_event.408.a:0"A great harvest!"
+ sxx_get_practice_28_tooltip:0"Cultivation method gained: §H“$sxx_practice_28_name$”§!"
+
+ sxx_other_event.409.name:0"Seven-Colored Radiance"
+ sxx_other_event.409.desc:0"The cultivator who entered the spatial rift on [Root.GetName] has returned! Clad in seven-colored radiance, he burst from the rift into the clouds and deep into space, leaving a seven-colored glory in the deep dark that would not fade for a long time.\n\nHe later told the sect that after going deep into the rift, he found a mass of seven-colored radiance in the void. He reached out, and the radiance instantly merged into his body; with it he gained an unimaginable great divine ability.\n\nAfter the seven-colored radiance was taken, the spatial rift gradually calmed."
+ sxx_other_event.409.a:0"He gained a great opportunity."
+
+ sxx_qicai:0"§RSeven§! §HColor§! §YJade§! §GVoid§! §BGilded§! §MLight§!"
+
+ sxx_other_event.505.name:0"Mending Heaven"
+ sxx_other_event.505.desc:0"The Sky-Mending Stone radiated seven-colored light and became a brilliant stream of light shooting toward the planar passage.\n\nThe shattered space healed rapidly; in the blink of an eye only spiderweb-like cracks remained. Whatever originally caused such severe damage to this space, even the Sky-Mending Stone could not fully repair it. Now the Outer Realm Heavenly Demons outside are fiercely battering the newly patched, still-weak space here; it is estimated that the planar passage will open again in about ten years."
+ sxx_other_event.505.a:0"At least we have won a breathing space."
+
+ sxx_other_event.506.name:0"Radiance"
+ sxx_other_event.506.desc:0"Somewhere within [From.GetName], seven-colored light radiated and became a brilliant stream shooting toward the planar passage.\n\nThe shattered space healed rapidly; in the blink of an eye only spiderweb-like cracks remained. Now the Outer Realm Heavenly Demons outside are fiercely battering the newly patched, still-weak space here; it is estimated that the planar passage will open again in about ten years."
+ sxx_other_event.506.a:0"At least we have won a breathing space."
+
+ sxx_other_event.511.name:0"$d_sxx_cangqiong_tree_1$"
+ sxx_other_event.511.desc:0"The seed of the Jianmu Divine Tree on [Root.GetName] has finally sprouted under our disciples' diligent cultivation; law patterns weave and shift ceaselessly across its tender stem."
+ sxx_other_event.511.a:0"Indescribably beautiful."
+
+ sxx_other_event.512.name:0"$d_sxx_cangqiong_tree_2$"
+ sxx_other_event.512.desc:0"The Jianmu Divine Tree's sprout on [Root.GetName] has grown into a sapling under our disciples' diligent cultivation. Though a sapling, it already rivals a skyscraper, and the soil around its roots constantly condenses into spirit stones."
+ sxx_other_event.512.a:0"To think such a wondrous tree exists between heaven and earth."
+
+ sxx_other_event.513.name:0"$d_sxx_cangqiong_tree_3$"
+ sxx_other_event.513.desc:0"The Jianmu Divine Tree sapling on [Root.GetName] has finally matured under our disciples' diligent cultivation. Several cities lie in its shadow, its branches heavy with fruit that gives off a rich fragrance."
+ sxx_other_event.513.a:0"Truly spectacular."
+
+ sxx_other_event.514.name:0"$d_sxx_cangqiong_tree_4$"
+ sxx_other_event.514.desc:0"The Jianmu Divine Tree sapling on [Root.GetName] has grown into its complete form under our disciples' diligent cultivation; the entire planet is covered by it, and small worlds have formed within its giant leaves.\n\nNow these disciples no longer need to tend the divine tree. They have all thrown themselves into the various secret realms formed within it, searching for all manner of heavenly treasures."
+ sxx_other_event.514.a:0"Is this tree truly not of the immortal realm?"
+ sxx_other_event.514.b:0"Let them go, but do not forget to hand over what they bring back to the sect."
+
+ sxx_other_event.520.name:0"Nine Dragons Dragging a Coffin"
+ sxx_other_event.520.desc:0"Nine dragons dragging a coffin have brought us a new young genius from a parallel world."
+ sxx_other_event.520.a:0"Very good."
+ Name_Sxx_Huanggu_1:"Wang Fan"
+ Name_Sxx_Huanggu_2:"Li Fan"
+ Name_Sxx_Huanggu_3:"Xiao Fan"
+ Name_Sxx_Huanggu_4:"Zhou Fan"
+ Name_Sxx_Huanggu_5:"Yang Fan"
+
+ sxx_other_event.550.name:0"Ancient Yao Emperor Bloodline"
+ sxx_other_event.550.desc:0"We never thought we would still see the blood of an ancient Yao Emperor today.\n\nThe instant the Yao Emperor's essence blood appeared at the auction, our entire sect boiled with excitement. At last, against all expectations, we won it.\n\nHow could the blood of an ancient Yao Emperor be controlled by other feeble races? Only we can fully fuse with its bloodline. But some voices say this may be the last remaining drop of ancient Yao Emperor essence blood; preserving it in our essence-blood treasury for study and comprehension is the better choice."
+ sxx_other_event.550.a:0"Let a Yao King advance its bloodline with it."
+ sxx_other_event.550.b:0"Store it in the treasury for study and comprehension."
+ sxx_other_event.550.b.tt:0"Essence of ['concept_sxx_blood_lv5'] preserved in the capital's sect hall: §G+5§!"
+
+ sxx_other_event.600.name:0"Return to the Immortal Realm"
+ sxx_other_event.600.desc:0"The immortal realm we glimpsed earlier in the Ascension Passage has weighed on our [GetSxxAuthName] leadership like a chaos boulder—what exactly happened to the immortal realm?\n\nNow that we have a [GetSxxState10Name] in residence, perhaps we can enter the immortal realm again and find out."
+ sxx_other_event.600.a:0"It is time"
+ sxx_other_event.600.a.tt:0"§HSecret realm unlocked:§!$sxx_leaderselector.60.10.huayang$"
+
+ sxx_other_event.1001.name:0"Spirit Vein Anomaly"
+ sxx_other_event.1001.desc:0"A cultivator mining the spirit vein on [Root.GetName] dug deep into the vein, only to find that the spirit stones deeper down were all of very poor quality.\n\nThis is abnormal: a spirit vein's core naturally absorbs heaven-and-earth spirit energy and converts it into spirit stones, so the closer to the core, the higher the quality should be. If the stones throughout this vein's interior are so poor, our grade assessment may have to be revised."
+ sxx_other_event.1001.a:0"Investigate thoroughly."
+
+ sxx_other_event.1002.name:0"Spirit Vein Downgrade"
+ sxx_other_event.1002.desc:0"After careful investigation, we confirmed that the deeper into this vein, the lower the spirit stone quality. Judging by comprehensive indicators, it is actually only equivalent to a tier-five spirit vein.\n\nBut we still have not found the cause. If any place remains uninvestigated, it is the vein's core. But the core is extremely fragile; once investigated, the entire vein will be destroyed."
+ sxx_other_event.1002.a:0"We must investigate thoroughly!"
+ sxx_other_event.1002.b:0"Then forget it."
+
+ sxx_other_event.1003.name:0"Mysterious Crystal"
+ sxx_other_event.1003.desc:0"After destroying the entire spirit vein, we finally found the culprit—a purple crystal. It devours all spirit energy nearby, especially spirit stones of extremely high energy density; on approach, ninety-nine percent of the energy is drained.\n\nNo book records it, and no method can damage it in the slightest. We can only slowly study its effects."
+ sxx_other_event.1003.a:0"A wondrous object."
+ sxx_other_event.1003.b:0"I hope it can make up for our losses."
+
+ sxx_other_event.1005.desc:0"Our spirit vein masters destroyed the entire vein, then astonishingly found a purple crystal at its core. It devours all spirit energy nearby, especially spirit stones of extremely high energy density; on approach, ninety-nine percent of the energy is drained.\n\nNo book records it, and no method can damage it in the slightest. We can only slowly study its effects."
+
+ sxx_other_event.1010.name:0"Heavenly Demon Remains"
+ sxx_other_event.1010.desc:0"After the Outer Realm Heavenly Demons were defeated, the scientists we left to observe their remains were astonished to find that the alien chaotic energy in the remains was dissipating at an extremely slow rate, flowing toward some direction in the universe.\n\nWhat lies in that direction? Our scientists want to request permission to investigate."
+ sxx_other_event.1010.a:0"Locate it quickly"
+ sxx_other_event.1010.b:0"No one cares"
+
+ sxx_outer_demon_crystal_poi_chain_title:0"Mysterious Direction"
+ sxx_outer_demon_crystal_poi_chain_desc:0"The remains' energy flowed in this direction; something may be hidden here."
+ sxx_outer_demon_crystal_poi_title:0"Mysterious Direction"
+ sxx_outer_demon_crystal_poi_desc:0"The remains' energy flow ultimately pointed to this planet. However, due to the planet's surface environment, that extremely faint energy flow can no longer be traced. Perhaps we can find it slowly by colonizing and developing this planet."
+
+ sxx_other_event.1101.name:0"Mysterious Cube"
+ sxx_other_event.1101.desc:0"While destroying [From.GetName], we found a cube that had suffered no damage at all.\n\nIt has an archaic aura, and its function cannot be discerned from its surface. We can only take it back and study it slowly."
+ sxx_other_event.1101.a:0"It feels far from simple…"

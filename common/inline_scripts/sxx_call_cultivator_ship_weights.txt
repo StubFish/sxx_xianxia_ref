@@ -1,0 +1,25 @@
+base = 1
+modifier = {
+	add = 9999
+	has_trait = trait_zombie
+}
+modifier = {
+	add = 99
+	has_trait = trait_sxx_kuilei
+}
+modifier = {
+	factor = 10
+	sxx_leader_is_potential_depletion = yes
+}
+modifier = {
+	factor = 2
+	is_enslaved = yes
+}
+modifier = {
+	factor = 0.01
+	has_modifier = sxx_leader_pop_modifier
+}
+modifier = {
+	factor = 0.01
+	is_variable_set = sxx_daoguo
+}

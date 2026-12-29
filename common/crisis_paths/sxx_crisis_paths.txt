@@ -1,0 +1,17 @@
+# Documentation in common/crisis_paths
+
+sxx_worldupgrade_path = {
+	crisis_currency = "sxx_world_power"
+
+	levels = {
+		crisis_sxx_worldupgrade_level_1
+		crisis_sxx_worldupgrade_level_2
+		crisis_sxx_worldupgrade_level_3
+		crisis_sxx_worldupgrade_level_4
+		crisis_sxx_worldupgrade_level_5
+	}
+
+	objectives = {
+		crisobj_sxx_battlefield
+	}
+}

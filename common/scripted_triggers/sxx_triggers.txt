@@ -1,0 +1,210 @@
+sxx_species_has_xiuxian_trait = {
+	custom_tooltip = {
+		fail_text = sxx_not_has_xiuxian_trait
+		OR = {
+			has_trait = trait_sxx_state_1
+			has_trait = trait_sxx_state_2
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+			has_trait = trait_sxx_bd_state_1
+			has_trait = trait_sxx_bd_state_3
+			has_trait = trait_sxx_bd_state_4
+			has_trait = trait_sxx_bd_state_5
+			has_trait = trait_sxx_bd_state_8
+			has_trait = trait_sxx_bd_state_10
+		}
+	}
+}
+
+sxx_species_has_sect_trait = {
+	custom_tooltip = {
+		fail_text = sxx_not_has_xiuxian_trait
+		OR = {
+			has_trait = trait_sxx_state_1
+			has_trait = trait_sxx_state_2
+			has_trait = trait_sxx_state_3
+			has_trait = trait_sxx_state_4
+			has_trait = trait_sxx_state_5
+			has_trait = trait_sxx_state_6
+			has_trait = trait_sxx_state_7
+			has_trait = trait_sxx_state_10
+			has_trait = trait_sxx_state_13
+		}
+	}
+}
+
+sxx_species_has_bd_trait = {
+	OR = {
+		has_trait = trait_sxx_bd_state_1
+		has_trait = trait_sxx_bd_state_3
+		has_trait = trait_sxx_bd_state_4
+		has_trait = trait_sxx_bd_state_5
+		has_trait = trait_sxx_bd_state_8
+		has_trait = trait_sxx_bd_state_10
+	}
+}
+
+has_sxx_crisis_emperor = {
+	OR = {
+		has_global_flag = sxx_outer_demon_level_2
+		has_global_flag = sxx_outer_demon_level_3
+		has_global_flag = sxx_outer_demon_level_4
+		has_global_flag = sxx_outer_demon_level_5
+		NOR = {
+			has_global_flag = sxx_outer_demon_level_1
+			has_global_flag = sxx_outer_demon_level_2
+			has_global_flag = sxx_outer_demon_level_3
+			has_global_flag = sxx_outer_demon_level_4
+			has_global_flag = sxx_outer_demon_level_5
+		}
+	}
+}
+
+has_sxx_crisis_god = {
+	OR = {
+		has_global_flag = sxx_outer_demon_level_3
+		has_global_flag = sxx_outer_demon_level_4
+		has_global_flag = sxx_outer_demon_level_5
+	}
+}
+
+can_add_sxx_cultivatory_traits = {
+	hidden_trigger = { exists = from }
+	from = {
+		sxx_country_can_cultivate = yes
+	}
+}
+
+sxx_leader_can_get_xiuxian_leader_trait = {
+	OR = {
+		is_variable_set = sxx_leader_state
+		has_leader_flag = sxx_xiuxian_leader
+	}
+}
+
+sxx_leader_can_get_law_trait = {
+	OR = {
+		AND = {
+			check_variable = { which = sxx_leader_traits_get value <= owner.value:sxx_law_trait_max|ADD|-3| }
+			has_base_skill >= 2
+		}
+		AND = {
+			check_variable = { which = sxx_leader_traits_get value <= owner.value:sxx_law_trait_max|ADD|-2| }
+			has_base_skill >= 5
+		}
+		AND = {
+			check_variable = { which = sxx_leader_traits_get value <= owner.value:sxx_law_trait_max|ADD|-1| }
+			has_base_skill >= 9
+		}
+	}
+	check_variable = { which = sxx_leader_traits_get value < owner.value:sxx_law_trait_max }
+	NOT = { has_leader_flag = sxx_time_lord }
+}
+
+sxx_bd_leader = {
+	has_leader_flag = sxx_bd_leader
+}
+
+sxx_leader_can_get_trait_need_trigger = {
+	check_variable = { which = sxx_leader_kuxiu value >= $KUXIU|0$ }
+	check_variable = { which = sxx_leader_lilian value >= $LILIAN|0$ }
+}
+
+sxx_ship_is_tiyanki = {
+	OR = {
+		is_ship_size = leviathan_01_elder_tiyanki
+		is_ship_size = space_whale_1
+		is_ship_size = space_whale_3
+		is_ship_size = space_whale_4
+		is_ship_size = space_whale_2
+		is_ship_size = space_whale_5
+	}
+}
+
+sxx_ship_is_amoeba = {
+	OR = {
+		is_ship_size = space_amoeba_centenarian # 泡泡
+		is_ship_size = space_amoeba_mother
+		is_ship_size = space_amoeba
+	}
+}
+
+sxx_ship_is_crystal = {
+	OR = {
+		is_ship_size = crystal_splitter_ship_large_blue
+		is_ship_size = crystal_ship_large_blue
+		is_ship_size = crystal_ship_large_green
+		is_ship_size = crystal_ship_large_yellow
+		is_ship_size = crystal_ship_large_red
+		is_ship_size = crystal_ship_large_blue_elite
+		is_ship_size = crystal_ship_large_green_elite
+		is_ship_size = crystal_ship_large_yellow_elite
+		is_ship_size = crystal_ship_large_red_elite
+		is_ship_size = crystal_ship_small_blue
+		is_ship_size = crystal_ship_medium_blue
+		is_ship_size = crystal_ship_small_green
+		is_ship_size = crystal_ship_medium_green
+		is_ship_size = crystal_ship_small_yellow
+		is_ship_size = crystal_ship_medium_yellow
+		is_ship_size = crystal_ship_small_red
+		is_ship_size = crystal_ship_medium_red
+		is_ship_size = crystal_ship_small_blue_elite
+		is_ship_size = crystal_ship_medium_blue_elite
+		is_ship_size = crystal_ship_small_green_elite
+		is_ship_size = crystal_ship_medium_green_elite
+		is_ship_size = crystal_ship_small_yellow_elite
+		is_ship_size = crystal_ship_medium_yellow_elite
+		is_ship_size = crystal_ship_small_red_elite
+		is_ship_size = crystal_ship_medium_red_elite
+	}
+}
+
+sxx_ship_is_space_cloud = {
+	OR = {
+		is_ship_size = space_cloud
+		is_ship_size = lesser_space_cloud
+	}
+}
+
+sxx_ship_is_ancient = {
+	OR = {
+		is_ship_size = ancient_mining_drone
+		is_ship_size = ancient_corvette
+		is_ship_size = ancient_destroyer
+		is_ship_size = ancient_mining_expansion_barge
+		is_ship_size = ancient_mining_expansion_drone
+	}
+}
+
+has_sxx_worldup_level_1 = {
+	custom_tooltip = {
+		fail_text = sxx_worldup_level_1_tt
+		OR = {
+			has_global_flag = sxx_worldup_level_1
+			has_global_flag = sxx_worldup_level_2
+			has_global_flag = sxx_worldup_level_3
+		}
+	}
+}
+
+has_sxx_worldup_level_2 = {
+	custom_tooltip = {
+		fail_text = sxx_worldup_level_2_tt
+		OR = {
+			has_global_flag = sxx_worldup_level_2
+			has_global_flag = sxx_worldup_level_3
+		}
+	}
+}
+
+has_sxx_worldup_level_3 = {
+	custom_tooltip = {
+		fail_text = sxx_worldup_level_3_tt
+		has_global_flag = sxx_worldup_level_3
+	}
+}

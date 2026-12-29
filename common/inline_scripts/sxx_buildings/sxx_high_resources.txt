@@ -1,0 +1,12 @@
+resources = {
+    category = planet_buildings
+    cost = {
+        minerals = 500
+        sxx_weapon = 10
+        mult = $MULT$
+    }
+    upkeep = {
+        sxx_stones = 2
+        mult = $MULT$
+    }
+}

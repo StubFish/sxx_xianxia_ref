@@ -1,0 +1,103 @@
+################# 菩提明心诀 ######################
+
+sxx_practice_modifier_5_1_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+
+sxx_practice_modifier_5_1_1 = {
+	hide_from_country_list = yes
+	sxx_speed_1_gongfa_mult = 0.1
+	sxx_speed_2_gongfa_mult = 0.1
+	sxx_speed_3_gongfa_mult = 0.1
+	sxx_speed_gongfa_mult = 1
+}
+
+sxx_practice_modifier_5_2_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+	
+sxx_practice_modifier_5_2_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 2
+}
+
+sxx_practice_modifier_5_3_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+
+sxx_practice_modifier_5_3_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 4
+}
+
+sxx_practice_modifier_5_4_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+
+sxx_practice_modifier_5_4_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 8
+}
+
+sxx_practice_modifier_5_5_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+	
+sxx_practice_modifier_5_5_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 16
+}
+
+sxx_practice_modifier_5_6_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+
+sxx_practice_modifier_5_6_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 32
+}
+
+sxx_practice_modifier_5_7_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+
+sxx_practice_modifier_5_7_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 64
+}
+
+sxx_practice_modifier_5_8_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.05
+	planet_jobs_unity_produces_mult = 0.05
+}
+	
+sxx_practice_modifier_5_8_1 = {
+	hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 128
+}
+
+sxx_practice_modifier_5_9_0 = {
+	hide_from_country_list = yes
+	leaders_unity_produces_mult = 0.1
+	planet_jobs_unity_produces_mult = 0.1
+}
+
+sxx_practice_modifier_5_9_1 = {
+    hide_from_country_list = yes
+	sxx_speed_gongfa_mult = 256
+}

@@ -1,0 +1,184 @@
+gov_sxx_sect_normal = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+	}
+	weight = {
+		base = 10000
+	}
+}
+
+gov_sxx_sect_spiritualist = {
+	ruler_title = RT_SXX_JIAOZHU
+	ruler_title_female = RT_SXX_JIAOZHU_FEMALE
+	heir_title = HT_SXX_SHENGZI
+	heir_title_female = HT_SXX_SHENGNV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_spiritualist = yes
+	}
+	weight = {
+		base = 20000
+	}
+}
+
+gov_sxx_sect_evil = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		has_active_tradition = tr_sxx_rumo_adopt
+	}
+	weight = {
+		base = 20000
+	}
+}
+
+gov_sxx_sect_evil_spiritualist = {
+	ruler_title = RT_SXX_JIAOZHU
+	ruler_title_female = RT_SXX_JIAOZHU_FEMALE
+	heir_title = HT_SXX_SHENGZI
+	heir_title_female = HT_SXX_SHENGNV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_spiritualist = yes
+		has_active_tradition = tr_sxx_rumo_adopt
+	}
+	weight = {
+		base = 30000
+	}
+}
+
+gov_sxx_buddhism_normal = {
+	ruler_title = RT_SXX_MANTUOLUOZHU
+	ruler_title_female = RT_SXX_MANTUOLUOZHU_FEMALE
+	heir_title = HT_SXX_SHIZI
+	heir_title_female = HT_SXX_SHIZI
+
+	possible = {
+		is_sxx_buddhism = yes
+	}
+	weight = {
+		base = 50000
+	}
+}
+
+gov_sxx_sect_reanimator = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		is_reanimator = yes
+	}
+	weight = {
+		base = 40000
+	}
+}
+
+gov_sxx_sect_kuilei = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		sxx_country_can_use_kuilei = yes
+	}
+	weight = {
+		base = 50000
+	}
+}
+
+gov_sxx_sect_evil_kuilei = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+
+	possible = {
+		sxx_country_can_cultivate = yes
+		sxx_country_can_use_kuilei = yes
+		has_active_tradition = tr_sxx_rumo_adopt
+	}
+	weight = {
+		base = 60000
+	}
+}
+
+gov_sxx_sect_hehuan = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+	
+	possible = {
+		sxx_country_can_cultivate = yes
+		has_valid_civic = civic_sxx_hehuan
+	}
+	weight = {
+		base = 50000
+	}
+}
+
+gov_sxx_sect_evil_hehuan = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+
+	possible = {
+		sxx_country_can_cultivate = yes
+		has_valid_civic = civic_sxx_hehuan
+		has_active_tradition = tr_sxx_rumo_adopt
+	}
+	weight = {
+		base = 60000
+	}
+}
+
+gov_sxx_fallen_1 = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+
+	should_force_rename = yes
+	
+	possible = {
+		has_authority = auth_sxx_sect
+		has_valid_civic = civic_sxx_fe
+	}
+	weight = {
+		base = 100000
+	}
+}
+
+gov_sxx_awakened_fallen_1 = {
+	ruler_title = RT_SXX_ZONGZHU
+	ruler_title_female = RT_SXX_ZONGZHU_FEMALE
+	heir_title = HT_SXX_DAOZI
+	heir_title_female = HT_SXX_DAONV
+
+	should_force_rename = yes
+	
+	possible = {
+		has_authority = auth_sxx_sect
+		has_valid_civic = civic_sxx_afe
+	}
+	weight = {
+		base = 100000
+	}
+}

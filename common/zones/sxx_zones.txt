@@ -1,0 +1,880 @@
+zone_sxx_default = {
+	icon = GFX_diplomatic_weight_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+	}
+
+	unlock = { # planet scope
+		NOT = {
+			has_designation = col_resort
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	max_buildings = 6
+
+	zone_sets = {
+		default
+	}
+
+	included_buildings = {
+		all
+	}
+
+	excluded_building_sets = {
+		generator
+		mining
+		farming
+		knights
+		betharian
+		fallen_empire_generator
+		urban_automation
+		urban_automation_arcology
+		generator_automation
+		mining_automation
+		farming_automation
+	}
+}
+
+zone_sxx_dongfu = {
+	icon = GFX_resource_energy_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_dongfu_cultivators_energy_produces_add = 24
+		planet_sxx_lingmai_cultivators_energy_produces_add = 12
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		planet_housing_add = -200
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		government
+		generator
+		fallen_empire_generator
+		urban
+		entertainment
+		sxx_dongfu
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		energy = 480
+		trigger = {
+			owner = { is_ai = no }
+		}
+	}
+}
+
+zone_sxx_dongfu_physics = {
+	icon = GFX_job_physicist
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_dongfu_cultivators_physics_research_produces_add = 20
+		planet_sxx_lingmai_cultivators_physics_research_produces_add = 10
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		planet_housing_add = -200
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		government
+		generator
+		fallen_empire_generator
+		urban
+		entertainment
+		physics
+		sxx_dongfu
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		physics_research = 400
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_dongfu_array = {
+	icon = GFX_job_sxx_array_master
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			has_technology = tech_sxx_daochang_1
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		sxx_array_strength_mult = 0.1
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		planet_housing_add = -200
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		government
+		generator
+		fallen_empire_generator
+		urban
+		entertainment
+		physics
+		sxx_dongfu
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+}
+
+zone_sxx_stones = {
+	icon = GFX_resource_sxx_stones_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_stones_miners_sxx_stones_produces_add = 6
+		planet_sxx_cult_stones_miners_minerals_produces_add = 4
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_stones_miner_add = -50
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		mining
+		fallen_empire_mining
+		sxx_stones
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_stones = 120
+		minerals = 80
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_stones_engineering = {
+	icon = GFX_job_engineer
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_stones_miners_sxx_stones_produces_add = 3
+		planet_sxx_cult_stones_miners_minerals_produces_add = 2
+		planet_sxx_cult_stones_miners_engineering_research_produces_add = 10
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_stones_miner_add = -50
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		mining
+		fallen_empire_mining
+		engineering
+		sxx_stones
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_stones = 60
+		minerals = 40
+		engineering_research = 200
+		trigger = {
+			owner = { is_ai = no }
+		}
+	}
+}
+
+zone_sxx_stones_weapon = {
+	icon = GFX_resource_sxx_weapon_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			has_technology = tech_sxx_lianqishi_1
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_weapon_makers_sxx_weapon_produces_add = 0.2
+		planet_sxx_weapon_makers_sxx_stones_upkeep_add = 0.5
+		planet_sxx_weapon_makers_minerals_upkeep_add = 1
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_stones_miner_add = -50
+		job_sxx_weapon_maker_add = 5
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		mining
+		fallen_empire_mining
+		engineering
+		sxx_stones
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_weapon = 4
+		trigger = {
+			owner = { is_ai = no }
+		}
+	}
+}
+
+zone_sxx_lingyao = {
+	icon = GFX_colony_type_farm
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_farmer_disciples_food_produces_add = 12
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_farmer_disciple_add = -50
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		farming
+		fallen_empire_farming
+		hydroponics
+		sxx_lingyao
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		food = 240
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_lingyao_society = {
+	icon = GFX_job_biologist
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_cult_farmer_disciples_food_produces_add = 6
+		planet_sxx_cult_farmer_disciples_society_research_produces_add = 10
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_farmer_disciple_add = -50
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		farming
+		fallen_empire_farming
+		hydroponics
+		society
+		sxx_lingyao
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		food = 120
+		society_research = 200
+		trigger = {
+			owner = { is_ai = no }
+		}
+	}
+}
+
+zone_sxx_lingyao_pills = {
+	icon = GFX_resource_sxx_pills_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			has_technology = tech_sxx_liandanfang_1
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_pills_makers_sxx_pills_produces_add = 0.2
+		planet_sxx_pills_makers_food_upkeep_add = 2
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_secular_farmer_disciple_add = -50
+		job_sxx_pills_maker_add = 5
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		farming
+		fallen_empire_farming
+		hydroponics
+		society
+		sxx_lingyao
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_pills = 4
+		trigger = {
+			owner = { is_ai = no }
+		}
+	}
+}
+
+zone_sxx_pw = {
+	icon = GFX_colony_type_industrial
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_pills_makers_sxx_pills_produces_add = 0.4
+		planet_sxx_weapon_makers_sxx_weapon_produces_add = 0.4
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_foundry_add = -25
+		job_artisan_add = -25
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		industrial
+		foundry
+		factory
+		sxx_pw
+		sxx_pills
+		sxx_weapon
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_pills = 8
+		sxx_weapon = 8
+		# alloys = 2
+		# consumer_goods = 4
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_pills = {
+	icon = GFX_resource_sxx_pills_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_pills_makers_physics_research_produces_add = 20
+		planet_sxx_pills_makers_sxx_pills_produces_add = 0.2
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_pills_maker_add = 5
+		job_sxx_weapon_maker_add = -5
+		job_foundry_add = -25
+		job_artisan_add = -25
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		industrial
+		physics
+		sxx_pw
+		sxx_pills
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_pills = 4
+		physics_research = 400
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_weapon = {
+	icon = GFX_resource_sxx_weapon_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_sxx_weapon_makers_engineering_research_produces_add = 20
+		planet_sxx_weapon_makers_sxx_weapon_produces_add = 0.2
+	}
+
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_sxx_weapon_maker_add = 5
+		job_sxx_pills_maker_add = -5
+		job_foundry_add = -25
+		job_artisan_add = -25
+		mult = value:sxx_planet_xumi_level_pow
+	}
+
+	included_building_sets = {
+		industrial
+		engineering
+		sxx_pw
+		sxx_weapon
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_resource_production = {
+		sxx_weapon = 4
+		engineering_research = 400
+		trigger = {
+			always = yes
+		}
+	}
+}
+
+zone_sxx_battlefield = {
+	icon = GFX_resource_sxx_world_power_large
+	base_buildtime = @zone_buildtime
+	potential = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+		uses_district_set = sxx_battlefield
+	}
+
+	unlock = { # planet scope
+		hidden_trigger = { exists = owner }
+		owner = {
+			sxx_country_can_cultivate = yes
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			sxx_stones = 50000
+			sxx_weapon = 500
+		}
+	}
+
+	zone_sets = {
+		urban
+	}
+
+	included_building_sets = {
+		sxx_battlefield
+	}
+
+	inline_script = sxx_exclude_buildings
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+}

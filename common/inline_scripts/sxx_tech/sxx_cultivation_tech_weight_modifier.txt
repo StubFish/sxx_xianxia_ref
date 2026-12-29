@@ -1,0 +1,8 @@
+modifier = {
+    factor = 0.5
+    has_policy_flag = sxx_tech_mortal_prefer
+}
+modifier = {
+    factor = 2
+    has_policy_flag = sxx_tech_cultivation_prefer
+}

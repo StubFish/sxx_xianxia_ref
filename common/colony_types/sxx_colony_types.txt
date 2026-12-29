@@ -1,0 +1,395 @@
+@stickiness = 10
+@stickiness_low = 5
+
+col_sxx_fallen_capital = {
+	icon = GFX_colony_type_capital
+
+	potential = {
+		is_capital = yes
+		exists = owner
+		owner = {
+			is_sxx_fallen_1 = yes
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 20
+		planet_orbital_bombardment_damage = -1
+	}
+
+	weight_modifier = {
+		base = 150000
+	}
+}
+
+col_sxx_fallen_colony = {
+	icon = GFX_colony_type_normal_colony
+
+	potential = {
+		is_capital = no
+		exists = owner
+		owner = {
+			is_sxx_fallen_1 = yes
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 10
+		planet_orbital_bombardment_damage = -0.5
+	}
+
+	weight_modifier = {
+		base = 100000
+	}
+}
+
+col_sxx_heaven = {
+	icon = GFX_colony_type_sxx_heaven
+
+	potential = {
+		is_planet_class = pc_sxx_heaven
+		exists = owner
+		owner = {
+			sxx_can_use_heaven_planet = yes
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 20
+		planet_crime_mult = -1
+		planet_resettlement_unemployed_destination_mult = -100
+	}
+
+	weight_modifier = {
+		base = 1000000
+	}
+}
+
+col_sxx_battlefield = {
+	icon = GFX_colony_type_fortress
+
+	potential = {
+		is_planet_class = pc_sxx_battlefield
+	}
+
+	planet_modifier = {
+		sxx_pop_speed_mult = 0.05
+		sxx_pop_die_chance_mult = -5
+		pop_housing_usage_mult = -2
+		pop_amenities_usage_mult = -2
+		planet_crime_mult = -2
+		planet_housing_add = 10000
+		planet_amenities_add = 10000
+		planet_resettlement_unemployed_destination_mult = -100
+	}
+
+	weight_modifier = {
+		base = 1000000
+	}
+}
+
+############################### 灵石 ##################################
+
+col_sxx_stones = {
+	icon = GFX_colony_type_sxx_stones
+
+	potential = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = sxx_blessed_spot
+		}
+		is_capital = no
+	}
+
+	planet_modifier = {
+		planet_district_sxx_stones_build_speed_mult = 0.25
+		planet_jobs_sxx_stones_produces_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		planet_jobs_sxx_stones_produces_mult = 0.05
+	}
+
+	weight_modifier = {
+		modifier = {
+			add = @stickiness
+			has_designation = col_sxx_stones
+		}
+		complex_trigger_modifier = {
+			trigger = num_districts
+			parameters = {
+				type = district_sxx_stones
+			}
+			mode = add
+			mult = 2
+		}
+	}
+}
+
+############################## 灵药 #################################
+
+col_sxx_lingyao = {
+	icon = GFX_colony_type_farm
+
+	potential = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = sxx_blessed_spot
+		}
+		is_capital = no
+	}
+
+	planet_modifier = {
+		planet_district_sxx_lingyao_build_speed_mult = 0.25
+		planet_jobs_food_produces_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		planet_jobs_food_produces_mult = 0.05
+	}
+
+	weight_modifier = {
+		modifier = {
+			add = @stickiness
+			has_designation = col_sxx_lingyao
+		}
+		complex_trigger_modifier = {
+			trigger = num_districts
+			parameters = {
+				type = district_sxx_lingyao
+			}
+			mode = add
+			mult = 2
+		}
+	}
+}
+
+################################# 悟道 ###################################
+
+col_sxx_cultivation = {
+	icon = GFX_colony_type_sxx_gongfa
+
+	potential = {
+		exists = owner
+		owner = { sxx_country_can_cultivate = yes }
+		OR = {
+			uses_district_set = standard
+			uses_district_set = volcanic_world
+			uses_district_set = habitat
+			uses_district_set = machine_world
+			uses_district_set = hive_world
+			uses_district_set = city_world
+			uses_district_set = ring_world
+			uses_district_set = sxx_blessed_spot
+		}
+		is_capital = no
+	}
+
+	planet_modifier = {
+		sxx_speed_extra_mult = 0.02
+		sxx_pop_speed_mult = 0.02
+		#pop_category_sxx_xiuxianzhe_sxx_gongfa_produces_mult = 0.1
+		#planet_jobs_produces_mult = -0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		sxx_speed_extra_mult = 0.01
+		sxx_pop_speed_mult = 0.01
+	}
+
+	weight_modifier = {
+		modifier = {
+			add = @stickiness
+			has_designation = col_sxx_cultivation
+		}
+		modifier = {
+			add = 5
+			is_sxx_state_1_planet = yes
+		}
+	}
+}
+
+########### 首都 ############
+
+col_capital_sxx_stones = {
+	icon = GFX_colony_type_capital_sxx_stones
+
+	potential = {
+		is_capital = yes
+
+		exists = owner
+		owner = {
+			AND = {
+				is_country_type = default
+				is_gestalt = no
+				sxx_country_can_cultivate = yes
+				OR = {
+					is_ai = no
+					AND = {
+						years_passed > 25
+						num_owned_planets >= 5
+					}
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_amenities_add = 1000
+		pop_government_ethic_attraction = 1
+		planet_resettlement_unemployed_destination_mult = 0.1
+		planet_jobs_sxx_stones_produces_mult = 0.15
+	}
+
+	triggered_planet_modifier = {
+		potential = { uses_district_set = ring_world }
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		planet_jobs_sxx_stones_produces_mult = 0.05
+	}
+
+	weight_modifier = {
+		base = 0
+	}
+}
+
+col_capital_sxx_cultivation = {
+	icon = GFX_colony_type_capital_sxx_gongfa
+
+	potential = {
+		is_capital = yes
+
+		exists = owner
+		owner = {
+			AND = {
+				is_country_type = default
+				is_gestalt = no
+				sxx_country_can_cultivate = yes
+				OR = {
+					is_ai = no
+					AND = {
+						years_passed > 25
+						num_owned_planets >= 5
+					}
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_amenities_add = 1000
+		pop_government_ethic_attraction = 1
+		planet_resettlement_unemployed_destination_mult = 0.1
+		sxx_speed_extra_mult = 0.03
+		sxx_pop_speed_mult = 0.03
+	}
+
+	triggered_planet_modifier = {
+		potential = { uses_district_set = ring_world }
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		sxx_speed_extra_mult = 0.01
+		sxx_pop_speed_mult = 0.01
+	}
+
+	weight_modifier = {
+		base = 0
+	}
+}
+
+col_capital_sxx_lingyao = {
+	icon = GFX_colony_type_capital_sxx_lingyao
+
+	potential = {
+		is_capital = yes
+
+		exists = owner
+		owner = {
+			AND = {
+				is_country_type = default
+				is_gestalt = no
+				sxx_country_can_cultivate = yes
+				OR = {
+					is_ai = no
+					AND = {
+						years_passed > 25
+						num_owned_planets >= 5
+					}
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_amenities_add = 1000
+		pop_government_ethic_attraction = 1
+		planet_resettlement_unemployed_destination_mult = 0.1
+		planet_jobs_food_produces_mult = 0.15
+	}
+
+	triggered_planet_modifier = {
+		potential = { uses_district_set = ring_world }
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_active_tradition = tr_adaptability_finish }
+		}
+		planet_jobs_food_produces_mult = 0.05
+	}
+
+	weight_modifier = {
+		base = 0
+	}
+}
